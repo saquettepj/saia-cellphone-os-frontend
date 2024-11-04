@@ -1,14 +1,14 @@
 import React from 'react'
 import { styled } from '@/styles'
-import BackgroundImage from './BackgroundImage'
-import LoginForm from './LoginForm'
+import BackgroundImage from '../BackgroundImage'
+import LoginForm from '../LoginForm'
 
 const LoginPage: React.FC = () => {
   return (
     <LoginContainer>
       <MainBackground>
         <ContentWrapper>
-          <BackgroundImage />
+          <BackgroundImage src='/images/backgroundLoginImage.png'/>
           <LoginForm />
         </ContentWrapper>
       </MainBackground>

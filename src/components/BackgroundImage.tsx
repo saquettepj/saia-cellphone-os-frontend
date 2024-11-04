@@ -1,12 +1,17 @@
 import React from 'react'
 import { styled } from '@/styles'
 
-const BackgroundImage: React.FC = () => {
+interface BackgroundImageProps {
+  src: string
+  alt?: string
+}
+
+const BackgroundImage: React.FC<BackgroundImageProps> = ({ src, alt = "Background" }) => {
   return (
     <StyledBackgroundImage
       loading="lazy"
-      src="/images/backgroundLoginImage.png"
-      alt="Background"
+      src={src}
+      alt={alt}
     />
   )
 }
