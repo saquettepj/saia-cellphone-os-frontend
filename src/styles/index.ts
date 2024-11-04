@@ -21,6 +21,7 @@ export const {
       linkColor: '#5a8cff', // Cor para links
       mutedText: '#a6a6a6', // Cor de texto desabilitado ou placeholder
       shadowLight: 'rgba(0, 0, 0, 0.029)', // Sombra leve para elementos elevados
+      error: '#ef3826'
     },
     fonts: {
       primary: 'Nunito Sans, sans-serif', // Fonte principal do projeto

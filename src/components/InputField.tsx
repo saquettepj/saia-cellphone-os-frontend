@@ -1,5 +1,6 @@
 import React from 'react'
 import { styled } from '@/styles'
+import ErrorText from './ErrorText'
 
 interface InputFieldProps {
   label?: string
@@ -8,6 +9,9 @@ interface InputFieldProps {
   showLabel?: boolean
   linkedLabelText?: string
   onLinkedLabelClick?: () => void
+  value: string
+  onChange: (value: string) => void
+  error?: string
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -17,20 +21,30 @@ const InputField: React.FC<InputFieldProps> = ({
   showLabel = true,
   linkedLabelText,
   onLinkedLabelClick,
+  value,
+  onChange,
+  error,
 }) => {
   return (
     <InputWrapper>
-    <InputRow>
-      {showLabel && label && <InputLabel>{label}</InputLabel>}
-      {linkedLabelText && onLinkedLabelClick && (
+      <InputRow>
+        {showLabel && label && <InputLabel>{label}</InputLabel>}
+        {linkedLabelText && onLinkedLabelClick && (
           <LinkedLabel onClick={onLinkedLabelClick}>
             {linkedLabelText}
           </LinkedLabel>
         )}
-    </InputRow>
-      <InputRow>
-        <StyledInput type={type} placeholder={placeholder} />
       </InputRow>
+      <InputRow>
+        <StyledInput
+          type={type}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          error={!!error}
+        />
+      </InputRow>
+      {error && <ErrorText text={error} />}
     </InputWrapper>
   )
 }
@@ -75,6 +89,14 @@ const StyledInput = styled('input', {
   },
   '@media (max-width: 991px)': {
     maxWidth: '100%',
+  },
+  variants: {
+    error: {
+      true: {
+        borderColor: '$error',
+      },
+      false: {},
+    },
   },
 })
 

@@ -1,5 +1,7 @@
 import React from 'react'
 import { styled } from '@/styles'
+import ErrorText from './ErrorText'
+import TextWithTextLink from './TextWithTextLink'
 
 interface CheckboxWithLabelProps {
   label: string
@@ -7,6 +9,11 @@ interface CheckboxWithLabelProps {
   clickableLabel?: boolean
   checked: boolean
   onChange: (checked: boolean) => void
+  isRequired?: boolean
+  error?: string | null
+  linkLabel?: string
+  linkText?: string
+  onLinkClick?: () => void
 }
 
 const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
@@ -14,25 +21,36 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   showLabel = true,
   clickableLabel = true,
   checked,
-  onChange
+  onChange,
+  isRequired = false,
+  error,
+  linkLabel,
+  linkText,
+  onLinkClick,
 }) => {
   return (
     <CheckboxWithLabelWrapper>
-      <CheckboxInput
-        type="checkbox"
-        id="checkboxWithLabel"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-      />
-      {showLabel && (
-        <CheckboxLabel
-          htmlFor="checkboxWithLabel"
-          clickable={clickableLabel}
-          onClick={clickableLabel ? () => onChange(!checked) : undefined}
-        >
-          {label}
-        </CheckboxLabel>
-      )}
+      <CheckboxRow>
+        <CheckboxInput
+          type="checkbox"
+          id="checkboxWithLabel"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        {showLabel && (
+          <CheckboxLabel
+            htmlFor="checkboxWithLabel"
+            clickable={clickableLabel}
+            onClick={clickableLabel ? () => onChange(!checked) : undefined}
+          >
+            {label}
+          </CheckboxLabel>
+        )}
+        {linkLabel && linkText && onLinkClick && (
+          <TextWithTextLink label={linkLabel} linkText={linkText} linkTextOnClick={onLinkClick} />
+        )}
+      </CheckboxRow>
+      {error && <ErrorText text={error} />}
     </CheckboxWithLabelWrapper>
   )
 }
@@ -40,14 +58,20 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
 const CheckboxWithLabelWrapper = styled('div', {
   alignSelf: 'start',
   display: 'flex',
+  flexDirection: 'column',
   marginTop: '$xl',
   gap: '$sm',
   color: '$textPrimary',
   letterSpacing: '-0.06px',
-  alignItems: 'center',
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+})
+
+const CheckboxRow = styled('div', {
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
 })
 
 const CheckboxInput = styled('input', {
@@ -66,7 +90,7 @@ const CheckboxInput = styled('input', {
 const CheckboxLabel = styled('label', {
   cursor: 'pointer',
   color: '$textPrimary',
-
+  marginLeft: '$xs',
   variants: {
     clickable: {
       true: {

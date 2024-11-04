@@ -6,7 +6,7 @@ interface CustomButtonProps {
   size?: 'md' | 'xl' | 'max'
   variant?: 'primary' | 'secondary'
   type?: 'button' | 'submit'
-  onClick?: () => void
+  onClick: () => void
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({ text, size = 'md', variant = 'primary', type = 'button', onClick }) => {
