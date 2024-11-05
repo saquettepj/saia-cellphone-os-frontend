@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { styled } from '@/styles'
+import dynamic from 'next/dynamic'
 import BackgroundImage from '../BackgroundImage'
 import FormContainer from '../FormContainer'
 import InputField from '../InputField'
@@ -9,10 +10,11 @@ import TextWithTextLink from '../TextWithTextLink'
 import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { useRouter } from 'next/router'
-import { parseZodErrors } from '@/utils/parseZodErrors'
-import { ZodError } from 'zod'
 import { CreateAccountFormValidator, CreateAccountFormValidatorData } from '@/validators/CreateAccountFormValidator'
 import { createCompany } from '@/http/routes/company.routes'
+import { handleZodErrors } from '@/utils/handleZodErrors'
+import { toast } from 'react-toastify'
+import { handleErrorToast } from '@/utils/handleErrorToast'
 
 const CreateAccountPage: React.FC = () => {
   const [formData, setFormData] = useState<CreateAccountFormValidatorData>({
@@ -24,7 +26,7 @@ const CreateAccountPage: React.FC = () => {
   })
   const [errors, setErrors] = useState<{ [key in keyof CreateAccountFormValidatorData]?: string }>({})
   const [termsAndConditions, setTermsAndConditions] = useState(false)
-  const [termsError, setTermsError] = useState<string | null >(null)
+  const [termsError, setTermsError] = useState<string | null>(null)
 
   const router = useRouter()
 
@@ -33,7 +35,7 @@ const CreateAccountPage: React.FC = () => {
     setErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }))
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     try {
       CreateAccountFormValidator.parse(formData)
       if (!termsAndConditions) {
@@ -41,12 +43,15 @@ const CreateAccountPage: React.FC = () => {
         return
       }
       setTermsError(null)
-      createCompany(formData)
+
+      await createCompany(formData)
+
+      toast.success(translate(TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED))
+
+      router.push('/')
     } catch (err) {
-      if (err instanceof ZodError) {
-        const fieldErrors = parseZodErrors(err)
-        setErrors(fieldErrors)
-      }
+      handleZodErrors<CreateAccountFormValidatorData>(err, setErrors)
+      handleErrorToast(err)
     }
   }
 
@@ -58,7 +63,7 @@ const CreateAccountPage: React.FC = () => {
     <CreateAccountContainer>
       <MainBackground>
         <ContentWrapper>
-          <BackgroundImage src='/images/backgroundLoginImage.png'/>
+          <BackgroundImage src='/images/backgroundLoginImage.png' />
           <FormContainer
             title={translate(TranslationKeysEnum.CREATE_ACCOUNT_TITLE)}
             description={translate(TranslationKeysEnum.CREATE_ACCOUNT_DESCRIPTION)}
@@ -66,7 +71,9 @@ const CreateAccountPage: React.FC = () => {
             <InputField
               label={translate(TranslationKeysEnum.CNPJ)}
               placeholder="00.000.000/0000-00"
-              type="text"
+              type='text'
+              allowNumbersOnly
+              maxLength={14}
               value={formData.CNPJ}
               onChange={handleChange('CNPJ')}
               error={errors.CNPJ}
@@ -91,6 +98,7 @@ const CreateAccountPage: React.FC = () => {
               label={translate(TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"
               type="password"
+              disableCopyPaste
               value={formData.password}
               onChange={handleChange('password')}
               error={errors.password}
@@ -99,6 +107,7 @@ const CreateAccountPage: React.FC = () => {
               label={translate(TranslationKeysEnum.PASSWORD_CONFIRMATION_LABEL)}
               placeholder="••••••••"
               type="password"
+              disableCopyPaste
               value={formData.passwordConfirmation}
               onChange={handleChange('passwordConfirmation')}
               error={errors.passwordConfirmation}
@@ -113,11 +122,11 @@ const CreateAccountPage: React.FC = () => {
               isRequired={true}
               error={termsError}
             />
-            <CustomButton 
-              text={translate(TranslationKeysEnum.SIGN_UP_BUTTON)} 
-              size="xl" 
-              variant="primary" 
-              onClick={handleSubmit} 
+            <CustomButton
+              text={translate(TranslationKeysEnum.SIGN_UP_BUTTON)}
+              size="xl"
+              variant="primary"
+              onClick={handleSubmit}
             />
             <TextWithTextLink
               label={translate(TranslationKeysEnum.SIGN_IN_PROMPT)}
@@ -134,34 +143,28 @@ const CreateAccountPage: React.FC = () => {
 const CreateAccountContainer = styled('main', {
   backgroundColor: '$background',
   display: 'flex',
+  width: '100%',
+  height: '100%',
   flexDirection: 'column',
-  overflow: 'hidden',
 })
 
 const MainBackground = styled('div', {
   backgroundColor: '$primaryColor',
   display: 'flex',
-  width: '100vw',
-  height: '100vh',
+  width: '100%',
+  height: '100%',
   flexDirection: 'column',
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-  },
 })
 
 const ContentWrapper = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   position: 'relative',
-  minHeight: '1070px',
   width: '100%',
+  height: '100%',
   alignItems: 'center',
   justifyContent: 'center',
   padding: '$xxl $xl',
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-    padding: '$lg $sm',
-  },
 })
 
-export default CreateAccountPage
+export default dynamic(() => Promise.resolve(CreateAccountPage), { ssr: false })

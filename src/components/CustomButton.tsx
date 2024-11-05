@@ -30,9 +30,8 @@ const StyledButton = styled('button', {
   fontFamily: '$primary',
   border: 'none',
   cursor: 'pointer',
-  '@media (max-width: 991px)': {
-    marginTop: '$xl',
-    padding: '$md $lg',
+  '&:hover': {
+    opacity: 0.9,
   },
   variants: {
     size: {

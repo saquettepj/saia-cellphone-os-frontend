@@ -12,6 +12,9 @@ interface InputFieldProps {
   value: string
   onChange: (value: string) => void
   error?: string
+  allowNumbersOnly?: boolean
+  disableCopyPaste?: boolean
+  maxLength?: number
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -24,7 +27,24 @@ const InputField: React.FC<InputFieldProps> = ({
   value,
   onChange,
   error,
+  allowNumbersOnly = false,
+  disableCopyPaste = false,
+  maxLength,
 }) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target
+    if (allowNumbersOnly && !/^\d*$/.test(value)) {
+      return
+    }
+    onChange(value)
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (disableCopyPaste && (e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v')) {
+      e.preventDefault()
+    }
+  }
+
   return (
     <InputWrapper>
       <InputRow>
@@ -40,7 +60,9 @@ const InputField: React.FC<InputFieldProps> = ({
           type={type}
           placeholder={placeholder}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          maxLength={maxLength}
           error={!!error}
         />
       </InputRow>
@@ -75,6 +97,7 @@ const InputRow = styled('div', {
 
 const StyledInput = styled('input', {
   borderRadius: '$md',
+  outlineStyle: 'none',
   backgroundColor: '$subtleBackground',
   color: '$textSecondary',
   letterSpacing: '-0.06px',

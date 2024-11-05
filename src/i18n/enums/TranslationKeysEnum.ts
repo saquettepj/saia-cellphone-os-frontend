@@ -1,4 +1,14 @@
 export enum TranslationKeysEnum {
+  // #################### Success #######################
+  SUCCESS_OPERATION_COMPLETED = "SUCCESS_OPERATION_COMPLETED",
+  SUCCESS_ACCOUNT_CREATED = "SUCCESS_ACCOUNT_CREATED",
+  SUCCESS_DATA_UPDATED = "SUCCESS_DATA_UPDATED",
+  SUCCESS_LOGIN = "SUCCESS_LOGIN",
+
+  // #################### Errors #######################
+  ERROR_UNKNOWN = "ERROR_UNKNOWN",
+  ERROR_API_CALL = "ERROR_API_CALL",
+
   // #################### Validators #######################
   VALIDATION_CNPJ_LENGTH = "VALIDATION_CNPJ_LENGTH",
   VALIDATION_CNPJ_NUMERIC = "VALIDATION_CNPJ_NUMERIC",
@@ -9,6 +19,10 @@ export enum TranslationKeysEnum {
   VALIDATION_PASSWORD_CONFIRM_MATCH = "VALIDATION_PASSWORD_CONFIRM_MATCH",
   VALIDATION_TERMS_REQUIRED = "VALIDATION_TERMS_REQUIRED",
   // #################### ----------- #######################
+
+  // Page - 404
+  NOT_FOUND_MESSAGE = "NOT_FOUND_MESSAGE",
+  BACK_TO_DASHBOARD = "BACK_TO_DASHBOARD",
 
   // Page - Login
   CNPJ = "CNPJ",

@@ -29,10 +29,6 @@ const StyledFormContainer = styled('form', {
   flexDirection: 'column',
   margin: '0 0 -28px 25px',
   padding: '$xxl $xl',
-  '@media (max-width: 991px)': {
-    marginBottom: '$sm',
-    padding: '0 $sm',
-  },
 })
 
 const FormTitle = styled('h1', {

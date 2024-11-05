@@ -1,6 +1,16 @@
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
 export const en = {
+  // #################### Success #######################
+  [TranslationKeysEnum.SUCCESS_OPERATION_COMPLETED]: "Operation completed successfully!",
+  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
+  [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Data updated successfully!",
+  [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
+
+  // #################### Errors #######################
+  [TranslationKeysEnum.ERROR_UNKNOWN]: "Unknown error",
+  [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
+
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "CNPJ must be exactly 14 digits.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "CNPJ must contain only numbers.",
@@ -11,6 +21,10 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "Passwords do not match.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "You must accept the Terms and Conditions.",
   // #################### ----------- #######################
+
+  // Page - 404
+  [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
+  [TranslationKeysEnum.BACK_TO_DASHBOARD]: "Back to dashboard",
 
   // Page - Login
   [TranslationKeysEnum.LOGIN_TITLE]: "Login to Account",

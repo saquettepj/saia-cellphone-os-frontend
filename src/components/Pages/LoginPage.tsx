@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { styled } from '@/styles'
 import BackgroundImage from '../BackgroundImage'
 import FormContainer from '../FormContainer'
@@ -9,12 +9,60 @@ import TextWithTextLink from '../TextWithTextLink'
 import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { useRouter } from 'next/router'
-
+import { toast } from 'react-toastify'
+import { handleErrorToast } from '@/utils/handleErrorToast'
+import { handleZodErrors } from '@/utils/handleZodErrors'
+import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
+import { authenticateCompany } from '@/http/routes/company.routes'
 
 const LoginPage: React.FC = () => {
-  const [rememberPassword, setRememberPassword] = React.useState(false)
-
+  const [formData, setFormData] = useState<LoginFormValidatorData>({
+    CNPJ: '',
+    password: '',
+  })
+  const [errors, setErrors] = useState<{ [key in keyof LoginFormValidatorData]?: string }>({})
+  const [rememberPassword, setRememberPassword] = useState(false)
   const router = useRouter()
+
+  useEffect(() => {
+    const savedCNPJ = localStorage.getItem('rememberedCNPJ')
+    const savedPassword = localStorage.getItem('rememberedPassword')
+    if (savedCNPJ && savedPassword) {
+      setFormData({ CNPJ: savedCNPJ, password: savedPassword })
+      setRememberPassword(true)
+    }
+  }, [])
+
+  const handleChange = (field: keyof LoginFormValidatorData) => (value: string) => {
+    setFormData((prevData) => ({ ...prevData, [field]: value }))
+    setErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }))
+  }
+
+  const handleSubmit = async () => {
+    try {
+      LoginFormValidator.parse(formData)
+
+      const authenticateCompanyResponse = await authenticateCompany(formData)
+      
+      const { token } = authenticateCompanyResponse
+
+      localStorage.setItem('authToken', token)
+
+      toast.success(translate(TranslationKeysEnum.SUCCESS_LOGIN))
+
+      if (rememberPassword) {
+        localStorage.setItem('rememberedCNPJ', formData.CNPJ)
+        localStorage.setItem('rememberedPassword', formData.password)
+      } else {
+        localStorage.removeItem('rememberedCNPJ')
+        localStorage.removeItem('rememberedPassword')
+      }
+
+    } catch (err) {
+      handleZodErrors<LoginFormValidatorData>(err, setErrors)
+      handleErrorToast(err)
+    }
+  }
 
   const handleCreateAccountRedirectClick = () => {
     router.push('/create-account')
@@ -33,11 +81,20 @@ const LoginPage: React.FC = () => {
               label={translate(TranslationKeysEnum.CNPJ)}
               placeholder="00.000.000/0000-00"
               type="text"
+              allowNumbersOnly
+              maxLength={14}
+              value={formData.CNPJ}
+              onChange={handleChange('CNPJ')}
+              error={errors.CNPJ}
             />
             <InputField
               label={translate(TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"
               type="password"
+              disableCopyPaste
+              value={formData.password}
+              onChange={handleChange('password')}
+              error={errors.password}
               linkedLabelText={translate(TranslationKeysEnum.FORGOT_PASSWORD)}
               onLinkedLabelClick={() => {
                 console.log('Forgot password clicked')
@@ -46,7 +103,7 @@ const LoginPage: React.FC = () => {
             <CheckboxWithLabel
               label={translate(TranslationKeysEnum.REMEMBER_PASSWORD)}
               checked={rememberPassword}
-              onChange={setRememberPassword}
+              onChange={(checked) => setRememberPassword(checked)}
               showLabel={true}
               clickableLabel={true}
             />
@@ -54,7 +111,7 @@ const LoginPage: React.FC = () => {
               text={translate(TranslationKeysEnum.SIGN_IN_BUTTON)} 
               size="xl" 
               variant="primary" 
-              onClick={() => console.log('Sign In clicked')} 
+              onClick={handleSubmit} 
             />
             <TextWithTextLink
               label={translate(TranslationKeysEnum.SIGNUP_PROMPT)}
@@ -71,34 +128,28 @@ const LoginPage: React.FC = () => {
 const LoginContainer = styled('main', {
   backgroundColor: '$background',
   display: 'flex',
+  width: '100%',
+  height: '100%',
   flexDirection: 'column',
-  overflow: 'hidden',
 })
 
 const MainBackground = styled('div', {
   backgroundColor: '$primaryColor',
   display: 'flex',
-  width: '100vw',
-  height: '100vh',
+  width: '100%',
+  height: '100%',
   flexDirection: 'column',
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-  },
 })
 
 const ContentWrapper = styled('div', {
   display: 'flex',
   flexDirection: 'column',
   position: 'relative',
-  minHeight: '1070px',
   width: '100%',
+  height: '100%',
   alignItems: 'center',
   justifyContent: 'center',
   padding: '$xxl $xl',
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-    padding: '$lg $sm',
-  },
 })
 
 export default LoginPage

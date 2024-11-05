@@ -1,0 +1,70 @@
+import { styled } from '@/styles'
+import React from 'react'
+
+interface SidebarItemProps {
+  icon: string
+  label: string
+  isActive?: boolean
+  onClick: () => void
+}
+
+const SidebarItem: React.FC<SidebarItemProps> = ({ icon, label, isActive, onClick }) => {
+  return (
+    <ItemWrapper isActive={isActive} onClick={onClick}>
+      <Icon src={icon} alt={`${label} icon`} isActive={isActive} />
+      <Label>{label}</Label>
+    </ItemWrapper>
+  )
+}
+
+const ItemWrapper = styled('div', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '$md',
+  padding: '13px 40px',
+  backgroundColor: 'transparent',
+  color: '$textPrimary',
+  cursor: 'pointer',
+  borderTopRightRadius: '$md',
+  borderBottomRightRadius: '$md',
+
+  variants: {
+    isActive: {
+      true: {
+        backgroundColor: '$primaryColor',
+        color: '$background',
+      },
+    },
+  },
+
+  '&:nth-last-child(2)': {
+    marginTop: 'auto',
+  },
+})
+
+const Icon = styled('img', {
+  width: '22px',
+  height: '22px',
+  objectFit: 'contain',
+  filter: 'none',
+
+  variants: {
+    isActive: {
+      true: {
+        filter: 'brightness(0) invert(1)',
+      },
+      false: {
+        filter: 'none',
+      },
+    },
+  },
+})
+
+const Label = styled('span', {
+  letterSpacing: '0.3px',
+  fontFamily: '$primary',
+  fontWeight: 600,
+  fontSize: '$sm',
+})
+
+export default SidebarItem

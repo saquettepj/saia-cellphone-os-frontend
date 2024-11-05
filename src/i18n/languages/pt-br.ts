@@ -1,6 +1,16 @@
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
 export const ptBR = {
+  // #################### Success #######################
+  [TranslationKeysEnum.SUCCESS_OPERATION_COMPLETED]: "Operação concluída com sucesso!",
+  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Conta criada com sucesso!",
+  [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Dados atualizados com sucesso!",
+  [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
+
+  // #################### Errors #######################
+  [TranslationKeysEnum.ERROR_UNKNOWN]: "Erro desconhecido",
+  [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
+
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "O CNPJ deve ter exatamente 14 dígitos.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "O CNPJ deve conter apenas números.",
@@ -11,6 +21,10 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "As senhas não correspondem.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "Você deve aceitar os Termos e Condições.",
   // #################### ----------- #######################
+
+  // Page - 404
+  [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
+  [TranslationKeysEnum.BACK_TO_DASHBOARD]: "Voltar para o painel",
 
   // Page - Login
   [TranslationKeysEnum.LOGIN_TITLE]: "Entrar na Conta",
