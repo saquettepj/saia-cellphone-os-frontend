@@ -1,43 +1,81 @@
+import React, { useState } from 'react';
 import { styled } from '@/styles';
-import React from 'react';
+import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
+import { translate } from '@/i18n/translate';
 
-interface CustomTableProps {}
+interface ColorConfigItem {
+  columnName: string;
+  colors: {
+    red?: string;
+    yellow?: string;
+    green?: string;
+  };
+}
 
-const CustomTable: React.FC<CustomTableProps> = () => {
-  const orders = [
-    { number: '1003', id: '345345', clientId: 'data', products: '423', status: 'No', paymentMethod: 'Credit Card' },
-  ];
+interface CustomTableProps {
+  title: string;
+  columns: string[];
+  data: Array<{ [key: string]: any }>;
+  colorConfig?: ColorConfigItem[];
+  onRowClick?: (rowData: { [key: string]: any }) => void;
+}
+
+const CustomTable: React.FC<CustomTableProps> = ({ title, columns, data, colorConfig = [], onRowClick }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const getColorVariant = (column: string, value: string) => {
+    const configItem = colorConfig.find((config) => config.columnName === column);
+    if (configItem) {
+      if (configItem.colors.red === value) return 'red';
+      if (configItem.colors.yellow === value) return 'yellow';
+      if (configItem.colors.green === value) return 'green';
+    }
+    return 'default';
+  };
+
+  const filteredData = data.filter((row) =>
+    Object.values(row).some((value) =>
+      value.toString().toLowerCase().includes(searchQuery.toLowerCase())
+    )
+  );
 
   return (
     <TableWrapper>
       <TableHeader>
-        <Title>Orders</Title>
+        <Title>{title}</Title>
         <SearchBar>
-          <SearchIcon src="https://cdn.builder.io/api/v1/image/assets/4a0654fcd11343dfb8001fa4976ddb00/2262e46582a24e82638a2aab6e1e4468162af0eb8934d4ed4792ecad039be940?apiKey=4a0654fcd11343dfb8001fa4976ddb00&" alt="Search icon" />
-          <SearchInput type="text" placeholder="Search" aria-label="Search orders" />
+          <SearchIcon src="/images/searchIcon.png" alt="Search icon" />
+          <SearchInput
+            type="text"
+            placeholder={translate(TranslationKeysEnum.SEARCH_PLACEHOLDER)}
+            aria-label="Search orders"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </SearchBar>
       </TableHeader>
       <Table>
         <TableHead>
           <tr>
-            <TableHeaderCell>Number</TableHeaderCell>
-            <TableHeaderCell>ID</TableHeaderCell>
-            <TableHeaderCell>Client ID</TableHeaderCell>
-            <TableHeaderCell>Products</TableHeaderCell>
-            <TableHeaderCell>Status</TableHeaderCell>
-            <TableHeaderCell>Payment Method</TableHeaderCell>
+            {columns.map((column, index) => (
+              <TableHeaderCell key={index}>{column}</TableHeaderCell>
+            ))}
           </tr>
         </TableHead>
         <TableBody>
-          {orders.map((order, index) => (
-            <tr key={index}>
-              <TableCell>{order.number}</TableCell>
-              <TableCell>{order.id}</TableCell>
-              <TableCell>{order.clientId}</TableCell>
-              <TableCell>{order.products}</TableCell>
-              <TableCell>{order.status}</TableCell>
-              <TableCell>{order.paymentMethod}</TableCell>
-            </tr>
+          {filteredData.map((row, rowIndex) => (
+            <TableRow
+              key={rowIndex}
+              onClick={() => onRowClick && onRowClick(row)}
+            >
+              {Object.keys(row).map((key, colIndex) => (
+                <TableCell key={colIndex}>
+                  <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
+                    {row[key]}
+                  </StatusContainer>
+                </TableCell>
+              ))}
+            </TableRow>
           ))}
         </TableBody>
       </Table>
@@ -124,11 +162,47 @@ const TableHeaderCell = styled('th', {
 
 const TableBody = styled('tbody', {});
 
+const TableRow = styled('tr', {
+  cursor: 'pointer',
+  '&:hover': {
+    backgroundColor: '$subtleBackground',
+  },
+});
+
 const TableCell = styled('td', {
   padding: '17px 24px',
   fontSize: '14px',
   fontWeight: 600,
   color: '$textPrimary',
+});
+
+const StatusContainer = styled('span', {
+  display: 'inline-block',
+  padding: '4px 10px',
+  borderRadius: '12px',
+  fontWeight: 600,
+  fontSize: '14px',
+  color: '$background',
+  variants: {
+    variant: {
+      red: {
+        backgroundColor: '$tableRed',
+      },
+      yellow: {
+        backgroundColor: '$tableYellow',
+      },
+      green: {
+        backgroundColor: '$tableGreen',
+      },
+      default: {
+        backgroundColor: 'transparent',
+        color: '$textPrimary',
+      },
+    },
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
 });
 
 export default CustomTable;

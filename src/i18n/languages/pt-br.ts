@@ -22,6 +22,10 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "Você deve aceitar os Termos e Condições.",
   // #################### ----------- #######################
 
+  // Global - Labels
+  [TranslationKeysEnum.TRUE_LABEL]: "Sim",
+  [TranslationKeysEnum.FALSE_LABEL]: "Não",
+
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
   [TranslationKeysEnum.BACK_TO_DASHBOARD]: "Voltar para o painel",
@@ -47,4 +51,41 @@ export const ptBR = {
   [TranslationKeysEnum.SIGN_UP_BUTTON]: "Cadastrar",
   [TranslationKeysEnum.SIGN_IN_PROMPT]: "Já tem uma conta?",
   [TranslationKeysEnum.ACCOUNT_LINK]: "Entrar",
+
+  // Page - ADMDashboard
+  [TranslationKeysEnum.DASHBOARD_TITLE]: "Painel de Controle",
+  [TranslationKeysEnum.TOTAL_COMPANY_TITLE]: "Total de Empresas",
+  [TranslationKeysEnum.TOTAL_PRODUCT_TITLE]: "Total de Produtos",
+  [TranslationKeysEnum.TOTAL_ORDER_TITLE]: "Total de Pedidos",
+  [TranslationKeysEnum.TOTAL_NFE_TITLE]: "Total de NFEs",
+
+    // Table - Companies
+    [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Empresas",
+    [TranslationKeysEnum.COMPANY_NAME]: "Nome da Empresa",
+    [TranslationKeysEnum.COMPANY_CNPJ]: "CNPJ",
+    [TranslationKeysEnum.COMPANY_ID]: "ID",
+    [TranslationKeysEnum.COMPANY_CREATION_DATE]: "Data de Criação",
+    [TranslationKeysEnum.COMPANY_EMAIL]: "Email",
+    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verificado",
+    [TranslationKeysEnum.COMPANY_ORDERS]: "Pedidos",
+
+    // Table - Orders
+    [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Pedidos",
+    [TranslationKeysEnum.TABLE_COLUMN_NUMBER]: "Número",
+    [TranslationKeysEnum.TABLE_COLUMN_ID]: "ID",
+    [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Tipo",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "ID do Cliente",
+    [TranslationKeysEnum.TABLE_COLUMN_PRODUCTS]: "Produtos",
+    [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
+    [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Forma de Pagamento",
+
+  // Component - Table
+  [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",
+
+  // Component - ADM Sidebar Labels
+  [TranslationKeysEnum.SIDEBAR_DASHBOARD]: "Painel",
+  [TranslationKeysEnum.SIDEBAR_GRAPHICS]: "Gráficos",
+  [TranslationKeysEnum.SIDEBAR_TOKENS]: "Tokens",
+  [TranslationKeysEnum.SIDEBAR_SETTINGS]: "Configurações",
+  [TranslationKeysEnum.SIDEBAR_LOGOUT]: "Sair",
 };

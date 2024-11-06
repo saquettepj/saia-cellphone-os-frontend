@@ -1,45 +1,50 @@
-import api from "../Interceptors/authTokenInterceptor"
+import api from "../Interceptors/apiConfig";
+import { ICompany } from "@/interfaces/ICompany";
 
-export interface CompanyData {
-  CNPJ: string
-  email: string
-  name: string
-  password: string
+interface ICreateCompany {
+  CNPJ: string;
+  email: string;
+  name: string;
+  password: string;
 }
 
-export interface CreateCompanyResponse {
-  CNPJ: string
-  email: string
-  emailChecked: boolean
-  name: string
+interface IUpdateCompanyPassword {
+  password: string;
+  newPassword: string;
 }
 
-export interface UpdateCompanyResponse {
-  email: string
-  name: string
+interface ICreateCompanyResponse {
+  CNPJ: string;
+  email: string;
+  emailChecked: boolean;
+  name: string;
 }
 
-export async function createCompany(data: CompanyData): Promise<CreateCompanyResponse> {
-  const response = await api.post('/company', data)
-  return response.data
+interface IGetCompanyResponse {
+  companies: ICompany[]
+}
+
+export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
+  const response = await api.post('/company', data);
+  return response.data;
 }
 
 export async function authenticateCompany(credentials: { CNPJ: string; password: string }) {
-  const response = await api.post('/company/authenticate', credentials)
-  return response.data
+  const response = await api.post('/company/authenticate', credentials);
+  return response.data;
 }
 
-export async function updateCompany(data: Partial<CompanyData>): Promise<UpdateCompanyResponse> {
-  const response = await api.patch('/company', data)
-  return response.data
-}
-
-export async function updateCompanyPassword(passwordData: { password: string; newPassword: string }) {
-  const response = await api.patch('/company/update-password', passwordData)
-  return response.data
+export async function updateCompanyPassword(passwordData: IUpdateCompanyPassword) {
+  const response = await api.patch('/company/update-password', passwordData);
+  return response.data;
 }
 
 export async function deleteCompany(id: string) {
-  const response = await api.delete(`/company/${id}`)
-  return response.data
+  const response = await api.delete(`/company/${id}`);
+  return response.data;
+}
+
+export async function getCompany(): Promise<IGetCompanyResponse> {
+  const response = await api.get('/company');
+  return response.data;
 }

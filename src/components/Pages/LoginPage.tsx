@@ -91,7 +91,6 @@ const LoginPage: React.FC = () => {
               label={translate(TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"
               type="password"
-              disableCopyPaste
               value={formData.password}
               onChange={handleChange('password')}
               error={errors.password}
