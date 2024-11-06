@@ -27,7 +27,7 @@ api.interceptors.response.use(
     if (status === 401 && errorMessage === "Invalid token!" || errorMessage === "Request not allowed!") {
       Router.push("/");
     } else {
-      toast.error(errorMessage);
+      toast.error(`(${status}) - ${errorMessage}`);
     }
 
     return Promise.reject(error);

@@ -14,6 +14,7 @@ interface ADMDashboardProps {}
 
 const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const [companiesData, setCompaniesData] = useState<ICompany[]>([]);
+  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
 
   useEffect(() => {
     getCompany()
@@ -56,14 +57,16 @@ const companiesColumnMapping = {
   row7: 'orders',
 }
 
+const handleCompaniesRowClick = (rowData: { [key: string]: any }) => {
+  setSelectedCompanyId(rowData.row3 === selectedCompanyId ? null : rowData.row3);
+};
+
 const companiesColorConfig = [
   {
     columnName: translate(TranslationKeysEnum.EMAIL_VERIFIED),
-    colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.TRUE_LABEL) }
+    colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.FALSE_LABEL) }
   },
 ]
-
-console.log(companiesData)
 
 const companiesTableData = generateTableData(companiesData, companiesColumnMapping)
 
@@ -72,7 +75,7 @@ const ordersTableColumns = [
   translate(TranslationKeysEnum.TABLE_COLUMN_ID),
   translate(TranslationKeysEnum.TABLE_COLUMN_TYPE),
   translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
-  translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCTS),
+  translate(TranslationKeysEnum.TABLE_COLUMN_ITEMS),
   translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
   translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
 ]
@@ -82,7 +85,7 @@ const ordersColumnMapping = {
   row2: 'id',
   row3: 'type',
   row4: 'clientId',
-  row5: 'products',
+  row5: 'orderItems',
   row6: 'status',
   row7: 'paymentMethod'
 }
@@ -98,12 +101,10 @@ const ordersColorConfig = [
   }
 ]
 
-const originalData = [
-  { number: '1003', id: '345345', type: 'tipo 1', clientId: 'data', products: '423', status: 'No', paymentMethod: 'Credit Card' },
-  { number: '1004', id: '345346', type: 'tipo 2', clientId: 'data', products: '200', status: 'Yes', paymentMethod: 'PayPal' }
-]
+const selectedCompany = companiesData.find(company => company.id === selectedCompanyId);
+const ordersData = selectedCompany ? selectedCompany.orders : [];
 
-const tableData = generateTableData(originalData, ordersColumnMapping)
+const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
 
   return (
     <ADMDashboardWrapper>
@@ -113,8 +114,8 @@ const tableData = generateTableData(originalData, ordersColumnMapping)
         <ContentArea>
           <DashboardTitle>{translate(TranslationKeysEnum.DASHBOARD_TITLE)}</DashboardTitle>
           <InfoCards cards={infoCardsData} />
-          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} />
-          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} columns={ordersTableColumns} data={tableData} colorConfig={ordersColorConfig} />
+          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} onRowClick={handleCompaniesRowClick}/>
+          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} columns={ordersTableColumns} data={ordersTableData} colorConfig={ordersColorConfig} hiddenWithNoData/>
         </ContentArea>
       </MainWrapper>
     </ADMDashboardWrapper>

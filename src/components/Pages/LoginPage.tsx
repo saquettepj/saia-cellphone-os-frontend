@@ -11,7 +11,6 @@ import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { useRouter } from 'next/router'
 import { toast } from 'react-toastify'
-import { handleErrorToast } from '@/utils/handleErrorToast'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
 import { authenticateCompany } from '@/http/routes/company.routes'
@@ -59,8 +58,9 @@ const LoginPage: React.FC = () => {
         localStorage.removeItem('rememberedCNPJ')
         localStorage.removeItem('rememberedPassword')
       }
-
+      console.log(0)
       if (company.accountType === 'ADMIN') {
+        console.log(1)
         router.push('/super/dashboard');
       } else {
         router.push('/');
@@ -68,7 +68,6 @@ const LoginPage: React.FC = () => {
 
     } catch (err) {
       handleZodErrors<LoginFormValidatorData>(err, setErrors)
-      handleErrorToast(err)
     }
   }
 

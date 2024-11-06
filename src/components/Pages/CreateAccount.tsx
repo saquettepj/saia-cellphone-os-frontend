@@ -14,7 +14,6 @@ import { CreateAccountFormValidator, CreateAccountFormValidatorData } from '@/va
 import { createCompany } from '@/http/routes/company.routes'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { toast } from 'react-toastify'
-import { handleErrorToast } from '@/utils/handleErrorToast'
 
 const CreateAccountPage: React.FC = () => {
   const [formData, setFormData] = useState<CreateAccountFormValidatorData>({
@@ -51,7 +50,6 @@ const CreateAccountPage: React.FC = () => {
       router.push('/')
     } catch (err) {
       handleZodErrors<CreateAccountFormValidatorData>(err, setErrors)
-      handleErrorToast(err)
     }
   }
 

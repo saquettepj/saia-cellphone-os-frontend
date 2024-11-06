@@ -75,7 +75,7 @@ export const en = {
     [TranslationKeysEnum.TABLE_COLUMN_ID]: "ID",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Type",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "Client ID",
-    [TranslationKeysEnum.TABLE_COLUMN_PRODUCTS]: "Products",
+    [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Payment Method",
 

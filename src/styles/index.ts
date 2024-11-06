@@ -42,6 +42,7 @@ export const {
       lg: '20px',
       xl: '24px',
       xxl: '40px',
+      ul: '100px',
       full: '100%', // Útil para largura ou altura completa
     },
     radii: {

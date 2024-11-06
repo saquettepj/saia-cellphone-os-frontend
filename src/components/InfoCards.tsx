@@ -34,11 +34,7 @@ const InfoCards: React.FC<InfoCardsProps> = ({ cards }) => {
 const InfoCardsWrapper = styled('section', {
   display: 'flex',
   gap: '$lg',
-  marginTop: '47px',
-  '@media (max-width: 991px)': {
-    flexWrap: 'wrap',
-    marginTop: '40px',
-  },
+  marginTop: '$md',
 })
 
 const CardWrapper = styled('div', {
@@ -49,11 +45,7 @@ const CardWrapper = styled('div', {
   alignItems: 'start',
   justifyContent: 'space-between',
   width: '25%',
-  padding: '12px 16px 46px',
-  '@media (max-width: 991px)': {
-    width: '100%',
-    marginTop: '30px',
-  },
+  padding: '$lg $lg $xxl $lg',
 })
 
 const CardContent = styled('div', {

@@ -79,7 +79,7 @@ const ErrorMessage = styled('h1', {
   fontSize: '25px',
   fontFamily: '$primary',
   letterSpacing: '-0.11px',
-  marginTop: '98px',
+  marginTop: '$ul',
   textAlign: 'center'
 })
 

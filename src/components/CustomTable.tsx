@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { styled } from '@/styles';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
 import { translate } from '@/i18n/translate';
+import { animations } from '@/styles/animations';
 
 interface ColorConfigItem {
   columnName: string;
@@ -18,9 +19,29 @@ interface CustomTableProps {
   data: Array<{ [key: string]: any }>;
   colorConfig?: ColorConfigItem[];
   onRowClick?: (rowData: { [key: string]: any }) => void;
+  hiddenWithNoData?: boolean;
 }
 
-const CustomTable: React.FC<CustomTableProps> = ({ title, columns, data, colorConfig = [], onRowClick }) => {
+const CustomTable: React.FC<CustomTableProps> = ({
+  title,
+  columns,
+  data,
+  colorConfig = [],
+  onRowClick,
+  hiddenWithNoData = false,
+}) => {
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    if (hiddenWithNoData) {
+      if (data.length > 0) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false); 
+      }
+    }
+  }, [data, hiddenWithNoData]);
+
   const [searchQuery, setSearchQuery] = useState('');
 
   const getColorVariant = (column: string, value: string) => {
@@ -39,8 +60,8 @@ const CustomTable: React.FC<CustomTableProps> = ({ title, columns, data, colorCo
     )
   );
 
-  return (
-    <TableWrapper>
+  if (isVisible) return (
+    <TableWrapper className={isVisible ? 'fade-in' : 'fade-out'}>
       <TableHeader>
         <Title>{title}</Title>
         <SearchBar>
@@ -64,10 +85,7 @@ const CustomTable: React.FC<CustomTableProps> = ({ title, columns, data, colorCo
         </TableHead>
         <TableBody>
           {filteredData.map((row, rowIndex) => (
-            <TableRow
-              key={rowIndex}
-              onClick={() => onRowClick && onRowClick(row)}
-            >
+            <TableRow key={rowIndex} onClick={() => onRowClick && onRowClick(row)}>
               {Object.keys(row).map((key, colIndex) => (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
@@ -87,11 +105,21 @@ const TableWrapper = styled('section', {
   borderRadius: '14px',
   backgroundColor: '$background',
   boxShadow: '6px 6px 54px rgba(0, 0, 0, 0.05)',
-  marginTop: '44px',
+  marginTop: '$xxl',
   padding: '26px 32px',
-  '@media (max-width: 991px)': {
-    marginTop: '40px',
-    padding: '20px',
+  opacity: 1, // Visível por padrão
+  transition: 'opacity 0.4s ease-in-out, transform 0.4s ease-in-out',
+  variants: {
+    visible: {
+      true: { opacity: 1, transform: 'translateY(0)' },
+      false: { opacity: 0, transform: 'translateY(-20px)' },
+    },
+  },
+  '&.fade-in': {
+    animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+  },
+  '&.fade-out': {
+    animation: `${animations.fadeOutUp} 0.4s ease-in-out forwards`,
   },
 });
 

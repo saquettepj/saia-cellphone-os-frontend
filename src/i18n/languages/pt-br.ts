@@ -75,7 +75,7 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_ID]: "ID",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Tipo",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "ID do Cliente",
-    [TranslationKeysEnum.TABLE_COLUMN_PRODUCTS]: "Produtos",
+    [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Forma de Pagamento",
 

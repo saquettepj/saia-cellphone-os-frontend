@@ -29,7 +29,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items }) => {
 const SidebarWrapper = styled('aside', {
   backgroundColor: '$background',
   display: 'flex',
-  width: '17%',
+  width: '12%',
   height: '100%',
   paddingBottom: '25px',
   flexDirection: 'column',
