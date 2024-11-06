@@ -20,6 +20,15 @@ interface ICreateCompanyResponse {
   name: string;
 }
 
+interface IAuthenticateCompanyResponse {
+  company: {
+    name: string
+    email: string
+    accountType: string
+  }
+  token: string
+}
+
 interface IGetCompanyResponse {
   companies: ICompany[]
 }
@@ -29,7 +38,7 @@ export async function createCompany(data: ICreateCompany): Promise<ICreateCompan
   return response.data;
 }
 
-export async function authenticateCompany(credentials: { CNPJ: string; password: string }) {
+export async function authenticateCompany(credentials: { CNPJ: string; password: string }): Promise<IAuthenticateCompanyResponse> {
   const response = await api.post('/company/authenticate', credentials);
   return response.data;
 }

@@ -59,7 +59,7 @@ const companiesColumnMapping = {
 const companiesColorConfig = [
   {
     columnName: translate(TranslationKeysEnum.EMAIL_VERIFIED),
-    colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.FALSE_LABEL) }
+    colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.TRUE_LABEL) }
   },
 ]
 

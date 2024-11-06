@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import Cookies from 'js-cookie';
 import { styled } from '@/styles'
 import BackgroundImage from '../BackgroundImage'
 import FormContainer from '../FormContainer'
@@ -44,9 +45,10 @@ const LoginPage: React.FC = () => {
 
       const authenticateCompanyResponse = await authenticateCompany(formData)
       
-      const { token } = authenticateCompanyResponse
+      const { token, company } = authenticateCompanyResponse;
 
-      localStorage.setItem('authToken', token)
+      localStorage.setItem('authToken', token);
+      Cookies.set('company', JSON.stringify(company), { expires: 1 })
 
       toast.success(translate(TranslationKeysEnum.SUCCESS_LOGIN))
 
@@ -56,6 +58,12 @@ const LoginPage: React.FC = () => {
       } else {
         localStorage.removeItem('rememberedCNPJ')
         localStorage.removeItem('rememberedPassword')
+      }
+
+      if (company.accountType === 'ADMIN') {
+        router.push('/super/dashboard');
+      } else {
+        router.push('/');
       }
 
     } catch (err) {
