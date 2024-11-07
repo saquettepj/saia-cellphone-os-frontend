@@ -66,8 +66,9 @@ export const ptBR = {
     [TranslationKeysEnum.COMPANY_ID]: "ID",
     [TranslationKeysEnum.COMPANY_CREATION_DATE]: "Data de Criação",
     [TranslationKeysEnum.COMPANY_EMAIL]: "Email",
-    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verificado",
     [TranslationKeysEnum.COMPANY_ORDERS]: "Pedidos",
+    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verificado",
+    [TranslationKeysEnum.PAY_DATE]: "Data de Pagamento",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Pedidos",
@@ -78,6 +79,11 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Forma de Pagamento",
+
+    // Table - Items
+    [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Items do pedido",
+    [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "ID do Produto",
+    [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantidade",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",

@@ -14,7 +14,9 @@ export interface ICompany {
   email: string;
   emailChecked: boolean;
   name: string;
-  createdAt: string;
+  createdAt: Date;
+  payDate: Date;
+  termsDate: Date;
   products?: IProduct[];
   orders?: IOrder[];
   clients?: IClient[];

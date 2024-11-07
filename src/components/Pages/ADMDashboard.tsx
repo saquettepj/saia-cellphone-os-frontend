@@ -15,6 +15,7 @@ interface ADMDashboardProps {}
 const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const [companiesData, setCompaniesData] = useState<ICompany[]>([]);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 
   useEffect(() => {
     getCompany()
@@ -30,11 +31,16 @@ const sidebarItems = [
   { icon: '/images/logoutIcon.png', label: translate(TranslationKeysEnum.SIDEBAR_LOGOUT), onClick: () => console.log('Logout clicked') },
 ]
 
+const totalCompanies = companiesData.length;
+const totalProducts = companiesData.reduce((acc, company) => acc + (company.products ? company.products.length : 0), 0);
+const totalOrders = companiesData.reduce((acc, company) => acc + (company.orders ? company.orders.length : 0), 0 );
+const totalNfes = companiesData.reduce((acc, company) => acc + (company.Nfes ? company.Nfes.length : 0),0);
+
 const infoCardsData = [
-  { title: translate(TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: '12', icon: '/images/infoIconPerson.png' },
-  { title: translate(TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: '43', icon: '/images/infoIconBox.png' },
-  { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: '54', icon: '/images/infoIconGraph.png' },
-  { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: '45', icon: '/images/infoIconHistory.png' },
+  { title: translate(TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: totalCompanies, icon: '/images/infoIconPerson.png' },
+  { title: translate(TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: totalProducts, icon: '/images/infoIconBox.png' },
+  { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: totalOrders, icon: '/images/infoIconGraph.png' },
+  { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: totalNfes, icon: '/images/infoIconHistory.png' },
 ]
 
 const companiesTableColumns = [
@@ -43,8 +49,9 @@ const companiesTableColumns = [
   translate(TranslationKeysEnum.COMPANY_ID),
   translate(TranslationKeysEnum.COMPANY_CREATION_DATE),
   translate(TranslationKeysEnum.COMPANY_EMAIL),
-  translate(TranslationKeysEnum.EMAIL_VERIFIED),
   translate(TranslationKeysEnum.COMPANY_ORDERS),
+  translate(TranslationKeysEnum.EMAIL_VERIFIED),
+  translate(TranslationKeysEnum.PAY_DATE),
 ];
 
 const companiesColumnMapping = {
@@ -53,18 +60,23 @@ const companiesColumnMapping = {
   row3: 'id',
   row4: 'createdAt',
   row5: 'email',
-  row6: 'emailChecked',
-  row7: 'orders',
+  row6: 'orders',
+  row7: 'emailChecked',
+  row8: 'payDate'
 }
 
 const handleCompaniesRowClick = (rowData: { [key: string]: any }) => {
-  setSelectedCompanyId(rowData.row3 === selectedCompanyId ? null : rowData.row3);
+  setSelectedCompanyId(rowData.row3 === selectedCompanyId ? null : rowData.row3)
 };
 
 const companiesColorConfig = [
   {
     columnName: translate(TranslationKeysEnum.EMAIL_VERIFIED),
     colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.FALSE_LABEL) }
+  },
+  {
+    columnName: translate(TranslationKeysEnum.PAY_DATE),
+    colors: { green: 'dateAfter', red: 'dateBefore' }
   },
 ]
 
@@ -90,6 +102,10 @@ const ordersColumnMapping = {
   row7: 'paymentMethod'
 }
 
+const handleOrdersRowClick = (rowData: { [key: string]: any }) => {
+  setSelectedOrderId(rowData.row2 === selectedOrderId ? null : rowData.row2);
+};
+
 const ordersColorConfig = [
   {
     columnName: translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
@@ -106,6 +122,22 @@ const ordersData = selectedCompany ? selectedCompany.orders : [];
 
 const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
 
+const itemsTableColumns = [
+  translate(TranslationKeysEnum.TABLE_COLUMN_ID),
+  translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID),
+  translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY),
+]
+
+const itemsColumnMapping = {
+  row1: 'id',
+  row2: 'productId',
+  row3: 'quantity',
+}
+const selectedOrder = ordersData?.find(order => order.id === selectedOrderId)
+const itemsData = selectedOrder ? selectedOrder.orderItems : [];
+
+const itemsTableData = generateTableData(itemsData, itemsColumnMapping)
+
   return (
     <ADMDashboardWrapper>
       <Sidebar items={sidebarItems} />
@@ -114,8 +146,9 @@ const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
         <ContentArea>
           <DashboardTitle>{translate(TranslationKeysEnum.DASHBOARD_TITLE)}</DashboardTitle>
           <InfoCards cards={infoCardsData} />
-          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} onRowClick={handleCompaniesRowClick}/>
-          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} columns={ordersTableColumns} data={ordersTableData} colorConfig={ordersColorConfig} hiddenWithNoData/>
+          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} onRowClick={handleCompaniesRowClick} collapseItemsQuantity={5}/>
+          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} columns={ordersTableColumns} data={ordersTableData} colorConfig={ordersColorConfig} onRowClick={handleOrdersRowClick} collapseItemsQuantity={5} hiddenWithNoData />
+          <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ITEMS)} columns={itemsTableColumns} data={itemsTableData} hiddenWithNoData/>
         </ContentArea>
       </MainWrapper>
     </ADMDashboardWrapper>

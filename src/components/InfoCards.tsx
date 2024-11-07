@@ -3,7 +3,7 @@ import React from 'react'
 
 interface InfoCardProps {
   title: string
-  value: string
+  value: number
   icon: string
 }
 
@@ -38,7 +38,7 @@ const InfoCardsWrapper = styled('section', {
 })
 
 const CardWrapper = styled('div', {
-  borderRadius: '14px',
+  borderRadius: '$lg',
   backgroundColor: '$background',
   boxShadow: '6px 6px 54px rgba(0, 0, 0, 0.05)',
   display: 'flex',

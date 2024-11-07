@@ -32,8 +32,8 @@ export const {
     fontSizes: {
       xl: '32px', // Títulos grandes
       lg: '18px', // Texto padrão
-      md: '15px', // Texto menor
-      sm: '12px', // Texto menor para legendas ou itens menos destacados
+      md: '16px', // Texto menor
+      sm: '14px', // Texto menor para legendas ou itens menos destacados
     },
     space: {
       xs: '6px',
@@ -43,7 +43,6 @@ export const {
       xl: '24px',
       xxl: '40px',
       ul: '100px',
-      full: '100%', // Útil para largura ou altura completa
     },
     radii: {
       md: '8px', // Usado para inputs e botões
@@ -51,7 +50,7 @@ export const {
       rounded: '50%', // Para ícones circulares ou avatares
     },
     shadows: {
-      light: '0px 4px 20px rgba(0, 0, 0, 0.1)', // Sombra para elementos elevados
+      light: '0px 4px 20px rgba(0, 0, 0, 0.0.5)', // Sombra para elementos elevados
     },
   },
 })

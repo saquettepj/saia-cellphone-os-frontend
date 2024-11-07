@@ -66,8 +66,9 @@ export const en = {
     [TranslationKeysEnum.COMPANY_ID]: "ID",
     [TranslationKeysEnum.COMPANY_CREATION_DATE]: "Creation Date",
     [TranslationKeysEnum.COMPANY_EMAIL]: "Email",
-    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verified",
     [TranslationKeysEnum.COMPANY_ORDERS]: "Orders",
+    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verified",
+    [TranslationKeysEnum.PAY_DATE]: "Payment Date",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Orders",
@@ -78,6 +79,11 @@ export const en = {
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Payment Method",
+
+    // Table - Items
+    [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Order Items",
+    [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "Product ID",
+    [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantity",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Search",

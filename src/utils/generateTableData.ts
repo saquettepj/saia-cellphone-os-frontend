@@ -25,15 +25,19 @@ export function generateTableData(
       const value = item?.[attribute];
 
       if (typeof value === 'boolean') {
-        rowData[rowKey] = value ? translate(TranslationKeysEnum.TRUE_LABEL) : translate(TranslationKeysEnum.FALSE_LABEL);
+        rowData[rowKey] = value
+          ? translate(TranslationKeysEnum.TRUE_LABEL)
+          : translate(TranslationKeysEnum.FALSE_LABEL);
       }
-      else if (attribute === 'createdAt' && value) {
+      else if (typeof value === 'string' && Date.parse(value)) {
         rowData[rowKey] = formatDate(value, locale);
       }
       else {
         rowData[rowKey] = Array.isArray(value) ? value.length : value ?? '';
       }
     });
+
+    console.log(rowData)
 
     return rowData;
   });
