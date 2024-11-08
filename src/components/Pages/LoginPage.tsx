@@ -14,8 +14,10 @@ import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
 import { authenticateCompany } from '@/http/routes/company.routes'
+import Loading from '../Loading';
 
 const LoginPage: React.FC = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
   const [formData, setFormData] = useState<LoginFormValidatorData>({
     CNPJ: '',
     password: '',
@@ -31,6 +33,7 @@ const LoginPage: React.FC = () => {
       setFormData({ CNPJ: savedCNPJ, password: savedPassword })
       setRememberPassword(true)
     }
+    setIsLoaded(true);
   }, [])
 
   const handleChange = (field: keyof LoginFormValidatorData) => (value: string) => {
@@ -74,6 +77,8 @@ const LoginPage: React.FC = () => {
   const handleCreateAccountRedirectClick = () => {
     router.push('/create-account')
   }
+
+  if (!isLoaded) return <Loading isLoading={!isLoaded} size='xl'/>;
 
   return (
     <LoginContainer>

@@ -1,21 +1,21 @@
-import { styled } from '@/styles'
-import React from 'react'
+import { styled } from '@/styles';
+import React from 'react';
 
-interface SidebarItemProps {
-  icon: string
-  label: string
-  isActive?: boolean
-  onClick: () => void
+export interface SidebarItemProps {
+  icon: string;
+  label: string;
+  isActive?: boolean;
+  onClick: () => void;
 }
 
 const SidebarItem: React.FC<SidebarItemProps> = ({ icon, label, isActive, onClick }) => {
   return (
-    <ItemWrapper isActive={isActive} onClick={onClick}>
-      <Icon src={icon} alt={`${label} icon`} isActive={isActive} />
+    <ItemWrapper itemIsActive={isActive} onClick={onClick}>
+      <Icon src={icon} alt={`${label} icon`} itemIsActive={isActive} />
       <Label>{label}</Label>
     </ItemWrapper>
-  )
-}
+  );
+};
 
 const ItemWrapper = styled('div', {
   display: 'flex',
@@ -29,7 +29,7 @@ const ItemWrapper = styled('div', {
   borderBottomRightRadius: '$md',
 
   variants: {
-    isActive: {
+    itemIsActive: {
       true: {
         backgroundColor: '$primaryColor',
         color: '$background',
@@ -40,7 +40,7 @@ const ItemWrapper = styled('div', {
   '&:nth-last-child(2)': {
     marginTop: 'auto',
   },
-})
+});
 
 const Icon = styled('img', {
   width: '22px',
@@ -49,7 +49,7 @@ const Icon = styled('img', {
   filter: 'none',
 
   variants: {
-    isActive: {
+    itemIsActive: {
       true: {
         filter: 'brightness(0) invert(1)',
       },
@@ -58,13 +58,13 @@ const Icon = styled('img', {
       },
     },
   },
-})
+});
 
 const Label = styled('span', {
   letterSpacing: '0.3px',
   fontFamily: '$primary',
   fontWeight: 600,
   fontSize: '$sm',
-})
+});
 
-export default SidebarItem
+export default SidebarItem;

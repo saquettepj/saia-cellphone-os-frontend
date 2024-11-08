@@ -1,5 +1,6 @@
 import React from 'react'
 import { styled } from '@/styles'
+import { animations } from '@/styles/animations'
 
 interface FormContainerProps {
   title: string
@@ -29,6 +30,7 @@ const StyledFormContainer = styled('form', {
   flexDirection: 'column',
   margin: '0 0 -28px 25px',
   padding: '$xxl $xl',
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
 })
 
 const FormTitle = styled('h1', {

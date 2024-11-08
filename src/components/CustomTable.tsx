@@ -15,7 +15,7 @@ interface ColorConfigItem {
 }
 
 interface CustomTableProps {
-  title: string;
+  title?: string;
   columns: string[];
   data: Array<{ [key: string]: any }>;
   colorConfig?: ColorConfigItem[];
@@ -94,8 +94,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
 
   return (
     <TableWrapper isVisible={isTableVisible}>
-      <TableHeader>
-        <Title>{title}</Title>
+      <TableHeader hasTitle={!!title}>
+        {title && <Title>{title}</Title>}
         <SearchBar>
           <SearchIcon src="/images/searchIcon.png" alt="Search icon" />
           <SearchInput
@@ -148,7 +148,7 @@ const TableWrapper = styled('section', {
   backgroundColor: '$background',
   boxShadow: '$light',
   marginTop: '$xxl',
-  padding: '$lg $lg $xxl $xl',
+  padding: '$xl $lg $xxl $xl',
   opacity: 1,
   transition: 'opacity 0.4s ease-in-out, transform 0.4s ease-in-out',
   variants: {
@@ -163,6 +163,16 @@ const TableHeader = styled('div', {
   justifyContent: 'space-between',
   alignItems: 'center',
   marginBottom: '$lg',
+  variants: {
+    hasTitle: {
+      true: {
+        justifyContent: 'space-between',
+      },
+      false: {
+        justifyContent: 'flex-start',
+      },
+    },
+  },
 });
 
 const Title = styled('h2', {
@@ -178,6 +188,13 @@ const SearchBar = styled('div', {
   borderRadius: '$lg',
   padding: '$sm $md',
   border: '1px solid $borderColor',
+  variants: {
+    hasTitle: {
+      true: {
+        marginLeft: 'auto',
+      },
+    },
+  },
 });
 
 const SearchIcon = styled('img', {

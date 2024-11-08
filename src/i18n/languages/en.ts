@@ -8,6 +8,7 @@ export const en = {
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
 
   // #################### Errors #######################
+  [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Unknown error",
   [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
 
@@ -52,7 +53,7 @@ export const en = {
   [TranslationKeysEnum.SIGN_IN_PROMPT]: "Already have an account?",
   [TranslationKeysEnum.ACCOUNT_LINK]: "Login",
 
-  // Page - ADMDashboard
+  // Content - ADMDashboard
   [TranslationKeysEnum.DASHBOARD_TITLE]: "Dashboard",
   [TranslationKeysEnum.TOTAL_COMPANY_TITLE]: "Total Company",
   [TranslationKeysEnum.TOTAL_PRODUCT_TITLE]: "Total Product",
@@ -84,6 +85,16 @@ export const en = {
     [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Order Items",
     [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "Product ID",
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantity",
+
+  // Content - Tokens
+  [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
+
+    // Table - Tokens
+    [TranslationKeysEnum.TOKENS_COLUMN_CODE]: "Code",
+    [TranslationKeysEnum.TOKENS_COLUMN_ACTIVATED_AT]: "Activated At",
+    [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_NAME]: "Company Name",
+    [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID]: "Company ID",
+    [TranslationKeysEnum.TOKENS_COLUMN_STATUS]: "Status",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Search",

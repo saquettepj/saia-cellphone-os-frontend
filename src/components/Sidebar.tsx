@@ -1,30 +1,34 @@
-import React from 'react'
-import SidebarItem from './SidebarItem'
-import { styled } from '@/styles'
-
-interface SidebarItemData {
-  icon: string
-  label: string
-  isActive?: boolean
-  onClick: () => void
-}
+import React, { useState, useEffect } from 'react';
+import SidebarItem, { SidebarItemProps } from './SidebarItem';
+import { styled } from '@/styles';
 
 interface SidebarProps {
-  items: SidebarItemData[]
+  items: SidebarItemProps[];
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ items }) => {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+
   return (
     <SidebarWrapper>
       <Logo>
         Saia<span>SytemOS</span>
       </Logo>
       {items.map((item, index) => (
-        <SidebarItem key={index} {...item} />
+        <SidebarItem
+          key={index}
+          icon={item.icon}
+          label={item.label}
+          isActive={index === activeIndex}
+          onClick={() => {
+            setActiveIndex(index);
+            item.onClick();
+          }}
+        />
       ))}
     </SidebarWrapper>
-  )
-}
+  );
+};
 
 const SidebarWrapper = styled('aside', {
   backgroundColor: '$background',
@@ -34,7 +38,7 @@ const SidebarWrapper = styled('aside', {
   paddingBottom: '25px',
   flexDirection: 'column',
   color: '$textPrimary',
-})
+});
 
 const Logo = styled('div', {
   display: 'flex',
@@ -48,6 +52,6 @@ const Logo = styled('div', {
   span: {
     color: '$textPrimary',
   },
-})
+});
 
-export default Sidebar
+export default Sidebar;

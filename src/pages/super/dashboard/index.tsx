@@ -1,5 +1,5 @@
-import ADMDashboard from "@/components/Pages/ADMDashboard";
+import ADMPage from "@/components/Pages/AMDPage";
 
 export default function Login() {
-  return <ADMDashboard/>
+  return <ADMPage/>
 }

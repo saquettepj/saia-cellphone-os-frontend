@@ -1,4 +1,4 @@
-import CreateAccountPage from "@/components/Pages/CreateAccount";
+import CreateAccountPage from "@/components/Pages/CreateAccountPage";
 
 
 export default function Login() {

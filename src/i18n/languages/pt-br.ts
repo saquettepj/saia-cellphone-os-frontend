@@ -8,6 +8,7 @@ export const ptBR = {
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
 
   // #################### Errors #######################
+  [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Erro desconhecido",
   [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
 
@@ -52,7 +53,7 @@ export const ptBR = {
   [TranslationKeysEnum.SIGN_IN_PROMPT]: "Já tem uma conta?",
   [TranslationKeysEnum.ACCOUNT_LINK]: "Entrar",
 
-  // Page - ADMDashboard
+  // Content - ADMDashboard
   [TranslationKeysEnum.DASHBOARD_TITLE]: "Painel de Controle",
   [TranslationKeysEnum.TOTAL_COMPANY_TITLE]: "Total de Empresas",
   [TranslationKeysEnum.TOTAL_PRODUCT_TITLE]: "Total de Produtos",
@@ -84,6 +85,16 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Items do pedido",
     [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "ID do Produto",
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantidade",
+
+  // Content - Tokens
+  [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
+
+    // Table - Tokens
+    [TranslationKeysEnum.TOKENS_COLUMN_CODE]: "Código",
+    [TranslationKeysEnum.TOKENS_COLUMN_ACTIVATED_AT]: "Ativado Em",
+    [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_NAME]: "Nome da Empresa",
+    [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID]: "ID da Empresa",
+    [TranslationKeysEnum.TOKENS_COLUMN_STATUS]: "Status",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",
