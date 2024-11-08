@@ -1,4 +1,5 @@
 export interface IAccessToken {
   code: string;
-  createdAt: string;
+  companyId?: string | null;
+  activatedAt?: string | null;
 }

@@ -217,7 +217,7 @@ const SearchInput = styled('input', {
 const Table = styled('table', {
   width: '100%',
   borderCollapse: 'separate',
-  borderSpacing: '0 $xs',
+  borderSpacing: '0 10px',
 });
 
 const TableHead = styled('thead', {
@@ -282,6 +282,7 @@ const StatusContainer = styled('span', {
       },
       yellow: {
         backgroundColor: '$tableYellow',
+        color: '$textPrimary',
       },
       green: {
         backgroundColor: '$tableGreen',

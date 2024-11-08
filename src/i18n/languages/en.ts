@@ -88,6 +88,10 @@ export const en = {
 
   // Content - Tokens
   [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
+  [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total Tokens",
+  [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total Activated Tokens",
+  [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total Expired Tokens",
+  [TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE]: "Total Available Tokens",
 
     // Table - Tokens
     [TranslationKeysEnum.TOKENS_COLUMN_CODE]: "Code",
@@ -105,4 +109,10 @@ export const en = {
   [TranslationKeysEnum.SIDEBAR_TOKENS]: "Tokens",
   [TranslationKeysEnum.SIDEBAR_SETTINGS]: "Settings",
   [TranslationKeysEnum.SIDEBAR_LOGOUT]: "Logout",
+
+  // Entity - Token
+   // Token - Status
+   [TranslationKeysEnum.TOKEN_STATUS_AVAILABLE]: "Available",
+   [TranslationKeysEnum.TOKEN_STATUS_EXPIRED]: "Expired",
+   [TranslationKeysEnum.TOKEN_STATUS_USED]: "Used",
 };

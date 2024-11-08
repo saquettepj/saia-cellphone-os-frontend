@@ -9,6 +9,13 @@ import { getCompany } from '@/http/routes/company.routes'
 import { ICompany } from '@/interfaces/ICompany'
 import Loading from '../Loading'
 
+interface CompanyStatistics {
+  totalCompanies: number;
+  totalProducts: number;
+  totalOrders: number;
+  totalNfes: number;
+}
+
 interface ADMDashboardProps {}
 
 const ADMDashboard: React.FC<ADMDashboardProps> = () => {
@@ -25,16 +32,31 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     setIsLoaded(true);
   }, []);
 
-  const totalCompanies = companiesData.length;
-  const totalProducts = companiesData.reduce((acc, company) => acc + (company.products ? company.products.length : 0), 0);
-  const totalOrders = companiesData.reduce((acc, company) => acc + (company.orders ? company.orders.length : 0), 0 );
-  const totalNfes = companiesData.reduce((acc, company) => acc + (company.Nfes ? company.Nfes.length : 0),0);
+  function calculateCompanyStatistics(companies: ICompany[]): CompanyStatistics {
+    return companies.reduce(
+      (acc, company) => {
+        acc.totalCompanies += 1;
+        acc.totalProducts += company.products?.length || 0;
+        acc.totalOrders += company.orders?.length || 0;
+        acc.totalNfes += company.Nfes?.length || 0;
+        return acc;
+      },
+      {
+        totalCompanies: 0,
+        totalProducts: 0,
+        totalOrders: 0,
+        totalNfes: 0,
+      }
+    );
+  }
+
+  const companiesStatistics = calculateCompanyStatistics(companiesData)
 
   const infoCardsData = [
-    { title: translate(TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: totalCompanies, icon: '/images/infoIconPerson.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: totalProducts, icon: '/images/infoIconBox.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: totalOrders, icon: '/images/infoIconGraph.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: totalNfes, icon: '/images/infoIconHistory.png' },
+    { title: translate(TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: companiesStatistics.totalCompanies, icon: '/images/infoIconPerson.png' },
+    { title: translate(TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: companiesStatistics.totalProducts, icon: '/images/infoIconBox.png' },
+    { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: companiesStatistics.totalOrders, icon: '/images/infoIconGraph.png' },
+    { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: companiesStatistics.totalNfes, icon: '/images/infoIconHistory.png' },
   ]
 
   const companiesTableColumns = [

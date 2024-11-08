@@ -17,6 +17,8 @@ export function generateTableData(
 
   const dataArray = Array.isArray(data) ? data : [data];
 
+  const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?)?$/;
+
   return dataArray.map((item) => {
     const rowData: { [key: string]: any } = {};
 
@@ -29,15 +31,14 @@ export function generateTableData(
           ? translate(TranslationKeysEnum.TRUE_LABEL)
           : translate(TranslationKeysEnum.FALSE_LABEL);
       }
-      else if (typeof value === 'string' && Date.parse(value)) {
+
+      else if (typeof value === 'string' && isoDateRegex.test(value)) {
         rowData[rowKey] = formatDate(value, locale);
       }
       else {
         rowData[rowKey] = Array.isArray(value) ? value.length : value ?? '';
       }
     });
-
-    console.log(rowData)
 
     return rowData;
   });

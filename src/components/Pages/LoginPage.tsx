@@ -116,7 +116,6 @@ const LoginPage: React.FC = () => {
               checked={rememberPassword}
               onChange={(checked) => setRememberPassword(checked)}
               showLabel={true}
-              clickableLabel={true}
             />
             <CustomButton 
               text={translate(TranslationKeysEnum.SIGN_IN_BUTTON)} 

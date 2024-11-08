@@ -1,14 +1,14 @@
-import { styled } from '@/styles'
-import React from 'react'
+import { styled } from '@/styles';
+import React from 'react';
 
 interface InfoCardProps {
-  title: string
-  value: number
-  icon: string
+  title: string;
+  value: number;
+  icon: string;
 }
 
 interface InfoCardsProps {
-  cards: InfoCardProps[]
+  cards: InfoCardProps[];
 }
 
 const InfoCard: React.FC<InfoCardProps> = ({ title, value, icon }) => (
@@ -19,7 +19,7 @@ const InfoCard: React.FC<InfoCardProps> = ({ title, value, icon }) => (
     </CardContent>
     <CardIcon src={icon} alt={`${title} icon`} />
   </CardWrapper>
-)
+);
 
 const InfoCards: React.FC<InfoCardsProps> = ({ cards }) => {
   return (
@@ -28,49 +28,50 @@ const InfoCards: React.FC<InfoCardsProps> = ({ cards }) => {
         <InfoCard key={index} {...card} />
       ))}
     </InfoCardsWrapper>
-  )
-}
+  );
+};
 
 const InfoCardsWrapper = styled('section', {
   display: 'flex',
   gap: '$lg',
   marginTop: '$md',
-})
+});
 
 const CardWrapper = styled('div', {
   borderRadius: '$lg',
   backgroundColor: '$background',
-  boxShadow: '6px 6px 54px rgba(0, 0, 0, 0.05)',
+  boxShadow: '$light',
   display: 'flex',
   alignItems: 'start',
   justifyContent: 'space-between',
   width: '25%',
   padding: '$lg $lg $xxl $lg',
-})
+});
 
 const CardContent = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-})
+});
 
 const CardTitle = styled('h2', {
-  fontSize: '16px',
+  paddingRight: '$sm',
+  fontSize: '$md',
   fontWeight: 600,
   color: '$textPrimary',
-})
+});
 
 const CardValue = styled('p', {
-  fontSize: '28px',
+  fontSize: '$xl',
   fontWeight: 700,
   letterSpacing: '1px',
   color: '$textPrimary',
-  marginTop: '30px',
-})
+  marginTop: '$lg',
+});
 
 const CardIcon = styled('img', {
   width: '60px',
   height: '60px',
   objectFit: 'contain',
-})
+});
 
-export default InfoCards
+export default InfoCards;

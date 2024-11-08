@@ -6,6 +6,7 @@ import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import ADMDashboardContent from '../Contents/ADMDashboardContent'
 import ADMTokenContent from '../Contents/ADMTokenContent'
+import router from 'next/router'
 
 interface ADMPageProps {}
 
@@ -36,7 +37,7 @@ const ADMPage: React.FC<ADMPageProps> = () => {
     { 
       icon: '/images/logoutIcon.png', 
       label: translate(TranslationKeysEnum.SIDEBAR_LOGOUT), 
-      onClick: () => setContent(<></>),
+      onClick: () => router.push('/'),
     },
   ];
 

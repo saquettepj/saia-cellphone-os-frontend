@@ -88,6 +88,10 @@ export const ptBR = {
 
   // Content - Tokens
   [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
+  [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total de Tokens",
+  [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total de Tokens Ativados",
+  [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total de Tokens Expirados",
+  [TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE]: "Total de Tokens Disponíveis",
 
     // Table - Tokens
     [TranslationKeysEnum.TOKENS_COLUMN_CODE]: "Código",
@@ -105,4 +109,10 @@ export const ptBR = {
   [TranslationKeysEnum.SIDEBAR_TOKENS]: "Tokens",
   [TranslationKeysEnum.SIDEBAR_SETTINGS]: "Configurações",
   [TranslationKeysEnum.SIDEBAR_LOGOUT]: "Sair",
+
+  // Entity - Token
+   // Token - Status
+   [TranslationKeysEnum.TOKEN_STATUS_AVAILABLE]: "Disponível",
+   [TranslationKeysEnum.TOKEN_STATUS_EXPIRED]: "Expirado",
+   [TranslationKeysEnum.TOKEN_STATUS_USED]: "Utilizado",
 };

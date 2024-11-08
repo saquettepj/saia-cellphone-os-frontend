@@ -19,7 +19,7 @@ interface CheckboxWithLabelProps {
 const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   label,
   showLabel = true,
-  clickableLabel = true,
+  clickableLabel = false,
   checked,
   onChange,
   isRequired = false,
