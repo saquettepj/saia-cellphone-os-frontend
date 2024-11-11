@@ -4,9 +4,10 @@ import ErrorText from './ErrorText'
 
 interface InputFieldProps {
   label?: string
-  placeholder: string
-  type: string
+  placeholder?: string
+  type?: string
   showLabel?: boolean
+  disabled?: boolean
   linkedLabelText?: string
   onLinkedLabelClick?: () => void
   value: string
@@ -19,9 +20,10 @@ interface InputFieldProps {
 
 const InputField: React.FC<InputFieldProps> = ({
   label,
-  placeholder,
-  type,
+  placeholder = '',
+  type = 'text',
   showLabel = true,
+  disabled = false,
   linkedLabelText,
   onLinkedLabelClick,
   value,
@@ -46,7 +48,7 @@ const InputField: React.FC<InputFieldProps> = ({
   }
 
   return (
-    <InputWrapper>
+    <InputWrapper disabled={disabled}>
       <InputRow>
         {showLabel && label && <InputLabel>{label}</InputLabel>}
         {linkedLabelText && onLinkedLabelClick && (
@@ -60,6 +62,7 @@ const InputField: React.FC<InputFieldProps> = ({
           type={type}
           placeholder={placeholder}
           value={value}
+          disabled={disabled}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           maxLength={maxLength}
@@ -76,6 +79,13 @@ const InputWrapper = styled('div', {
   flexDirection: 'column',
   marginTop: '$xxl',
   width: '100%',
+  variants: {
+    disabled: {
+      true: { 
+        opacity: 0.6,
+      },
+    }
+  }
 })
 
 const InputLabel = styled('label', {
@@ -110,10 +120,12 @@ const StyledInput = styled('input', {
   '&::placeholder': {
     color: '$mutedText',
   },
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-  },
   variants: {
+    disabled: {
+      true: { 
+        cursor: 'not-allowed'
+      },
+    },
     error: {
       true: {
         borderColor: '$error',

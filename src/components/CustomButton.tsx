@@ -18,8 +18,10 @@ const CustomButton: React.FC<CustomButtonProps> = ({ text, size = 'md', variant 
 }
 
 const StyledButton = styled('button', {
+  display: 'flex',
   borderRadius: '$md',
   alignSelf: 'center',
+  justifyContent: 'center',
   marginTop: '$xxl',
   maxWidth: '100%',
   textAlign: 'center',

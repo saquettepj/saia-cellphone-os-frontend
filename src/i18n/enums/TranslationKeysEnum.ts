@@ -4,6 +4,7 @@ export enum TranslationKeysEnum {
   SUCCESS_ACCOUNT_CREATED = "SUCCESS_ACCOUNT_CREATED",
   SUCCESS_DATA_UPDATED = "SUCCESS_DATA_UPDATED",
   SUCCESS_LOGIN = "SUCCESS_LOGIN",
+  COMPANY_UPDATE_SUCCESS = 'COMPANY_UPDATE_SUCCESS',
 
   // #################### Errors #######################
   ERROR_CONNECTION = "ERROR_CONNECTION",
@@ -24,6 +25,7 @@ export enum TranslationKeysEnum {
   // Global - Labels
   TRUE_LABEL = "TRUE_LABEL",
   FALSE_LABEL = "FALSE_LABEL",
+  UPDATE_LABEL = "UPDATE_UPDATE_LABEL",
 
   // Page - 404
   NOT_FOUND_MESSAGE = "NOT_FOUND_MESSAGE",

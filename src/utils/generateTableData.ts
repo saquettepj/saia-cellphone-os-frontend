@@ -43,3 +43,58 @@ export function generateTableData(
     return rowData;
   });
 }
+
+export function revertTableData(
+  tableData: Array<{ [key: string]: any }>,
+  columnMapping: ColumnMapping
+): Array<{ [key: string]: any }> {
+  return tableData.map((row) => {
+    const originalData: { [key: string]: any } = {};
+
+    Object.keys(row).forEach((rowKey) => {
+      const originalKey = columnMapping[rowKey];
+      const value = row[rowKey];
+
+      if (typeof value === 'string') {
+        if (value === translate(TranslationKeysEnum.TRUE_LABEL)) {
+          originalData[originalKey] = true;
+        } else if (value === translate(TranslationKeysEnum.FALSE_LABEL)) {
+          originalData[originalKey] = false;
+        } else {
+          originalData[originalKey] = value;
+        }
+      } else {
+        originalData[originalKey] = value;
+      }
+    });
+
+    return originalData;
+  });
+}
+
+export function revertSingleRow(
+  row: { [key: string]: any },
+  columnMapping: ColumnMapping
+): { [key: string]: any } {
+  const originalData: { [key: string]: any } = {};
+
+  Object.keys(row).forEach((rowKey) => {
+    const originalKey = columnMapping[rowKey];
+    const value = row[rowKey];
+
+    if (typeof value === 'string') {
+      if (value === translate(TranslationKeysEnum.TRUE_LABEL)) {
+        originalData[originalKey] = true;
+      } else if (value === translate(TranslationKeysEnum.FALSE_LABEL)) {
+        originalData[originalKey] = false;
+      } else {
+        originalData[originalKey] = value;
+      }
+    } else {
+      originalData[originalKey] = value;
+    }
+  });
+
+  return originalData;
+}
+

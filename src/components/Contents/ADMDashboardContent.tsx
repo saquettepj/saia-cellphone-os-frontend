@@ -4,10 +4,18 @@ import InfoCards from '../InfoCards'
 import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
-import { generateTableData } from '@/utils/generateTableData'
-import { getCompany } from '@/http/routes/company.routes'
+import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
+import { getCompany, IUpdateCompany, superUpdateCompany } from '@/http/routes/company.routes'
 import { ICompany } from '@/interfaces/ICompany'
 import Loading from '../Loading'
+import FormContainer from '../FormContainer'
+import InputField from '../InputField'
+import { SuperUpdateCompanyValidator, SuperUpdateCompanyValidatorData } from '@/validators/SuperUpdateCompanyValidator'
+import CheckboxWithLabel from '../CheckboxWithLabel'
+import CustomButton from '../CustomButton'
+import { toast } from 'react-toastify'
+import { handleZodErrors } from '@/utils/handleZodErrors'
+import { formatDateToVisualizeOnInputs, toBackendDateISO } from '@/utils/formatDateToISO'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -23,13 +31,18 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  
+
+  const [updateCompaniesFormData, setUpdateCompaniesFormData] = useState<SuperUpdateCompanyValidatorData>()
+  const [updateCompaniesFormErrors, setUpdateCompaniesFormErrors] = useState<{ [key in keyof SuperUpdateCompanyValidatorData]?: string }>({})
+
+  const loadCompaniesData = async () => {
+    setIsLoaded(false)
+    getCompany().then((response) => setCompaniesData(response.companies)).catch(() => {})
+    setIsLoaded(true)
+  };
 
   useEffect(() => {
-    getCompany()
-      .then((response) => setCompaniesData(response.companies))
-      .catch(() => {});
-    setIsLoaded(true);
+    loadCompaniesData()
   }, []);
 
   function calculateCompanyStatistics(companies: ICompany[]): CompanyStatistics {
@@ -154,6 +167,108 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const itemsTableData = generateTableData(itemsData, itemsColumnMapping)
 
+  const handleCompaniesFormDataChange = (field: keyof SuperUpdateCompanyValidatorData) => (value: string | boolean) => {
+    setUpdateCompaniesFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompaniesFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanySubmit = async (originalDataObject: Partial<ICompany>, closeModal: () => void) => {
+    try {
+      SuperUpdateCompanyValidator.parse(updateCompaniesFormData)
+
+      if (originalDataObject?.id && updateCompaniesFormData) {
+        const entity: Partial<IUpdateCompany> = {
+          name: updateCompaniesFormData.name !== originalDataObject.name ? updateCompaniesFormData.name : undefined,
+          CNPJ: updateCompaniesFormData.CNPJ !== originalDataObject.CNPJ ? updateCompaniesFormData.CNPJ : undefined,
+          email: updateCompaniesFormData.email !== originalDataObject.email ? updateCompaniesFormData.email : undefined,
+          emailChecked: updateCompaniesFormData.emailChecked !== originalDataObject.emailChecked ? updateCompaniesFormData.emailChecked : undefined,
+          payDate: updateCompaniesFormData.payDate !== originalDataObject.payDate ? toBackendDateISO(updateCompaniesFormData?.payDate) : undefined,
+        }
+
+        await superUpdateCompany(originalDataObject?.id, entity)
+      }
+
+      toast.success(translate(TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
+
+      loadCompaniesData()
+      setUpdateCompaniesFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<SuperUpdateCompanyValidatorData>(err, setUpdateCompaniesFormErrors)
+    }
+  }
+
+  const returnCompaniesEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<ICompany> = revertSingleRow(data, companiesColumnMapping);
+
+    if (!updateCompaniesFormData) {
+      setUpdateCompaniesFormData({
+        CNPJ: originalDataObject.CNPJ || '',
+        email: originalDataObject.email || '',
+        name: originalDataObject.name || '',
+        emailChecked: !!originalDataObject.emailChecked,
+        payDate: formatDateToVisualizeOnInputs(originalDataObject?.payDate),
+      });
+    }
+
+    return (
+      <FormContainer
+        title='Edit Company'
+        description='Edit company details'
+        isModal
+        closeModal={closeModal}
+        resetDataFunction={() => setUpdateCompaniesFormData(undefined)}
+      >
+        <InputField  
+          label={translate(TranslationKeysEnum.COMPANY_NAME)}
+          type='text'
+          value={updateCompaniesFormData?.name || ''}
+          onChange={handleCompaniesFormDataChange('name')}
+          error={updateCompaniesFormErrors.name}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.COMPANY_CNPJ)}
+          placeholder="00.000.000/0000-00"
+          type='text'
+          allowNumbersOnly
+          maxLength={14}
+          value={updateCompaniesFormData?.CNPJ || ''}
+          onChange={handleCompaniesFormDataChange('CNPJ')}
+          error={updateCompaniesFormErrors.CNPJ}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.COMPANY_EMAIL)}
+          type='email'
+          value={updateCompaniesFormData?.email || ''}
+          onChange={handleCompaniesFormDataChange('email')}
+          error={updateCompaniesFormErrors.email}
+        />
+        <CheckboxWithLabel 
+          label={translate(TranslationKeysEnum.EMAIL_VERIFIED)}
+          checked={!!updateCompaniesFormData?.emailChecked}
+          onChange={handleCompaniesFormDataChange('emailChecked')}
+          marginTop='xxl'
+          error={updateCompaniesFormErrors.emailChecked}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.PAY_DATE)}
+          type='date'
+          value={(updateCompaniesFormData?.payDate || '')}
+          onChange={handleCompaniesFormDataChange('payDate')}
+          error={updateCompaniesFormErrors.payDate}
+        />
+        
+        <CustomButton
+          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateCompanySubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
@@ -161,7 +276,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       <ContentArea>
         <DashboardTitle>{translate(TranslationKeysEnum.DASHBOARD_TITLE)}</DashboardTitle>
         <InfoCards cards={infoCardsData} />
-        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} onRowClick={handleCompaniesRowClick} collapseItemsQuantity={5}/>
+        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} columns={companiesTableColumns} data={companiesTableData} colorConfig={companiesColorConfig} onRowClick={handleCompaniesRowClick} collapseItemsQuantity={5} editModalContent={returnCompaniesEditContentModal}/>
         <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} columns={ordersTableColumns} data={ordersTableData} colorConfig={ordersColorConfig} onRowClick={handleOrdersRowClick} collapseItemsQuantity={5} hiddenWithNoData />
         <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ITEMS)} columns={itemsTableColumns} data={itemsTableData} hiddenWithNoData/>
       </ContentArea>

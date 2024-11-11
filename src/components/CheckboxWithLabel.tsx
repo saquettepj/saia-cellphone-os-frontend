@@ -14,6 +14,7 @@ interface CheckboxWithLabelProps {
   linkLabel?: string
   linkText?: string
   onLinkClick?: () => void
+  marginTop?: 'md' | 'xl' | 'xxl'
 }
 
 const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
@@ -27,9 +28,10 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   linkLabel,
   linkText,
   onLinkClick,
+  marginTop = 'xl',
 }) => {
   return (
-    <CheckboxWithLabelWrapper>
+    <CheckboxWithLabelWrapper marginTop={marginTop}>
       <CheckboxRow>
         <CheckboxInput
           type="checkbox"
@@ -56,16 +58,23 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
 }
 
 const CheckboxWithLabelWrapper = styled('div', {
-  alignSelf: 'start',
   display: 'flex',
+  alignSelf: 'flex-start',
   flexDirection: 'column',
-  marginTop: '$xl',
   gap: '$sm',
   color: '$textPrimary',
   letterSpacing: '-0.06px',
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+
+  variants: {
+    marginTop: {
+      md: { marginTop: '$md' },
+      xl: { marginTop: '$xl' },
+      xxl: { marginTop: '$xxl' },
+    },
+  },
 })
 
 const CheckboxRow = styled('div', {
@@ -96,7 +105,7 @@ const CheckboxLabel = styled('label', {
       true: {
         '&:hover': {
           textDecoration: 'underline',
-          color: '$linkColor'
+          color: '$linkColor',
         },
       },
       false: {

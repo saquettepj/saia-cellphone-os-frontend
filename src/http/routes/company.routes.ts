@@ -33,6 +33,14 @@ interface IGetCompanyResponse {
   companies: ICompany[]
 }
 
+export interface IUpdateCompany {
+  CNPJ: string
+  email: string
+  name: string
+  emailChecked: boolean
+  payDate: string | null
+}
+
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
   const response = await api.post('/company', data);
   return response.data;
@@ -55,5 +63,10 @@ export async function deleteCompany(id: string) {
 
 export async function getCompany(): Promise<IGetCompanyResponse> {
   const response = await api.get('/company');
+  return response.data;
+}
+
+export async function superUpdateCompany(id: string, data: Partial<IUpdateCompany>): Promise<IUpdateCompany> {
+  const response = await api.patch(`/super/company/${id}`, data);
   return response.data;
 }

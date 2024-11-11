@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { styled } from '@/styles';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
 import { translate } from '@/i18n/translate';
-import { formatDateToISO } from '@/utils/formatDateToISO';
+import { formatDateToVisualizeOnInputs } from '@/utils/formatDateToISO';
 import { animations } from '@/styles/animations';
+import EditWithModal from './EditWithModal';
 
 interface ColorConfigItem {
   columnName: string;
@@ -18,10 +19,11 @@ interface CustomTableProps {
   title?: string;
   columns: string[];
   data: Array<{ [key: string]: any }>;
-  colorConfig?: ColorConfigItem[];
+  colorConfig?: ColorConfigItem[]; 
   onRowClick?: (rowData: { [key: string]: any }) => void;
   hiddenWithNoData?: boolean;
   collapseItemsQuantity?: number;
+  editModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
 }
 
 const CustomTable: React.FC<CustomTableProps> = ({
@@ -32,6 +34,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   onRowClick,
   hiddenWithNoData = false,
   collapseItemsQuantity,
+  editModalContent,
 }) => {
   const [isTableVisible, setIsTableVisible] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -51,7 +54,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
       referenceDate.setDate(referenceDate.getDate() - 30); 
   
       if (typeof value === 'string') {
-        const normalizedValue = value.includes('/') ? formatDateToISO(value) : value;
+        const normalizedValue = value.includes('/') ? formatDateToVisualizeOnInputs(value) : value;
         const dateValue = new Date(normalizedValue);
   
         if (configItem.colors.green === 'dateBefore' && dateValue < referenceDate) {
@@ -113,6 +116,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
             {columns.map((column, index) => (
               <TableHeaderCell key={index}>{column}</TableHeaderCell>
             ))}
+            <TableHeaderCell/>
           </tr>
         </TableHead>
         <TableBody>
@@ -130,6 +134,9 @@ const CustomTable: React.FC<CustomTableProps> = ({
                   </StatusContainer>
                 </TableCell>
               ))}
+              <TableCell>
+                {!!editModalContent && (<EditWithModal editModalContent={editModalContent} data={row}/>)}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -1,0 +1,25 @@
+import { z } from "zod";
+import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
+
+export const SuperUpdateCompanyValidator = z.object({
+  CNPJ: z
+    .string()
+    .length(14, { message: TranslationKeysEnum.VALIDATION_CNPJ_LENGTH })
+    .regex(/^[0-9]+$/, { message: TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC })
+    .optional(),
+
+  email: z
+    .string()
+    .email({ message: TranslationKeysEnum.VALIDATION_EMAIL_INVALID })
+    .optional(),
+
+  name: z
+    .string()
+    .nonempty({ message: TranslationKeysEnum.VALIDATION_NAME_REQUIRED })
+    .optional(),
+
+  emailChecked: z.boolean().optional(),
+  payDate: z.string().optional()
+});
+
+export type SuperUpdateCompanyValidatorData = z.infer<typeof SuperUpdateCompanyValidator>;

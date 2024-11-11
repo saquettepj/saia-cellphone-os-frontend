@@ -6,6 +6,7 @@ export const en = {
   [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Data updated successfully!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
+  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Company updated successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -26,6 +27,7 @@ export const en = {
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Yes",
   [TranslationKeysEnum.FALSE_LABEL]: "No",
+  [TranslationKeysEnum.UPDATE_LABEL]: "Update",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

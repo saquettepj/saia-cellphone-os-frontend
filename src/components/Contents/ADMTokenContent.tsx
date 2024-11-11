@@ -125,7 +125,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
       <ContentArea>
         <DashboardTitle>{translate(TranslationKeysEnum.TOKENS_TITLE)}</DashboardTitle>
         <InfoCards cards={infoCardsData} />
-        <CustomTable columns={tokensTableColumns} data={tokensTableData} colorConfig={tokensColorConfig} collapseItemsQuantity={5}/>
+        <CustomTable columns={tokensTableColumns} data={tokensTableData} colorConfig={tokensColorConfig} collapseItemsQuantity={5} editContent={<></>}/>
       </ContentArea>
     )
   }

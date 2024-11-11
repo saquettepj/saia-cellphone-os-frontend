@@ -6,6 +6,7 @@ export const ptBR = {
   [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Conta criada com sucesso!",
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Dados atualizados com sucesso!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
+  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Empresa atualizada com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -26,6 +27,7 @@ export const ptBR = {
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Sim",
   [TranslationKeysEnum.FALSE_LABEL]: "Não",
+  [TranslationKeysEnum.UPDATE_LABEL]: "Atualizar",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
