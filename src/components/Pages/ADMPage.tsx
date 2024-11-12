@@ -46,9 +46,13 @@ const ADMPage: React.FC<ADMPageProps> = () => {
       <Sidebar items={sidebarItems} />
       <MainWrapper>
         <TopBar />
-        <ContentArea>
-          {content}
-        </ContentArea>
+        <ContentFadeWrapper>
+          <TopFade/>
+          <ContentArea>
+            {content}
+          </ContentArea>
+          <BottomFade/>
+        </ContentFadeWrapper>
       </MainWrapper>
     </ADMPageWrapper>
   );
@@ -70,19 +74,48 @@ const MainWrapper = styled('main', {
   width: '83%',
   flexDirection: 'column',
   margin: '0 auto',
-  padding: '0 1px',
 })
 
 const ContentArea = styled('div', {
-  zIndex: 10,
   display: 'flex',
   flexDirection: 'column',
-  margin: '$lg $md $lg $md',
+  padding: '$xxl $xl',
   overflowY: 'auto',
   scrollbarWidth: 'none',
   '&::-webkit-scrollbar': {
     display: 'none',
   },
 })
+
+const ContentFadeWrapper = styled('div', {
+  position: 'relative',
+  width: '100%',
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  overflow: 'hidden',
+});
+
+const TopFade = styled('div', {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  height: '60px',
+  backgroundImage: 'linear-gradient(to bottom, rgba(241, 244, 249, 1), rgba(255, 255, 255, 0))',
+  pointerEvents: 'none',
+  zIndex: 1,
+});
+
+const BottomFade = styled('div', {
+  position: 'absolute',
+  bottom: 0,
+  left: 0,
+  right: 0,
+  height: '60px',
+  backgroundImage: 'linear-gradient(to top, rgba(241, 244, 249, 1), rgba(255, 255, 255, 0))',
+  pointerEvents: 'none',
+  zIndex: 1,
+});
 
 export default ADMPage

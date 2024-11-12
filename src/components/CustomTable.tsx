@@ -20,6 +20,7 @@ interface CustomTableProps {
   columns: string[];
   data: Array<{ [key: string]: any }>;
   colorConfig?: ColorConfigItem[]; 
+  sortBy?: string;
   onRowClick?: (rowData: { [key: string]: any }) => void;
   hiddenWithNoData?: boolean;
   collapseItemsQuantity?: number;
@@ -31,6 +32,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   columns,
   data,
   colorConfig = [],
+  sortBy,
   onRowClick,
   hiddenWithNoData = false,
   collapseItemsQuantity,
@@ -79,7 +81,57 @@ const CustomTable: React.FC<CustomTableProps> = ({
     return 'default';
   };
 
-  const filteredData = data.filter((row) =>
+  function parseDateByLocale(dateString: string, locale: 'pt' | 'en' = 'pt'): Date | null {
+    const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?)?$/;
+    const customDateRegex = /^\d{2}\/\d{2}\/\d{2}$/;
+  
+    if (isoDateRegex.test(dateString)) {
+      return new Date(dateString);
+    } else if (customDateRegex.test(dateString)) {
+      const [part1, part2, year] = dateString.split('/');
+      const fullYear = `20${year}`;
+      return locale === 'pt'
+        ? new Date(Number(fullYear), Number(part2) - 1, Number(part1))
+        : new Date(Number(fullYear), Number(part1) - 1, Number(part2));
+    }
+    return null;
+  }
+  
+  function sortTableData(
+    data: Array<{ [key: string]: any }>,
+    columns: string[],
+    sortBy?: string,
+    locale: 'pt' | 'en' = 'pt'
+  ): Array<{ [key: string]: any }> {
+    if (!sortBy) return data;
+  
+    const sortByIndex = columns.indexOf(sortBy);
+
+    if (sortByIndex === -1) return data
+  
+    return [...data].sort((a, b) => {
+      const aValue = a[Object.keys(a)[sortByIndex]];
+      const bValue = b[Object.keys(b)[sortByIndex]];
+  
+      if (aValue === undefined || bValue === undefined) return 0;
+  
+      const aDate = typeof aValue === 'string' ? parseDateByLocale(aValue, locale) : null;
+      const bDate = typeof bValue === 'string' ? parseDateByLocale(bValue, locale) : null;
+  
+      if (!aDate && bDate) return 1;
+      if (!bDate && aDate) return -1;
+      if (aDate && bDate) return aDate.getTime() - bDate.getTime();
+  
+      if (typeof aValue === 'string' && typeof bValue === 'string') return aValue.localeCompare(bValue);
+      if (typeof aValue === 'number' && typeof bValue === 'number') return bValue - aValue;
+  
+      return 0;
+    });
+  }
+
+  const sortedData = sortTableData(data, columns, sortBy);
+
+  const filteredData = sortedData.filter((row) =>
     Object.values(row).some((value) =>
       value.toString().toLowerCase().includes(searchQuery.toLowerCase())
     )
@@ -116,14 +168,14 @@ const CustomTable: React.FC<CustomTableProps> = ({
             {columns.map((column, index) => (
               <TableHeaderCell key={index}>{column}</TableHeaderCell>
             ))}
-            <TableHeaderCell/>
+            {!!editModalContent && <TableHeaderCell isVisible={!!editModalContent}/>}
           </tr>
         </TableHead>
         <TableBody>
           {displayData.map((row, rowIndex) => (
             <TableRow
               key={rowIndex}
-              onClick={() => onRowClick && onRowClick(row)}
+              onMouseDown={(e) => { e.stopPropagation(); onRowClick && onRowClick(row) }}
               clickable={!!onRowClick}
               isVisible={isTableVisible}
             >
@@ -134,9 +186,11 @@ const CustomTable: React.FC<CustomTableProps> = ({
                   </StatusContainer>
                 </TableCell>
               ))}
-              <TableCell>
-                {!!editModalContent && (<EditWithModal editModalContent={editModalContent} data={row}/>)}
-              </TableCell>
+              {!!editModalContent && (
+                <TableCell>
+                  <EditWithModal editModalContent={editModalContent} data={row}/>
+                </TableCell>
+              )}
             </TableRow>
           ))}
         </TableBody>
@@ -245,6 +299,13 @@ const TableHeaderCell = styled('th', {
     borderTopRightRadius: '$md',
     borderBottomRightRadius: '$md',
   },
+  variants: {
+    isVisible: {
+      false: {
+        display: 'none'
+      }
+    }
+  }
 });
 
 const TableBody = styled('tbody', {});
@@ -315,7 +376,7 @@ const ExpandButton = styled('button', {
 });
 
 const ExpandIcon = styled('img', {
-  width: '40px',
+  width: '60px',
   height: '40px',
   variants: {
     isExpanded: {

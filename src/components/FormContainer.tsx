@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { styled } from '@/styles';
 import { keyframes } from '@/styles';
 import ReactDOM from 'react-dom';
@@ -8,38 +8,54 @@ interface FormContainerProps {
   description?: string;
   children: React.ReactNode;
   isModal?: boolean;
+  hasContentFade?: boolean;
   closeModal?: () => void;
   resetDataFunction?: () => void;
 }
 
-const FormContainer: React.FC<FormContainerProps> = ({ title, description, children, isModal = false, closeModal, resetDataFunction }) => {
-  const handlerCloseModal = () => {
-    if(!!resetDataFunction) {
-      resetDataFunction()
+const FormContainer: React.FC<FormContainerProps> = ({ 
+  title, 
+  description, 
+  children, 
+  isModal = false, 
+  hasContentFade = false,
+  closeModal, 
+  resetDataFunction 
+}) => {
+  const handlerCloseModal = (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    if (!!resetDataFunction) {
+      resetDataFunction();
     }
     if (closeModal) {
-      closeModal()
+      closeModal();
     }
-  }
+  };
 
   const content = (
-    <StyledFormContainer role="dialog" isModal={isModal} onClick={(e) => e.stopPropagation()}>
+    <StyledFormContainer role="dialog" isModal={isModal} onMouseDown={(e) => e.stopPropagation()}>
       {isModal && (
-        <CloseButton onClick={handlerCloseModal}>
+        <CloseButton onMouseDown={handlerCloseModal}>
           <img src={'/images/cancel-red-black.png'} alt="Close" />
         </CloseButton>
       )}
       <FormTitle>{title}</FormTitle>
       {description && <FormDescription>{description}</FormDescription>}
-      <ContentWrapper>{children}</ContentWrapper>
+      
+      <ContentFadeWrapper>
+        {hasContentFade && <TopFade />}
+        <ContentWrapper>{children}</ContentWrapper>
+        {hasContentFade && <BottomFade />}
+      </ContentFadeWrapper>
     </StyledFormContainer>
   );
 
   const contentWithOverlay = (
-    <Overlay onClick={handlerCloseModal}>
+    <Overlay onMouseDown={handlerCloseModal}>
       {content}
     </Overlay>
-  )
+  );
 
   return isModal ? ReactDOM.createPortal(contentWithOverlay, document.body) : content;
 };
@@ -61,6 +77,7 @@ const Overlay = styled('div', {
   backdropFilter: 'blur(4px)',
   backgroundColor: 'rgba(0, 0, 0, 0.30)',
   zIndex: 999,
+  pointerEvents: 'auto',
 });
 
 const StyledFormContainer = styled('form', {
@@ -73,9 +90,9 @@ const StyledFormContainer = styled('form', {
   border: '1px solid $borderColor',
   width: '630px',
   maxWidth: '100%',
-  maxHeight: '90vh',
+  maxHeight: '90%',
   flexDirection: 'column',
-  padding: '$xxl $xl',
+  padding: '$xxl $xl $xl $xl',
   animation: `${fadeInDown} 0.4s ease-in-out forwards`,
   zIndex: 1000,
   overflow: 'hidden',
@@ -86,6 +103,16 @@ const StyledFormContainer = styled('form', {
       },
     },
   },
+  pointerEvents: 'auto',
+});
+
+const ContentFadeWrapper = styled('div', {
+  position: 'relative',
+  width: '100%',
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  overflow: 'hidden',
 });
 
 const ContentWrapper = styled('div', {
@@ -94,8 +121,11 @@ const ContentWrapper = styled('div', {
   overflowY: 'auto',
   width: '100%',
   alignItems: 'center',
-  maxHeight: '60vh',
+  maxHeight: '100%',
+  paddingTop: '$xs',
   paddingRight: '$sm',
+  paddingBottom: '$xl',
+  position: 'relative',
 });
 
 const CloseButton = styled('button', {
@@ -135,6 +165,28 @@ const FormDescription = styled('p', {
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+});
+
+const TopFade = styled('div', {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  height: '55px',
+  backgroundImage: 'linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0))',
+  pointerEvents: 'none',
+  zIndex: 1,
+});
+
+const BottomFade = styled('div', {
+  position: 'absolute',
+  bottom: 0,
+  left: 0,
+  right: 0,
+  height: '25px',
+  backgroundImage: 'linear-gradient(to top, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0))',
+  pointerEvents: 'none',
+  zIndex: 1,
 });
 
 export default FormContainer;

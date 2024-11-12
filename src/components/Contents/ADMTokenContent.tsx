@@ -132,15 +132,8 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 }
 
 const ContentArea = styled('div', {
-  zIndex: 10,
   display: 'flex',
   flexDirection: 'column',
-  margin: '$lg $md $lg $md',
-  overflowY: 'auto',
-  scrollbarWidth: 'none',
-  '&::-webkit-scrollbar': {
-    display: 'none',
-  },
 })
 
 const DashboardTitle = styled('h1', {

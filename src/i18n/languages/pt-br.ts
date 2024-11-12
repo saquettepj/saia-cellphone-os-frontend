@@ -7,6 +7,7 @@ export const ptBR = {
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Dados atualizados com sucesso!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Empresa atualizada com sucesso!',
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Pedido atualizado com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -17,11 +18,19 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "O CNPJ deve ter exatamente 14 dígitos.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "O CNPJ deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Endereço de e-mail inválido.",
-  [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "O nome da empresa é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "O nome é obrigatório.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "A senha deve ter pelo menos 8 caracteres.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY]: "A senha deve ter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "As senhas não correspondem.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "Você deve aceitar os Termos e Condições.",
+  [TranslationKeysEnum.VALIDATION_UUID_INVALID]: "Formato de UUID inválido.",
+  [TranslationKeysEnum.VALIDATION_VALUE_POSITIVE]: "O valor deve ser um número positivo.",
+  [TranslationKeysEnum.VALIDATION_NUMBER_REQUIRED]: "O número é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_TYPE_REQUIRED]: "O tipo é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "O status é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "A data de pagamento é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "O método de pagamento é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "A descrição é obrigatória.",
   // #################### ----------- #######################
 
   // Global - Labels
@@ -64,20 +73,21 @@ export const ptBR = {
 
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Empresas",
-    [TranslationKeysEnum.COMPANY_NAME]: "Nome da Empresa",
-    [TranslationKeysEnum.COMPANY_CNPJ]: "CNPJ",
-    [TranslationKeysEnum.COMPANY_ID]: "ID",
-    [TranslationKeysEnum.COMPANY_CREATION_DATE]: "Data de Criação",
-    [TranslationKeysEnum.COMPANY_EMAIL]: "Email",
-    [TranslationKeysEnum.COMPANY_ORDERS]: "Pedidos",
-    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verificado",
-    [TranslationKeysEnum.PAY_DATE]: "Data de Pagamento",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME]: "Nome da Empresa",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ]: "CNPJ",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_ID]: "ID da Empresa",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_CREATION_DATE]: "Data de Criação",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL]: "Email",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS]: "Pedidos",
+    [TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED]: "Email Verificado",
+    [TranslationKeysEnum.TABLE_COLUMN_PAY_DATE]: "Data de Pagamento",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Pedidos",
     [TranslationKeysEnum.TABLE_COLUMN_NUMBER]: "Número",
-    [TranslationKeysEnum.TABLE_COLUMN_ID]: "ID",
+    [TranslationKeysEnum.TABLE_COLUMN_ORDER_ID]: "ID do Pedido",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Tipo",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "ID do Funcionário",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "ID do Cliente",
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",

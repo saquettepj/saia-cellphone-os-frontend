@@ -2,6 +2,7 @@ import { IOrderItem } from "./IOrderItem";
 
 export interface IOrder {
   id: string;
+  companyId: string;
   clientId: string;
   employeeId: string;
   number: number;

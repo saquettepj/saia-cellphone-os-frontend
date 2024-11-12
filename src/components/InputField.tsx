@@ -10,7 +10,7 @@ interface InputFieldProps {
   disabled?: boolean
   linkedLabelText?: string
   onLinkedLabelClick?: () => void
-  value: string
+  value: string | number
   onChange: (value: string) => void
   error?: string
   allowNumbersOnly?: boolean

@@ -19,11 +19,9 @@ function MyApp({ Component, pageProps }: AppProps) {
       <Component {...pageProps} />
       <ToastContainer
         position="bottom-center"
-        autoClose={4000}
+        autoClose={3000}
         hideProgressBar={false}
         closeOnClick
-        pauseOnHover
-        draggable
       />
     </>
   )

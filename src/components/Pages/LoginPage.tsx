@@ -61,9 +61,8 @@ const LoginPage: React.FC = () => {
         localStorage.removeItem('rememberedCNPJ')
         localStorage.removeItem('rememberedPassword')
       }
-      console.log(0)
+
       if (company.accountType === 'ADMIN') {
-        console.log(1)
         router.push('/super/dashboard');
       } else {
         router.push('/');

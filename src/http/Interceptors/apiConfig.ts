@@ -22,9 +22,10 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error?.response?.status;
+    const errorName = error?.response?.data?.name || TranslationKeysEnum.ERROR_UNKNOWN;
     const errorMessage = error?.response?.data?.message || translate(TranslationKeysEnum.ERROR_UNKNOWN);
 
-    if (status === 401 && errorMessage === "Invalid token!" || errorMessage === "Request not allowed!") {
+    if (status === 401 && errorName === TranslationKeysEnum.ERROR_INVALID_TOKEN || errorName=== TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED) {
       Router.push("/");
     } else {
       if (!status) {

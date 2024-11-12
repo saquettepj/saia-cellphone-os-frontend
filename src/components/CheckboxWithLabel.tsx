@@ -84,6 +84,10 @@ const CheckboxRow = styled('div', {
 })
 
 const CheckboxInput = styled('input', {
+  display: 'flex',
+  alignItems: 'center',
+  alignContent: 'center',
+  justifyContent: 'center',
   width: '24px',
   height: '24px',
   borderRadius: '$md',
@@ -93,6 +97,15 @@ const CheckboxInput = styled('input', {
   '&:checked': {
     backgroundColor: '$primaryColor',
     borderColor: '$primaryColor',
+  },
+  '&::after': {
+    display: 'flex',
+    content: '""',
+    width: '14px',
+    height: '14px',
+    backgroundImage: 'url("/images/check-white.png")',
+    backgroundSize: 'contain',
+    backgroundRepeat: 'no-repeat'
   },
 })
 

@@ -7,6 +7,7 @@ export const en = {
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Data updated successfully!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Company updated successfully!',
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Order updated successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -17,11 +18,19 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "CNPJ must be exactly 14 digits.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "CNPJ must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Invalid email address.",
-  [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "Company name is required.",
+  [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "Name is required.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "Password must be at least 8 characters.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY]: "Password must have at least one uppercase letter, one lowercase letter, one number, and one special character.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "Passwords do not match.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "You must accept the Terms and Conditions.",
+  [TranslationKeysEnum.VALIDATION_UUID_INVALID]: "Invalid UUID format.",
+  [TranslationKeysEnum.VALIDATION_VALUE_POSITIVE]: "Value must be a positive number.",
+  [TranslationKeysEnum.VALIDATION_NUMBER_REQUIRED]: "Number is required.",
+  [TranslationKeysEnum.VALIDATION_TYPE_REQUIRED]: "Type is required.",
+  [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "Status is required.",
+  [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "Payment date is required.",
+  [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "Payment method is required.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "Description is required.",
   // #################### ----------- #######################
 
   // Global - Labels
@@ -64,20 +73,21 @@ export const en = {
 
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Companies",
-    [TranslationKeysEnum.COMPANY_NAME]: "Company Name",
-    [TranslationKeysEnum.COMPANY_CNPJ]: "CNPJ",
-    [TranslationKeysEnum.COMPANY_ID]: "ID",
-    [TranslationKeysEnum.COMPANY_CREATION_DATE]: "Creation Date",
-    [TranslationKeysEnum.COMPANY_EMAIL]: "Email",
-    [TranslationKeysEnum.COMPANY_ORDERS]: "Orders",
-    [TranslationKeysEnum.EMAIL_VERIFIED]: "Email Verified",
-    [TranslationKeysEnum.PAY_DATE]: "Payment Date",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME]: "Company Name",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ]: "CNPJ",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_ID]: "Company ID",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_CREATION_DATE]: "Creation Date",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL]: "Email",
+    [TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS]: "Orders",
+    [TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED]: "Email Verified",
+    [TranslationKeysEnum.TABLE_COLUMN_PAY_DATE]: "Payment Date",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Orders",
     [TranslationKeysEnum.TABLE_COLUMN_NUMBER]: "Number",
-    [TranslationKeysEnum.TABLE_COLUMN_ID]: "ID",
+    [TranslationKeysEnum.TABLE_COLUMN_ORDER_ID]: "Order ID",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Type",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "Employee ID",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "Client ID",
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",

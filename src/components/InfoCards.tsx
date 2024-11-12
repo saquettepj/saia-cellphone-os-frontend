@@ -1,4 +1,5 @@
 import { styled } from '@/styles';
+import { animations } from '@/styles/animations';
 import React from 'react';
 
 interface InfoCardProps {
@@ -46,6 +47,7 @@ const CardWrapper = styled('div', {
   justifyContent: 'space-between',
   width: '25%',
   padding: '$lg $lg $xxl $lg',
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
 });
 
 const CardContent = styled('div', {

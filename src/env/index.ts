@@ -18,7 +18,6 @@ console.log(process.env)
 const _env = envSchema.safeParse(process.env)
 
 if (!_env.success) {
-  console.log(true)
   _env.error.format()
   console.log('❌ Invalid environment variables! ❌', _env?.error?.issues)
   throw new Error('Invalid environment variables!')

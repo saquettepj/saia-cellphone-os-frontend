@@ -9,19 +9,35 @@ interface EditWithModalProps {
 const EditWithModal: React.FC<EditWithModalProps> = ({ editModalContent, data }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
+  const openModal = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setIsModalOpen(true);
+  };
+
   const closeModal = () => setIsModalOpen(false);
 
   return (
     <>
-      <ButtonImage src={'/images/edit.png'} alt="Edit" onClick={openModal} />
+      <ButtonWrapper onMouseDown={openModal}>
+        <ButtonImage src={'/images/edit.png'} alt="Edit" />
+      </ButtonWrapper>
       {isModalOpen && editModalContent(data, closeModal)}
     </>
   );
 };
 
-const ButtonImage = styled('img', {
+const ButtonWrapper = styled('div', {
+  display: 'flex',
+  justifyContent: 'center',
+  borderRadius: '$rounded',
+  width: '50px',
+  height: '50px',
+  alignItems: 'center',
   cursor: 'pointer',
+  pointerEvents: 'all',
+});
+
+const ButtonImage = styled('img', {
   width: '32px',
   height: '32px',
 });
