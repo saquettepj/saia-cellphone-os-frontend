@@ -17,6 +17,15 @@
   overflow-x: hidden;
 }
 
+.Toastify__toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 20px;
+  padding: 25px 30px;
+}
+
 *::-webkit-scrollbar {
   width: 8px;
 }

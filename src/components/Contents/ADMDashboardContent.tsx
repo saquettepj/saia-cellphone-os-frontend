@@ -19,12 +19,25 @@ import { formatDateToVisualizeOnInputs, toBackendDateISO } from '@/utils/formatD
 import { UpdateOrderValidator, UpdateOrderValidatorData } from '@/validators/UpdateOrderValidator'
 import { IOrder } from '@/interfaces/IOrder'
 import { IUpdateOrder, updateOrder } from '@/http/routes/order.routes'
+import { UpdateOrderItemValidator, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemValidator'
+import { IOrderItem } from '@/interfaces/IOrderItem'
+import { IUpdateOrderItem, updateOrderItem } from '@/http/routes/orderItem.routes'
+import { UpdateEmployeeValidator, UpdateEmployeeValidatorData } from '@/validators/UpdateEmployeeValidator'
+import { IEmployee } from '@/interfaces/IEmployee'
+import { IUpdateEmployee, updateEmployee } from '@/http/routes/employee.routes'
+import { UpdateClientValidator, UpdateClientValidatorData } from '@/validators/UpdateClientValidator'
+import { IClient } from '@/interfaces/IClient'
+import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
 
 interface CompanyStatistics {
   totalCompanies: number;
   totalProducts: number;
   totalOrders: number;
   totalNfes: number;
+}
+
+interface IOrderItemWithDescription extends Partial<IOrderItem> {
+  description?: string;
 }
 
 interface ADMDashboardProps {}
@@ -37,8 +50,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const [updateCompanyFormData, setUpdateCompanyFormData] = useState<SuperUpdateCompanyValidatorData>()
   const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof SuperUpdateCompanyValidatorData]?: string }>({})
+  const [updateEmployeeFormData, setUpdateEmployeeFormData] = useState<UpdateEmployeeValidatorData>()
+  const [updateEmployeeFormErrors, setUpdateEmployeeFormErrors] = useState<{ [key in keyof UpdateEmployeeValidatorData]?: string }>({})
+  const [updateClientFormData, setUpdateClientFormData] = useState<UpdateClientValidatorData>()
+  const [updateClientFormErrors, setUpdateClientFormErrors] = useState<{ [key in keyof UpdateClientValidatorData]?: string }>({})
   const [updateOrderFormData, setUpdateOrderFormData] = useState<UpdateOrderValidatorData>()
   const [updateOrderFormErrors, setUpdateOrderFormErrors] = useState<{ [key in keyof UpdateOrderValidatorData]?: string }>({})
+  const [updateOrderItemFormData, setUpdateOrderItemFormData] = useState<UpdateOrderItemValidatorData>()
+  const [updateOrderItemFormErrors, setUpdateOrderItemFormErrors] = useState<{ [key in keyof UpdateOrderItemValidatorData]?: string }>({})
 
   const loadCompaniesData = async () => {
     setIsLoaded(false)
@@ -76,6 +95,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: companiesStatistics.totalOrders, icon: '/images/infoIconGraph.png' },
     { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: companiesStatistics.totalNfes, icon: '/images/infoIconHistory.png' },
   ]
+
+  // ################################ COMPANIES ################################
 
   const companiesTableColumns = [
     translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME),
@@ -116,64 +137,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const companiesTableData = generateTableData(companiesData, companiesColumnMapping)
 
-  const ordersTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER),
-    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_TYPE),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_ITEMS),
-    translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
-  ]
-
-  const ordersColumnMapping = {
-    row1: 'number',
-    row2: 'id',
-    row3: 'type',
-    row4: 'employeeId',
-    row5: 'clientId',
-    row6: 'orderItems',
-    row7: 'status',
-    row8: 'paymentMethod'
-  }
-
-  const handleOrdersRowClick = (rowData: { [key: string]: any }) => {
-    setSelectedOrderId(rowData.row2 === selectedOrderId ? null : rowData.row2);
-  };
-
-  const ordersColorConfig = [
-    {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
-      colors: { green: 'Yes', red: 'No' }
-    },
-    {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
-      colors: { green: 'Credit Card', yellow: 'PayPal' }
-    }
-  ]
-
-  const selectedCompany = companiesData.find(company => company.id === selectedCompanyId);
-  const ordersData = selectedCompany ? selectedCompany.orders : [];
-
-  const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
-
-  const itemsTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY),
-  ]
-
-  const itemsColumnMapping = {
-    row1: 'id',
-    row2: 'productId',
-    row3: 'quantity',
-  }
-  const selectedOrder = ordersData?.find(order => order.id === selectedOrderId)
-  const itemsData = selectedOrder ? selectedOrder.orderItems : [];
-
-  const itemsTableData = generateTableData(itemsData, itemsColumnMapping)
-
   const handleCompanyFormDataChange = (field: keyof SuperUpdateCompanyValidatorData) => (value: string | boolean) => {
     setUpdateCompanyFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateCompanyFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
@@ -184,7 +147,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       SuperUpdateCompanyValidator.parse(updateCompanyFormData)
 
       if (originalDataObject?.id && updateCompanyFormData) {
-        const entity: Partial<IUpdateCompany> = {
+        const entity: IUpdateCompany = {
           name: updateCompanyFormData.name !== originalDataObject.name ? updateCompanyFormData.name : undefined,
           CNPJ: updateCompanyFormData.CNPJ !== originalDataObject.CNPJ ? updateCompanyFormData.CNPJ : undefined,
           email: updateCompanyFormData.email !== originalDataObject.email ? updateCompanyFormData.email : undefined,
@@ -221,8 +184,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title='Edit Company'
-        description='Edit company details'
+        title={translate(TranslationKeysEnum.COMPANY)}
         isModal
         hasContentFade
         closeModal={closeModal}
@@ -277,6 +239,269 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     );
   };
 
+  const selectedCompany = companiesData.find(company => company.id === selectedCompanyId);
+
+  // ################################ EMPLOYEES ################################
+
+  const employeesTableColumns = [
+    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME),
+    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
+    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
+  ];
+
+  const employeesColumnMapping = {
+    row1: 'name',
+    row2: 'id',
+    row3: 'CPF',
+    row4: 'role',
+  }
+
+  const employeesData = selectedCompany ? selectedCompany.employees : [];
+
+  const employeesTableData = generateTableData(employeesData, employeesColumnMapping)
+
+  const handleEmployeeFormDataChange = (field: keyof UpdateEmployeeValidatorData) => (value: string) => {
+    setUpdateEmployeeFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateEmployeeFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateEmployeeSubmit = async (originalDataObject: Partial<IEmployee>, closeModal: () => void) => {
+    try {
+      UpdateEmployeeValidator.parse(updateEmployeeFormData)
+
+      if (originalDataObject?.id && updateEmployeeFormData) {
+        const entity: IUpdateEmployee = {
+          name: updateEmployeeFormData.name !== originalDataObject.name ? updateEmployeeFormData.name : undefined,
+          CPF: updateEmployeeFormData.CPF !== originalDataObject.CPF ? updateEmployeeFormData.CPF : undefined,
+          phone: updateEmployeeFormData.phone !== originalDataObject.phone ? updateEmployeeFormData.phone : undefined,
+          role: updateEmployeeFormData.role !== originalDataObject.role ? updateEmployeeFormData.role : undefined,
+        }
+
+        await updateEmployee(originalDataObject?.id, entity)
+
+        toast.success(translate(TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS))
+      }
+
+      loadCompaniesData()
+      setUpdateEmployeeFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateEmployeeValidatorData>(err, setUpdateEmployeeFormErrors)
+    }
+  }
+
+  const returnEmployeeEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IEmployee> = revertSingleRow(data, employeesColumnMapping);
+
+    if (!updateEmployeeFormData) {
+      setUpdateEmployeeFormData({
+        name: originalDataObject.name,
+        CPF: originalDataObject.CPF,
+        role: originalDataObject.role,
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(TranslationKeysEnum.EMPLOYEE)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateEmployeeFormData(undefined); setUpdateEmployeeFormErrors({})}}
+      >
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          type='text'
+          value={updateEmployeeFormData?.name || ''}
+          onChange={handleEmployeeFormDataChange('name')}
+          error={updateEmployeeFormErrors.name}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+          placeholder="000.000.000-00"
+          type='text'
+          allowNumbersOnly
+          maxLength={11}
+          value={updateEmployeeFormData?.CPF || ''}
+          onChange={handleEmployeeFormDataChange('CPF')}
+          error={updateEmployeeFormErrors.CPF}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+          type='text'
+          value={updateEmployeeFormData?.role || ''}
+          onChange={handleEmployeeFormDataChange('role')}
+          error={updateEmployeeFormErrors.role}
+        />
+        <CustomButton
+          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateEmployeeSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  // ################################ CLIENTS ################################
+
+  const clientsTableColumns = [
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME),
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+  ];
+
+  const clientsColumnMapping = {
+    row1: 'name',
+    row2: 'id',
+    row3: 'CPF',
+    row4: 'email',
+    row5: 'phone',
+  }
+
+  const clientsData = selectedCompany ? selectedCompany.clients : [];
+
+  const clientsTableData = generateTableData(clientsData, clientsColumnMapping)
+
+  const handleClientFormDataChange = (field: keyof UpdateClientValidatorData) => (value: string) => {
+    setUpdateClientFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateClientFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateClientSubmit = async (originalDataObject: Partial<IClient>, closeModal: () => void) => {
+    try {
+      UpdateClientValidator.parse(updateClientFormData)
+
+      if (originalDataObject?.id && updateClientFormData) {
+        const entity: IUpdateClient = {
+          name: updateClientFormData.name !== originalDataObject.name ? updateClientFormData.name : undefined,
+          CPF: updateClientFormData.CPF !== originalDataObject.CPF ? updateClientFormData.CPF : undefined,
+          email: updateClientFormData.email !== originalDataObject.email ? updateClientFormData.email : undefined,
+          phone: updateClientFormData.phone !== originalDataObject.phone ? updateClientFormData.phone : undefined,
+        }
+
+        await updateClient(originalDataObject?.id, entity)
+
+        toast.success(translate(TranslationKeysEnum.CLIENT_UPDATE_SUCCESS))
+      }
+
+      loadCompaniesData()
+      setUpdateClientFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateClientValidatorData>(err, setUpdateClientFormErrors)
+    }
+  }
+
+  const returnClientEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IClient> = revertSingleRow(data, clientsColumnMapping);
+
+    if (!updateClientFormData) {
+      setUpdateClientFormData({
+        name: originalDataObject.name,
+        CPF: originalDataObject.CPF,
+        email: originalDataObject.email,
+        phone: originalDataObject.phone
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(TranslationKeysEnum.CLIENT)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateClientFormData(undefined); setUpdateClientFormErrors({})}}
+      >
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          type='text'
+          value={updateClientFormData?.name || ''}
+          onChange={handleClientFormDataChange('name')}
+          error={updateClientFormErrors.name}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+          placeholder="000.000.000-00"
+          type='text'
+          allowNumbersOnly
+          maxLength={11}
+          value={updateClientFormData?.CPF || ''}
+          onChange={handleClientFormDataChange('CPF')}
+          error={updateClientFormErrors.CPF}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
+          type='text'
+          value={updateClientFormData?.email || ''}
+          onChange={handleClientFormDataChange('email')}
+          error={updateClientFormErrors.email}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+          type='text'
+          disabled
+          value={updateClientFormData?.phone || ''}
+          onChange={() => {}}
+        />
+        <CustomButton
+          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateClientSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  // ################################# ORDERS #################################
+
+  const ordersTableColumns = [
+    translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER),
+    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_TYPE),
+    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_ITEMS),
+    translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
+    translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
+  ]
+
+  const ordersColumnMapping = {
+    row1: 'number',
+    row2: 'id',
+    row3: 'type',
+    row4: 'employeeId',
+    row5: 'clientId',
+    row6: 'orderItems',
+    row7: 'status',
+    row8: 'paymentMethod'
+  }
+
+  const handleOrdersRowClick = (rowData: { [key: string]: any }) => {
+    setSelectedOrderId(rowData.row2 === selectedOrderId ? null : rowData.row2);
+  };
+
+  const ordersColorConfig = [
+    {
+      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
+      colors: { green: 'Yes', red: 'No' }
+    },
+    {
+      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
+      colors: { green: 'Credit Card', yellow: 'PayPal' }
+    }
+  ]
+
+  const ordersData = selectedCompany ? selectedCompany.orders : [];
+
+  const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
+
   const handleOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | boolean | number) => {
     setUpdateOrderFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateOrderFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
@@ -327,8 +552,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title='Edit Order'
-        description='Edit Order details'
+        title={translate(TranslationKeysEnum.ORDER)}
         isModal
         hasContentFade
         closeModal={closeModal}
@@ -388,6 +612,109 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     );
   };
 
+  // ################################# ITEMS #################################
+
+  const itemsTableColumns = [
+    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID),
+    translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION),
+    translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY),
+  ]
+
+  const itemsColumnMapping = {
+    row1: 'id',
+    row2: 'productId',
+    row3: 'description',
+    row4: 'quantity',
+  }
+  const selectedOrder = ordersData?.find(order => order.id === selectedOrderId)
+  const itemsData = selectedOrder ? selectedOrder.orderItems : [];
+
+  function insertDescriptionOnOrderItemsData(orderItems: IOrderItem[]) {
+    return orderItems.map(orderItem => {
+      return {
+        ...orderItem,
+        description: orderItem.product ? orderItem.product.description : 'Description not found',
+        price: orderItem.product ? orderItem.product.price : null,
+        condition: orderItem.product ? orderItem.product.condition : null,
+        type: orderItem.product ? orderItem.product.type : null
+      };
+    });
+  }
+
+  const itemsTableData = generateTableData(insertDescriptionOnOrderItemsData(itemsData), itemsColumnMapping)
+
+  const handleOrderItemFormDataChange = (field: keyof UpdateOrderItemValidatorData) => (value: number) => {
+    setUpdateOrderItemFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateOrderItemFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateOrderItemSubmit = async (originalDataObject: Partial<IOrderItem>, closeModal: () => void) => {
+    try {
+      UpdateOrderItemValidator.parse(updateOrderItemFormData)
+
+      if (originalDataObject?.id && selectedOrderId && updateOrderItemFormData) {
+        const entity: IUpdateOrderItem = {
+          quantity: updateOrderItemFormData.quantity !== originalDataObject.quantity ? updateOrderItemFormData.quantity : undefined,
+        }
+
+        await updateOrderItem(originalDataObject?.id, entity)
+
+        toast.success(translate(TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS))
+      }
+
+      loadCompaniesData()
+      setUpdateOrderItemFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateOrderItemValidatorData>(err, setUpdateOrderItemFormErrors)
+    }
+  }
+
+  const returnOrderItemEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IOrderItemWithDescription> = revertSingleRow(data, itemsColumnMapping);
+
+    if (!updateOrderItemFormData) {
+      setUpdateOrderItemFormData({
+        quantity: originalDataObject.quantity
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(TranslationKeysEnum.ORDER_ITEM)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateOrderItemFormData(undefined); setUpdateOrderItemFormErrors({})}}
+      >
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION)}
+          type='text'
+          disabled
+          value={originalDataObject.description || ''}
+          onChange={() => {}}
+        />
+        <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY)}
+          type='number'
+          allowNumbersOnly
+          value={updateOrderItemFormData?.quantity || 0}
+          onChange={(value) => handleOrderItemFormDataChange('quantity')(Number(value))}
+          error={updateOrderItemFormErrors.quantity}
+        />
+        
+        <CustomButton
+          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateOrderItemSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
@@ -402,8 +729,24 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
           colorConfig={companiesColorConfig} 
           onRowClick={handleCompaniesRowClick} 
-          collapseItemsQuantity={3} 
+          collapseItemsQuantity={2} 
           editModalContent={returnCompanyEditContentModal}
+        />
+        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
+          columns={clientsTableColumns} 
+          data={clientsTableData}
+          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          collapseItemsQuantity={2}
+          editModalContent={returnClientEditContentModal}
+          hiddenWithNoData 
+        />
+        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
+          columns={employeesTableColumns} 
+          data={employeesTableData}
+          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          collapseItemsQuantity={2}
+          editModalContent={returnEmployeeEditContentModal}
+          hiddenWithNoData 
         />
         <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
           columns={ordersTableColumns} 
@@ -411,14 +754,16 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           colorConfig={ordersColorConfig} 
           onRowClick={handleOrdersRowClick} 
-          collapseItemsQuantity={3}
+          collapseItemsQuantity={2}
           editModalContent={returnOrderEditContentModal}
           hiddenWithNoData 
         />
         <CustomTable 
           title={translate(TranslationKeysEnum.TABLE_TITLE_ITEMS)} 
           columns={itemsTableColumns}
-          data={itemsTableData} 
+          data={itemsTableData}
+          collapseItemsQuantity={2} 
+          editModalContent={returnOrderItemEditContentModal}
           hiddenWithNoData
         />
       </ContentArea>

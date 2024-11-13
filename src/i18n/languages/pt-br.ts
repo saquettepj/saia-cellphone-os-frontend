@@ -7,7 +7,10 @@ export const ptBR = {
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Dados atualizados com sucesso!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Empresa atualizada com sucesso!',
+  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Funcionário atualizado com sucesso!',
+  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Cliente atualizado com sucesso!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Pedido atualizado com sucesso!',
+  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -31,12 +34,22 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "A data de pagamento é obrigatória.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "O método de pagamento é obrigatório.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "A descrição é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "A quantidade deve ser no mínimo 1.",
+  [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "O CPF deve ter exatamente 11 dígitos.",
+  [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
+  [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
   // #################### ----------- #######################
 
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Sim",
   [TranslationKeysEnum.FALSE_LABEL]: "Não",
   [TranslationKeysEnum.UPDATE_LABEL]: "Atualizar",
+  [TranslationKeysEnum.COMPANY]: "Empresa",
+  [TranslationKeysEnum.CLIENT]: "Cliente",
+  [TranslationKeysEnum.EMPLOYEE]: "Funcionário",
+  [TranslationKeysEnum.ORDER]: "Pedido",
+  [TranslationKeysEnum.ORDER_ITEM]: "Item",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -82,13 +95,26 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED]: "Email Verificado",
     [TranslationKeysEnum.TABLE_COLUMN_PAY_DATE]: "Data de Pagamento",
 
+    // Table - Employees
+    [TranslationKeysEnum.TABLE_TITLE_EMPLOYEES]: "Funcionários",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "ID do Funcionário",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF]: "CPF",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME]: "Nome do Funcionário",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE]: "Cargo",
+
+    // Table - Clients
+    [TranslationKeysEnum.TABLE_TITLE_CLIENTS]: "Clientes",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "ID do Cliente",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF]: "CPF",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME]: "Nome do Cliente",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL]: "Email",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE]: "Celular",
+
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Pedidos",
     [TranslationKeysEnum.TABLE_COLUMN_NUMBER]: "Número",
     [TranslationKeysEnum.TABLE_COLUMN_ORDER_ID]: "ID do Pedido",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Tipo",
-    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "ID do Funcionário",
-    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "ID do Cliente",
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Forma de Pagamento",
@@ -96,6 +122,7 @@ export const ptBR = {
     // Table - Items
     [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Items do pedido",
     [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "ID do Produto",
+    [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION]: "Descrição do Produto",
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantidade",
 
   // Content - Tokens

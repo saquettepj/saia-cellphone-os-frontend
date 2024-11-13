@@ -34,11 +34,11 @@ interface IGetCompanyResponse {
 }
 
 export interface IUpdateCompany {
-  CNPJ: string
-  email: string
-  name: string
-  emailChecked: boolean
-  payDate: string | null
+  CNPJ?: string
+  email?: string
+  name?: string
+  emailChecked?: boolean
+  payDate?: string | null
 }
 
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {

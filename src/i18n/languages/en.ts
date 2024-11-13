@@ -7,7 +7,10 @@ export const en = {
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Data updated successfully!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Company updated successfully!',
+  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Employee updated successfully!',
+  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Client updated successfully!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Order updated successfully!',
+  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -31,12 +34,22 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "Payment date is required.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "Payment method is required.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "Description is required.",
+  [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "Quantity must be at least 1.",
+  [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "CPF must be exactly 11 digits.",
+  [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
+  [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
+  [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "Role is required.",
   // #################### ----------- #######################
 
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Yes",
   [TranslationKeysEnum.FALSE_LABEL]: "No",
   [TranslationKeysEnum.UPDATE_LABEL]: "Update",
+  [TranslationKeysEnum.COMPANY]: "Company",
+  [TranslationKeysEnum.CLIENT]: "Client",
+  [TranslationKeysEnum.EMPLOYEE]: "Employee",
+  [TranslationKeysEnum.ORDER]: "Order",
+  [TranslationKeysEnum.ORDER_ITEM]: "Order Item",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -82,13 +95,26 @@ export const en = {
     [TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED]: "Email Verified",
     [TranslationKeysEnum.TABLE_COLUMN_PAY_DATE]: "Payment Date",
 
+    // Table - Employees
+    [TranslationKeysEnum.TABLE_TITLE_EMPLOYEES]: "Employees",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "Employee ID",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF]: "CPF",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME]: "Employee Name",
+    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE]: "Role",
+
+    // Table - Clients
+    [TranslationKeysEnum.TABLE_TITLE_CLIENTS]: "Clients",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "Client ID",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF]: "CPF",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME]: "Client Name",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL]: "Email",
+    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE]: "Phone",
+
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Orders",
     [TranslationKeysEnum.TABLE_COLUMN_NUMBER]: "Number",
     [TranslationKeysEnum.TABLE_COLUMN_ORDER_ID]: "Order ID",
     [TranslationKeysEnum.TABLE_COLUMN_TYPE]: "Type",
-    [TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID]: "Employee ID",
-    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID]: "Client ID",
     [TranslationKeysEnum.TABLE_COLUMN_ITEMS]: "Items",
     [TranslationKeysEnum.TABLE_COLUMN_STATUS]: "Status",
     [TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD]: "Payment Method",
@@ -96,6 +122,7 @@ export const en = {
     // Table - Items
     [TranslationKeysEnum.TABLE_TITLE_ITEMS]: "Order Items",
     [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID]: "Product ID",
+    [TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION]: "Product Description",
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantity",
 
   // Content - Tokens
