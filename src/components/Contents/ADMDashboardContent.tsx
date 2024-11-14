@@ -28,6 +28,8 @@ import { IUpdateEmployee, updateEmployee } from '@/http/routes/employee.routes'
 import { UpdateClientValidator, UpdateClientValidatorData } from '@/validators/UpdateClientValidator'
 import { IClient } from '@/interfaces/IClient'
 import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
+import SelectField from '../SelectField'
+import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -550,6 +552,9 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       });
     }
 
+    const employeeOptions = generateOptionsDataWithLabel(employeesData || [], 'name', 'id')
+    const clientOptions = generateOptionsDataWithLabel(clientsData || [], 'name', 'id')
+
     return (
       <FormContainer
         title={translate(TranslationKeysEnum.ORDER)}
@@ -573,15 +578,33 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           onChange={handleOrderFormDataChange('type')}
           error={updateOrderFormErrors.type}
         />
-        <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
-          type='text'
+        <SelectField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          showPartialValue
+          options={employeeOptions}
+          searchActivated
           value={updateOrderFormData?.employeeId || ''}
           onChange={handleOrderFormDataChange('employeeId')}
           error={updateOrderFormErrors.employeeId}
         />
         <InputField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
+          type='text'
+          disabled
+          value={updateOrderFormData?.employeeId || ''}
+          onChange={() => {}}
+        />
+        <SelectField  
+          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          showPartialValue
+          options={clientOptions}
+          value={updateOrderFormData?.clientId || ''}
+          onChange={handleOrderFormDataChange('clientId')}
+          error={updateOrderFormErrors.clientId}
+        />
+        <InputField  
           label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
+          disabled
           type='text'
           value={updateOrderFormData?.clientId || ''}
           onChange={handleOrderFormDataChange('clientId')}

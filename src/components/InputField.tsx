@@ -130,7 +130,6 @@ const StyledInput = styled('input', {
       true: {
         borderColor: '$error',
       },
-      false: {},
     },
   },
 })

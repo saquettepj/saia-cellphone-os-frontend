@@ -11,6 +11,8 @@ export const ptBR = {
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Cliente atualizado com sucesso!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Pedido atualizado com sucesso!',
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
+  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Chave de acesso atualizada com sucesso!',
+  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Chave de acesso criada com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -39,17 +41,26 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
+
+    // #################### Warnings #######################
+    [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
+
+
   // #################### ----------- #######################
 
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Sim",
   [TranslationKeysEnum.FALSE_LABEL]: "Não",
   [TranslationKeysEnum.UPDATE_LABEL]: "Atualizar",
+  [TranslationKeysEnum.CREATE_LABEL]: "Criar",
   [TranslationKeysEnum.COMPANY]: "Empresa",
   [TranslationKeysEnum.CLIENT]: "Cliente",
   [TranslationKeysEnum.EMPLOYEE]: "Funcionário",
   [TranslationKeysEnum.ORDER]: "Pedido",
   [TranslationKeysEnum.ORDER_ITEM]: "Item",
+  [TranslationKeysEnum.ACCESS_TOKEN]: "Chave de acesso",
+  [TranslationKeysEnum.COMPANY_CNPJ]: "CNPJ da empresa",
+  [TranslationKeysEnum.TOKENS]: "Chaves",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -126,11 +137,11 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantidade",
 
   // Content - Tokens
-  [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
-  [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total de Tokens",
-  [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total de Tokens Ativados",
-  [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total de Tokens Expirados",
-  [TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE]: "Total de Tokens Disponíveis",
+  [TranslationKeysEnum.TOKENS_TITLE]: "Painel de Chaves",
+  [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total de Chaves",
+  [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total de Chaves Ativados",
+  [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total de Chaves Expirados",
+  [TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE]: "Total de Chaves Disponíveis",
 
     // Table - Tokens
     [TranslationKeysEnum.TOKENS_COLUMN_CODE]: "Código",

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
+import { animations } from '@/styles/animations';
 
 interface EditWithModalProps {
   editModalContent: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode;
@@ -35,6 +36,12 @@ const ButtonWrapper = styled('div', {
   alignItems: 'center',
   cursor: 'pointer',
   pointerEvents: 'all',
+  '&:hover img': {
+    animation: `${animations.scaleUp} 0.3s forwards`,
+  },
+  '&:not(:hover) img': {
+    animation: `${animations.scaleDown} 0.3s forwards`,
+  },
 });
 
 const ButtonImage = styled('img', {

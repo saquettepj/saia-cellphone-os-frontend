@@ -25,6 +25,7 @@ interface CustomTableProps {
   hiddenWithNoData?: boolean;
   collapseItemsQuantity?: number;
   editModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
+  addRowContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode;
 }
 
 const CustomTable: React.FC<CustomTableProps> = ({
@@ -37,10 +38,19 @@ const CustomTable: React.FC<CustomTableProps> = ({
   hiddenWithNoData = false,
   collapseItemsQuantity,
   editModalContent,
+  addRowContent,
 }) => {
   const [isTableVisible, setIsTableVisible] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isCreateRowModalOpen, setIsCreateRowModalOpen] = useState(false);
+
+  const openCreateRowModal = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setIsCreateRowModalOpen(true);
+  };
+
+  const closeCreateRowModal = () => setIsCreateRowModalOpen(false);
 
   useEffect(() => {
     if (hiddenWithNoData) {
@@ -150,7 +160,12 @@ const CustomTable: React.FC<CustomTableProps> = ({
   return (
     <TableWrapper isVisible={isTableVisible}>
       <TableHeader hasTitle={!!title}>
-        {title && <Title>{title}</Title>}
+        <TitleContainer>
+            {title && <Title>{title}</Title>}
+            {addRowContent && (
+              <AddIcon src="/images/addIcon.png" alt="Add icon" onMouseDown={openCreateRowModal} />
+            )}
+          </TitleContainer>
         <SearchBar>
           <SearchIcon src="/images/searchIcon.png" alt="Search icon" />
           <SearchInput
@@ -200,6 +215,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
           <ExpandIcon isExpanded={isExpanded} src={'/images/collapseArrow.png'} alt="Expand/Collapse icon" />
         </ExpandButton>
       )}
+      {isCreateRowModalOpen && addRowContent && addRowContent({}, closeCreateRowModal)}
     </TableWrapper>
   );
 };
@@ -218,6 +234,27 @@ const TableWrapper = styled('section', {
     },
   },
 });
+
+const TitleContainer = styled('div', {
+  display: 'flex',
+  alignItems: 'center',
+});
+
+const AddIcon = styled('img', {
+  marginTop: '2px',
+  width: '30px',
+  height: '30px',
+  marginLeft: '$sm',
+  cursor: 'pointer',
+  pointerEvents: 'all',
+  '&:hover': {
+    animation: `${animations.scaleUp} 0.3s forwards`,
+  },
+  '&:not(:hover)': {
+    animation: `${animations.scaleDown} 0.3s forwards`,
+  },
+});
+
 
 const TableHeader = styled('div', {
   display: 'flex',

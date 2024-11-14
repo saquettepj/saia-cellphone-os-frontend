@@ -14,6 +14,7 @@ export const {
     colors: {
       background: '#ffffff', // Cor de fundo principal
       primaryColor: '#4880ff', // Cor principal do projeto
+      primaryColorLight: '#e3e9f3', // Cor principal ligeiramente mais cinza
       textPrimary: '#202224', // Cor do texto principal
       textSecondary: '#6b6f82', // Cor de texto secundário
       subtleBackground: '#f1f4f9', // Fundo sutil para elementos como inputs

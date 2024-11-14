@@ -1,13 +1,17 @@
 import { IAccessToken } from "@/interfaces/IAccessToken";
 import api from "../Interceptors/apiConfig";
 
+export interface ICreateAccessToken {
+  companyId?: string | null;
+}
+
 interface ICreateAccessTokenResponse {
   code: string;
   companyId?: string | null;
   activatedAt?: string | null;
 }
 
-interface IUpdateAccessTokenData {
+export interface IUpdateAccessToken {
   companyId: string;
 }
 
@@ -15,13 +19,14 @@ interface IGetAccessTokensResponse {
   accessTokens: IAccessToken[];
 }
 
-export async function createAccessToken(data?: { companyId?: string }): Promise<ICreateAccessTokenResponse> {
+export async function createAccessToken(data: ICreateAccessToken): Promise<ICreateAccessTokenResponse> {
   const response = await api.post('/access-token', data || {});
   return response.data;
 }
 
-export async function updateAccessToken(id: string, data: IUpdateAccessTokenData): Promise<void> {
-  await api.patch(`/access-token/${id}`, data);
+export async function updateAccessToken(id: string, data: IUpdateAccessToken): Promise<IUpdateAccessToken> {
+  const response = await api.patch(`/access-token/${id}`, data);
+  return response.data
 }
 
 export async function deleteAccessToken(id: string): Promise<void> {

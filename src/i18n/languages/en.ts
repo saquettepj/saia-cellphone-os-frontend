@@ -11,6 +11,8 @@ export const en = {
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Client updated successfully!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Order updated successfully!',
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
+  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Access token updated successfully!',
+  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Access token created successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -39,17 +41,25 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "Role is required.",
+
+  // #################### Warnings #######################
+  [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
+
   // #################### ----------- #######################
 
   // Global - Labels
   [TranslationKeysEnum.TRUE_LABEL]: "Yes",
   [TranslationKeysEnum.FALSE_LABEL]: "No",
   [TranslationKeysEnum.UPDATE_LABEL]: "Update",
+  [TranslationKeysEnum.CREATE_LABEL]: "Create",
   [TranslationKeysEnum.COMPANY]: "Company",
   [TranslationKeysEnum.CLIENT]: "Client",
   [TranslationKeysEnum.EMPLOYEE]: "Employee",
   [TranslationKeysEnum.ORDER]: "Order",
   [TranslationKeysEnum.ORDER_ITEM]: "Order Item",
+  [TranslationKeysEnum.ACCESS_TOKEN]: "Access Token",
+  [TranslationKeysEnum.COMPANY_CNPJ]: "Company CNPJ",
+  [TranslationKeysEnum.TOKENS]: "Tokens",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
