@@ -30,6 +30,7 @@ import { IClient } from '@/interfaces/IClient'
 import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
 import SelectField from '../SelectField'
 import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
+import { useLocale } from '@/i18n/LocaleContext'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -45,6 +46,7 @@ interface IOrderItemWithDescription extends Partial<IOrderItem> {
 interface ADMDashboardProps {}
 
 const ADMDashboard: React.FC<ADMDashboardProps> = () => {
+  const { locale } = useLocale();
   const [companiesData, setCompaniesData] = useState<ICompany[]>([]);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
@@ -92,23 +94,23 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const companiesStatistics = calculateCompanyStatistics(companiesData)
 
   const infoCardsData = [
-    { title: translate(TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: companiesStatistics.totalCompanies, icon: '/images/infoIconPerson.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: companiesStatistics.totalProducts, icon: '/images/infoIconBox.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_ORDER_TITLE), value: companiesStatistics.totalOrders, icon: '/images/infoIconGraph.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_NFE_TITLE), value: companiesStatistics.totalNfes, icon: '/images/infoIconHistory.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_COMPANY_TITLE), value: companiesStatistics.totalCompanies, icon: '/images/infoIconPerson.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_PRODUCT_TITLE), value: companiesStatistics.totalProducts, icon: '/images/infoIconBox.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_ORDER_TITLE), value: companiesStatistics.totalOrders, icon: '/images/infoIconGraph.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_NFE_TITLE), value: companiesStatistics.totalNfes, icon: '/images/infoIconHistory.png' },
   ]
 
   // ################################ COMPANIES ################################
 
   const companiesTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME),
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ),
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_CREATION_DATE),
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL),
-    translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CREATION_DATE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
   ];
 
   const companiesColumnMapping = {
@@ -128,16 +130,16 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const companiesColorConfig = [
     {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
-      colors: { green: translate(TranslationKeysEnum.TRUE_LABEL), red: translate(TranslationKeysEnum.FALSE_LABEL) }
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
+      colors: { green: translate(locale, TranslationKeysEnum.TRUE_LABEL), red: translate(locale, TranslationKeysEnum.FALSE_LABEL) }
     },
     {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
       colors: { green: 'dateAfter', red: 'dateBefore' }
     },
   ]
 
-  const companiesTableData = generateTableData(companiesData, companiesColumnMapping)
+  const companiesTableData = generateTableData(locale, companiesData, companiesColumnMapping)
 
   const handleCompanyFormDataChange = (field: keyof SuperUpdateCompanyValidatorData) => (value: string | boolean) => {
     setUpdateCompanyFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -159,7 +161,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
         await superUpdateCompany(originalDataObject?.id, entity)
 
-        toast.success(translate(TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
       }
 
       loadCompaniesData()
@@ -167,12 +169,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<SuperUpdateCompanyValidatorData>(err, setUpdateCompanyFormErrors)
+      handleZodErrors<SuperUpdateCompanyValidatorData>(locale, err, setUpdateCompanyFormErrors)
     }
   }
 
   const returnCompanyEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<ICompany> = revertSingleRow(data, companiesColumnMapping);
+    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, data, companiesColumnMapping);
 
     if (!updateCompanyFormData) {
       setUpdateCompanyFormData({
@@ -180,27 +182,27 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         email: originalDataObject.email,
         name: originalDataObject.name,
         emailChecked: !!originalDataObject.emailChecked,
-        payDate: formatDateToVisualizeOnInputs(originalDataObject?.payDate),
+        payDate: formatDateToVisualizeOnInputs(locale, originalDataObject?.payDate),
       });
     }
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.COMPANY)}
+        title={translate(locale, TranslationKeysEnum.COMPANY)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateCompanyFormData(undefined); setUpdateCompanyFormErrors({})}}
       >
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME)}
           type='text'
           value={updateCompanyFormData?.name || ''}
           onChange={handleCompanyFormDataChange('name')}
           error={updateCompanyFormErrors.name}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
           placeholder="00.000.000/0000-00"
           type='text'
           allowNumbersOnly
@@ -210,21 +212,21 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateCompanyFormErrors.CNPJ}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
           type='email'
           value={updateCompanyFormData?.email || ''}
           onChange={handleCompanyFormDataChange('email')}
           error={updateCompanyFormErrors.email}
         />
         <CheckboxWithLabel 
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
           checked={!!updateCompanyFormData?.emailChecked}
           onChange={handleCompanyFormDataChange('emailChecked')}
           marginTop='xxl'
           error={updateCompanyFormErrors.emailChecked}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
           type='date'
           value={(updateCompanyFormData?.payDate || '')}
           onChange={handleCompanyFormDataChange('payDate')}
@@ -232,7 +234,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateCompanySubmit(originalDataObject, closeModal)}
@@ -246,10 +248,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   // ################################ EMPLOYEES ################################
 
   const employeesTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
   ];
 
   const employeesColumnMapping = {
@@ -261,7 +263,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const employeesData = selectedCompany ? selectedCompany.employees : [];
 
-  const employeesTableData = generateTableData(employeesData, employeesColumnMapping)
+  const employeesTableData = generateTableData(locale, employeesData, employeesColumnMapping)
 
   const handleEmployeeFormDataChange = (field: keyof UpdateEmployeeValidatorData) => (value: string) => {
     setUpdateEmployeeFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -282,7 +284,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
         await updateEmployee(originalDataObject?.id, entity)
 
-        toast.success(translate(TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS))
       }
 
       loadCompaniesData()
@@ -290,12 +292,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<UpdateEmployeeValidatorData>(err, setUpdateEmployeeFormErrors)
+      handleZodErrors<UpdateEmployeeValidatorData>(locale, err, setUpdateEmployeeFormErrors)
     }
   }
 
   const returnEmployeeEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IEmployee> = revertSingleRow(data, employeesColumnMapping);
+    const originalDataObject: Partial<IEmployee> = revertSingleRow(locale, data, employeesColumnMapping);
 
     if (!updateEmployeeFormData) {
       setUpdateEmployeeFormData({
@@ -307,21 +309,21 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.EMPLOYEE)}
+        title={translate(locale, TranslationKeysEnum.EMPLOYEE)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateEmployeeFormData(undefined); setUpdateEmployeeFormErrors({})}}
       >
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
           type='text'
           value={updateEmployeeFormData?.name || ''}
           onChange={handleEmployeeFormDataChange('name')}
           error={updateEmployeeFormErrors.name}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
           placeholder="000.000.000-00"
           type='text'
           allowNumbersOnly
@@ -331,14 +333,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateEmployeeFormErrors.CPF}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
           type='text'
           value={updateEmployeeFormData?.role || ''}
           onChange={handleEmployeeFormDataChange('role')}
           error={updateEmployeeFormErrors.role}
         />
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateEmployeeSubmit(originalDataObject, closeModal)}
@@ -350,11 +352,11 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   // ################################ CLIENTS ################################
 
   const clientsTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
   ];
 
   const clientsColumnMapping = {
@@ -367,7 +369,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const clientsData = selectedCompany ? selectedCompany.clients : [];
 
-  const clientsTableData = generateTableData(clientsData, clientsColumnMapping)
+  const clientsTableData = generateTableData(locale, clientsData, clientsColumnMapping)
 
   const handleClientFormDataChange = (field: keyof UpdateClientValidatorData) => (value: string) => {
     setUpdateClientFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -388,7 +390,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
         await updateClient(originalDataObject?.id, entity)
 
-        toast.success(translate(TranslationKeysEnum.CLIENT_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.CLIENT_UPDATE_SUCCESS))
       }
 
       loadCompaniesData()
@@ -396,12 +398,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<UpdateClientValidatorData>(err, setUpdateClientFormErrors)
+      handleZodErrors<UpdateClientValidatorData>(locale, err, setUpdateClientFormErrors)
     }
   }
 
   const returnClientEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IClient> = revertSingleRow(data, clientsColumnMapping);
+    const originalDataObject: Partial<IClient> = revertSingleRow(locale, data, clientsColumnMapping);
 
     if (!updateClientFormData) {
       setUpdateClientFormData({
@@ -414,21 +416,21 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.CLIENT)}
+        title={translate(locale, TranslationKeysEnum.CLIENT)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateClientFormData(undefined); setUpdateClientFormErrors({})}}
       >
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           type='text'
           value={updateClientFormData?.name || ''}
           onChange={handleClientFormDataChange('name')}
           error={updateClientFormErrors.name}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
           placeholder="000.000.000-00"
           type='text'
           allowNumbersOnly
@@ -438,21 +440,21 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateClientFormErrors.CPF}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
           type='text'
           value={updateClientFormData?.email || ''}
           onChange={handleClientFormDataChange('email')}
           error={updateClientFormErrors.email}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
           type='text'
           disabled
           value={updateClientFormData?.phone || ''}
           onChange={() => {}}
         />
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateClientSubmit(originalDataObject, closeModal)}
@@ -464,14 +466,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   // ################################# ORDERS #################################
 
   const ordersTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER),
-    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_TYPE),
-    translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_ITEMS),
-    translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_ITEMS),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
   ]
 
   const ordersColumnMapping = {
@@ -491,18 +493,18 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const ordersColorConfig = [
     {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_STATUS),
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
       colors: { green: 'Yes', red: 'No' }
     },
     {
-      columnName: translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
       colors: { green: 'Credit Card', yellow: 'PayPal' }
     }
   ]
 
   const ordersData = selectedCompany ? selectedCompany.orders : [];
 
-  const ordersTableData = generateTableData(ordersData, ordersColumnMapping)
+  const ordersTableData = generateTableData(locale, ordersData, ordersColumnMapping)
 
   const handleOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | boolean | number) => {
     setUpdateOrderFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -526,7 +528,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
         await updateOrder(originalDataObject?.id, entity)
 
-        toast.success(translate(TranslationKeysEnum.ORDER_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.ORDER_UPDATE_SUCCESS))
       }
 
       loadCompaniesData()
@@ -534,12 +536,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<UpdateOrderValidatorData>(err, setUpdateOrderFormErrors)
+      handleZodErrors<UpdateOrderValidatorData>(locale, err, setUpdateOrderFormErrors)
     }
   }
 
   const returnOrderEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IOrder> = revertSingleRow(data, ordersColumnMapping);
+    const originalDataObject: Partial<IOrder> = revertSingleRow(locale, data, ordersColumnMapping);
 
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
@@ -557,14 +559,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.ORDER)}
+        title={translate(locale, TranslationKeysEnum.ORDER)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({})}}
       >
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           type='number'
           allowNumbersOnly
           value={updateOrderFormData?.number || 0}
@@ -572,14 +574,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateOrderFormErrors.number}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_TYPE)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE)}
           type='text'
           value={updateOrderFormData?.type || ''}
           onChange={handleOrderFormDataChange('type')}
           error={updateOrderFormErrors.type}
         />
         <SelectField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
           showPartialValue
           options={employeeOptions}
           searchActivated
@@ -588,14 +590,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateOrderFormErrors.employeeId}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
           type='text'
           disabled
           value={updateOrderFormData?.employeeId || ''}
           onChange={() => {}}
         />
         <SelectField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           showPartialValue
           options={clientOptions}
           value={updateOrderFormData?.clientId || ''}
@@ -603,7 +605,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateOrderFormErrors.clientId}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
           disabled
           type='text'
           value={updateOrderFormData?.clientId || ''}
@@ -611,14 +613,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateOrderFormErrors.clientId}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_STATUS)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
           type='text'
           value={updateOrderFormData?.status || ''}
           onChange={handleOrderFormDataChange('status')}
           error={updateOrderFormErrors.status}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
           type='text'
           value={(updateOrderFormData?.paymentMethod || '')}
           onChange={handleOrderFormDataChange('paymentMethod')}
@@ -626,7 +628,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateOrderSubmit(originalDataObject, closeModal)}
@@ -638,10 +640,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   // ################################# ITEMS #################################
 
   const itemsTableColumns = [
-    translate(TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID),
-    translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION),
-    translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_ORDER_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PRODUCT_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_QUANTITY),
   ]
 
   const itemsColumnMapping = {
@@ -665,7 +667,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     });
   }
 
-  const itemsTableData = generateTableData(insertDescriptionOnOrderItemsData(itemsData), itemsColumnMapping)
+  const itemsTableData = generateTableData(locale, insertDescriptionOnOrderItemsData(itemsData), itemsColumnMapping)
 
   const handleOrderItemFormDataChange = (field: keyof UpdateOrderItemValidatorData) => (value: number) => {
     setUpdateOrderItemFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -683,7 +685,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
         await updateOrderItem(originalDataObject?.id, entity)
 
-        toast.success(translate(TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS))
       }
 
       loadCompaniesData()
@@ -691,12 +693,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<UpdateOrderItemValidatorData>(err, setUpdateOrderItemFormErrors)
+      handleZodErrors<UpdateOrderItemValidatorData>(locale, err, setUpdateOrderItemFormErrors)
     }
   }
 
   const returnOrderItemEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IOrderItemWithDescription> = revertSingleRow(data, itemsColumnMapping);
+    const originalDataObject: Partial<IOrderItemWithDescription> = revertSingleRow(locale, data, itemsColumnMapping);
 
     if (!updateOrderItemFormData) {
       setUpdateOrderItemFormData({
@@ -706,21 +708,21 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.ORDER_ITEM)}
+        title={translate(locale, TranslationKeysEnum.ORDER_ITEM)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateOrderItemFormData(undefined); setUpdateOrderItemFormErrors({})}}
       >
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION)}
           type='text'
           disabled
           value={originalDataObject.description || ''}
           onChange={() => {}}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TABLE_COLUMN_QUANTITY)}
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_QUANTITY)}
           type='number'
           allowNumbersOnly
           value={updateOrderItemFormData?.quantity || 0}
@@ -729,7 +731,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateOrderItemSubmit(originalDataObject, closeModal)}
@@ -743,38 +745,38 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   } else {
     return (
       <ContentArea>
-        <DashboardTitle>{translate(TranslationKeysEnum.DASHBOARD_TITLE)}</DashboardTitle>
+        <DashboardTitle>{translate(locale, TranslationKeysEnum.DASHBOARD_TITLE)}</DashboardTitle>
         <InfoCards cards={infoCardsData} />
         <CustomTable 
-          title={translate(TranslationKeysEnum.TABLE_TITLE_COMPANIES)} 
+          title={translate(locale, TranslationKeysEnum.TABLE_TITLE_COMPANIES)} 
           columns={companiesTableColumns} 
           data={companiesTableData}
-          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
           colorConfig={companiesColorConfig} 
           onRowClick={handleCompaniesRowClick} 
           collapseItemsQuantity={2} 
           editModalContent={returnCompanyEditContentModal}
         />
-        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
           columns={clientsTableColumns} 
           data={clientsTableData}
-          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
           editModalContent={returnClientEditContentModal}
           hiddenWithNoData 
         />
-        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
           columns={employeesTableColumns} 
           data={employeesTableData}
-          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
           collapseItemsQuantity={2}
           editModalContent={returnEmployeeEditContentModal}
           hiddenWithNoData 
         />
-        <CustomTable title={translate(TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
           columns={ordersTableColumns} 
           data={ordersTableData}
-          sortBy={translate(TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           colorConfig={ordersColorConfig} 
           onRowClick={handleOrdersRowClick} 
           collapseItemsQuantity={2}
@@ -782,7 +784,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           hiddenWithNoData 
         />
         <CustomTable 
-          title={translate(TranslationKeysEnum.TABLE_TITLE_ITEMS)} 
+          title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ITEMS)} 
           columns={itemsTableColumns}
           data={itemsTableData}
           collapseItemsQuantity={2} 

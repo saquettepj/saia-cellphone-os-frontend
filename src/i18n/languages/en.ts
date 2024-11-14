@@ -94,6 +94,9 @@ export const en = {
   [TranslationKeysEnum.TOTAL_ORDER_TITLE]: "Total Orders",
   [TranslationKeysEnum.TOTAL_NFE_TITLE]: "Total NFE",
 
+  // Content - Graphs
+  [TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE]: "Graphics Dashboard",
+
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Companies",
     [TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME]: "Company Name",
@@ -136,7 +139,7 @@ export const en = {
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantity",
 
   // Content - Tokens
-  [TranslationKeysEnum.TOKENS_TITLE]: "Tokens",
+  [TranslationKeysEnum.TOKENS_DASHBOARD_TITLE]: "Tokens Dashboard",
   [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total Tokens",
   [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total Activated Tokens",
   [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total Expired Tokens",

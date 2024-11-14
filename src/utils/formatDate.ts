@@ -1,4 +1,7 @@
-export function formatDate(dateString: Date | string | undefined, locale: 'pt' | 'en' = 'pt'): string {
+import { ILocale } from "@/i18n/translate";
+
+export function formatDate(locale: ILocale, dateString: Date | string | undefined): string {
+
   if (!dateString) {
     return '';
   }

@@ -1,14 +1,15 @@
-import React from 'react'
-import type { AppProps } from 'next/app'
-import '@/styles/reset.css'
+import React from 'react';
+import type { AppProps } from 'next/app';
+import '@/styles/reset.css';
 import { theme } from '@/styles';
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import NextNProgress from 'nextjs-progressbar';
+import { LocaleProvider } from '@/i18n/LocaleContext';
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <>
+    <LocaleProvider>
       <NextNProgress 
         color={theme.colors.primaryColor.value}
         height={10}
@@ -23,8 +24,8 @@ function MyApp({ Component, pageProps }: AppProps) {
         hideProgressBar={false}
         closeOnClick
       />
-    </>
-  )
+    </LocaleProvider>
+  );
 }
 
-export default MyApp
+export default MyApp;

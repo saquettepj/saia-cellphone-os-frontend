@@ -6,8 +6,10 @@ import BackgroundImage from '../BackgroundImage'
 import Box from '../Box'
 import { useRouter } from 'next/router'
 import CustomButton from '../CustomButton'
+import { useLocale } from '@/i18n/LocaleContext'
 
 const NotFoundPage: React.FC = () => {
+  const { locale } = useLocale();
   const router = useRouter()
 
   const handleBackToDashboard = () => {
@@ -29,9 +31,9 @@ const NotFoundPage: React.FC = () => {
             src='/images/404Image.png'
             alt="404 Error"
           />
-          <ErrorMessage>{translate(TranslationKeysEnum.NOT_FOUND_MESSAGE)}</ErrorMessage>
+          <ErrorMessage>{translate(locale, TranslationKeysEnum.NOT_FOUND_MESSAGE)}</ErrorMessage>
           <CustomButton 
-            text={translate(TranslationKeysEnum.BACK_TO_DASHBOARD)} 
+            text={translate(locale, TranslationKeysEnum.BACK_TO_DASHBOARD)} 
             size="xl" 
             variant="primary" 
             onClick={handleBackToDashboard} 

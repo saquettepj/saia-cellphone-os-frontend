@@ -19,6 +19,7 @@ import CustomButton from '../CustomButton'
 import InputField from '../InputField'
 import SelectField from '../SelectField'
 import { CreateAccessTokenValidator, CreateAccessTokenValidatorData } from '@/validators/CreateAccessTokenValidator'
+import { useLocale } from '@/i18n/LocaleContext'
 
 interface TokenStatistics {
   totalTokens: number;
@@ -35,6 +36,7 @@ interface IEnhancedAccessToken extends IAccessToken {
 interface ADMTokenContentProps {}
 
 const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
+  const { locale } = useLocale();
   const [companiesData, setCompaniesData] = useState<ICompany[]>([]);
   const [tokensData, setTokensData] = useState<IEnhancedAccessToken[]>([]);
   
@@ -61,10 +63,10 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
         let status: string;
         if (!token.activatedAt) {
-          status = translate(TranslationKeysEnum.TOKEN_STATUS_AVAILABLE);
+          status = translate(locale, TranslationKeysEnum.TOKEN_STATUS_AVAILABLE);
         } else {
           const activationDate = new Date(token.activatedAt);
-          status = activationDate < referenceDate ? translate(TranslationKeysEnum.TOKEN_STATUS_EXPIRED) : translate(TranslationKeysEnum.TOKEN_STATUS_USED);
+          status = activationDate < referenceDate ? translate(locale, TranslationKeysEnum.TOKEN_STATUS_EXPIRED) : translate(locale, TranslationKeysEnum.TOKEN_STATUS_USED);
         }
 
         return { ...token, companyName, status };
@@ -113,18 +115,18 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
   const tokenStatistics = calculateTokenStatistics(tokensData)
 
   const infoCardsData = [
-    { title: translate(TranslationKeysEnum.TOTAL_TOKEN_TITLE), value: tokenStatistics.totalTokens, icon: '/images/infoIconPerson.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE), value: tokenStatistics.totalActivatedTokens, icon: '/images/infoIconBox.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE), value: tokenStatistics.totalExpiredTokens, icon: '/images/infoIconGraph.png' },
-    { title: translate(TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE), value: tokenStatistics.totalNotUsedTokens, icon: '/images/infoIconHistory.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_TOKEN_TITLE), value: tokenStatistics.totalTokens, icon: '/images/infoIconPerson.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE), value: tokenStatistics.totalActivatedTokens, icon: '/images/infoIconBox.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE), value: tokenStatistics.totalExpiredTokens, icon: '/images/infoIconGraph.png' },
+    { title: translate(locale, TranslationKeysEnum.TOTAL_AVAILABLE_TOKEN_TITLE), value: tokenStatistics.totalNotUsedTokens, icon: '/images/infoIconHistory.png' },
   ]
 
   const tokensTableColumns = [
-    translate(TranslationKeysEnum.TOKENS_COLUMN_CODE),
-    translate(TranslationKeysEnum.TOKENS_COLUMN_ACTIVATED_AT),
-    translate(TranslationKeysEnum.TOKENS_COLUMN_COMPANY_NAME),
-    translate(TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID),
-    translate(TranslationKeysEnum.TOKENS_COLUMN_STATUS),
+    translate(locale, TranslationKeysEnum.TOKENS_COLUMN_CODE),
+    translate(locale, TranslationKeysEnum.TOKENS_COLUMN_ACTIVATED_AT),
+    translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_NAME),
+    translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID),
+    translate(locale, TranslationKeysEnum.TOKENS_COLUMN_STATUS),
   ];
 
   const tokensColumnMapping = {
@@ -137,12 +139,12 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
   const tokensColorConfig = [
     {
-      columnName: translate(TranslationKeysEnum.TOKENS_COLUMN_STATUS),
-      colors: { green: translate(TranslationKeysEnum.TOKEN_STATUS_AVAILABLE), red: translate(TranslationKeysEnum.TOKEN_STATUS_EXPIRED), yellow: translate(TranslationKeysEnum.TOKEN_STATUS_USED)}
+      columnName: translate(locale, TranslationKeysEnum.TOKENS_COLUMN_STATUS),
+      colors: { green: translate(locale, TranslationKeysEnum.TOKEN_STATUS_AVAILABLE), red: translate(locale, TranslationKeysEnum.TOKEN_STATUS_EXPIRED), yellow: translate(locale, TranslationKeysEnum.TOKEN_STATUS_USED)}
     },
   ]
 
-  const tokensTableData = generateTableData(tokensData, tokensColumnMapping)
+  const tokensTableData = generateTableData(locale, tokensData, tokensColumnMapping)
 
   const handleTokenFormDataChange = (field: keyof UpdateAccessTokenValidatorData) => (value: string | number) => {
     setUpdateTokenFormData((prevData) => ({ ...prevData, [field]: value.toString()}));
@@ -160,7 +162,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
         await updateAccessToken(originalDataObject?.code, entity)
 
-        toast.success(translate(TranslationKeysEnum.TOKEN_UPDATE_SUCCESS))
+        toast.success(translate(locale, TranslationKeysEnum.TOKEN_UPDATE_SUCCESS))
       }
 
       loadTokensData()
@@ -168,12 +170,12 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<UpdateAccessTokenValidatorData>(err, setUpdateTokenFormErrors)
+      handleZodErrors<UpdateAccessTokenValidatorData>(locale, err, setUpdateTokenFormErrors)
     }
   }
 
   const returnTokenEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IAccessToken> = revertSingleRow(data, tokensColumnMapping);
+    const originalDataObject: Partial<IAccessToken> = revertSingleRow(locale, data, tokensColumnMapping);
 
     if (!updateTokenFormData) {
       setUpdateTokenFormData({
@@ -186,14 +188,14 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.ACCESS_TOKEN)}
+        title={translate(locale, TranslationKeysEnum.ACCESS_TOKEN)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateTokenFormData(undefined); setUpdateTokenFormErrors({})}}
       >
         <SelectField  
-          label={translate(TranslationKeysEnum.COMPANY_CNPJ)}
+          label={translate(locale, TranslationKeysEnum.COMPANY_CNPJ)}
           showPartialValue
           options={companiesOptions}
           searchActivated
@@ -202,14 +204,14 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           error={updateTokenFormErrors.companyId}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
+          label={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
           type='text'
           disabled
           value={updateTokenFormData?.companyId || ''}
           onChange={() => {}}
         />
         <CustomButton
-          text={translate(TranslationKeysEnum.UPDATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleUpdateTokenSubmit(originalDataObject, closeModal)}
@@ -235,7 +237,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
       await createAccessToken(entity)
 
-      toast.success(translate(TranslationKeysEnum.TOKEN_CREATE_SUCCESS))
+      toast.success(translate(locale, TranslationKeysEnum.TOKEN_CREATE_SUCCESS))
 
 
       loadTokensData()
@@ -243,7 +245,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
       closeModal();
 
     } catch (err) {
-      handleZodErrors<CreateAccessTokenValidatorData>(err, setCreateTokenFormErrors)
+      handleZodErrors<CreateAccessTokenValidatorData>(locale, err, setCreateTokenFormErrors)
     }
   }
 
@@ -253,14 +255,14 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
     return (
       <FormContainer
-        title={translate(TranslationKeysEnum.ACCESS_TOKEN)}
+        title={translate(locale, TranslationKeysEnum.ACCESS_TOKEN)}
         isModal
         hasContentFade
         closeModal={closeModal}
         resetDataFunction={() => {setCreateTokenFormData(undefined); setCreateTokenFormErrors({})}}
       >
         <SelectField  
-          label={translate(TranslationKeysEnum.COMPANY_CNPJ)}
+          label={translate(locale, TranslationKeysEnum.COMPANY_CNPJ)}
           showPartialValue
           options={companiesOptions}
           searchActivated
@@ -269,14 +271,14 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           error={createTokenFormErrors.companyId}
         />
         <InputField  
-          label={translate(TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
+          label={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
           type='text'
           disabled
           value={createTokenFormData?.companyId || ''}
           onChange={() => {}}
         />
         <CustomButton
-          text={translate(TranslationKeysEnum.CREATE_LABEL)}
+          text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
           size="max"
           variant="primary"
           onClick={() => handleAddTokenSubmit(closeModal)}
@@ -290,13 +292,13 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
   } else {
     return (
       <ContentArea>
-        <DashboardTitle>{translate(TranslationKeysEnum.TOKENS_TITLE)}</DashboardTitle>
+        <DashboardTitle>{translate(locale, TranslationKeysEnum.TOKENS_DASHBOARD_TITLE)}</DashboardTitle>
         <InfoCards cards={infoCardsData} />
         <CustomTable
-          title={translate(TranslationKeysEnum.TOKENS)} 
+          title={translate(locale, TranslationKeysEnum.TOKENS)} 
           columns={tokensTableColumns}
           data={tokensTableData}
-          sortBy={translate(TranslationKeysEnum.TOKENS_COLUMN_STATUS)}
+          sortBy={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_STATUS)}
           colorConfig={tokensColorConfig}
           collapseItemsQuantity={5}
           editModalContent={returnTokenEditContentModal}

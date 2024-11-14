@@ -1,48 +1,107 @@
-import { styled } from '@/styles';
-import React from 'react';
 
+import { useLocale } from '@/i18n/LocaleContext';
+import { ILocale } from '@/i18n/translate';
+import { styled, keyframes } from '@/styles';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface TopBarProps {}
 
 const TopBar: React.FC<TopBarProps> = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [companyName, setCompanyName] = useState('');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  
+  const { locale, setLocale } = useLocale();
+
+  useEffect(() => {
+    const companyNameOnStorage = localStorage.getItem("companyName");
+    if (companyNameOnStorage) {
+      setCompanyName(companyNameOnStorage);
+    }
+    setIsLoaded(true);
+  }, []);
+
+  const handleLocaleChange = (newLocale: ILocale) => {
+    setLocale(newLocale);
+    setIsDropdownOpen(false);
+  };
+
+  const toggleDropdown = () => setIsDropdownOpen((prev) => !prev);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  if (!isLoaded) return null;
+
+  const flagPaths = [
+    { path: "/images/brazilFlag.png", locale: 'pt' },
+    { path: "/images/unitedKingdomFlag.png", locale: 'en' },
+  ];
+
   return (
     <TopBarWrapper>
       <UserInfo>
-        <UserAvatar src="https://cdn.builder.io/api/v1/image/assets/4a0654fcd11343dfb8001fa4976ddb00/3778892eb4dff284ae12e1f8c3bcdb235037f857a1115ef6bf0028592d13a9a1?apiKey=4a0654fcd11343dfb8001fa4976ddb00&" alt="User avatar" />
+        <UserAvatar src="/images/userIcon.png" alt="User avatar" />
         <UserDetails>
-          <UserName>Moni Roy</UserName>
-          <UserRole>Admin</UserRole>
+          <UserName>{companyName}</UserName>
         </UserDetails>
-        <DropdownIcon src="https://cdn.builder.io/api/v1/image/assets/4a0654fcd11343dfb8001fa4976ddb00/f3db7a144f188316098b2d660edda79e2190937ce6568777aa9e63eaca06e06f?apiKey=4a0654fcd11343dfb8001fa4976ddb00&" alt="Dropdown" />
       </UserInfo>
-      <LanguageSelector>
-        <LanguageFlag src="https://cdn.builder.io/api/v1/image/assets/4a0654fcd11343dfb8001fa4976ddb00/8dede268350fa12fb84199b8ec38aa3c878a777500dfb66651ecfada9061ecdc?apiKey=4a0654fcd11343dfb8001fa4976ddb00&" alt="Language flag" />
-        <LanguageText>English</LanguageText>
-        <DropdownIcon src="https://cdn.builder.io/api/v1/image/assets/4a0654fcd11343dfb8001fa4976ddb00/482ce98d8b2d2fa9195f602f1fc073524e39c7c1ba34490078ebefa56344de75?apiKey=4a0654fcd11343dfb8001fa4976ddb00&" alt="Dropdown" />
+      <LanguageSelector onClick={toggleDropdown} ref={dropdownRef}>
+        <LanguageFlag
+          src={flagPaths.find(flag => flag.locale === locale)?.path}
+          alt="Current language flag"
+        />
+        <DropdownIcon
+          src="/images/arrow-down.png"
+          alt="Dropdown icon"
+          isOpen={isDropdownOpen}
+        />
+        {isDropdownOpen && (
+          <DropdownMenu>
+            {flagPaths
+              .filter(flag => flag.locale !== locale)
+              .map(flag => (
+                <DropdownOption key={flag.locale} onMouseDown={() => handleLocaleChange(flag.locale as ILocale)}>
+                  <LanguageFlag src={flag.path} alt={`${flag.locale} flag`} />
+                </DropdownOption>
+              ))
+            }
+          </DropdownMenu>
+        )}
       </LanguageSelector>
     </TopBarWrapper>
   );
 };
+
+const fadeInDown = keyframes({
+  '0%': { opacity: 0, transform: 'translateY(-10px)' },
+  '100%': { opacity: 1, transform: 'translateY(0)' },
+});
 
 const TopBarWrapper = styled('header', {
   backgroundColor: '$background',
   display: 'flex',
   width: '100%',
   justifyContent: 'space-between',
-  padding: '13px $md',
+  padding: '$md $lg',
   fontFamily: '$primary',
-  '@media (max-width: 991px)': {
-    maxWidth: '100%',
-    padding: '13px $sm',
-    flexWrap: 'wrap',
-    gap: '$lg',
-  },
+  position: 'relative',
 });
 
 const UserInfo = styled('div', {
   display: 'flex',
   alignItems: 'center',
-  gap: '14px',
+  gap: '$sm',
 });
 
 const UserAvatar = styled('img', {
@@ -58,39 +117,60 @@ const UserDetails = styled('div', {
 });
 
 const UserName = styled('span', {
-  color: '#404040',
-  fontSize: '$sm',
+  color: '$textPrimary',
+  fontSize: '$md',
   fontWeight: 700,
-});
-
-const UserRole = styled('span', {
-  color: '#565656',
-  fontSize: '12px',
-  fontWeight: 600,
-});
-
-const DropdownIcon = styled('img', {
-  width: '18px',
-  height: '18px',
 });
 
 const LanguageSelector = styled('div', {
   display: 'flex',
   alignItems: 'center',
-  gap: '13px',
-  fontSize: '$sm',
-  color: '#646464',
-  fontWeight: 600,
+  gap: '$xs',
+  position: 'relative',
+  cursor: 'pointer',
 });
 
 const LanguageFlag = styled('img', {
   width: '40px',
-  height: '27px',
+  borderRadius: '$md',
   objectFit: 'contain',
+  cursor: 'pointer',
 });
 
-const LanguageText = styled('span', {
-  margin: 'auto 0',
+const DropdownIcon = styled('img', {
+  width: '18px',
+  height: '18px',
+  transition: 'transform 0.3s ease',
+  transform: 'rotate(0deg)',
+  variants: {
+    isOpen: {
+      true: { transform: 'rotate(180deg)' },
+    },
+  },
+});
+
+const DropdownMenu = styled('div', {
+  position: 'absolute',
+  top: 'calc(100% + 3px)',
+  left: '-5px',
+  display: 'flex',
+  flexDirection: 'column',
+  backgroundColor: '$primaryColorLight',
+  boxShadow: '$shadowLight',
+  borderRadius: '$md',
+  overflow: 'hidden',
+  zIndex: 2,
+  animation: `${fadeInDown} 0.3s ease`,
+});
+
+const DropdownOption = styled('div', {
+  padding: '$xs',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  '&:hover': {
+    backgroundColor: '$primaryColorLight',
+  },
 });
 
 export default TopBar;

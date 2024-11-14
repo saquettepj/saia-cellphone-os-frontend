@@ -1,4 +1,4 @@
-import { translate } from "@/i18n/translate";
+import { ILocale, translate } from "@/i18n/translate";
 import { formatDate } from "./formatDate";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 
@@ -8,10 +8,10 @@ interface ColumnMapping {
   [key: string]: string;
 }
 
-export function generateTableData(
+export function generateTableData( 
+  locale: ILocale,
   data: { [key: string]: any } | Array<{ [key: string]: any }> | null | undefined,
   columnMapping: ColumnMapping,
-  locale: 'pt' | 'en' = 'pt'
 ): TableData {
   if (!data) return [];
 
@@ -28,12 +28,12 @@ export function generateTableData(
 
       if (typeof value === 'boolean') {
         rowData[rowKey] = value
-          ? translate(TranslationKeysEnum.TRUE_LABEL)
-          : translate(TranslationKeysEnum.FALSE_LABEL);
+          ? translate(locale, TranslationKeysEnum.TRUE_LABEL)
+          : translate(locale, TranslationKeysEnum.FALSE_LABEL);
       }
 
       else if (typeof value === 'string' && isoDateRegex.test(value)) {
-        rowData[rowKey] = formatDate(value, locale);
+        rowData[rowKey] = formatDate(locale, value);
       }
       else {
         rowData[rowKey] = Array.isArray(value) ? value.length : value ?? '';
@@ -45,6 +45,7 @@ export function generateTableData(
 }
 
 export function revertTableData(
+  locale: ILocale,
   tableData: Array<{ [key: string]: any }>,
   columnMapping: ColumnMapping
 ): Array<{ [key: string]: any }> {
@@ -56,9 +57,9 @@ export function revertTableData(
       const value = row[rowKey];
 
       if (typeof value === 'string') {
-        if (value === translate(TranslationKeysEnum.TRUE_LABEL)) {
+        if (value === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
           originalData[originalKey] = true;
-        } else if (value === translate(TranslationKeysEnum.FALSE_LABEL)) {
+        } else if (value === translate(locale, TranslationKeysEnum.FALSE_LABEL)) {
           originalData[originalKey] = false;
         } else {
           originalData[originalKey] = value;
@@ -73,6 +74,7 @@ export function revertTableData(
 }
 
 export function revertSingleRow(
+  locale: ILocale, 
   row: { [key: string]: any },
   columnMapping: ColumnMapping
 ): { [key: string]: any } {
@@ -83,9 +85,9 @@ export function revertSingleRow(
     const value = row[rowKey];
 
     if (typeof value === 'string') {
-      if (value === translate(TranslationKeysEnum.TRUE_LABEL)) {
+      if (value === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
         originalData[originalKey] = true;
-      } else if (value === translate(TranslationKeysEnum.FALSE_LABEL)) {
+      } else if (value === translate(locale, TranslationKeysEnum.FALSE_LABEL)) {
         originalData[originalKey] = false;
       } else {
         originalData[originalKey] = value;

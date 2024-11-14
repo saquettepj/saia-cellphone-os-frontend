@@ -7,36 +7,39 @@ import { translate } from '@/i18n/translate'
 import ADMDashboardContent from '../Contents/ADMDashboardContent'
 import ADMTokenContent from '../Contents/ADMTokenContent'
 import router from 'next/router'
+import ADMGraphContent from '../Contents/ADMGraphContent'
+import { useLocale } from '@/i18n/LocaleContext'
 
 interface ADMPageProps {}
 
 const ADMPage: React.FC<ADMPageProps> = () => {
+  const { locale } = useLocale();
   const [content, setContent] = useState<React.ReactNode>(<ADMDashboardContent />);
   
   const sidebarItems = [
     { 
       icon: '/images/dashIcon.png', 
-      label: translate(TranslationKeysEnum.SIDEBAR_DASHBOARD), 
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_DASHBOARD), 
       onClick: () => setContent(<ADMDashboardContent />),
     },
     { 
       icon: '/images/graphIcon.png', 
-      label: translate(TranslationKeysEnum.SIDEBAR_GRAPHICS), 
-      onClick: () => setContent(<></>),
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_GRAPHICS), 
+      onClick: () => setContent(<ADMGraphContent />),
     },
     { 
       icon: '/images/tokenIcon.png', 
-      label: translate(TranslationKeysEnum.SIDEBAR_TOKENS), 
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_TOKENS), 
       onClick: () => setContent(<ADMTokenContent />),
     },
     { 
       icon: '/images/settingsIcon.png', 
-      label: translate(TranslationKeysEnum.SIDEBAR_SETTINGS), 
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_SETTINGS), 
       onClick: () => setContent(<></>),
     },
     { 
       icon: '/images/logoutIcon.png', 
-      label: translate(TranslationKeysEnum.SIDEBAR_LOGOUT), 
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_LOGOUT), 
       onClick: () => router.push('/'),
     },
   ];
@@ -78,6 +81,8 @@ const MainWrapper = styled('main', {
 
 const ContentArea = styled('div', {
   display: 'flex',
+  width: '100%',
+  height: '100%',
   flexDirection: 'column',
   padding: '$xxl $xl',
   overflowY: 'auto',

@@ -15,8 +15,10 @@ import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
 import { authenticateCompany } from '@/http/routes/company.routes'
 import Loading from '../Loading';
+import { useLocale } from '@/i18n/LocaleContext';
 
 const LoginPage: React.FC = () => {
+  const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
   const [formData, setFormData] = useState<LoginFormValidatorData>({
     CNPJ: '',
@@ -29,6 +31,7 @@ const LoginPage: React.FC = () => {
   useEffect(() => {
     const savedCNPJ = localStorage.getItem('rememberedCNPJ')
     const savedPassword = localStorage.getItem('rememberedPassword')
+
     if (savedCNPJ && savedPassword) {
       setFormData({ CNPJ: savedCNPJ, password: savedPassword })
       setRememberPassword(true)
@@ -50,9 +53,11 @@ const LoginPage: React.FC = () => {
       const { token, company } = authenticateCompanyResponse;
 
       localStorage.setItem('authToken', token);
+      localStorage.setItem('companyName', company.name);
+      
       Cookies.set('company', JSON.stringify(company), { expires: 1 })
 
-      toast.success(translate(TranslationKeysEnum.SUCCESS_LOGIN))
+      toast.success(translate(locale, TranslationKeysEnum.SUCCESS_LOGIN))
 
       if (rememberPassword) {
         localStorage.setItem('rememberedCNPJ', formData.CNPJ)
@@ -69,7 +74,7 @@ const LoginPage: React.FC = () => {
       }
 
     } catch (err) {
-      handleZodErrors<LoginFormValidatorData>(err, setErrors)
+      handleZodErrors<LoginFormValidatorData>(locale, err, setErrors)
     }
   }
 
@@ -85,11 +90,11 @@ const LoginPage: React.FC = () => {
         <ContentWrapper>
           <BackgroundImage src='/images/backgroundLoginImage.png'/>
           <FormContainer
-            title={translate(TranslationKeysEnum.LOGIN_TITLE)}
-            description={translate(TranslationKeysEnum.LOGIN_DESCRIPTION)}
+            title={translate(locale, TranslationKeysEnum.LOGIN_TITLE)}
+            description={translate(locale, TranslationKeysEnum.LOGIN_DESCRIPTION)}
           >
             <InputField
-              label={translate(TranslationKeysEnum.CNPJ)}
+              label={translate(locale, TranslationKeysEnum.CNPJ)}
               placeholder="00.000.000/0000-00"
               type="text"
               allowNumbersOnly
@@ -99,32 +104,32 @@ const LoginPage: React.FC = () => {
               error={errors.CNPJ}
             />
             <InputField
-              label={translate(TranslationKeysEnum.PASSWORD_LABEL)}
+              label={translate(locale, TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"
               type="password"
               value={formData.password}
               onChange={handleChange('password')}
               error={errors.password}
-              linkedLabelText={translate(TranslationKeysEnum.FORGOT_PASSWORD)}
+              linkedLabelText={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
               onLinkedLabelClick={() => {
                 console.log('Forgot password clicked')
               }}
             />
             <CheckboxWithLabel
-              label={translate(TranslationKeysEnum.REMEMBER_PASSWORD)}
+              label={translate(locale, TranslationKeysEnum.REMEMBER_PASSWORD)}
               checked={rememberPassword}
               onChange={(checked) => setRememberPassword(checked)}
               showLabel={true}
             />
             <CustomButton 
-              text={translate(TranslationKeysEnum.SIGN_IN_BUTTON)} 
+              text={translate(locale, TranslationKeysEnum.SIGN_IN_BUTTON)} 
               size="xl" 
               variant="primary" 
               onClick={handleSubmit} 
             />
             <TextWithTextLink
-              label={translate(TranslationKeysEnum.SIGNUP_PROMPT)}
-              linkText={translate(TranslationKeysEnum.CREATE_ACCOUNT_LINK)}
+              label={translate(locale, TranslationKeysEnum.SIGNUP_PROMPT)}
+              linkText={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_LINK)}
               linkTextOnClick={handleCreateAccountRedirectClick}
             />
           </FormContainer>

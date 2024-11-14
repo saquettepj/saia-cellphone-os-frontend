@@ -20,6 +20,7 @@ const Loading: React.FC<LoadingProps> = ({ isLoading = true, size = 'md' }) => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
+      alignSelf: 'center',
       width: '100%',
       height: '100%',
     }}>

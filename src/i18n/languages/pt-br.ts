@@ -88,6 +88,9 @@ export const ptBR = {
   [TranslationKeysEnum.SIGN_IN_PROMPT]: "Já tem uma conta?",
   [TranslationKeysEnum.ACCOUNT_LINK]: "Entrar",
 
+  // Content - Graphs
+  [TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE]: "Painel de Gráficos",
+
   // Content - ADMDashboard
   [TranslationKeysEnum.DASHBOARD_TITLE]: "Painel de Controle",
   [TranslationKeysEnum.TOTAL_COMPANY_TITLE]: "Total de Empresas",
@@ -137,7 +140,7 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_QUANTITY]: "Quantidade",
 
   // Content - Tokens
-  [TranslationKeysEnum.TOKENS_TITLE]: "Painel de Chaves",
+  [TranslationKeysEnum.TOKENS_DASHBOARD_TITLE]: "Painel de Chaves",
   [TranslationKeysEnum.TOTAL_TOKEN_TITLE]: "Total de Chaves",
   [TranslationKeysEnum.TOTAL_ACTIVATED_TOKEN_TITLE]: "Total de Chaves Ativados",
   [TranslationKeysEnum.TOTAL_EXPIRED_TOKEN_TITLE]: "Total de Chaves Expirados",

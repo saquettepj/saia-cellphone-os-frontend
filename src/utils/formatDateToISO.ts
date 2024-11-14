@@ -1,4 +1,6 @@
-export function formatDateToVisualizeOnInputs(date: string | Date | undefined, locale: 'pt' | 'en' = 'pt'): string {
+import { ILocale } from "@/i18n/translate";
+
+export function formatDateToVisualizeOnInputs(locale: ILocale, date: string | Date | undefined): string {
   if (!date) {
     return '';
   }

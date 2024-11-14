@@ -7,7 +7,20 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ items }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
   const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
+  const handleItemClick = (index: number, onClick: () => void) => {
+    setActiveIndex(index);
+    onClick();
+  };
+
+  if (!isLoaded) return;
 
   return (
     <SidebarWrapper>
@@ -20,10 +33,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items }) => {
           icon={item.icon}
           label={item.label}
           isActive={index === activeIndex}
-          onClick={() => {
-            setActiveIndex(index);
-            item.onClick();
-          }}
+          onClick={() => handleItemClick(index, item.onClick)}
         />
       ))}
     </SidebarWrapper>

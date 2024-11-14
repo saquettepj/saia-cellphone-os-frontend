@@ -14,8 +14,10 @@ import { CreateAccountFormValidator, CreateAccountFormValidatorData } from '@/va
 import { createCompany } from '@/http/routes/company.routes'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { toast } from 'react-toastify'
+import { useLocale } from '@/i18n/LocaleContext'
 
 const CreateAccountPage: React.FC = () => {
+  const { locale } = useLocale();
   const [formData, setFormData] = useState<CreateAccountFormValidatorData>({
     CNPJ: '',
     email: '',
@@ -38,18 +40,18 @@ const CreateAccountPage: React.FC = () => {
     try {
       CreateAccountFormValidator.parse(formData)
       if (!termsAndConditions) {
-        setTermsError(translate(TranslationKeysEnum.VALIDATION_TERMS_REQUIRED))
+        setTermsError(translate(locale, TranslationKeysEnum.VALIDATION_TERMS_REQUIRED))
         return
       }
       setTermsError(null)
 
       await createCompany(formData)
 
-      toast.success(translate(TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED))
+      toast.success(translate(locale, TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED))
 
       router.push('/')
     } catch (err) {
-      handleZodErrors<CreateAccountFormValidatorData>(err, setErrors)
+      handleZodErrors<CreateAccountFormValidatorData>(locale, err, setErrors)
     }
   }
 
@@ -63,11 +65,11 @@ const CreateAccountPage: React.FC = () => {
         <ContentWrapper>
           <BackgroundImage src='/images/backgroundLoginImage.png' />
           <FormContainer
-            title={translate(TranslationKeysEnum.CREATE_ACCOUNT_TITLE)}
-            description={translate(TranslationKeysEnum.CREATE_ACCOUNT_DESCRIPTION)}
+            title={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_TITLE)}
+            description={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_DESCRIPTION)}
           >
             <InputField
-              label={translate(TranslationKeysEnum.CNPJ)}
+              label={translate(locale, TranslationKeysEnum.CNPJ)}
               placeholder="00.000.000/0000-00"
               type='text'
               allowNumbersOnly
@@ -77,7 +79,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.CNPJ}
             />
             <InputField
-              label={translate(TranslationKeysEnum.EMAIL_LABEL)}
+              label={translate(locale, TranslationKeysEnum.EMAIL_LABEL)}
               placeholder="esteban_schiller@gmail.com"
               type="email"
               value={formData.email}
@@ -85,7 +87,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.email}
             />
             <InputField
-              label={translate(TranslationKeysEnum.COMPANY_NAME_LABEL)}
+              label={translate(locale, TranslationKeysEnum.COMPANY_NAME_LABEL)}
               placeholder="Esteban Schiller"
               type="text"
               value={formData.name}
@@ -93,7 +95,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.name}
             />
             <InputField
-              label={translate(TranslationKeysEnum.PASSWORD_LABEL)}
+              label={translate(locale, TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"
               type="password"
               disableCopyPaste
@@ -102,7 +104,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.password}
             />
             <InputField
-              label={translate(TranslationKeysEnum.PASSWORD_CONFIRMATION_LABEL)}
+              label={translate(locale, TranslationKeysEnum.PASSWORD_CONFIRMATION_LABEL)}
               placeholder="••••••••"
               type="password"
               disableCopyPaste
@@ -111,7 +113,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.passwordConfirmation}
             />
             <CheckboxWithLabel
-              label={translate(TranslationKeysEnum.TERMS_AND_CONDITIONS)}
+              label={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
               checked={termsAndConditions}
               onChange={(checked) => {
                 setTermsAndConditions(checked)
@@ -121,14 +123,14 @@ const CreateAccountPage: React.FC = () => {
               error={termsError}
             />
             <CustomButton
-              text={translate(TranslationKeysEnum.SIGN_UP_BUTTON)}
+              text={translate(locale, TranslationKeysEnum.SIGN_UP_BUTTON)}
               size="xl"
               variant="primary"
               onClick={handleSubmit}
             />
             <TextWithTextLink
-              label={translate(TranslationKeysEnum.SIGN_IN_PROMPT)}
-              linkText={translate(TranslationKeysEnum.ACCOUNT_LINK)}
+              label={translate(locale, TranslationKeysEnum.SIGN_IN_PROMPT)}
+              linkText={translate(locale, TranslationKeysEnum.ACCOUNT_LINK)}
               linkTextOnClick={handleLoginRedirectClick}
             />
           </FormContainer>

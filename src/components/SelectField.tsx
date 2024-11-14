@@ -4,6 +4,7 @@ import { animations } from '@/styles/animations'
 import ErrorText from './ErrorText'
 import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
+import { useLocale } from '@/i18n/LocaleContext'
 
 interface SelectOption {
   value: string | number
@@ -30,7 +31,6 @@ const SelectField: React.FC<SelectFieldProps> = ({
   label,
   options,
   placeholder = '',
-  searchPlaceholder = translate(TranslationKeysEnum.SEARCH_PLACEHOLDER),
   showLabel = true,
   disabled = false,
   linkedLabelText,
@@ -41,6 +41,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
   showPartialValue = false,
   searchActivated = false,
 }) => {
+  const { locale } = useLocale();
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const selectRef = useRef<HTMLDivElement>(null)
@@ -85,7 +86,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder={!!searchActivated ? searchPlaceholder : placeholder}
+            placeholder={!!searchActivated ? translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER) : placeholder}
             autoFocus
           />
         ) : (
@@ -114,7 +115,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
               </DropdownItem>
             ))
           ) : (
-            <NoOptionsMessage>{translate(TranslationKeysEnum.NO_OPTIONS_FOUND)}</NoOptionsMessage>
+            <NoOptionsMessage>{translate(locale, TranslationKeysEnum.NO_OPTIONS_FOUND)}</NoOptionsMessage>
           )}
         </DropdownBox>
       )}

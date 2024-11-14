@@ -23,13 +23,13 @@ api.interceptors.response.use(
   (error) => {
     const status = error?.response?.status;
     const errorName = error?.response?.data?.name || TranslationKeysEnum.ERROR_UNKNOWN;
-    const errorMessage = error?.response?.data?.message || translate(TranslationKeysEnum.ERROR_UNKNOWN);
+    const errorMessage = error?.response?.data?.message || translate(locale, TranslationKeysEnum.ERROR_UNKNOWN);
 
     if (status === 401 && errorName === TranslationKeysEnum.ERROR_INVALID_TOKEN || errorName=== TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED) {
       Router.push("/");
     } else {
       if (!status) {
-        toast.error(`(500) - ${translate(TranslationKeysEnum.ERROR_CONNECTION)}`)
+        toast.error(`(500) - ${translate(locale, TranslationKeysEnum.ERROR_CONNECTION)}`)
       } else toast.error(`(${status}) - ${errorMessage}`);
     }
 

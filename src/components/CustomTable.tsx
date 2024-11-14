@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { styled } from '@/styles';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
-import { translate } from '@/i18n/translate';
+import { ILocale, translate } from '@/i18n/translate';
 import { formatDateToVisualizeOnInputs } from '@/utils/formatDateToISO';
 import { animations } from '@/styles/animations';
 import EditWithModal from './EditWithModal';
+import { useLocale } from '@/i18n/LocaleContext';
 
 interface ColorConfigItem {
   columnName: string;
@@ -40,6 +41,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   editModalContent,
   addRowContent,
 }) => {
+  const { locale } = useLocale();
   const [isTableVisible, setIsTableVisible] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,7 +68,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
       referenceDate.setDate(referenceDate.getDate() - 30); 
   
       if (typeof value === 'string') {
-        const normalizedValue = value.includes('/') ? formatDateToVisualizeOnInputs(value) : value;
+        const normalizedValue = value.includes('/') ? formatDateToVisualizeOnInputs(locale, value) : value;
         const dateValue = new Date(normalizedValue);
   
         if (configItem.colors.green === 'dateBefore' && dateValue < referenceDate) {
@@ -91,7 +93,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
     return 'default';
   };
 
-  function parseDateByLocale(dateString: string, locale: 'pt' | 'en' = 'pt'): Date | null {
+  function parseDateByLocale(dateString: string): Date | null {
+    const savedLocale = (localStorage.getItem("locale") as ILocale) || 'pt';
     const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?)?$/;
     const customDateRegex = /^\d{2}\/\d{2}\/\d{2}$/;
   
@@ -100,7 +103,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
     } else if (customDateRegex.test(dateString)) {
       const [part1, part2, year] = dateString.split('/');
       const fullYear = `20${year}`;
-      return locale === 'pt'
+      return savedLocale === 'pt'
         ? new Date(Number(fullYear), Number(part2) - 1, Number(part1))
         : new Date(Number(fullYear), Number(part1) - 1, Number(part2));
     }
@@ -125,8 +128,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
   
       if (aValue === undefined || bValue === undefined) return 0;
   
-      const aDate = typeof aValue === 'string' ? parseDateByLocale(aValue, locale) : null;
-      const bDate = typeof bValue === 'string' ? parseDateByLocale(bValue, locale) : null;
+      const aDate = typeof aValue === 'string' ? parseDateByLocale(aValue) : null;
+      const bDate = typeof bValue === 'string' ? parseDateByLocale(bValue) : null;
   
       if (!aDate && bDate) return 1;
       if (!bDate && aDate) return -1;
@@ -170,7 +173,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
           <SearchIcon src="/images/searchIcon.png" alt="Search icon" />
           <SearchInput
             type="text"
-            placeholder={translate(TranslationKeysEnum.SEARCH_PLACEHOLDER)}
+            placeholder={translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER)}
             aria-label="Search orders"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
