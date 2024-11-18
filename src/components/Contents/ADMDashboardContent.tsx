@@ -261,8 +261,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           password: deleteCompanyFormData?.password || ''
         }
 
-        console.log(originalDataObject?.id, entity)
-
         await superDeleteCompany(originalDataObject?.id, entity)
 
         toast.success(translate(locale, TranslationKeysEnum.COMPANY_DELETE_SUCCESS))
@@ -273,7 +271,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       closeModal();
 
     } catch (err) {
-      console.log('teste 3 ', err)
       handleZodErrors<SuperDeleteCompanyValidatorData>(locale, err, setDeleteCompanyFormErrors)
     }
   }

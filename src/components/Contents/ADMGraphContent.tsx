@@ -26,7 +26,6 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
   const loadGraphsData = async () => {
     setIsLoaded(false)
     getCompany().then((response) => setCompaniesData(response.companies)).catch(() => {})
-    console.log(companiesData)
     setIsLoaded(true)
   };
 
