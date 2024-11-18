@@ -184,6 +184,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
     }
 
     const filteredCompaniesData = companiesData.filter(company => !company.accessToken)
+    
     const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id')
 
     return (

@@ -74,9 +74,9 @@ const ADMPageWrapper = styled('div', {
 const MainWrapper = styled('main', {
   backgroundColor: '$subtleBackground',
   display: 'flex',
-  width: '83%',
+  width: '100%',
   flexDirection: 'column',
-  margin: '0 auto',
+  marginRight: '$xl'
 })
 
 const ContentArea = styled('div', {

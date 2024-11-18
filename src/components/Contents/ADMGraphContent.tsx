@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react'
-import { styled } from '@/styles'
+import React, { useEffect, useRef, useState } from 'react'
+import { styled, theme } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
-import { translate } from '@/i18n/translate'
+import { ILocale, translate } from '@/i18n/translate'
 import { getCompany } from '@/http/routes/company.routes'
 import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { animations } from '@/styles/animations'
 import { useLocale } from '@/i18n/LocaleContext'
+import { Chart } from "react-google-charts";
+import { returnDictionaryOfEnumNames } from '@/utils/returnDictionaryOfNames'
+import { stateAbbreviationToName } from '@/utils/stateAbbreviationToName'
+
 
 
 interface ADMGraphContentProps {}
@@ -14,39 +18,193 @@ interface ADMGraphContentProps {}
 const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
   const { locale } = useLocale();
   const [companiesData, setCompaniesData] = useState<ICompany[]>([]);
+  const [resizeKey, setResizeKey] = useState(0);
+  const [pixelRatio, setPixelRatio] = useState(window.devicePixelRatio);
 
   const [isLoaded, setIsLoaded] = useState(false);
 
   const loadGraphsData = async () => {
     setIsLoaded(false)
     getCompany().then((response) => setCompaniesData(response.companies)).catch(() => {})
+    console.log(companiesData)
     setIsLoaded(true)
   };
 
   useEffect(() => {
-    loadGraphsData()
+    const handleResize = () => {
+      setResizeKey((prevKey) => prevKey + 1);
+    };
+
+    const handlePixelRatioChange = () => {
+      const currentPixelRatio = window.devicePixelRatio;
+      if (currentPixelRatio !== pixelRatio) {
+        setPixelRatio(currentPixelRatio);
+        handleResize();
+      }
+    };
+
+    const mediaQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    mediaQuery.addEventListener("change", handlePixelRatioChange);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handlePixelRatioChange);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [pixelRatio]);
+
+  useEffect(() => {
+    loadGraphsData();
   }, []);
+  
+  const getGeoData = (locale: ILocale, companies: ICompany[]) => {
+    const dataGeo = [];
+    let optionsGeo: Record<string, any> = {};
+  
+    const countLocations = companies.reduce((acc, company: ICompany) => {
+      const address = company.address;
+  
+      if (locale === "pt") {
+        const stateAbbreviation = address?.state || '';
+        const stateName = stateAbbreviationToName[stateAbbreviation] || "";
+        if (stateName) acc[stateName] = (acc[stateName] || 0) + 1;
+      } else {
+        const country = address?.country || '';
+        acc[country] = (acc[country] || 0) + 1;
+      }
+  
+      return acc;
+    }, {} as Record<string, number>);
+  
+    if (locale === "pt") {
+      dataGeo.push(
+        [translate(locale, TranslationKeysEnum.STATE), translate(locale, TranslationKeysEnum.QUANTITY)]
+      );
+      Object.entries(countLocations).forEach(([state, count]) => {
+        dataGeo.push([state, count]);
+      });
+  
+      optionsGeo = {
+        region: "BR",
+        resolution: "provinces",
+        colorAxis: { colors: [theme.colors.tableGreen, theme.colors.tableYellow, theme.colors.tableRed] },
+        backgroundColor: "transparent",
+        datalessRegionColor: theme.colors.primaryColorLight,
+        defaultColor: theme.colors.background,
+      };
+    } else {
+      dataGeo.push(
+        [translate(locale, TranslationKeysEnum.COUNTRY), translate(locale, TranslationKeysEnum.QUANTITY)]
+      );
+      Object.entries(countLocations).forEach(([country, count]) => {
+        dataGeo.push([country, count]);
+      });
+  
+      optionsGeo = {
+        colorAxis: { colors: [theme.colors.tableGreen, theme.colors.tableYellow, theme.colors.tableRed] },
+        backgroundColor: "transparent",
+        datalessRegionColor: theme.colors.primaryColorLight,
+        defaultColor: theme.colors.background,
+      };
+    }
+  
+    return { dataGeo, optionsGeo };
+  };
+  
+  const { dataGeo, optionsGeo } = getGeoData(locale, companiesData)
+
+  const data = [
+    ["Task", "Hours per Day"],
+    ["Work", 9],
+    ["Eat", 2],
+    ["Commute", 2],
+    ["Watch TV", 2],
+    ["Sleep", 7],
+  ];
+
+
+  function organizeData(locale: ILocale, companies: any[]) {
+    const { months } = returnDictionaryOfEnumNames();
+  
+    const groupedData = companies.reduce((acc, company) => {
+      const createdAt = new Date(company.createdAt);
+      const month = createdAt.getMonth();
+      acc[month] = (acc[month] || 0) + 1;
+      return acc;
+    }, {} as Record<number, number>);
+  
+    const data = [
+      [
+        translate(locale, TranslationKeysEnum.MONTH),
+        translate(locale, TranslationKeysEnum.COMPANIES_CREATED)
+      ],
+    ];
+  
+    for (let month = 0; month < 12; month++) {
+      data.push([translate(locale, months[month]), groupedData[month] || 0]);
+    }
+  
+    return data;
+  }
+
+  const createAtGraphData = organizeData(locale, companiesData);
+
 
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
     return (
-      <ContentArea>
-        <DashboardTitle>{translate(locale, TranslationKeysEnum.TOKENS_DASHBOARD_TITLE)}</DashboardTitle>
+      <ContentArea key={resizeKey}>
+        <DashboardTitle>{translate(locale, TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE)}</DashboardTitle>
         <BigCardWrapper>
           <BigCardContent>
             <CardTitle>{'Teste 1'}</CardTitle>
+            <CardGraph>
+              <Chart
+                chartType="GeoChart"
+                height={'100%'}
+                data={dataGeo}
+                options={optionsGeo}
+              />
+            </CardGraph>
           </BigCardContent>
         </BigCardWrapper>
         <HorizontalCardWrapper>
           <CardContent>
             <CardTitle>{'Teste 2'}</CardTitle>
+            <CardGraph scaleUp>
+              <Chart
+                  chartType="PieChart"
+                  data={data}
+                  height={'100%'}
+                  width={'100%'}
+                  options={{backgroundColor: 'transparent'}}
+                />
+            </CardGraph>
           </CardContent>
           <CardContent>
-            <CardTitle>{'Teste 3'}</CardTitle>
+            <CardTitle>{translate(locale, TranslationKeysEnum.COMPANIES_CREATED)}</CardTitle>
+            <CardGraph scaleDown>
+            <Chart
+                chartType="Bar"
+                data={createAtGraphData}
+                height={'100%'}
+                width={'100%'}
+                options={{backgroundColor: 'transparent', legend: {position: 'none'}}}
+              />
+            </CardGraph>
           </CardContent>
           <CardContent>
             <CardTitle>{'Teste 4'}</CardTitle>
+            <CardGraph zoom>
+              <Chart
+                  chartType="PieChart"
+                  data={data}
+                  height={'100%'}
+                  width={'100%'}
+                  options={{backgroundColor: 'transparent'}}
+                />
+            </CardGraph>
           </CardContent>
         </HorizontalCardWrapper>
       </ContentArea>
@@ -57,7 +215,8 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
 const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-  height: '100%'
+  height: '100%',
+  minHeight: '700px',
 })
 
 const DashboardTitle = styled('h1', {
@@ -85,6 +244,8 @@ const BigCardContent = styled('div', {
   padding: '$xxl $xxl $xxl $xxl',
   width: '100%',
   height: '100%',
+  minHeight: '400px',
+  overflow: 'hidden',
 });
 
 const HorizontalCardWrapper = styled('div', {
@@ -94,11 +255,12 @@ const HorizontalCardWrapper = styled('div', {
   justifyContent: 'space-between',
   gap: '$xl',
   borderRadius: '$lg',
-  boxShadow: '$light',
   marginTop: '$xl',
   width: '100%',
   height: '45%',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
+  minHeight: '300px',
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+  overflow: 'hidden',
 });
 
 const CardContent = styled('div', {
@@ -110,13 +272,46 @@ const CardContent = styled('div', {
   width: '100%',
   height: '100%',
   padding: '$xxl $xxl $xxl $xxl',
+  overflow: 'hidden',
 });
 
 const CardTitle = styled('h2', {
+  display: 'flex',
   paddingRight: '$sm',
   fontSize: '$xl',
   fontWeight: 600,
   color: '$textPrimary',
+});
+
+const CardGraph = styled('div', {
+  display: 'flex',
+  justifyContent: 'center',
+  marginTop: '$xl',
+  width: '100%',
+  height: '100%',
+  overflow: 'hidden',
+  variants: {
+    zoom: {
+      true: {
+        '&:hover': {
+          animation: `${animations.scaleUp} 0.3s forwards`,
+        },
+        '&:not(:hover)': {
+          animation: `${animations.scaleDown} 0.3s forwards`,
+        },
+      }
+    },
+    scaleDown: {
+      true: {
+        transform: 'scale(0.9)'
+      }
+    },
+    scaleUp: {
+      true: {
+        transform: 'scale(1.3)'
+      }
+    },
+  }
 });
 
 export default ADMGraphContent

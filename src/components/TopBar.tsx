@@ -62,7 +62,7 @@ const TopBar: React.FC<TopBarProps> = () => {
           alt="Current language flag"
         />
         <DropdownIcon
-          src="/images/arrow-down.png"
+          src="/images/arrowDown.png"
           alt="Dropdown icon"
           isOpen={isDropdownOpen}
         />

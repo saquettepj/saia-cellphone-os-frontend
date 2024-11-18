@@ -25,7 +25,7 @@ const Sidebar: React.FC<SidebarProps> = ({ items }) => {
   return (
     <SidebarWrapper>
       <Logo>
-        Saia<span>SytemOS</span>
+        Saia<span>SystemOS</span>
       </Logo>
       {items.map((item, index) => (
         <SidebarItem
@@ -44,6 +44,7 @@ const SidebarWrapper = styled('aside', {
   backgroundColor: '$background',
   display: 'flex',
   width: '12%',
+  minWidth: '250px',
   height: '100%',
   paddingBottom: '25px',
   flexDirection: 'column',
@@ -58,7 +59,7 @@ const Logo = styled('div', {
   justifyContent: 'center',
   fontFamily: '$primary',
   fontWeight: 800,
-  fontSize: '$lg',
+  fontSize: '25px',
   span: {
     color: '$textPrimary',
   },

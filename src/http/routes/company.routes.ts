@@ -41,6 +41,10 @@ export interface IUpdateCompany {
   payDate?: string | null
 }
 
+export interface IDeleteCompany {
+  password: string
+}
+
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
   const response = await api.post('/company', data);
   return response.data;
@@ -56,8 +60,8 @@ export async function updateCompanyPassword(passwordData: IUpdateCompanyPassword
   return response.data;
 }
 
-export async function deleteCompany(id: string) {
-  const response = await api.delete(`/company/${id}`);
+export async function superDeleteCompany(id: string, data: IDeleteCompany): Promise<void> {
+  const response = await api.delete(`/company/${id}`, {data});
   return response.data;
 }
 

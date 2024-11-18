@@ -17,11 +17,11 @@ const flip = keyframes({
 
 const scaleUp = keyframes({
   '0%': { transform: 'scale(1)' },
-  '100%': { transform: 'scale(1.3)' },
+  '100%': { transform: 'scale(1.2)' },
 });
 
 const scaleDown = keyframes({
-  '0%': { transform: 'scale(1.3)' },
+  '0%': { transform: 'scale(1.2)' },
   '100%': { transform: 'scale(1)' },
 });
 

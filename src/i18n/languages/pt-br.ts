@@ -13,6 +13,7 @@ export const ptBR = {
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Chave de acesso atualizada com sucesso!',
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Chave de acesso criada com sucesso!',
+  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Empresa removida com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -20,6 +21,7 @@ export const ptBR = {
   [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
 
   // #################### Validators #######################
+  [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "Campo obrigatório.",
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "O CNPJ deve ter exatamente 14 dígitos.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "O CNPJ deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Endereço de e-mail inválido.",
@@ -42,17 +44,43 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
 
-    // #################### Warnings #######################
-    [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
+  // #################### Warnings #######################
+  [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
 
 
   // #################### ----------- #######################
 
+  // Global - Dictionary
+  [TranslationKeysEnum.MONTH_JANUARY]: "Janeiro",
+  [TranslationKeysEnum.MONTH_FEBRUARY]: "Fevereiro",
+  [TranslationKeysEnum.MONTH_MARCH]: "Março",
+  [TranslationKeysEnum.MONTH_APRIL]: "Abril",
+  [TranslationKeysEnum.MONTH_MAY]: "Maio",
+  [TranslationKeysEnum.MONTH_JUNE]: "Junho",
+  [TranslationKeysEnum.MONTH_JULY]: "Julho",
+  [TranslationKeysEnum.MONTH_AUGUST]: "Agosto",
+  [TranslationKeysEnum.MONTH_SEPTEMBER]: "Setembro",
+  [TranslationKeysEnum.MONTH_OCTOBER]: "Outubro",
+  [TranslationKeysEnum.MONTH_NOVEMBER]: "Novembro",
+  [TranslationKeysEnum.MONTH_DECEMBER]: "Dezembro",
+
+  [TranslationKeysEnum.DAY_SUNDAY]: "Domingo",
+  [TranslationKeysEnum.DAY_MONDAY]: "Segunda-feira",
+  [TranslationKeysEnum.DAY_TUESDAY]: "Terça-feira",
+  [TranslationKeysEnum.DAY_WEDNESDAY]: "Quarta-feira",
+  [TranslationKeysEnum.DAY_THURSDAY]: "Quinta-feira",
+  [TranslationKeysEnum.DAY_FRIDAY]: "Sexta-feira",
+  [TranslationKeysEnum.DAY_SATURDAY]: "Sábado",
+
   // Global - Labels
+  [TranslationKeysEnum.MONTH]: "Mês",
+  [TranslationKeysEnum.COMPANIES_CREATED]: "Empresas Criadas",
   [TranslationKeysEnum.TRUE_LABEL]: "Sim",
   [TranslationKeysEnum.FALSE_LABEL]: "Não",
   [TranslationKeysEnum.UPDATE_LABEL]: "Atualizar",
   [TranslationKeysEnum.CREATE_LABEL]: "Criar",
+  [TranslationKeysEnum.DELETE_LABEL]: "Remover",
+  [TranslationKeysEnum.SECRET_KEY_LABEL]: "Chave secreta",
   [TranslationKeysEnum.COMPANY]: "Empresa",
   [TranslationKeysEnum.CLIENT]: "Cliente",
   [TranslationKeysEnum.EMPLOYEE]: "Funcionário",
@@ -61,6 +89,9 @@ export const ptBR = {
   [TranslationKeysEnum.ACCESS_TOKEN]: "Chave de acesso",
   [TranslationKeysEnum.COMPANY_CNPJ]: "CNPJ da empresa",
   [TranslationKeysEnum.TOKENS]: "Chaves",
+  [TranslationKeysEnum.STATE]: "Estado",
+  [TranslationKeysEnum.COUNTRY]: "País",
+  [TranslationKeysEnum.QUANTITY]: "Quantidade",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

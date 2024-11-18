@@ -92,7 +92,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
         ) : (
           <SelectText>{selectedOption?.label || placeholder}</SelectText>
         )}
-        <ArrowIcon src={'/images/arrow-down.png'} isOpen={isOpen} alt="Toggle icon" />
+        <ArrowIcon src={'/images/arrowDown.png'} isOpen={isOpen} alt="Toggle icon" />
       </SelectBox>
       {isOpen && (
         <DropdownBox>

@@ -22,6 +22,6 @@ export interface ICompany {
   clients?: IClient[];
   employees?: IEmployee[];
   accessToken?: IAccessToken | null;
-  addresses?: IAddress[];
+  address?: IAddress;
   Nfes?: INfe[];
 }

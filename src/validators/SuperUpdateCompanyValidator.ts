@@ -19,7 +19,7 @@ export const SuperUpdateCompanyValidator = z.object({
     .optional(),
 
   emailChecked: z.boolean().optional(),
-  payDate: z.string().nonempty({ message: TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED }).optional(),
-});
+  payDate: z.string().optional(),
+}).strict();
 
 export type SuperUpdateCompanyValidatorData = z.infer<typeof SuperUpdateCompanyValidator>;

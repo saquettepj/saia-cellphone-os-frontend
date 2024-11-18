@@ -6,6 +6,7 @@ import { formatDateToVisualizeOnInputs } from '@/utils/formatDateToISO';
 import { animations } from '@/styles/animations';
 import EditWithModal from './EditWithModal';
 import { useLocale } from '@/i18n/LocaleContext';
+import DeleteWithModal from './DeleteWithModal';
 
 interface ColorConfigItem {
   columnName: string;
@@ -26,7 +27,8 @@ interface CustomTableProps {
   hiddenWithNoData?: boolean;
   collapseItemsQuantity?: number;
   editModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
-  addRowContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode;
+  deleteModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
+  addRowContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
 }
 
 const CustomTable: React.FC<CustomTableProps> = ({
@@ -39,6 +41,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   hiddenWithNoData = false,
   collapseItemsQuantity,
   editModalContent,
+  deleteModalContent,
   addRowContent,
 }) => {
   const { locale } = useLocale();
@@ -187,6 +190,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               <TableHeaderCell key={index}>{column}</TableHeaderCell>
             ))}
             {!!editModalContent && <TableHeaderCell isVisible={!!editModalContent}/>}
+            {!!deleteModalContent && <TableHeaderCell isVisible={!!deleteModalContent}/>}
           </tr>
         </TableHead>
         <TableBody>
@@ -205,8 +209,13 @@ const CustomTable: React.FC<CustomTableProps> = ({
                 </TableCell>
               ))}
               {!!editModalContent && (
-                <TableCell>
+                <TableCell isButtom>
                   <EditWithModal editModalContent={editModalContent} data={row}/>
+                </TableCell>
+              )}
+              {!!deleteModalContent && (
+                <TableCell isButtom>
+                  <DeleteWithModal deleteModalContent={deleteModalContent} data={row}/>
                 </TableCell>
               )}
             </TableRow>
@@ -374,6 +383,13 @@ const TableCell = styled('td', {
   fontSize: '$lg',
   fontWeight: 600,
   color: '$textPrimary',
+  variants: {
+    isButtom: {
+      true: {
+        padding: '$sm'
+      }
+    }
+  }
 });
 
 const StatusContainer = styled('span', {

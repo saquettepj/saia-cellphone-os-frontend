@@ -103,7 +103,7 @@ const CheckboxInput = styled('input', {
     content: '""',
     width: '14px',
     height: '14px',
-    backgroundImage: 'url("/images/check-white.png")',
+    backgroundImage: 'url("/images/checkWhite.png")',
     backgroundSize: 'contain',
     backgroundRepeat: 'no-repeat'
   },

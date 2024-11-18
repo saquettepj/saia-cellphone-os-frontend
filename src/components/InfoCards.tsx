@@ -47,12 +47,22 @@ const CardWrapper = styled('div', {
   justifyContent: 'space-between',
   width: '25%',
   padding: '$lg $lg $xxl $lg',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+  '@media (max-width: 1300px)': {
+    flexDirection: 'column',
+  },
 });
 
 const CardContent = styled('div', {
   display: 'flex',
   flexDirection: 'column',
+  '@media (max-width: 1300px)': {
+    alignItems: 'center',
+    justifyContent: 'center',
+    justifyItems: 'center',
+    textAlign: 'center',
+    alignSelf: 'center'
+  },
 });
 
 const CardTitle = styled('h2', {
@@ -74,6 +84,12 @@ const CardIcon = styled('img', {
   width: '60px',
   height: '60px',
   objectFit: 'contain',
+  '@media (max-width: 1300px)': {
+    marginTop: '$sm',
+    width: '30px',
+    height: '30px',
+    alignSelf: 'center'
+  },
 });
 
 export default InfoCards;

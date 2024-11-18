@@ -22,7 +22,7 @@ export const CreateAccountFormValidator = z
     .regex(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#%])/, {
       message: TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY,
     }),
-  })
+  }).strict()
   .refine((data) => data.password === data.passwordConfirmation, {
     message: TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH,
     path: ["passwordConfirmation"],

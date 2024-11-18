@@ -13,6 +13,7 @@ export const en = {
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Access token updated successfully!',
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Access token created successfully!',
+  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Company deleted successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -20,6 +21,7 @@ export const en = {
   [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
 
   // #################### Validators #######################
+  [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "This field is mandatory.",
   [TranslationKeysEnum.VALIDATION_CNPJ_LENGTH]: "CNPJ must be exactly 14 digits.",
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "CNPJ must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Invalid email address.",
@@ -47,11 +49,37 @@ export const en = {
 
   // #################### ----------- #######################
 
+  // Global - Dictionary
+  [TranslationKeysEnum.MONTH_JANUARY]: "January",
+  [TranslationKeysEnum.MONTH_FEBRUARY]: "February",
+  [TranslationKeysEnum.MONTH_MARCH]: "March",
+  [TranslationKeysEnum.MONTH_APRIL]: "April",
+  [TranslationKeysEnum.MONTH_MAY]: "May",
+  [TranslationKeysEnum.MONTH_JUNE]: "June",
+  [TranslationKeysEnum.MONTH_JULY]: "July",
+  [TranslationKeysEnum.MONTH_AUGUST]: "August",
+  [TranslationKeysEnum.MONTH_SEPTEMBER]: "September",
+  [TranslationKeysEnum.MONTH_OCTOBER]: "October",
+  [TranslationKeysEnum.MONTH_NOVEMBER]: "November",
+  [TranslationKeysEnum.MONTH_DECEMBER]: "December",
+
+  [TranslationKeysEnum.DAY_SUNDAY]: "Sunday",
+  [TranslationKeysEnum.DAY_MONDAY]: "Monday",
+  [TranslationKeysEnum.DAY_TUESDAY]: "Tuesday",
+  [TranslationKeysEnum.DAY_WEDNESDAY]: "Wednesday",
+  [TranslationKeysEnum.DAY_THURSDAY]: "Thursday",
+  [TranslationKeysEnum.DAY_FRIDAY]: "Friday",
+  [TranslationKeysEnum.DAY_SATURDAY]: "Saturday",
+
   // Global - Labels
+  [TranslationKeysEnum.MONTH]: "Month",
+  [TranslationKeysEnum.COMPANIES_CREATED]: "Companies Created",
   [TranslationKeysEnum.TRUE_LABEL]: "Yes",
   [TranslationKeysEnum.FALSE_LABEL]: "No",
   [TranslationKeysEnum.UPDATE_LABEL]: "Update",
   [TranslationKeysEnum.CREATE_LABEL]: "Create",
+  [TranslationKeysEnum.DELETE_LABEL]: "Delete",
+  [TranslationKeysEnum.SECRET_KEY_LABEL]: "Secret Key",
   [TranslationKeysEnum.COMPANY]: "Company",
   [TranslationKeysEnum.CLIENT]: "Client",
   [TranslationKeysEnum.EMPLOYEE]: "Employee",
@@ -60,6 +88,9 @@ export const en = {
   [TranslationKeysEnum.ACCESS_TOKEN]: "Access Token",
   [TranslationKeysEnum.COMPANY_CNPJ]: "Company CNPJ",
   [TranslationKeysEnum.TOKENS]: "Tokens",
+  [TranslationKeysEnum.STATE]: "State",
+  [TranslationKeysEnum.COUNTRY]: "Country",
+  [TranslationKeysEnum.QUANTITY]: "Quantity",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

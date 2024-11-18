@@ -5,7 +5,7 @@ import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
-import { getCompany, IUpdateCompany, superUpdateCompany } from '@/http/routes/company.routes'
+import { getCompany, IDeleteCompany, IUpdateCompany, superDeleteCompany, superUpdateCompany } from '@/http/routes/company.routes'
 import { ICompany } from '@/interfaces/ICompany'
 import Loading from '../Loading'
 import FormContainer from '../FormContainer'
@@ -31,6 +31,7 @@ import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
 import SelectField from '../SelectField'
 import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
 import { useLocale } from '@/i18n/LocaleContext'
+import { SuperDeleteCompanyValidator, SuperDeleteCompanyValidatorData } from '@/validators/SuperDeleteCompanyValidator'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -62,6 +63,9 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const [updateOrderFormErrors, setUpdateOrderFormErrors] = useState<{ [key in keyof UpdateOrderValidatorData]?: string }>({})
   const [updateOrderItemFormData, setUpdateOrderItemFormData] = useState<UpdateOrderItemValidatorData>()
   const [updateOrderItemFormErrors, setUpdateOrderItemFormErrors] = useState<{ [key in keyof UpdateOrderItemValidatorData]?: string }>({})
+
+  const [deleteCompanyFormData, setDeleteCompanyFormData] = useState<SuperDeleteCompanyValidatorData>({ password: ''})
+  const [deleteCompanyFormErrors, setDeleteCompanyFormErrors] = useState<{ [key in keyof SuperDeleteCompanyValidatorData]?: string }>({})
 
   const loadCompaniesData = async () => {
     setIsLoaded(false)
@@ -238,6 +242,67 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           size="max"
           variant="primary"
           onClick={() => handleUpdateCompanySubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleCompanyDeleteFormDataChange = (field: keyof SuperDeleteCompanyValidatorData) => (value: string) => {
+    setDeleteCompanyFormData((prevData) => ({ ...prevData, [field]: value}));
+    setDeleteCompanyFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleDeleteCompanySubmit = async (originalDataObject: Partial<ICompany>, closeModal: () => void) => {
+    try {
+      SuperDeleteCompanyValidator.parse(deleteCompanyFormData)
+
+      if (!!originalDataObject?.id && !!deleteCompanyFormData?.password) {
+        const entity: IDeleteCompany = {
+          password: deleteCompanyFormData?.password || ''
+        }
+
+        console.log(originalDataObject?.id, entity)
+
+        await superDeleteCompany(originalDataObject?.id, entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.COMPANY_DELETE_SUCCESS))
+      }
+
+      loadCompaniesData()
+      setDeleteCompanyFormData({ password: ''});
+      closeModal();
+
+    } catch (err) {
+      console.log('teste 3 ', err)
+      handleZodErrors<SuperDeleteCompanyValidatorData>(locale, err, setDeleteCompanyFormErrors)
+    }
+  }
+
+  const returnCompanyDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, data, companiesColumnMapping);
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.COMPANY)}
+        description={originalDataObject.name || ''}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setDeleteCompanyFormData({ password: ''}); setDeleteCompanyFormErrors({})}}
+      >
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.SECRET_KEY_LABEL)}
+          type='text'
+          value={deleteCompanyFormData?.password || ''}
+          onChange={handleCompanyDeleteFormDataChange('password')}
+          error={deleteCompanyFormErrors.password}
+        />
+        
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleDeleteCompanySubmit(originalDataObject, closeModal)}
         />
       </FormContainer>
     );
@@ -518,7 +583,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       if (originalDataObject?.id && selectedCompanyId && updateOrderFormData) {
         const entity: IUpdateOrder = {
           companyId: selectedCompanyId,
-          number: updateOrderFormData.number !== originalDataObject.number ? updateOrderFormData.number : undefined,
           type: updateOrderFormData.type !== originalDataObject.type ? updateOrderFormData.type : undefined,
           employeeId: updateOrderFormData.employeeId !== originalDataObject.employeeId ? updateOrderFormData.employeeId : undefined,
           clientId: updateOrderFormData.clientId !== originalDataObject.clientId ? updateOrderFormData.clientId : undefined,
@@ -545,7 +609,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
-        number: originalDataObject.number,
         type: originalDataObject.type,
         employeeId: originalDataObject.employeeId,
         clientId: originalDataObject.clientId,
@@ -567,11 +630,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       >
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
-          type='number'
-          allowNumbersOnly
-          value={updateOrderFormData?.number || 0}
-          onChange={(value) => handleOrderFormDataChange('number')(Number(value))}
-          error={updateOrderFormErrors.number}
+          disabled
+          type='text'
+          value={originalDataObject?.number || ''}
+          onChange={() => {}}
         />
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE)}
@@ -756,6 +818,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           onRowClick={handleCompaniesRowClick} 
           collapseItemsQuantity={2} 
           editModalContent={returnCompanyEditContentModal}
+          deleteModalContent={returnCompanyDeleteContentModal}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
           columns={clientsTableColumns} 

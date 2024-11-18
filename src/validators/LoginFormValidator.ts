@@ -12,6 +12,6 @@ export const LoginFormValidator = z.object({
     .regex(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#%])/, {
       message: TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY,
     }),
-});
+}).strict();
 
 export type LoginFormValidatorData = z.infer<typeof LoginFormValidator>;
