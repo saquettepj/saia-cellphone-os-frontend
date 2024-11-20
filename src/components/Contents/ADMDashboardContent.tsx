@@ -579,7 +579,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
       if (originalDataObject?.id && selectedCompanyId && updateOrderFormData) {
         const entity: IUpdateOrder = {
-          companyId: selectedCompanyId,
           type: updateOrderFormData.type !== originalDataObject.type ? updateOrderFormData.type : undefined,
           employeeId: updateOrderFormData.employeeId !== originalDataObject.employeeId ? updateOrderFormData.employeeId : undefined,
           clientId: updateOrderFormData.clientId !== originalDataObject.clientId ? updateOrderFormData.clientId : undefined,

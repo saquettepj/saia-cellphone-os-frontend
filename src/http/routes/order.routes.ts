@@ -1,7 +1,6 @@
 import api from "../Interceptors/apiConfig";
 
 export interface IUpdateOrder {
-  companyId: string;
   clientId?: string;
   employeeId?: string;
   number?: number;
