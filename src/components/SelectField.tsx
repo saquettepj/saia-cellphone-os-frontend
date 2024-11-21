@@ -16,7 +16,6 @@ interface SelectFieldProps {
   options: SelectOption[]
   placeholder?: string
   searchPlaceholder?: string
-  showLabel?: boolean
   disabled?: boolean
   linkedLabelText?: string
   onLinkedLabelClick?: () => void
@@ -31,7 +30,6 @@ const SelectField: React.FC<SelectFieldProps> = ({
   label,
   options,
   placeholder = '',
-  showLabel = true,
   disabled = false,
   linkedLabelText,
   onLinkedLabelClick,
@@ -52,12 +50,18 @@ const SelectField: React.FC<SelectFieldProps> = ({
   )
 
   const handleOptionClick = (option: SelectOption) => {
-    onChange(option.value)
-    setIsOpen(false)
-    setSearchTerm('')
+    if (!disabled) {
+      onChange(option.value)
+      setIsOpen(false)
+      setSearchTerm('')
+    }
   }
 
-  const toggleDropdown = () => setIsOpen((prev) => !prev)
+  const toggleDropdown = () => {
+    if (!disabled) {
+      setIsOpen((prev) => !prev)
+    }
+  }
 
   const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
     if (!selectRef.current?.contains(e.relatedTarget as Node)) {
@@ -71,16 +75,16 @@ const SelectField: React.FC<SelectFieldProps> = ({
       disabled={disabled}
       ref={selectRef}
       onBlur={handleBlur}
-      onClick={() => setIsOpen(true)}
+      onClick={!disabled ? () => setIsOpen(true) : () => {}}
       tabIndex={0}
     >
       <InputRow>
-        {showLabel && label && <InputLabel>{label}</InputLabel>}
+        {label && <InputLabel>{label}</InputLabel>}
         {linkedLabelText && onLinkedLabelClick && (
           <LinkedLabel onClick={onLinkedLabelClick}>{linkedLabelText}</LinkedLabel>
         )}
       </InputRow>
-      <SelectBox error={!!error} onClick={toggleDropdown}>
+      <SelectBox disabled={disabled} error={!!error} onClick={toggleDropdown}>
         {searchActivated && isOpen ? (
           <SearchInput
             type="text"
@@ -167,6 +171,9 @@ const SelectBox = styled('div', {
   justifyContent: 'space-between',
   cursor: 'pointer',
   variants: {
+    disabled: {
+      true: { cursor: 'not-allowed' },
+    },
     error: {
       true: {
         borderColor: '$error',

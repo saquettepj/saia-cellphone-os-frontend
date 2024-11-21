@@ -7,6 +7,7 @@ import { animations } from '@/styles/animations';
 import EditWithModal from './EditWithModal';
 import { useLocale } from '@/i18n/LocaleContext';
 import DeleteWithModal from './DeleteWithModal';
+import { optionalTranslate } from '@/i18n/optionalTranslate';
 
 interface ColorConfigItem {
   columnName: string;
@@ -22,6 +23,7 @@ interface CustomTableProps {
   columns: string[];
   data: Array<{ [key: string]: any }>;
   colorConfig?: ColorConfigItem[]; 
+  hasTranslation?: boolean;
   sortBy?: string;
   onRowClick?: (rowData: { [key: string]: any }) => void;
   hiddenWithNoData?: boolean;
@@ -36,6 +38,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   columns,
   data,
   colorConfig = [],
+  hasTranslation = false,
   sortBy,
   onRowClick,
   hiddenWithNoData = false,
@@ -204,7 +207,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               {Object.keys(row).map((key, colIndex) => (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
-                    {row[key]}
+                    {hasTranslation ? optionalTranslate(locale, row[key]) : row[key]}
                   </StatusContainer>
                 </TableCell>
               ))}

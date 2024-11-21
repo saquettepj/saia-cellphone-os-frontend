@@ -1,6 +1,52 @@
+import { 
+  AccountTypeEnum, 
+  ProductConditionEnum, 
+  ProductTypeEnum, 
+  RoleEnum, 
+  OrderTypeEnum, 
+  PaymentMethodEnum, 
+  OrderStatusEnum, 
+  PaymentStatusEnum, 
+  ServiceStatusEnum 
+} from "../enums/DataKeyEnum";
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
 export const en = {
+  // #################### Enums #######################
+  [AccountTypeEnum.NORMAL]: "Normal",
+  [AccountTypeEnum.ADMIN]: "Admin",
+
+  [ProductConditionEnum.NEW]: "New",
+  [ProductConditionEnum.USED]: "Used",
+  [ProductConditionEnum.GOOD]: "Good",
+  [ProductConditionEnum.BAD]: "Bad",
+
+  [ProductTypeEnum.PRODUCT]: "Product",
+  [ProductTypeEnum.SERVICE]: "Service",
+
+  [RoleEnum.TECHNICIAN]: "Technician",
+  [RoleEnum.ATTENDANT]: "Attendant",
+
+  [OrderTypeEnum.SALE]: "Sale",
+
+  [PaymentMethodEnum.CASH]: "Cash",
+  [PaymentMethodEnum.DEBIT_CARD]: "Debit Card",
+  [PaymentMethodEnum.CREDIT_CARD]: "Credit Card",
+  [PaymentMethodEnum.ESTIMATE]: "Estimate",
+  [PaymentMethodEnum.INSTALLMENTS]: "Installments",
+
+  [OrderStatusEnum.PENDING]: "Pending",
+  [OrderStatusEnum.COMPLETED]: "Completed",
+  [OrderStatusEnum.CANCELED]: "Canceled",
+  [OrderStatusEnum.AWAITING_SUPPLY]: "Awaiting Supply",
+
+  [PaymentStatusEnum.OPEN]: "Open",
+  [PaymentStatusEnum.ESTIMATED]: "Estimated",
+  [PaymentStatusEnum.INVOICED]: "Invoiced",
+  [PaymentStatusEnum.FULFILLED]: "Fulfilled",
+
+  [ServiceStatusEnum.AWAITING_ADJUSTMENT]: "Awaiting Adjustment",
+  
   // #################### Success #######################
   [TranslationKeysEnum.SUCCESS_OPERATION_COMPLETED]: "Operation completed successfully!",
   [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
