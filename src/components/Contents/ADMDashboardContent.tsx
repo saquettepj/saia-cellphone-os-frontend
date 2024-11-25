@@ -5,7 +5,7 @@ import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
-import { getCompany, IDeleteCompany, IUpdateCompany, superDeleteCompany, superUpdateCompany } from '@/http/routes/company.routes'
+import { getCompanies, IDeleteCompany, IUpdateCompany, superDeleteCompany, superUpdateCompany } from '@/http/routes/company.routes'
 import { ICompany } from '@/interfaces/ICompany'
 import Loading from '../Loading'
 import FormContainer from '../FormContainer'
@@ -30,10 +30,10 @@ import { IClient } from '@/interfaces/IClient'
 import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
 import SelectField from '../SelectField'
 import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
-import { useLocale } from '@/i18n/LocaleContext'
 import { SuperDeleteCompanyValidator, SuperDeleteCompanyValidatorData } from '@/validators/SuperDeleteCompanyValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
 import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
+import { useLocale } from '../Contexts/LocaleContext'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -71,7 +71,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const loadCompaniesData = async () => {
     setIsLoaded(false)
-    getCompany().then((response) => setCompaniesData(response.companies)).catch(() => {})
+    getCompanies().then((response) => setCompaniesData(response.companies)).catch(() => {})
     setIsLoaded(true)
   };
 
@@ -514,6 +514,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
           type='text'
           disabled
+          disableCopyPaste
           value={updateClientFormData?.phone || ''}
           onChange={() => {}}
         />
@@ -628,6 +629,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           disabled
+          disableCopyPaste
           type='text'
           value={originalDataObject?.number || ''}
           onChange={() => {}}
@@ -652,6 +654,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
           type='text'
           disabled
+          disableCopyPaste
           value={updateOrderFormData?.employeeId || ''}
           onChange={() => {}}
         />
@@ -666,6 +669,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
           disabled
+          disableCopyPaste
           type='text'
           value={updateOrderFormData?.clientId || ''}
           onChange={handleOrderFormDataChange('clientId')}
@@ -776,6 +780,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PRODUCT_DESCRIPTION)}
           type='text'
           disabled
+          disableCopyPaste
           value={originalDataObject.description || ''}
           onChange={() => {}}
         />

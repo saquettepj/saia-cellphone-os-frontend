@@ -21,7 +21,17 @@ const scaleUp = keyframes({
 });
 
 const scaleDown = keyframes({
-  '0%': { transform: 'scale(1.2)' },
+  '0%': { transform: 'scale(0.8)' },
+  '100%': { transform: 'scale(1)' },
+});
+
+const minScaleUp = keyframes({
+  '0%': { transform: 'scale(1)' },
+  '100%': { transform: 'scale(1.05)' },
+});
+
+const minScaleDown = keyframes({
+  '0%': { transform: 'scale(0.95)' },
   '100%': { transform: 'scale(1)' },
 });
 
@@ -30,5 +40,7 @@ export const animations = {
   fadeOutUp,
   flip,
   scaleUp,
-  scaleDown
+  minScaleUp,
+  scaleDown,
+  minScaleDown
 };

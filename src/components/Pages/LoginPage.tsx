@@ -15,10 +15,13 @@ import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
 import { authenticateCompany } from '@/http/routes/company.routes'
 import Loading from '../Loading';
-import { useLocale } from '@/i18n/LocaleContext';
+import { AccountTypeEnum } from '@/i18n/enums/DataKeyEnum';
+import { useLocale } from '../Contexts/LocaleContext';
+import { useCompany } from '../Contexts/CompanyContext';
 
 const LoginPage: React.FC = () => {
   const { locale } = useLocale();
+  const { setCompany } = useCompany();
   const [isLoaded, setIsLoaded] = useState(false);
   const [formData, setFormData] = useState<LoginFormValidatorData>({
     CNPJ: '',
@@ -53,7 +56,7 @@ const LoginPage: React.FC = () => {
       const { token, company } = authenticateCompanyResponse;
 
       localStorage.setItem('authToken', token);
-      localStorage.setItem('companyName', company.name);
+      setCompany(company);
       
       Cookies.set('company', JSON.stringify(company), { expires: 1 })
 
@@ -67,10 +70,10 @@ const LoginPage: React.FC = () => {
         localStorage.removeItem('rememberedPassword')
       }
 
-      if (company.accountType === 'ADMIN') {
+      if (company.accountType === AccountTypeEnum.ADMIN) {
         router.push('/super/dashboard');
       } else {
-        router.push('/');
+        router.push('/user/dashboard');
       }
 
     } catch (err) {

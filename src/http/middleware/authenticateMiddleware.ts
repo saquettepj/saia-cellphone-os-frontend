@@ -1,9 +1,8 @@
-import { ICompanyCookie } from "@/interfaces/cookies/ICompanyCookie";
+import { getCompanyCookie } from "@/utils/getCompanyCookie";
 import { NextRequest, NextResponse } from "next/server";
 
 export function authenticateMiddleware(req: NextRequest) {
-  const companyCookie = req.cookies.get('company');
-  const company: ICompanyCookie = companyCookie ? JSON.parse(companyCookie.value) : null;
+  const company = getCompanyCookie(req)
   const isAdmin = company?.accountType === 'ADMIN';
 
   if (!isAdmin) {

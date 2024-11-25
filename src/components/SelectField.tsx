@@ -4,7 +4,7 @@ import { animations } from '@/styles/animations'
 import ErrorText from './ErrorText'
 import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from './Contexts/LocaleContext'
 
 interface SelectOption {
   value: string | number

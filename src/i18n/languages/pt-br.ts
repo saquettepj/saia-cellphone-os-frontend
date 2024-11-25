@@ -1,4 +1,4 @@
-import { AccountTypeEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, OrderTypeEnum, PaymentMethodEnum, OrderStatusEnum, PaymentStatusEnum, ServiceStatusEnum } from "../enums/DataKeyEnum";
+import { AccountTypeEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, OrderTypeEnum, PaymentMethodEnum, OrderStatusEnum, PaymentStatusEnum, ServiceStatusEnum, BrazilStatesEnum, CountryEnum } from "../enums/DataKeyEnum";
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
 export const ptBR = {
@@ -45,6 +45,7 @@ export const ptBR = {
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Empresa atualizada com sucesso!',
   [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Funcionário atualizado com sucesso!',
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Cliente atualizado com sucesso!',
+  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: 'Cliente e endereço atualizados com sucesso!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Pedido atualizado com sucesso!',
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Chave de acesso atualizada com sucesso!',
@@ -55,6 +56,8 @@ export const ptBR = {
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Erro desconhecido",
   [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
+  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'CEP não encontrado!',
+  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Erro ao buscar CEP!',
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "Campo obrigatório.",
@@ -79,6 +82,15 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "País é obrigatório",
+  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "Cidade é obrigatória",
+  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "Estado é obrigatório",
+  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Bairro é obrigatório",
+  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Rua é obrigatória",
+  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Número da rua é obrigatório",
+  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "O CEP deve seguir o formato 12345678",
+  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "ID do cliente deve ser um UUID válido",
+  
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
@@ -110,7 +122,6 @@ export const ptBR = {
 
   // Global - Labels
   [TranslationKeysEnum.MONTH]: "Mês",
-  [TranslationKeysEnum.COMPANIES_CREATED]: "Empresas Criadas",
   [TranslationKeysEnum.TRUE_LABEL]: "Sim",
   [TranslationKeysEnum.FALSE_LABEL]: "Não",
   [TranslationKeysEnum.UPDATE_LABEL]: "Atualizar",
@@ -128,6 +139,19 @@ export const ptBR = {
   [TranslationKeysEnum.STATE]: "Estado",
   [TranslationKeysEnum.COUNTRY]: "País",
   [TranslationKeysEnum.QUANTITY]: "Quantidade",
+  [TranslationKeysEnum.REPORTS]: "Relatórios",
+  [TranslationKeysEnum.LISTS]: "Listas",
+  [TranslationKeysEnum.SUPPLIER]: "Fornecedor",
+  [TranslationKeysEnum.PRODUCTS]: "Produtos",
+  [TranslationKeysEnum.ORDERS]: "Pedidos",
+  [TranslationKeysEnum.CLIENTS]: "Clientes",
+  [TranslationKeysEnum.SUPPLIERS]: "Fornecedores",
+  [TranslationKeysEnum.EMPLOYEES]: "Funcionários",
+  [TranslationKeysEnum.CITY]: "Cidade",
+  [TranslationKeysEnum.NEIGHBORHOOD]: "Bairro",
+  [TranslationKeysEnum.STREET]: "Rua",
+  [TranslationKeysEnum.STREET_NUMBER]: "Número da Rua",
+  [TranslationKeysEnum.ZIP_CODE]: "CEP",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -157,6 +181,8 @@ export const ptBR = {
 
   // Content - Graphs
   [TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE]: "Painel de Gráficos",
+  [TranslationKeysEnum.COMPANIES_CREATED]: "Empresas Criadas",
+  [TranslationKeysEnum.COMPANIES_LOCATION]: "Localização das Empresas",
 
   // Content - ADMDashboard
   [TranslationKeysEnum.DASHBOARD_TITLE]: "Painel de Controle",
@@ -220,6 +246,13 @@ export const ptBR = {
     [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID]: "ID da Empresa",
     [TranslationKeysEnum.TOKENS_COLUMN_STATUS]: "Status",
 
+  // Content - AttendantDashboard
+  [TranslationKeysEnum.ATTENDANT_PANEL]: "Painel do Atendente",
+  [TranslationKeysEnum.CHANGE_ADDRESS]: "Alterar endereço",
+  
+  // Content - TechnicianDashboard
+  [TranslationKeysEnum.TECHNICIAN_PANEL]: "Painel do Técnico",
+
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",
 
@@ -235,4 +268,36 @@ export const ptBR = {
    [TranslationKeysEnum.TOKEN_STATUS_AVAILABLE]: "Disponível",
    [TranslationKeysEnum.TOKEN_STATUS_EXPIRED]: "Expirado",
    [TranslationKeysEnum.TOKEN_STATUS_USED]: "Utilizado",
+
+  // Country
+  [CountryEnum.BRA]: 'Brasil',
+
+  // Brazil - States
+  [BrazilStatesEnum.AC]: 'Acre',
+  [BrazilStatesEnum.AL]: 'Alagoas',
+  [BrazilStatesEnum.AP]: 'Amapá',
+  [BrazilStatesEnum.AM]: 'Amazonas',
+  [BrazilStatesEnum.BA]: 'Bahia',
+  [BrazilStatesEnum.CE]: 'Ceará',
+  [BrazilStatesEnum.DF]: 'Distrito Federal',
+  [BrazilStatesEnum.ES]: 'Espírito Santo',
+  [BrazilStatesEnum.GO]: 'Goiás',
+  [BrazilStatesEnum.MA]: 'Maranhão',
+  [BrazilStatesEnum.MT]: 'Mato Grosso',
+  [BrazilStatesEnum.MS]: 'Mato Grosso do Sul',
+  [BrazilStatesEnum.MG]: 'Minas Gerais',
+  [BrazilStatesEnum.PA]: 'Pará',
+  [BrazilStatesEnum.PB]: 'Paraíba',
+  [BrazilStatesEnum.PR]: 'Paraná',
+  [BrazilStatesEnum.PE]: 'Pernambuco',
+  [BrazilStatesEnum.PI]: 'Piauí',
+  [BrazilStatesEnum.RJ]: 'Rio de Janeiro',
+  [BrazilStatesEnum.RN]: 'Rio Grande do Norte',
+  [BrazilStatesEnum.RS]: 'Rio Grande do Sul',
+  [BrazilStatesEnum.RO]: 'Rondônia',
+  [BrazilStatesEnum.RR]: 'Roraima',
+  [BrazilStatesEnum.SC]: 'Santa Catarina',
+  [BrazilStatesEnum.SP]: 'São Paulo',
+  [BrazilStatesEnum.SE]: 'Sergipe',
+  [BrazilStatesEnum.TO]: 'Tocantins',
 };

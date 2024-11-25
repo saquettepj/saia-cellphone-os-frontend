@@ -124,6 +124,7 @@ const ContentWrapper = styled('div', {
   maxHeight: '100%',
   paddingTop: '$xs',
   paddingRight: '$sm',
+  paddingLeft: '$sm',
   paddingBottom: '$xl',
   position: 'relative',
 });

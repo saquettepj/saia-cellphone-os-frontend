@@ -7,7 +7,9 @@ import {
   PaymentMethodEnum, 
   OrderStatusEnum, 
   PaymentStatusEnum, 
-  ServiceStatusEnum 
+  ServiceStatusEnum, 
+  BrazilStatesEnum,
+  CountryEnum
 } from "../enums/DataKeyEnum";
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
@@ -55,6 +57,7 @@ export const en = {
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Company updated successfully!',
   [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Employee updated successfully!',
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Client updated successfully!',
+  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: 'Client and address updated successfully!',
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Order updated successfully!',
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Access token updated successfully!',
@@ -65,6 +68,8 @@ export const en = {
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Unknown error",
   [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
+  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'ZIP Code not found!',
+  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Error fetching ZIP Code!',
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "This field is mandatory.",
@@ -89,6 +94,14 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "Role is required.",
+  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "Country is required",
+  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "City is required",
+  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "State is required",
+  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Neighborhood is required",
+  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Street is required",
+  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Street number is required",
+  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "Zip Code must follow the format 12345678",
+  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "Client ID must be a valid UUID",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -119,7 +132,6 @@ export const en = {
 
   // Global - Labels
   [TranslationKeysEnum.MONTH]: "Month",
-  [TranslationKeysEnum.COMPANIES_CREATED]: "Companies Created",
   [TranslationKeysEnum.TRUE_LABEL]: "Yes",
   [TranslationKeysEnum.FALSE_LABEL]: "No",
   [TranslationKeysEnum.UPDATE_LABEL]: "Update",
@@ -137,6 +149,19 @@ export const en = {
   [TranslationKeysEnum.STATE]: "State",
   [TranslationKeysEnum.COUNTRY]: "Country",
   [TranslationKeysEnum.QUANTITY]: "Quantity",
+  [TranslationKeysEnum.REPORTS]: "Reports",
+  [TranslationKeysEnum.LISTS]: "Lists",
+  [TranslationKeysEnum.SUPPLIER]: "Supplier",
+  [TranslationKeysEnum.PRODUCTS]: "Products",
+  [TranslationKeysEnum.ORDERS]: "Orders",
+  [TranslationKeysEnum.CLIENTS]: "Clients",
+  [TranslationKeysEnum.SUPPLIERS]: "Suppliers",
+  [TranslationKeysEnum.EMPLOYEES]: "Employees",
+  [TranslationKeysEnum.CITY]: "City",
+  [TranslationKeysEnum.NEIGHBORHOOD]: "Neighborhood",
+  [TranslationKeysEnum.STREET]: "Street",
+  [TranslationKeysEnum.STREET_NUMBER]: "Street Number",
+  [TranslationKeysEnum.ZIP_CODE]: "Zip Code",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -173,6 +198,8 @@ export const en = {
 
   // Content - Graphs
   [TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE]: "Graphics Dashboard",
+  [TranslationKeysEnum.COMPANIES_CREATED]: "Companies Created",
+  [TranslationKeysEnum.COMPANIES_LOCATION]: "Location of Companies",
 
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Companies",
@@ -229,6 +256,13 @@ export const en = {
     [TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID]: "Company ID",
     [TranslationKeysEnum.TOKENS_COLUMN_STATUS]: "Status",
 
+  // Content - AttendantDashboard
+  [TranslationKeysEnum.ATTENDANT_PANEL]: "Attendant Panel",
+  [TranslationKeysEnum.CHANGE_ADDRESS]: "Change Address",
+  
+  // Content - TechnicianDashboard
+  [TranslationKeysEnum.TECHNICIAN_PANEL]: "Technician Panel",
+
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Search",
 
@@ -244,4 +278,36 @@ export const en = {
    [TranslationKeysEnum.TOKEN_STATUS_AVAILABLE]: "Available",
    [TranslationKeysEnum.TOKEN_STATUS_EXPIRED]: "Expired",
    [TranslationKeysEnum.TOKEN_STATUS_USED]: "Used",
+
+  // Country
+  [CountryEnum.BRA]: 'Brazil',
+
+  // Brazil - States
+  [BrazilStatesEnum.AC]: 'Acre',
+  [BrazilStatesEnum.AL]: 'Alagoas',
+  [BrazilStatesEnum.AP]: 'Amapá',
+  [BrazilStatesEnum.AM]: 'Amazonas',
+  [BrazilStatesEnum.BA]: 'Bahia',
+  [BrazilStatesEnum.CE]: 'Ceará',
+  [BrazilStatesEnum.DF]: 'Distrito Federal',
+  [BrazilStatesEnum.ES]: 'Espírito Santo',
+  [BrazilStatesEnum.GO]: 'Goiás',
+  [BrazilStatesEnum.MA]: 'Maranhão',
+  [BrazilStatesEnum.MT]: 'Mato Grosso',
+  [BrazilStatesEnum.MS]: 'Mato Grosso do Sul',
+  [BrazilStatesEnum.MG]: 'Minas Gerais',
+  [BrazilStatesEnum.PA]: 'Pará',
+  [BrazilStatesEnum.PB]: 'Paraíba',
+  [BrazilStatesEnum.PR]: 'Paraná',
+  [BrazilStatesEnum.PE]: 'Pernambuco',
+  [BrazilStatesEnum.PI]: 'Piauí',
+  [BrazilStatesEnum.RJ]: 'Rio de Janeiro',
+  [BrazilStatesEnum.RN]: 'Rio Grande do Norte',
+  [BrazilStatesEnum.RS]: 'Rio Grande do Sul',
+  [BrazilStatesEnum.RO]: 'Rondônia',
+  [BrazilStatesEnum.RR]: 'Roraima',
+  [BrazilStatesEnum.SC]: 'Santa Catarina',
+  [BrazilStatesEnum.SP]: 'São Paulo',
+  [BrazilStatesEnum.SE]: 'Sergipe',
+  [BrazilStatesEnum.TO]: 'Tocantins',
 };

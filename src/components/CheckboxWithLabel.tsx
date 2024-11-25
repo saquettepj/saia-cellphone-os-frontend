@@ -112,6 +112,7 @@ const CheckboxInput = styled('input', {
 const CheckboxLabel = styled('label', {
   cursor: 'pointer',
   color: '$textPrimary',
+  marginTop: '3px',
   marginLeft: '$xs',
   variants: {
     clickable: {

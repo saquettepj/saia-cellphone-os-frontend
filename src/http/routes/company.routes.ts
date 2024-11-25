@@ -25,12 +25,18 @@ interface IAuthenticateCompanyResponse {
     name: string
     email: string
     accountType: string
+    payDate: string | null,
+		termsDate: string | null
   }
   token: string
 }
 
-interface IGetCompanyResponse {
+interface IGetCompaniesResponse {
   companies: ICompany[]
+}
+
+interface IGetCompanyResponse {
+  company: ICompany
 }
 
 export interface IUpdateCompany {
@@ -65,7 +71,12 @@ export async function superDeleteCompany(id: string, data: IDeleteCompany): Prom
   return response.data;
 }
 
-export async function getCompany(): Promise<IGetCompanyResponse> {
+export async function getCompany(id: string): Promise<IGetCompanyResponse> {
+  const response = await api.get(`/company/${id}`);
+  return response.data;
+}
+
+export async function getCompanies(): Promise<IGetCompaniesResponse> {
   const response = await api.get('/company');
   return response.data;
 }

@@ -2,11 +2,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import { styled, theme } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { ILocale, translate } from '@/i18n/translate'
-import { getCompany } from '@/http/routes/company.routes'
+import { getCompanies } from '@/http/routes/company.routes'
 import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { animations } from '@/styles/animations'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from '../Contexts/LocaleContext'
 import { Chart } from "react-google-charts";
 import { returnDictionaryOfEnumNames } from '@/utils/returnDictionaryOfNames'
 import { stateAbbreviationToName } from '@/utils/stateAbbreviationToName'
@@ -25,7 +25,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
 
   const loadGraphsData = async () => {
     setIsLoaded(false)
-    getCompany().then((response) => setCompaniesData(response.companies)).catch(() => {})
+    getCompanies().then((response) => setCompaniesData(response.companies)).catch(() => {})
     setIsLoaded(true)
   };
 
@@ -157,7 +157,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
         <DashboardTitle>{translate(locale, TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE)}</DashboardTitle>
         <BigCardWrapper>
           <BigCardContent>
-            <CardTitle>{'Teste 1'}</CardTitle>
+            <CardTitle>{translate(locale, TranslationKeysEnum.COMPANIES_LOCATION)}</CardTitle>
             <CardGraph>
               <Chart
                 chartType="GeoChart"

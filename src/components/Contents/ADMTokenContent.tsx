@@ -5,7 +5,7 @@ import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
-import { getCompany } from '@/http/routes/company.routes'
+import { getCompanies } from '@/http/routes/company.routes'
 import { createAccessToken, getAccessTokens, ICreateAccessToken, IUpdateAccessToken, updateAccessToken } from '@/http/routes/accessToken.routes'
 import { IAccessToken } from '@/interfaces/IAccessToken'
 import Loading from '../Loading'
@@ -19,7 +19,7 @@ import CustomButton from '../CustomButton'
 import InputField from '../InputField'
 import SelectField from '../SelectField'
 import { CreateAccessTokenValidator, CreateAccessTokenValidatorData } from '@/validators/CreateAccessTokenValidator'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from '../Contexts/LocaleContext'
 
 interface TokenStatistics {
   totalTokens: number;
@@ -51,7 +51,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
   const loadTokensData = async () => {
     setIsLoaded(false)
     
-    Promise.all([getCompany(), getAccessTokens()])
+    Promise.all([getCompanies(), getAccessTokens()])
     .then(([companyResponse, accessTokenResponse]) => {
 
       const referenceDate = new Date();
@@ -208,6 +208,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           label={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
           type='text'
           disabled
+          disableCopyPaste
           value={updateTokenFormData?.companyId || ''}
           onChange={() => {}}
         />
@@ -275,6 +276,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           label={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
           type='text'
           disabled
+          disableCopyPaste
           value={createTokenFormData?.companyId || ''}
           onChange={() => {}}
         />

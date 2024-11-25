@@ -5,9 +5,9 @@ import { ILocale, translate } from '@/i18n/translate';
 import { formatDateToVisualizeOnInputs } from '@/utils/formatDateToISO';
 import { animations } from '@/styles/animations';
 import EditWithModal from './EditWithModal';
-import { useLocale } from '@/i18n/LocaleContext';
 import DeleteWithModal from './DeleteWithModal';
 import { optionalTranslate } from '@/i18n/optionalTranslate';
+import { useLocale } from './Contexts/LocaleContext';
 
 interface ColorConfigItem {
   columnName: string;
@@ -27,6 +27,7 @@ interface CustomTableProps {
   sortBy?: string;
   onRowClick?: (rowData: { [key: string]: any }) => void;
   hiddenWithNoData?: boolean;
+  showTable?: boolean
   collapseItemsQuantity?: number;
   editModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
   deleteModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
@@ -42,6 +43,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   sortBy,
   onRowClick,
   hiddenWithNoData = false,
+  showTable = true,
   collapseItemsQuantity,
   editModalContent,
   deleteModalContent,
@@ -61,10 +63,13 @@ const CustomTable: React.FC<CustomTableProps> = ({
   const closeCreateRowModal = () => setIsCreateRowModalOpen(false);
 
   useEffect(() => {
+    setIsTableVisible(showTable)
+
     if (hiddenWithNoData) {
       setIsTableVisible(data.length > 0);
+      return
     }
-  }, [data, hiddenWithNoData]);
+  }, [data, hiddenWithNoData, showTable]);
 
   const getColorVariant = (column: string, value: string) => {
     const configItem = colorConfig.find((config) => config.columnName === column);

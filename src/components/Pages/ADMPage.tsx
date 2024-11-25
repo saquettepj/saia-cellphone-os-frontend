@@ -8,7 +8,7 @@ import ADMDashboardContent from '../Contents/ADMDashboardContent'
 import ADMTokenContent from '../Contents/ADMTokenContent'
 import router from 'next/router'
 import ADMGraphContent from '../Contents/ADMGraphContent'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from '../Contexts/LocaleContext'
 
 interface ADMPageProps {}
 

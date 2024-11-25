@@ -6,7 +6,7 @@ import BackgroundImage from '../BackgroundImage'
 import Box from '../Box'
 import { useRouter } from 'next/router'
 import CustomButton from '../CustomButton'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from '../Contexts/LocaleContext'
 
 const NotFoundPage: React.FC = () => {
   const { locale } = useLocale();

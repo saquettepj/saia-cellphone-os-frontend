@@ -14,7 +14,7 @@ import { CreateAccountFormValidator, CreateAccountFormValidatorData } from '@/va
 import { createCompany } from '@/http/routes/company.routes'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { toast } from 'react-toastify'
-import { useLocale } from '@/i18n/LocaleContext'
+import { useLocale } from '../Contexts/LocaleContext'
 
 const CreateAccountPage: React.FC = () => {
   const { locale } = useLocale();

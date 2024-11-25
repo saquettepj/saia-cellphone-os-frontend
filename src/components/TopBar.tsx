@@ -1,8 +1,8 @@
-
-import { useLocale } from '@/i18n/LocaleContext';
 import { ILocale } from '@/i18n/translate';
 import { styled, keyframes } from '@/styles';
 import React, { useEffect, useRef, useState } from 'react';
+import { useCompany } from './Contexts/CompanyContext';
+import { useLocale } from './Contexts/LocaleContext';
 
 interface TopBarProps {}
 
@@ -12,13 +12,11 @@ const TopBar: React.FC<TopBarProps> = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   
+  const { company } = useCompany();
   const { locale, setLocale } = useLocale();
 
   useEffect(() => {
-    const companyNameOnStorage = localStorage.getItem("companyName");
-    if (companyNameOnStorage) {
-      setCompanyName(companyNameOnStorage);
-    }
+    setCompanyName(company?.name || '');
     setIsLoaded(true);
   }, []);
 

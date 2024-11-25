@@ -9,12 +9,13 @@ interface LocaleContextProps {
 const LocaleContext = createContext<LocaleContextProps | undefined>(undefined);
 
 export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocale] = useState<ILocale>('pt');
-
-  useEffect(() => {
-    const savedLocale = (localStorage.getItem("locale") as ILocale) || 'pt';
-    setLocale(savedLocale);
-  }, []);
+  const [locale, setLocale] = useState<ILocale>(() => {
+    if (typeof window !== 'undefined') {
+      const storedLocale = localStorage.getItem('locale') as ILocale;
+      return storedLocale ? storedLocale : 'pt';
+    }
+    return 'pt';
+  });
 
   const changeLocale = (newLocale: ILocale) => {
     localStorage.setItem("locale", newLocale);

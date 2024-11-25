@@ -3,8 +3,8 @@ import { styled } from '@/styles';
 import { animations } from '@/styles/animations';
 import ErrorText from './ErrorText';
 import { translate } from '@/i18n/translate';
-import { useLocale } from '@/i18n/LocaleContext';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
+import { useLocale } from './Contexts/LocaleContext';
 
 interface SelectFieldEnumProps<TEnum> {
   label?: string;
