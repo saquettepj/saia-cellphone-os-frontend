@@ -50,7 +50,9 @@ export const ptBR = {
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Chave de acesso atualizada com sucesso!',
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Chave de acesso criada com sucesso!',
+  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Cliente criado com sucesso!',
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Empresa removida com sucesso!',
+  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Cliente removido com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -81,6 +83,7 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "O CPF deve ter exatamente 11 dígitos.",
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "O telefone deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
   [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "País é obrigatório",
   [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "Cidade é obrigatória",

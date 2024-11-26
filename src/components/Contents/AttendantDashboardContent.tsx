@@ -13,7 +13,7 @@ import CustomTable from '../CustomTable'
 import { UpdateClientValidator, UpdateClientValidatorData } from '@/validators/UpdateClientValidator'
 import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
 import { IClient } from '@/interfaces/IClient'
-import { IUpdateClient, updateClient } from '@/http/routes/client.routes'
+import { createClient, deleteClient, ICreateClientWithAddress, IUpdateClient, updateClient } from '@/http/routes/client.routes'
 import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import CustomButton from '../CustomButton'
@@ -25,8 +25,9 @@ import { UpdateClientAddressValidator, UpdateClientAddressValidatorData } from '
 import SelectFieldEnum from '../SelectFieldEnum'
 import { BrazilStatesEnum, CountryEnum } from '@/i18n/enums/DataKeyEnum'
 import { fetchAddressByCep } from '@/http/routes/external.routes'
-import { error } from 'console'
 import { createClientAddress, IUpdateClientAddress, updateClientAddress } from '@/http/routes/address.routes'
+import { CreateClientValidator, CreateClientValidatorData } from '@/validators/CreateClientValidator'
+import { CreateClientAddressValidator, CreateClientAddressValidatorData } from '@/validators/CreateClientAddressValidator'
 
 interface AttendantDashboardContentProps {}
 
@@ -34,6 +35,9 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const { company } = useCompany();
   const { locale } = useLocale()
   const [isLoaded, setIsLoaded] = useState(false);
+
+  const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
+  const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
 
   const [showClientsTable, setShowClientsTable] = useState<boolean>(true)
   const [showOrdersTable, setShowOrdersTable] = useState<boolean>(false)
@@ -43,11 +47,12 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const [companyData, setCompanyData] = useState<ICompany>();
 
-
   const [updateClientFormData, setUpdateClientFormData] = useState<UpdateClientValidatorData>()
   const [updateClientFormErrors, setUpdateClientFormErrors] = useState<{ [key in keyof UpdateClientValidatorData]?: string }>({})
   const [withClientAddress, setWithClientAddress] = useState<boolean>(false)
-  const [updateClientAddressFormData, setUpdateClientAddressFormData] = useState<UpdateClientAddressValidatorData>()
+  const [createClientFormData, setCreateClientFormData] = useState<CreateClientValidatorData>(createClientResetObject)
+  const [createClientFormErrors, setCreateClientFormErrors] = useState<{ [key in keyof CreateClientValidatorData]?: string }>({})
+  const [updateClientAddressFormData, setUpdateClientAddressFormData] = useState<UpdateClientAddressValidatorData>(addressResetObject)
   const [updateClientAddressFormErrors, setUpdateClientAddressFormErrors] = useState<{ [key in keyof UpdateClientAddressValidatorData]?: string }>({})
 
   const [updateOrderFormData, setUpdateOrderFormData] = useState<UpdateOrderValidatorData>()
@@ -120,7 +125,184 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const clientsTableData = generateTableData(locale, companyData?.clients, clientsColumnMapping)
 
-  const handleClientFormDataChange = (field: keyof UpdateClientValidatorData) => (value: string) => {
+  const handleCreateClientFormDataChange = (field: keyof CreateClientValidatorData) => (value: string) => {
+    setCreateClientFormData((prevData) => ({ ...prevData, [field]: value }));
+    setCreateClientFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleCreateClientSubmit = async (closeModal: () => void) => {
+    try {
+      CreateClientValidator.parse(createClientFormData)
+
+      if (withClientAddress) {
+        CreateClientAddressValidator.parse({...updateClientAddressFormData, country: 'Brasil'})
+
+        const entity: ICreateClientWithAddress = {
+          name: createClientFormData?.name,
+          CPF: createClientFormData?.CPF,
+          email: createClientFormData?.email,
+          phone: createClientFormData?.phone,
+          address: {
+            country: 'Brasil',
+            city: updateClientAddressFormData?.city || '',
+            state: updateClientAddressFormData?.state || '',
+            neighborhood: updateClientAddressFormData?.neighborhood || '',
+            street: updateClientAddressFormData?.street || '',
+            streetNumber: updateClientAddressFormData?.streetNumber || '',
+            zipCode: updateClientAddressFormData?.zipCode || '',
+          }
+        }
+  
+        await createClient(entity)
+  
+        toast.success(translate(locale, TranslationKeysEnum.CLIENT_CREATE_SUCCESS))
+        loadCompanyData()
+        setCreateClientFormData(createClientResetObject);
+        setUpdateClientAddressFormData(addressResetObject)
+        closeModal();
+      }
+
+      if (!withClientAddress) {
+        const entity: ICreateClientWithAddress = {
+          name: createClientFormData?.name,
+          CPF: createClientFormData?.CPF,
+          email: createClientFormData?.email,
+          phone: createClientFormData?.phone,
+        }
+  
+        await createClient(entity)
+  
+        toast.success(translate(locale, TranslationKeysEnum.CLIENT_CREATE_SUCCESS))
+        
+        loadCompanyData()
+        setCreateClientFormData(createClientResetObject);
+        closeModal();
+      }
+
+    } catch (err) {
+      handleZodErrors<CreateClientValidatorData>(locale, err, setCreateClientFormErrors)
+      handleZodErrors<UpdateClientAddressValidatorData>(locale, err, setUpdateClientAddressFormErrors)
+    }
+  }
+
+  const returnCreateClientContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.CLIENT)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setCreateClientFormData(createClientResetObject); setCreateClientFormErrors({}); setWithClientAddress(!withClientAddress); setUpdateClientAddressFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            type='text'
+            value={createClientFormData?.name || ''}
+            onChange={handleCreateClientFormDataChange('name')}
+            error={createClientFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+            placeholder="000.000.000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={11}
+            value={createClientFormData?.CPF || ''}
+            onChange={handleCreateClientFormDataChange('CPF')}
+            error={createClientFormErrors.CPF}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
+            type='text'
+            value={createClientFormData?.email || ''}
+            onChange={handleCreateClientFormDataChange('email')}
+            error={createClientFormErrors.email}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            type='text'
+            allowNumbersOnly
+            maxLength={15}
+            value={createClientFormData?.phone || ''}
+            onChange={handleCreateClientFormDataChange('phone')}
+            error={createClientFormErrors.phone}
+          />
+        </GridContentWrapper>
+        <CheckboxWithLabel
+          label={translate(locale, TranslationKeysEnum.CHANGE_ADDRESS)}
+          checked={withClientAddress}
+          onChange={() => {setWithClientAddress(!withClientAddress); setUpdateClientAddressFormErrors({});}}
+          marginTop='xxl'
+        />
+        {withClientAddress && (
+          <GridContentWrapper columnQuantity={2}>
+            <InputField
+              disabled
+              disableCopyPaste
+              label={translate(locale, TranslationKeysEnum.COUNTRY)}
+              type='text'
+              value={'Brasil'}
+              onChange={() => {}}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.ZIP_CODE)}
+              type='text'
+              allowNumbersOnly
+              maxLength={8}
+              value={updateClientAddressFormData?.zipCode || ''}
+              onChange={handleCepChange}
+              error={updateClientAddressFormErrors.zipCode}
+            />
+            <SelectFieldEnum 
+              label={translate(locale, TranslationKeysEnum.STATE)}
+              enumObject={BrazilStatesEnum}
+              searchActivated
+              value={updateClientAddressFormData?.state || ''}
+              onChange={handleClientAddressFormDataChange('state')}
+              error={updateClientAddressFormErrors.state}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.CITY)}
+              type='text'
+              value={updateClientAddressFormData?.city || ''}
+              onChange={handleClientAddressFormDataChange('city')}
+              error={updateClientAddressFormErrors.city}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.NEIGHBORHOOD)}
+              type='text'
+              value={updateClientAddressFormData?.neighborhood || ''}
+              onChange={handleClientAddressFormDataChange('neighborhood')}
+              error={updateClientAddressFormErrors.neighborhood}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.STREET)}
+              type='text'
+              value={updateClientAddressFormData?.street || ''}
+              onChange={handleClientAddressFormDataChange('street')}
+              error={updateClientAddressFormErrors.street}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.STREET_NUMBER)}
+              type='text'
+              value={updateClientAddressFormData?.streetNumber || ''}
+              onChange={handleClientAddressFormDataChange('streetNumber')}
+              error={updateClientAddressFormErrors.streetNumber}
+            />
+          </GridContentWrapper>
+          )}
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleCreateClientSubmit(closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleUpdateClientFormDataChange = (field: keyof UpdateClientValidatorData) => (value: string) => {
     setUpdateClientFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateClientFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
@@ -185,7 +367,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
       if (!withClientAddress) {
         loadCompanyData()
         setUpdateClientFormData(undefined);
-        setUpdateClientAddressFormData(undefined);
+        setUpdateClientAddressFormData(addressResetObject);
         closeModal();
       }
 
@@ -196,7 +378,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
     if (withClientAddress) {
       try {
-        UpdateClientAddressValidator.parse(updateClientAddressFormData)
+        UpdateClientAddressValidator.parse({...updateClientAddressFormData, country: 'Brasil'})
 
         if (originalClientDataObject?.id && updateClientAddressFormData) {
           const entity: IUpdateClientAddress = {
@@ -223,7 +405,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
         loadCompanyData()
         setUpdateClientFormData(undefined);
-        setUpdateClientAddressFormData(undefined);
+        setUpdateClientAddressFormData(addressResetObject);
         closeModal();
         
       } catch (error) {
@@ -246,9 +428,9 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
     const selectedClientWithAllData = (companyData?.clients || []).find((client) => client.id === originalClientDataObject.id);
 
-    if (!updateClientAddressFormData && selectedClientWithAllData?.address) {
+    if (!updateClientAddressFormData.zipCode && selectedClientWithAllData?.address) {
       setUpdateClientAddressFormData({
-      country: translate(locale, CountryEnum.BRA),
+      country: 'Brasil',
       zipCode: selectedClientWithAllData.address?.zipCode || '',
       city: selectedClientWithAllData.address?.city || '',
       state: selectedClientWithAllData.address?.state || '',
@@ -267,7 +449,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         resetDataFunction={() => {
           setUpdateClientFormData(undefined); 
           setUpdateClientFormErrors({});
-          setUpdateClientAddressFormData(undefined);
+          setUpdateClientAddressFormData(addressResetObject);
           setUpdateClientAddressFormErrors({});
         }}
       >
@@ -276,7 +458,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
             type='text'
             value={updateClientFormData?.name || ''}
-            onChange={handleClientFormDataChange('name')}
+            onChange={handleUpdateClientFormDataChange('name')}
             error={updateClientFormErrors.name}
           />
           <InputField  
@@ -286,23 +468,24 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             allowNumbersOnly
             maxLength={11}
             value={updateClientFormData?.CPF || ''}
-            onChange={handleClientFormDataChange('CPF')}
+            onChange={handleUpdateClientFormDataChange('CPF')}
             error={updateClientFormErrors.CPF}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
             type='text'
             value={updateClientFormData?.email || ''}
-            onChange={handleClientFormDataChange('email')}
+            onChange={handleUpdateClientFormDataChange('email')}
             error={updateClientFormErrors.email}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
             type='text'
-            disabled
-            disableCopyPaste
+            allowNumbersOnly
+            maxLength={15}
             value={updateClientFormData?.phone || ''}
-            onChange={() => {}}
+            onChange={handleUpdateClientFormDataChange('phone')}
+            error={updateClientFormErrors.phone}
           />
         </GridContentWrapper>
         <CheckboxWithLabel
@@ -318,7 +501,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
               disableCopyPaste
               label={translate(locale, TranslationKeysEnum.COUNTRY)}
               type='text'
-              value={translate(locale, CountryEnum.BRA)}
+              value={'Brasil'}
               onChange={() => {}}
               error={updateClientAddressFormErrors.country}
             />
@@ -379,6 +562,42 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     );
   };
 
+  const handleDeleteClientSubmit = async (originalDataObject: Partial<IClient>, closeModal: () => void) => {
+    try {
+      if (!!originalDataObject?.id) {
+
+        await deleteClient(originalDataObject?.id)
+
+        toast.success(translate(locale, TranslationKeysEnum.CLIENT_DELETE_SUCCESS))
+      }
+
+      loadCompanyData()
+      closeModal();
+
+    } catch (err) {}
+  }
+
+  const returnClientDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IClient> = revertSingleRow(locale, data, clientsColumnMapping);
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.CLIENT)}
+        description={originalDataObject.name || ''}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      >
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleDeleteClientSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
@@ -392,6 +611,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
           editModalContent={returnClientEditContentModal}
+          addRowContent={returnCreateClientContentModal}
+          deleteModalContent={returnClientDeleteContentModal}
           showTable={showClientsTable}
         />
       </ContentArea>

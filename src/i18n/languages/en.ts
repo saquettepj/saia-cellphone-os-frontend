@@ -62,7 +62,9 @@ export const en = {
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Access token updated successfully!',
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Access token created successfully!',
+  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Client created successfully!',
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Company deleted successfully!',
+  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Client deleted successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -93,6 +95,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "CPF must be exactly 11 digits.",
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
+  [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "The phone number must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "Role is required.",
   [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "Country is required",
   [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "City is required",
