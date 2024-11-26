@@ -6,20 +6,17 @@ interface ButtonCardProps {
   title: string;
   icon: string;
   onClick: () => void;
-  isActiveByDefault?: boolean
+  isActive?: boolean
 }
 
 interface ButtonCardsProps {
   cards: ButtonCardProps[];
 }
 
-const ButtonCard: React.FC<ButtonCardProps> = ({ title, icon, onClick, isActiveByDefault }) => {
-  const [isActive, setIsActive] = React.useState(!!isActiveByDefault);
-
+const ButtonCard: React.FC<ButtonCardProps> = ({ title, icon, onClick, isActive }) => {
   const handleMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsActive((prev) => !prev);
     onClick();
   };
 

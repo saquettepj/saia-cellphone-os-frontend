@@ -1,5 +1,5 @@
 import ADMPage from "@/components/Pages/ADMPage";
 
-export default function Login() {
+export default function Admin() {
   return <ADMPage/>
 }

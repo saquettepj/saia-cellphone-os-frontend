@@ -22,6 +22,7 @@ interface ICreateCompanyResponse {
 
 interface IAuthenticateCompanyResponse {
   company: {
+    id: string
     name: string
     email: string
     accountType: string

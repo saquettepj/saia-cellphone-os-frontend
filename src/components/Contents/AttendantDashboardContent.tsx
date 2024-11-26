@@ -23,37 +23,44 @@ import GridContentWrapper from '../GridContentWrapper'
 import CheckboxWithLabel from '../CheckboxWithLabel'
 import { UpdateClientAddressValidator, UpdateClientAddressValidatorData } from '@/validators/UpdateClientAddressValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
-import { BrazilStatesEnum, CountryEnum } from '@/i18n/enums/DataKeyEnum'
+import { BrazilStatesEnum, CountryEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
 import { fetchAddressByCep } from '@/http/routes/external.routes'
 import { createClientAddress, IUpdateClientAddress, updateClientAddress } from '@/http/routes/address.routes'
 import { CreateClientValidator, CreateClientValidatorData } from '@/validators/CreateClientValidator'
 import { CreateClientAddressValidator, CreateClientAddressValidatorData } from '@/validators/CreateClientAddressValidator'
+import { CreateEmployeeValidator, CreateEmployeeValidatorData } from '@/validators/CreateEmployeeValidator'
+import { UpdateEmployeeValidator, UpdateEmployeeValidatorData } from '@/validators/UpdateEmployeeValidator'
+import { createEmployee, deleteEmployee, ICreateEmployee, IUpdateEmployee, updateEmployee } from '@/http/routes/employee.routes'
+import { IEmployee } from '@/interfaces/IEmployee'
+import { useTableVisibility } from '../Contexts/AttendantTableVisibilityContext'
 
 interface AttendantDashboardContentProps {}
 
 const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () => {
   const { company } = useCompany();
   const { locale } = useLocale()
+  const { tableVisibility, toggleTable } = useTableVisibility();
   const [isLoaded, setIsLoaded] = useState(false);
 
   const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
+  const createEmployeeResetObject = {name: '', CPF: '', role: RoleEnum.ATTENDANT, phone: ''} as CreateEmployeeValidatorData 
   const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
-
-  const [showClientsTable, setShowClientsTable] = useState<boolean>(true)
-  const [showOrdersTable, setShowOrdersTable] = useState<boolean>(false)
-  const [showSuppliersTable, setShowSuppliersTable] = useState<boolean>(false)
-  const [showProductsTable, setShowProductsTable] = useState<boolean>(false)
-  const [showEmployeesTable, setShowEmployeesTable] = useState<boolean>(false)
 
   const [companyData, setCompanyData] = useState<ICompany>();
 
   const [updateClientFormData, setUpdateClientFormData] = useState<UpdateClientValidatorData>()
   const [updateClientFormErrors, setUpdateClientFormErrors] = useState<{ [key in keyof UpdateClientValidatorData]?: string }>({})
   const [withClientAddress, setWithClientAddress] = useState<boolean>(false)
+  
   const [createClientFormData, setCreateClientFormData] = useState<CreateClientValidatorData>(createClientResetObject)
   const [createClientFormErrors, setCreateClientFormErrors] = useState<{ [key in keyof CreateClientValidatorData]?: string }>({})
   const [updateClientAddressFormData, setUpdateClientAddressFormData] = useState<UpdateClientAddressValidatorData>(addressResetObject)
   const [updateClientAddressFormErrors, setUpdateClientAddressFormErrors] = useState<{ [key in keyof UpdateClientAddressValidatorData]?: string }>({})
+
+  const [createEmployeeFormData, setCreateEmployeeFormData] = useState<CreateEmployeeValidatorData>(createEmployeeResetObject)
+  const [createEmployeeFormErrors, setCreateEmployeeFormErrors] = useState<{ [key in keyof CreateEmployeeValidatorData]?: string }>({})
+  const [updateEmployeeFormData, setUpdateEmployeeFormData] = useState<UpdateEmployeeValidatorData>()
+  const [updateEmployeeFormErrors, setUpdateEmployeeFormErrors] = useState<{ [key in keyof UpdateEmployeeValidatorData]?: string }>({})
 
   const [updateOrderFormData, setUpdateOrderFormData] = useState<UpdateOrderValidatorData>()
   const [updateOrderFormErrors, setUpdateOrderFormErrors] = useState<{ [key in keyof UpdateOrderValidatorData]?: string }>({})
@@ -70,38 +77,36 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     loadCompanyData()
   }, []);
 
-  const handleToggleClientsTable = () => setShowClientsTable((prev) => !prev);
-  const handleToggleOrdersTable = () => setShowOrdersTable((prev) => !prev);
-  const handleToggleSuppliersTable = () => setShowSuppliersTable((prev) => !prev);
-  const handleToggleProductsTable = () => setShowProductsTable((prev) => !prev);
-  const handleToggleEmployeesTable = () => setShowEmployeesTable((prev) => !prev);
-
   const buttonCardsData = [
     {
       title: translate(locale, TranslationKeysEnum.CLIENTS),
       icon: '/images/infoIconBluePerson.png',
-      onClick: handleToggleClientsTable,
-      isActiveByDefault: showClientsTable
+      onClick: () => toggleTable('clients'),
+      isActive: tableVisibility.clients
     },
     {
       title: translate(locale, TranslationKeysEnum.ORDERS),
       icon: '/images/reportIcon.png',
-      onClick: handleToggleOrdersTable,
+      onClick: () =>  toggleTable('orders'),
+      isActive: tableVisibility.orders
     },
     {
       title: translate(locale, TranslationKeysEnum.SUPPLIERS),
       icon: '/images/infoIconGreenPerson.png',
-      onClick: handleToggleSuppliersTable,
+      onClick: () =>  toggleTable('suppliers'),
+      isActive: tableVisibility.suppliers
     },
     {
       title: translate(locale, TranslationKeysEnum.PRODUCTS),
       icon: '/images/infoIconBox.png',
-      onClick: handleToggleProductsTable,
+      onClick: () =>  toggleTable('products'),
+      isActive: tableVisibility.products
     },
     {
       title: translate(locale, TranslationKeysEnum.EMPLOYEES),
       icon: '/images/infoIconPerson.png',
-      onClick: handleToggleEmployeesTable,
+      onClick: () =>  toggleTable('employees'),
+      isActive: tableVisibility.employees
     },
   ]
 
@@ -598,6 +603,240 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     );
   };
 
+  // ################################ EMPLOYEE ################################
+
+  const employeesTableColumns = [
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+  ];
+
+  const employeesColumnMapping = {
+    row1: 'name',
+    row2: 'id',
+    row3: 'CPF',
+    row4: 'role',
+    row5: 'phone',
+  }
+
+  const employeesTableData = generateTableData(locale, companyData?.employees, employeesColumnMapping)
+
+  const handleCreateEmployeeFormDataChange = (field: keyof CreateEmployeeValidatorData) => (value: string) => {
+    setCreateEmployeeFormData((prevData) => ({ ...prevData, [field]: value }));
+    setCreateEmployeeFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleCreateEmployeeSubmit = async (closeModal: () => void) => {
+    try {
+      CreateEmployeeValidator.parse(createEmployeeFormData)
+
+      const entity: ICreateEmployee = {
+        name: createEmployeeFormData?.name,
+        CPF: createEmployeeFormData?.CPF,
+        role: createEmployeeFormData?.role,
+        phone: createEmployeeFormData?.phone,
+      }
+
+      await createEmployee(entity)
+
+      toast.success(translate(locale, TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS))
+      
+      loadCompanyData()
+      setCreateEmployeeFormData(createEmployeeResetObject);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<CreateEmployeeValidatorData>(locale, err, setCreateEmployeeFormErrors)
+    }
+  }
+
+  const returnCreateEmployeeContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.EMPLOYEE)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setCreateEmployeeFormData(createEmployeeResetObject); setCreateEmployeeFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            type='text'
+            value={createEmployeeFormData?.name || ''}
+            onChange={handleCreateEmployeeFormDataChange('name')}
+            error={createEmployeeFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+            placeholder="000.000.000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={11}
+            value={createEmployeeFormData?.CPF || ''}
+            onChange={handleCreateEmployeeFormDataChange('CPF')}
+            error={createEmployeeFormErrors.CPF}
+          />
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+            enumObject={RoleEnum}
+            value={createEmployeeFormData?.role || ''}
+            onChange={handleCreateEmployeeFormDataChange('role')}
+            error={createEmployeeFormErrors.role}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            type='text'
+            allowNumbersOnly
+            maxLength={15}
+            value={createEmployeeFormData?.phone || ''}
+            onChange={handleCreateEmployeeFormDataChange('phone')}
+            error={createEmployeeFormErrors.phone}
+          />
+        </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleCreateEmployeeSubmit(closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleUpdateEmployeeFormDataChange = (field: keyof UpdateEmployeeValidatorData) => (value: string) => {
+    setUpdateEmployeeFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateEmployeeFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateEmployeeSubmit = async (originalDataObject: Partial<IEmployee>, closeModal: () => void) => {
+    try {
+      UpdateEmployeeValidator.parse(updateEmployeeFormData)
+
+      if (originalDataObject?.id && updateEmployeeFormData) {
+        const entity: IUpdateEmployee = {
+          name: updateEmployeeFormData.name !== originalDataObject.name ? updateEmployeeFormData.name : undefined,
+          CPF: updateEmployeeFormData.CPF !== originalDataObject.CPF ? updateEmployeeFormData.CPF : undefined,
+          phone: updateEmployeeFormData.phone !== originalDataObject.phone ? updateEmployeeFormData.phone : undefined,
+          role: updateEmployeeFormData.role !== originalDataObject.role ? updateEmployeeFormData.role : undefined,
+        }
+
+        await updateEmployee(originalDataObject?.id, entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS))
+      }
+
+      loadCompanyData()
+      setUpdateEmployeeFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateEmployeeValidatorData>(locale, err, setUpdateEmployeeFormErrors)
+    }
+  }
+
+  const returnEmployeeEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IEmployee> = revertSingleRow(locale, data, employeesColumnMapping);
+
+    if (!updateEmployeeFormData) {
+      setUpdateEmployeeFormData({
+        name: originalDataObject.name,
+        CPF: originalDataObject.CPF,
+        role: originalDataObject.role,
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.EMPLOYEE)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateEmployeeFormData(undefined); setUpdateEmployeeFormErrors({})}}
+      >
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            type='text'
+            value={updateEmployeeFormData?.name || ''}
+            onChange={handleUpdateEmployeeFormDataChange('name')}
+            error={updateEmployeeFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+            placeholder="000.000.000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={11}
+            value={updateEmployeeFormData?.CPF || ''}
+            onChange={handleUpdateEmployeeFormDataChange('CPF')}
+            error={updateEmployeeFormErrors.CPF}
+          />
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+            enumObject={RoleEnum}
+            value={updateEmployeeFormData?.role || ''}
+            onChange={handleUpdateEmployeeFormDataChange('role')}
+            error={updateEmployeeFormErrors.role}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            type='text'
+            allowNumbersOnly
+            maxLength={15}
+            value={updateEmployeeFormData?.phone || ''}
+            onChange={handleUpdateEmployeeFormDataChange('phone')}
+            error={updateEmployeeFormErrors.phone}
+          />
+        </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateEmployeeSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleDeleteEmployeeSubmit = async (originalDataObject: Partial<IEmployee>, closeModal: () => void) => {
+    try {
+      if (!!originalDataObject?.id) {
+
+        await deleteEmployee(originalDataObject?.id)
+
+        toast.success(translate(locale, TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS))
+      }
+
+      loadCompanyData()
+      closeModal();
+
+    } catch (err) {}
+  }
+
+  const returnEmployeeDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IEmployee> = revertSingleRow(locale, data, employeesColumnMapping);
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.EMPLOYEE)}
+        description={originalDataObject.name || ''}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      >
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleDeleteEmployeeSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
@@ -613,7 +852,18 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           editModalContent={returnClientEditContentModal}
           addRowContent={returnCreateClientContentModal}
           deleteModalContent={returnClientDeleteContentModal}
-          showTable={showClientsTable}
+          showTable={tableVisibility.clients}
+        />
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
+          columns={employeesTableColumns} 
+          data={employeesTableData}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          hasTranslation
+          collapseItemsQuantity={2}
+          editModalContent={returnEmployeeEditContentModal}
+          addRowContent={returnCreateEmployeeContentModal}
+          deleteModalContent={returnEmployeeDeleteContentModal}
+          showTable={tableVisibility.employees}
         />
       </ContentArea>
     )

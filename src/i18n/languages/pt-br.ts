@@ -53,6 +53,8 @@ export const ptBR = {
   [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Cliente criado com sucesso!',
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Empresa removida com sucesso!',
   [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Cliente removido com sucesso!',
+  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: 'Funcionário criado com sucesso!',
+  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: 'Funcionário removido com sucesso!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -84,7 +86,6 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
   [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "O telefone deve conter apenas números.",
-  [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "O cargo é obrigatório.",
   [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "País é obrigatório",
   [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "Cidade é obrigatória",
   [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "Estado é obrigatório",
@@ -93,6 +94,7 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Número da rua é obrigatório",
   [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "O CEP deve seguir o formato 12345678",
   [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "ID do cliente deve ser um UUID válido",
+  [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "O cargo selecionado é inválido.",
   
 
   // #################### Warnings #######################

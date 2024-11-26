@@ -65,6 +65,8 @@ export const en = {
   [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Client created successfully!',
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Company deleted successfully!',
   [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Client deleted successfully!',
+  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: 'Employee created successfully!',
+  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: 'Employee deleted successfully!',
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -96,7 +98,6 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
   [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "The phone number must contain only numbers.",
-  [TranslationKeysEnum.VALIDATION_ROLE_REQUIRED]: "Role is required.",
   [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "Country is required",
   [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "City is required",
   [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "State is required",
@@ -105,6 +106,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Street number is required",
   [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "Zip Code must follow the format 12345678",
   [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "Client ID must be a valid UUID",
+  [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "The selected role is invalid.",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
