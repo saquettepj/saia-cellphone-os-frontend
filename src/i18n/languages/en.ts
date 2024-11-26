@@ -230,7 +230,7 @@ export const en = {
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF]: "CPF",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME]: "Client Name",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL]: "Email",
-    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE]: "Phone",
+    [TranslationKeysEnum.TABLE_COLUMN_PHONE]: "Phone",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Orders",

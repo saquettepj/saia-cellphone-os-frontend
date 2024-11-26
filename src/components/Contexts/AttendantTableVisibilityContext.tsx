@@ -28,7 +28,6 @@ export const TableVisibilityProvider: React.FC<{ children: React.ReactNode }> = 
   const getInitialState = (): AttendantTableVisibilityState => {
     if (typeof window !== 'undefined') {
       const storedConfig = localStorage.getItem('userTableVisibility');
-      console.log(storedConfig)
       return storedConfig
         ? JSON.parse(storedConfig)
         : {

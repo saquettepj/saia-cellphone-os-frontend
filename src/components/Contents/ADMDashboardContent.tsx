@@ -34,6 +34,7 @@ import { SuperDeleteCompanyValidator, SuperDeleteCompanyValidatorData } from '@/
 import SelectFieldEnum from '../SelectFieldEnum'
 import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
 import { useLocale } from '../Contexts/LocaleContext'
+import GridContentWrapper from '../GridContentWrapper'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -200,30 +201,39 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateCompanyFormData(undefined); setUpdateCompanyFormErrors({})}}
       >
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME)}
-          type='text'
-          value={updateCompanyFormData?.name || ''}
-          onChange={handleCompanyFormDataChange('name')}
-          error={updateCompanyFormErrors.name}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
-          placeholder="00.000.000/0000-00"
-          type='text'
-          allowNumbersOnly
-          maxLength={14}
-          value={updateCompanyFormData?.CNPJ || ''}
-          onChange={handleCompanyFormDataChange('CNPJ')}
-          error={updateCompanyFormErrors.CNPJ}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
-          type='email'
-          value={updateCompanyFormData?.email || ''}
-          onChange={handleCompanyFormDataChange('email')}
-          error={updateCompanyFormErrors.email}
-        />
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME)}
+            type='text'
+            value={updateCompanyFormData?.name || ''}
+            onChange={handleCompanyFormDataChange('name')}
+            error={updateCompanyFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
+            placeholder="00.000.000/0000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={14}
+            value={updateCompanyFormData?.CNPJ || ''}
+            onChange={handleCompanyFormDataChange('CNPJ')}
+            error={updateCompanyFormErrors.CNPJ}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
+            type='email'
+            value={updateCompanyFormData?.email || ''}
+            onChange={handleCompanyFormDataChange('email')}
+            error={updateCompanyFormErrors.email}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
+            type='date'
+            value={(updateCompanyFormData?.payDate || '')}
+            onChange={handleCompanyFormDataChange('payDate')}
+            error={updateCompanyFormErrors.payDate}
+          />
+        </GridContentWrapper>
         <CheckboxWithLabel 
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
           checked={!!updateCompanyFormData?.emailChecked}
@@ -231,14 +241,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           marginTop='xxl'
           error={updateCompanyFormErrors.emailChecked}
         />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
-          type='date'
-          value={(updateCompanyFormData?.payDate || '')}
-          onChange={handleCompanyFormDataChange('payDate')}
-          error={updateCompanyFormErrors.payDate}
-        />
-        
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
@@ -296,7 +298,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           onChange={handleCompanyDeleteFormDataChange('password')}
           error={deleteCompanyFormErrors.password}
         />
-        
         <CustomButton
           text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
           size="max"
@@ -316,6 +317,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
   ];
 
   const employeesColumnMapping = {
@@ -323,6 +325,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row2: 'id',
     row3: 'CPF',
     row4: 'role',
+    row5: 'phone'
   }
 
   const employeesData = selectedCompany ? selectedCompany.employees : [];
@@ -379,30 +382,40 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateEmployeeFormData(undefined); setUpdateEmployeeFormErrors({})}}
       >
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-          type='text'
-          value={updateEmployeeFormData?.name || ''}
-          onChange={handleEmployeeFormDataChange('name')}
-          error={updateEmployeeFormErrors.name}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
-          placeholder="000.000.000-00"
-          type='text'
-          allowNumbersOnly
-          maxLength={11}
-          value={updateEmployeeFormData?.CPF || ''}
-          onChange={handleEmployeeFormDataChange('CPF')}
-          error={updateEmployeeFormErrors.CPF}
-        />
-        <SelectFieldEnum
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
-          enumObject={RoleEnum}
-          value={updateEmployeeFormData?.role || ''}
-          onChange={handleEmployeeFormDataChange('role')}
-          error={updateEmployeeFormErrors.role}
-        />
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            type='text'
+            value={updateEmployeeFormData?.name || ''}
+            onChange={handleEmployeeFormDataChange('name')}
+            error={updateEmployeeFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+            placeholder="000.000.000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={11}
+            value={updateEmployeeFormData?.CPF || ''}
+            onChange={handleEmployeeFormDataChange('CPF')}
+            error={updateEmployeeFormErrors.CPF}
+          />
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+            enumObject={RoleEnum}
+            value={updateEmployeeFormData?.role || ''}
+            onChange={handleEmployeeFormDataChange('role')}
+            error={updateEmployeeFormErrors.role}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
+            type='text'
+            disabled
+            disableCopyPaste
+            value={originalDataObject?.phone || ''}
+            onChange={() => {}}
+          />
+        </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
@@ -420,7 +433,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
-    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
   ];
 
   const clientsColumnMapping = {
@@ -486,38 +499,40 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateClientFormData(undefined); setUpdateClientFormErrors({})}}
       >
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-          type='text'
-          value={updateClientFormData?.name || ''}
-          onChange={handleClientFormDataChange('name')}
-          error={updateClientFormErrors.name}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
-          placeholder="000.000.000-00"
-          type='text'
-          allowNumbersOnly
-          maxLength={11}
-          value={updateClientFormData?.CPF || ''}
-          onChange={handleClientFormDataChange('CPF')}
-          error={updateClientFormErrors.CPF}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
-          type='text'
-          value={updateClientFormData?.email || ''}
-          onChange={handleClientFormDataChange('email')}
-          error={updateClientFormErrors.email}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
-          type='text'
-          disabled
-          disableCopyPaste
-          value={updateClientFormData?.phone || ''}
-          onChange={() => {}}
-        />
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            type='text'
+            value={updateClientFormData?.name || ''}
+            onChange={handleClientFormDataChange('name')}
+            error={updateClientFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+            placeholder="000.000.000-00"
+            type='text'
+            allowNumbersOnly
+            maxLength={11}
+            value={updateClientFormData?.CPF || ''}
+            onChange={handleClientFormDataChange('CPF')}
+            error={updateClientFormErrors.CPF}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
+            type='text'
+            value={updateClientFormData?.email || ''}
+            onChange={handleClientFormDataChange('email')}
+            error={updateClientFormErrors.email}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
+            type='text'
+            disabled
+            disableCopyPaste
+            value={originalDataObject?.phone || ''}
+            onChange={() => {}}
+          />
+        </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
@@ -626,69 +641,71 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({})}}
       >
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
-          disabled
-          disableCopyPaste
-          type='text'
-          value={originalDataObject?.number || ''}
-          onChange={() => {}}
-        />
-        <SelectFieldEnum
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE)}
-          enumObject={OrderTypeEnum}
-          value={updateOrderFormData?.type || ''}
-          onChange={handleOrderFormDataChange('type')}
-          error={updateOrderFormErrors.type}
-        />
-        <SelectField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-          showPartialValue
-          options={employeeOptions}
-          searchActivated
-          value={updateOrderFormData?.employeeId || ''}
-          onChange={handleOrderFormDataChange('employeeId')}
-          error={updateOrderFormErrors.employeeId}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
-          type='text'
-          disabled
-          disableCopyPaste
-          value={updateOrderFormData?.employeeId || ''}
-          onChange={() => {}}
-        />
-        <SelectField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-          showPartialValue
-          options={clientOptions}
-          value={updateOrderFormData?.clientId || ''}
-          onChange={handleOrderFormDataChange('clientId')}
-          error={updateOrderFormErrors.clientId}
-        />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
-          disabled
-          disableCopyPaste
-          type='text'
-          value={updateOrderFormData?.clientId || ''}
-          onChange={handleOrderFormDataChange('clientId')}
-          error={updateOrderFormErrors.clientId}
-        />
-        <SelectFieldEnum
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
-          enumObject={OrderStatusEnum}
-          value={updateOrderFormData?.status || ''}
-          onChange={handleOrderFormDataChange('status')}
-          error={updateOrderFormErrors.status}
-        />
-        <SelectFieldEnum
-          disabled
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
-          enumObject={PaymentMethodEnum}
-          value={(updateOrderFormData?.paymentMethod || '')}
-          onChange={() => {}}
-        />
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
+            disabled
+            disableCopyPaste
+            type='text'
+            value={originalDataObject?.number || ''}
+            onChange={() => {}}
+          />
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE)}
+            enumObject={OrderTypeEnum}
+            value={updateOrderFormData?.type || ''}
+            onChange={handleOrderFormDataChange('type')}
+            error={updateOrderFormErrors.type}
+          />
+          <SelectField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            showPartialValue
+            options={employeeOptions}
+            searchActivated
+            value={updateOrderFormData?.employeeId || ''}
+            onChange={handleOrderFormDataChange('employeeId')}
+            error={updateOrderFormErrors.employeeId}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID)}
+            type='text'
+            disabled
+            disableCopyPaste
+            value={updateOrderFormData?.employeeId || ''}
+            onChange={() => {}}
+          />
+          <SelectField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            showPartialValue
+            options={clientOptions}
+            value={updateOrderFormData?.clientId || ''}
+            onChange={handleOrderFormDataChange('clientId')}
+            error={updateOrderFormErrors.clientId}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID)}
+            disabled
+            disableCopyPaste
+            type='text'
+            value={updateOrderFormData?.clientId || ''}
+            onChange={handleOrderFormDataChange('clientId')}
+            error={updateOrderFormErrors.clientId}
+          />
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
+            enumObject={OrderStatusEnum}
+            value={updateOrderFormData?.status || ''}
+            onChange={handleOrderFormDataChange('status')}
+            error={updateOrderFormErrors.status}
+          />
+          <SelectFieldEnum
+            disabled
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
+            enumObject={PaymentMethodEnum}
+            value={(updateOrderFormData?.paymentMethod || '')}
+            onChange={() => {}}
+          />
+        </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"
@@ -792,7 +809,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           onChange={(value) => handleOrderItemFormDataChange('quantity')(Number(value))}
           error={updateOrderItemFormErrors.quantity}
         />
-        
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
           size="max"

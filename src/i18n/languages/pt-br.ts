@@ -220,7 +220,7 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF]: "CPF",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME]: "Nome do Cliente",
     [TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL]: "Email",
-    [TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE]: "Celular",
+    [TranslationKeysEnum.TABLE_COLUMN_PHONE]: "Celular",
 
     // Table - Orders
     [TranslationKeysEnum.TABLE_TITLE_ORDERS]: "Pedidos",

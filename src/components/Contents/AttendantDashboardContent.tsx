@@ -117,7 +117,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
-    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
   ];
 
   const clientsColumnMapping = {
@@ -225,7 +225,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             error={createClientFormErrors.email}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
             allowNumbersOnly
             maxLength={15}
@@ -484,7 +484,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             error={updateClientFormErrors.email}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
             allowNumbersOnly
             maxLength={15}
@@ -610,7 +610,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
-    translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE),
+    translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
   ];
 
   const employeesColumnMapping = {
@@ -687,7 +687,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             error={createEmployeeFormErrors.role}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
             allowNumbersOnly
             maxLength={15}
@@ -782,7 +782,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             error={updateEmployeeFormErrors.role}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_PHONE)}
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
             allowNumbersOnly
             maxLength={15}
