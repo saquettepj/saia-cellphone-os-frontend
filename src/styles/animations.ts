@@ -27,11 +27,11 @@ const scaleDown = keyframes({
 
 const minScaleUp = keyframes({
   '0%': { transform: 'scale(1)' },
-  '100%': { transform: 'scale(1.05)' },
+  '100%': { transform: 'scale(1.04)' },
 });
 
 const minScaleDown = keyframes({
-  '0%': { transform: 'scale(0.95)' },
+  '0%': { transform: 'scale(0.96)' },
   '100%': { transform: 'scale(1)' },
 });
 
