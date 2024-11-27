@@ -37,6 +37,7 @@ import { CreateSupplierValidator, CreateSupplierValidatorData } from '@/validato
 import { UpdateSupplierValidator, UpdateSupplierValidatorData } from '@/validators/UpdateSupplierValidator'
 import { createSupplier, deleteSupplier, ICreateSupplier, IUpdateSupplier, updateSupplier } from '@/http/routes/supplier.routes'
 import { ISupplier } from '@/interfaces/ISupplier'
+import { compareJSONObjects } from '@/utils/compareJSONObjects'
 
 interface AttendantDashboardContentProps {}
 
@@ -178,6 +179,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
       }
 
       if (!withClientAddress) {
+        CreateClientValidator.parse(createClientFormData)
         const entity: ICreateClientWithAddress = {
           name: createClientFormData?.name,
           CPF: createClientFormData?.CPF,
@@ -365,9 +367,6 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const handleUpdateClientSubmit = async (originalClientDataObject: Partial<IClient>, closeModal: () => void) => {
     try {
       UpdateClientValidator.parse(updateClientFormData)
-      if (withClientAddress) {
-        UpdateClientAddressValidator.parse(updateClientAddressFormData)
-      }
 
       if (originalClientDataObject?.id && updateClientFormData) {
         const entity: IUpdateClient = {
@@ -391,13 +390,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         closeModal();
       }
 
-    } catch (error) {
-      handleZodErrors<UpdateClientValidatorData>(locale, error, setUpdateClientFormErrors)
-      handleZodErrors<UpdateClientAddressValidatorData>(locale, error, setUpdateClientAddressFormErrors)
-    }
-
-    if (withClientAddress) {
-      try {
+      if (withClientAddress) {
         UpdateClientAddressValidator.parse({...updateClientAddressFormData, country: 'Brasil'})
 
         if (originalClientDataObject?.id && updateClientAddressFormData) {
@@ -411,9 +404,9 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             zipCode: updateClientAddressFormData.zipCode !== originalClientDataObject.address?.zipCode ? updateClientAddressFormData.zipCode : undefined,
             clientId: originalClientDataObject?.id,
           }
-  
+
           const selectedClientWithAllData = (companyData?.clients || []).find((client) => client.id === originalClientDataObject.id);
-  
+
           if (selectedClientWithAllData?.address) {
             await updateClientAddress(entity)
           } else {
@@ -427,10 +420,11 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         setUpdateClientFormData(undefined);
         setUpdateClientAddressFormData(addressResetObject);
         closeModal();
-        
-      } catch (error) {
-        handleZodErrors<UpdateClientAddressValidatorData>(locale, error, setUpdateClientAddressFormErrors)
       }
+
+    } catch (error) {
+      handleZodErrors<UpdateClientValidatorData>(locale, error, setUpdateClientFormErrors)
+      handleZodErrors<UpdateClientAddressValidatorData>(locale, error, setUpdateClientAddressFormErrors)
     }
   }
 
@@ -448,7 +442,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
     const selectedClientWithAllData = (companyData?.clients || []).find((client) => client.id === originalClientDataObject.id);
 
-    if (!updateClientAddressFormData.zipCode && selectedClientWithAllData?.address) {
+    if (compareJSONObjects(updateClientAddressFormData, addressResetObject) && selectedClientWithAllData?.address) {
       setUpdateClientAddressFormData({
       country: 'Brasil',
       zipCode: selectedClientWithAllData.address?.zipCode || '',
