@@ -39,22 +39,25 @@ export const ptBR = {
 
   // #################### Success #######################
   [TranslationKeysEnum.SUCCESS_OPERATION_COMPLETED]: "Operação concluída com sucesso!",
-  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Conta criada com sucesso!",
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Dados atualizados com sucesso!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login realizado com sucesso!",
-  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Empresa atualizada com sucesso!',
-  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Funcionário atualizado com sucesso!',
-  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Cliente atualizado com sucesso!',
-  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: 'Cliente e endereço atualizados com sucesso!',
-  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Pedido atualizado com sucesso!',
-  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Item atualizado com sucesso!',
-  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Chave de acesso atualizada com sucesso!',
-  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Chave de acesso criada com sucesso!',
-  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Cliente criado com sucesso!',
-  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Empresa removida com sucesso!',
-  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Cliente removido com sucesso!',
-  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: 'Funcionário criado com sucesso!',
-  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: 'Funcionário removido com sucesso!',
+  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Conta criada com sucesso!",
+  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: "Empresa atualizada com sucesso!",
+  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: "Empresa removida com sucesso!",
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Pedido atualizado com sucesso!",
+  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: "Item atualizado com sucesso!",
+  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: "Chave de acesso atualizada com sucesso!",
+  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: "Chave de acesso criada com sucesso!",
+  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: "Cliente criado com sucesso!",
+  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: "Cliente atualizado com sucesso!",
+  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: "Cliente removido com sucesso!",
+  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: "Cliente e endereço atualizados com sucesso!",
+  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: "Funcionário criado com sucesso!",
+  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: "Funcionário atualizado com sucesso!",
+  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: "Funcionário removido com sucesso!",
+  [TranslationKeysEnum.SUPPLIER_CREATE_SUCCESS]: "Fornecedor criado com sucesso!",
+  [TranslationKeysEnum.SUPPLIER_UPDATE_SUCCESS]: "Fornecedor atualizado com sucesso!",
+  [TranslationKeysEnum.SUPPLIER_DELETE_SUCCESS]: "Fornecedor removido com sucesso!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -86,15 +89,17 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "O número de telefone é obrigatório.",
   [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "O telefone deve conter apenas números.",
-  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "País é obrigatório",
-  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "Cidade é obrigatória",
-  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "Estado é obrigatório",
-  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Bairro é obrigatório",
-  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Rua é obrigatória",
-  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Número da rua é obrigatório",
-  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "O CEP deve seguir o formato 12345678",
-  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "ID do cliente deve ser um UUID válido",
+  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "País é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "Cidade é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "Estado é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Bairro é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Rua é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Número da rua é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "O CEP deve seguir o formato 12345678.",
+  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "ID do cliente deve ser um UUID válido.",
   [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "O cargo selecionado é inválido.",
+  [TranslationKeysEnum.VALIDATION_CEP_LENGTH]: 'O CEP deve ter exatamente 8 caracteres.',
+  [TranslationKeysEnum.VALIDATION_CEP_NUMERIC]: 'O CEP deve conter apenas números.',
   
 
   // #################### Warnings #######################
@@ -157,6 +162,8 @@ export const ptBR = {
   [TranslationKeysEnum.STREET]: "Rua",
   [TranslationKeysEnum.STREET_NUMBER]: "Número da Rua",
   [TranslationKeysEnum.ZIP_CODE]: "CEP",
+  [TranslationKeysEnum.NAME]: 'Nome',
+  [TranslationKeysEnum.ID]: 'ID',
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -254,6 +261,9 @@ export const ptBR = {
   // Content - AttendantDashboard
   [TranslationKeysEnum.ATTENDANT_PANEL]: "Painel do Atendente",
   [TranslationKeysEnum.CHANGE_ADDRESS]: "Alterar endereço",
+
+    // Table - Supplier
+    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Fornecedor',
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Painel do Técnico",

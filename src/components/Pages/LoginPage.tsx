@@ -99,6 +99,7 @@ const LoginPage: React.FC = () => {
             <InputField
               label={translate(locale, TranslationKeysEnum.CNPJ)}
               placeholder="00.000.000/0000-00"
+              mask='xx.xxx.xxx/xxxx-xx'
               type="text"
               allowNumbersOnly
               maxLength={14}

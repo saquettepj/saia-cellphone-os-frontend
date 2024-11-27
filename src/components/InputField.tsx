@@ -11,6 +11,7 @@ interface InputFieldProps {
   linkedLabelText?: string;
   onLinkedLabelClick?: () => void;
   value: string | number;
+  mask?: string; // 'xx-xxxx.xxxx%xx'
   onChange: (value: string) => void;
   error?: string;
   allowNumbersOnly?: boolean;
@@ -32,15 +33,43 @@ const InputField: React.FC<InputFieldProps> = ({
   allowNumbersOnly = false,
   disableCopyPaste = false,
   maxLength,
+  mask
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { value } = e.target;
-    if (allowNumbersOnly && !/^\d*$/.test(value)) {
-      return;
+  const applyMask = (value: string, mask: string): string => {
+    let maskedValue = '';
+    let valueIndex = 0;
+  
+    for (const char of mask) {
+      if (valueIndex >= value.length) break;
+  
+      if (char === 'x') {
+        maskedValue += value[valueIndex++];
+      } else {
+        maskedValue += char;
+      }
     }
-    onChange(value);
+  
+    return maskedValue;
+  };
+
+  const calculateMaxLengthWithMask = (maxLength: number, mask?: string): number => {
+    if (!mask) return maxLength;
+  
+    const specialCharactersCount = mask.replace(/x/g, '').length;
+  
+    return maxLength + specialCharactersCount;
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let inputValue = e.target.value;
+
+    if (allowNumbersOnly) {
+      inputValue = inputValue.replace(/[^0-9]/g, '');
+    }
+
+    onChange(inputValue);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -54,6 +83,12 @@ const InputField: React.FC<InputFieldProps> = ({
   };
 
   const inputType = type === 'password' && showPassword ? 'text' : type;
+
+  const displayedValue = mask ? applyMask(String(value), mask) : String(value);
+
+  const effectiveMaxLength = maxLength
+  ? calculateMaxLengthWithMask(maxLength, mask)
+  : undefined;
 
   return (
     <InputWrapper disabled={disabled}>
@@ -69,11 +104,11 @@ const InputField: React.FC<InputFieldProps> = ({
         <StyledInput
           type={inputType}
           placeholder={placeholder}
-          value={value}
+          value={displayedValue}
           disabled={disabled}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          maxLength={maxLength}
+          maxLength={effectiveMaxLength}
           error={!!error}
         />
         {type === 'password' && (

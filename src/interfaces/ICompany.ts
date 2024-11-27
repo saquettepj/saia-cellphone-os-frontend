@@ -6,6 +6,7 @@ import { IEmployee } from './IEmployee';
 import { IAddress } from './IAddress';
 import { INfe } from './INfe';
 import { IAccessToken } from './IAccessToken';
+import { ISupplier } from './ISupplier';
 
 export interface ICompany {
   id: string;
@@ -21,6 +22,7 @@ export interface ICompany {
   orders?: IOrder[];
   clients?: IClient[];
   employees?: IEmployee[];
+  suppliers?: ISupplier[];
   accessToken?: IAccessToken | null;
   address?: IAddress;
   Nfes?: INfe[];

@@ -51,22 +51,25 @@ export const en = {
   
   // #################### Success #######################
   [TranslationKeysEnum.SUCCESS_OPERATION_COMPLETED]: "Operation completed successfully!",
-  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
   [TranslationKeysEnum.SUCCESS_DATA_UPDATED]: "Data updated successfully!",
   [TranslationKeysEnum.SUCCESS_LOGIN]: "Login successful!",
-  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: 'Company updated successfully!',
-  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: 'Employee updated successfully!',
-  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: 'Client updated successfully!',
-  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: 'Client and address updated successfully!',
-  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: 'Order updated successfully!',
-  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: 'Order item updated successfully!',
-  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: 'Access token updated successfully!',
-  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: 'Access token created successfully!',
-  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: 'Client created successfully!',
-  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: 'Company deleted successfully!',
-  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: 'Client deleted successfully!',
-  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: 'Employee created successfully!',
-  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: 'Employee deleted successfully!',
+  [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
+  [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: "Company updated successfully!",
+  [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: "Company deleted successfully!",
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Order updated successfully!",
+  [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: "Order item updated successfully!",
+  [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: "Access token updated successfully!",
+  [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: "Access token created successfully!",
+  [TranslationKeysEnum.CLIENT_CREATE_SUCCESS]: "Client created successfully!",
+  [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: "Client updated successfully!",
+  [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: "Client deleted successfully!",
+  [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: "Client and address updated successfully!",
+  [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: "Employee created successfully!",
+  [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: "Employee updated successfully!",
+  [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: "Employee deleted successfully!",
+  [TranslationKeysEnum.SUPPLIER_CREATE_SUCCESS]: "Supplier created successfully!",
+  [TranslationKeysEnum.SUPPLIER_UPDATE_SUCCESS]: "Supplier updated successfully!",
+  [TranslationKeysEnum.SUPPLIER_DELETE_SUCCESS]: "Supplier deleted successfully!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -98,15 +101,17 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
   [TranslationKeysEnum.VALIDATION_PHONE_NUMERIC]: "The phone number must contain only numbers.",
-  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "Country is required",
-  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "City is required",
-  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "State is required",
-  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Neighborhood is required",
-  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Street is required",
-  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Street number is required",
-  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "Zip Code must follow the format 12345678",
-  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "Client ID must be a valid UUID",
+  [TranslationKeysEnum.VALIDATION_COUNTRY_REQUIRED]: "Country is required.",
+  [TranslationKeysEnum.VALIDATION_CITY_REQUIRED]: "City is required.",
+  [TranslationKeysEnum.VALIDATION_STATE_REQUIRED]: "State is required.",
+  [TranslationKeysEnum.VALIDATION_NEIGHBORHOOD_REQUIRED]: "Neighborhood is required.",
+  [TranslationKeysEnum.VALIDATION_STREET_REQUIRED]: "Street is required.",
+  [TranslationKeysEnum.VALIDATION_STREET_NUMBER_REQUIRED]: "Street number is required.",
+  [TranslationKeysEnum.VALIDATION_ZIP_CODE_FORMAT]: "Zip Code must follow the format 12345678.",
+  [TranslationKeysEnum.VALIDATION_CLIENT_ID_INVALID]: "Client ID must be a valid UUID.",
   [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "The selected role is invalid.",
+  [TranslationKeysEnum.VALIDATION_CEP_LENGTH]: 'CEP must have exactly 8 characters.',
+  [TranslationKeysEnum.VALIDATION_CEP_NUMERIC]: 'CEP must contain only numbers.',
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -167,6 +172,8 @@ export const en = {
   [TranslationKeysEnum.STREET]: "Street",
   [TranslationKeysEnum.STREET_NUMBER]: "Street Number",
   [TranslationKeysEnum.ZIP_CODE]: "Zip Code",
+  [TranslationKeysEnum.NAME]: 'Name',
+  [TranslationKeysEnum.ID]: 'ID',
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -264,6 +271,9 @@ export const en = {
   // Content - AttendantDashboard
   [TranslationKeysEnum.ATTENDANT_PANEL]: "Attendant Panel",
   [TranslationKeysEnum.CHANGE_ADDRESS]: "Change Address",
+
+    // Table - Supplier
+    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Supplier',
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Technician Panel",

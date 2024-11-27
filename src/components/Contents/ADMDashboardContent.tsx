@@ -212,6 +212,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
             placeholder="00.000.000/0000-00"
+            mask='xx.xxx.xxx/xxxx-xx'
             type='text'
             allowNumbersOnly
             maxLength={14}
@@ -393,6 +394,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
             placeholder="000.000.000-00"
+            mask='xxx.xxx.xxx-xx'
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -412,6 +414,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             type='text'
             disabled
             disableCopyPaste
+            mask='(xx) xxxxx-xxxx'
             value={originalDataObject?.phone || ''}
             onChange={() => {}}
           />
@@ -510,6 +513,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
             placeholder="000.000.000-00"
+            mask='xxx.xxx.xxx-xx'
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -529,6 +533,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             type='text'
             disabled
             disableCopyPaste
+            mask='(xx) xxxxx-xxxx'
             value={originalDataObject?.phone || ''}
             onChange={() => {}}
           />
