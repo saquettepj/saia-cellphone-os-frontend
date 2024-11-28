@@ -1398,17 +1398,13 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   }
 
   const returnProductTypeServiceEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsColumnMapping);
+    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsTypeServiceColumnMapping);
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
-        condition: originalDataObject.condition,
         description: originalDataObject.description,
         price: originalDataObject.price,
         cost: originalDataObject.cost,
-        quantity: originalDataObject.quantity,
-        localization: originalDataObject?.localization,
-        supplierId: originalDataObject?.supplierId,
       });
     }
 
@@ -1445,15 +1441,6 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             value={updateProductFormData?.cost || ''}
             onChange={value => handleUpdateProductTypeServiceFormDataChange('cost')(Number(value))}
             error={updateProductFormErrors.cost}
-          />
-          <SelectField  
-            label={translate(locale, TranslationKeysEnum.SUPPLIER)}
-            showPartialValue
-            options={suppliersOptions}
-            searchActivated
-            value={updateProductFormData?.supplierId || ''}
-            onChange={handleUpdateProductTypeServiceFormDataChange('supplierId')}
-            error={updateProductFormErrors.supplierId}
           />
         </GridContentWrapper>
         <CustomButton
