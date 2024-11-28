@@ -8,6 +8,7 @@ import EditWithModal from './EditWithModal';
 import DeleteWithModal from './DeleteWithModal';
 import { optionalTranslate } from '@/i18n/optionalTranslate';
 import { useLocale } from './Contexts/LocaleContext';
+import OverFlowTextView from './OverFlowTextView';
 
 interface ColorConfigItem {
   columnName: string;
@@ -271,14 +272,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               {Object.keys(row).map((key, colIndex) => colIndex < columns.length && (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
-                    {getFormattedValue(
-                      row[key],
-                      locale,
-                      hasTranslation,
-                      maskConfig,
-                      currencyConfig,
-                      columns[colIndex]
-                    )}
+                    <OverFlowTextView value={getFormattedValue(row[key], locale, hasTranslation, maskConfig, currencyConfig, columns[colIndex])} />
                   </StatusContainer>
                 </TableCell>
               ))}
@@ -427,7 +421,7 @@ const TableHeaderCell = styled('th', {
   variants: {
     isActionColumn: {
       true: {
-        width: '40px',
+        width: '60px',
         textAlign: 'right',
       },
     },
@@ -468,7 +462,7 @@ const TableCell = styled('td', {
   variants: {
     isActionColumn: {
       true: {
-        width: 'fit-content', 
+        width: '60px', 
         textAlign: 'right',
         padding: '$sm',
       },
