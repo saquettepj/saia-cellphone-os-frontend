@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
+import { ILocale } from '@/i18n/translate';
 
 interface InputFieldProps {
   label?: string;
@@ -15,6 +16,8 @@ interface InputFieldProps {
   onChange: (value: string) => void;
   error?: string;
   allowNumbersOnly?: boolean;
+  isFloatNumber?: boolean;
+  currency?: ILocale;
   disableCopyPaste?: boolean;
   maxLength?: number;
 }
@@ -31,6 +34,8 @@ const InputField: React.FC<InputFieldProps> = ({
   onChange,
   error,
   allowNumbersOnly = false,
+  isFloatNumber = false,
+  currency,
   disableCopyPaste = false,
   maxLength,
   mask
@@ -41,14 +46,19 @@ const InputField: React.FC<InputFieldProps> = ({
     let maskedValue = '';
     let valueIndex = 0;
   
-    for (const char of mask) {
-      if (valueIndex >= value.length) break;
-  
-      if (char === 'x') {
+    for (let i = 0; i < mask.length; i++) {
+      const char = mask[i];
+      if (char === 'x' && valueIndex < value.length) {
         maskedValue += value[valueIndex++];
+      } else if (char === 'x' && valueIndex >= value.length) {
+        break;
       } else {
         maskedValue += char;
       }
+    }
+  
+    while (maskedValue.length > 0 && !/[a-zA-Z0-9]/.test(maskedValue[maskedValue.length - 1])) {
+      maskedValue = maskedValue.slice(0, -1);
     }
   
     return maskedValue;
@@ -56,10 +66,11 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const calculateMaxLengthWithMask = (maxLength: number, mask?: string): number => {
     if (!mask) return maxLength;
+    const floatCharacter = !!isFloatNumber ? 1 : 0
   
     const specialCharactersCount = mask.replace(/x/g, '').length;
   
-    return maxLength + specialCharactersCount;
+    return maxLength + specialCharactersCount + floatCharacter;
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,6 +78,13 @@ const InputField: React.FC<InputFieldProps> = ({
 
     if (allowNumbersOnly) {
       inputValue = inputValue.replace(/[^0-9]/g, '');
+    }
+
+    if (isFloatNumber || !!currency) {
+      const numericValue = parseFloat(inputValue);
+      if (!isNaN(numericValue)) {
+        inputValue = (numericValue / 100).toFixed(2);
+      }
     }
 
     onChange(inputValue);
@@ -82,9 +100,24 @@ const InputField: React.FC<InputFieldProps> = ({
     }
   };
 
+  const getDisplayValue = (): string => {
+    if (currency) {
+      return new Intl.NumberFormat(currency === 'pt' ? 'pt-BR' : 'en-US', {
+        style: 'currency',
+        currency: currency === 'pt' ? 'BRL' : 'USD',
+      }).format(Number(value));
+    }
+  
+    if (mask && value) {
+      return applyMask(String(value), mask);
+    }
+  
+    return String(value);
+  };
+
   const inputType = type === 'password' && showPassword ? 'text' : type;
 
-  const displayedValue = mask ? applyMask(String(value), mask) : String(value);
+  const displayedValue = getDisplayValue()
 
   const effectiveMaxLength = maxLength
   ? calculateMaxLengthWithMask(maxLength, mask)

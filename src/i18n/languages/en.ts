@@ -70,6 +70,9 @@ export const en = {
   [TranslationKeysEnum.SUPPLIER_CREATE_SUCCESS]: "Supplier created successfully!",
   [TranslationKeysEnum.SUPPLIER_UPDATE_SUCCESS]: "Supplier updated successfully!",
   [TranslationKeysEnum.SUPPLIER_DELETE_SUCCESS]: "Supplier deleted successfully!",
+  [TranslationKeysEnum.PRODUCT_CREATE_SUCCESS]: "Product created successfully!",
+  [TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS]: "Product updated successfully!",
+  [TranslationKeysEnum.PRODUCT_DELETE_SUCCESS]: "Product deleted successfully!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -95,7 +98,6 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "Status is required.",
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "Payment date is required.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "Payment method is required.",
-  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "Description is required.",
   [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "Quantity must be at least 1.",
   [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "CPF must be exactly 11 digits.",
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
@@ -112,6 +114,15 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "The selected role is invalid.",
   [TranslationKeysEnum.VALIDATION_CEP_LENGTH]: 'CEP must have exactly 8 characters.',
   [TranslationKeysEnum.VALIDATION_CEP_NUMERIC]: 'CEP must contain only numbers.',
+  [TranslationKeysEnum.VALIDATION_PRODUCT_TYPE_INVALID]: "Invalid product type.",
+  [TranslationKeysEnum.VALIDATION_PRODUCT_CONDITION_INVALID]: "Invalid product condition.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "Description is required.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_MAX_LENGTH]: "Description must be at most 200 characters.",
+  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "Price must be a positive number.",
+  [TranslationKeysEnum.VALIDATION_COST_MINIMUM]: "Cost must be a positive number.",
+  [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "Localization is required.",
+  [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "Supplier ID must be a valid UUID.",
+  [TranslationKeysEnum.VALIDATION_PHONE_MIN_LENGTH]: "The phone number must have at least 10 digits.",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -174,6 +185,15 @@ export const en = {
   [TranslationKeysEnum.ZIP_CODE]: "Zip Code",
   [TranslationKeysEnum.NAME]: 'Name',
   [TranslationKeysEnum.ID]: 'ID',
+  [TranslationKeysEnum.EMAIL]: "Email",
+  [TranslationKeysEnum.PHONE]: "Phone",
+  [TranslationKeysEnum.TYPE]: "Type",
+  [TranslationKeysEnum.CONDITION]: "Condition",
+  [TranslationKeysEnum.DESCRIPTION]: "Description",
+  [TranslationKeysEnum.PRICE]: "Price",
+  [TranslationKeysEnum.COST]: "Cost",
+  [TranslationKeysEnum.LOCALIZATION]: "Localization",
+  [TranslationKeysEnum.SUPPLIER_ID]: "Supplier ID",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -273,7 +293,10 @@ export const en = {
   [TranslationKeysEnum.CHANGE_ADDRESS]: "Change Address",
 
     // Table - Supplier
-    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Supplier',
+    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Suppliers',
+
+    // Table - Product
+    [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Products',
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Technician Panel",

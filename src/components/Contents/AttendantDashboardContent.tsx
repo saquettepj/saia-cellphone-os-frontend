@@ -23,7 +23,7 @@ import GridContentWrapper from '../GridContentWrapper'
 import CheckboxWithLabel from '../CheckboxWithLabel'
 import { UpdateClientAddressValidator, UpdateClientAddressValidatorData } from '@/validators/UpdateClientAddressValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
-import { BrazilStatesEnum, CountryEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
+import { BrazilStatesEnum, CountryEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
 import { fetchAddressByCep } from '@/http/routes/external.routes'
 import { createClientAddress, IUpdateClientAddress, updateClientAddress } from '@/http/routes/address.routes'
 import { CreateClientValidator, CreateClientValidatorData } from '@/validators/CreateClientValidator'
@@ -38,6 +38,13 @@ import { UpdateSupplierValidator, UpdateSupplierValidatorData } from '@/validato
 import { createSupplier, deleteSupplier, ICreateSupplier, IUpdateSupplier, updateSupplier } from '@/http/routes/supplier.routes'
 import { ISupplier } from '@/interfaces/ISupplier'
 import { compareJSONObjects } from '@/utils/compareJSONObjects'
+import { CreateProductValidator, CreateProductValidatorData } from '@/validators/CreateProductValidator'
+import { UpdateProductValidator, UpdateProductValidatorData } from '@/validators/UpdateProductValidator'
+import { createProduct, deleteProduct, ICreateProduct, IUpdateProduct, updateProduct } from '@/http/routes/product.routes'
+import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
+import SelectField from '../SelectField'
+import { IProduct } from '@/interfaces/IProduct'
+import { returnMask } from '@/utils/returnMask'
 
 interface AttendantDashboardContentProps {}
 
@@ -49,6 +56,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
   const createSupplierResetObject = {name: '', CNPJ: '', email: '', phone: '', CEP: ''} as CreateSupplierValidatorData
+  const createProductResetObject = {condition: ProductConditionEnum.GOOD, cost: 0, price: 0, quantity: 1, description: ''} as CreateProductValidatorData
   const createEmployeeResetObject = {name: '', CPF: '', role: RoleEnum.ATTENDANT, phone: ''} as CreateEmployeeValidatorData 
   const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
 
@@ -67,6 +75,11 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [createSupplierFormErrors, setCreateSupplierFormErrors] = useState<{ [key in keyof CreateSupplierValidatorData]?: string }>({})
   const [updateSupplierFormData, setUpdateSupplierFormData] = useState<UpdateSupplierValidatorData>()
   const [updateSupplierFormErrors, setUpdateSupplierFormErrors] = useState<{ [key in keyof UpdateSupplierValidatorData]?: string }>({})
+
+  const [createProductFormData, setCreateProductFormData] = useState<CreateProductValidatorData>(createProductResetObject)
+  const [createProductFormErrors, setCreateProductFormErrors] = useState<{ [key in keyof CreateProductValidatorData]?: string }>({})
+  const [updateProductFormData, setUpdateProductFormData] = useState<UpdateProductValidatorData>()
+  const [updateProductFormErrors, setUpdateProductFormErrors] = useState<{ [key in keyof UpdateProductValidatorData]?: string }>({})
 
   const [createEmployeeFormData, setCreateEmployeeFormData] = useState<CreateEmployeeValidatorData>(createEmployeeResetObject)
   const [createEmployeeFormErrors, setCreateEmployeeFormErrors] = useState<{ [key in keyof CreateEmployeeValidatorData]?: string }>({})
@@ -138,6 +151,17 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     row4: 'email',
     row5: 'phone',
   }
+
+  const clientsMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
+      mask: returnMask.CPF
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+      mask: returnMask.phone
+    },
+  ]
 
   const clientsTableData = generateTableData(locale, companyData?.clients, clientsColumnMapping)
 
@@ -221,8 +245,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -240,8 +264,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}
             allowNumbersOnly
             maxLength={11}
             value={createClientFormData?.phone || ''}
@@ -270,8 +294,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
               type='text'
               allowNumbersOnly
               maxLength={8}
-              placeholder='00000-000'
-              mask='xxxxx-xxx'
+              placeholder={returnMask.CEP}
+              mask={returnMask.CEP}
               value={updateClientAddressFormData?.zipCode || ''}
               onChange={handleCepChange}
               error={updateClientAddressFormErrors.zipCode}
@@ -477,8 +501,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -496,8 +520,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}
             allowNumbersOnly
             maxLength={11}
             value={updateClientFormData?.phone || ''}
@@ -527,8 +551,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
               type='text'
               allowNumbersOnly
               maxLength={8}
-              placeholder='00000-000'
-              mask='xxxxx-xxx'
+              placeholder={returnMask.CEP}
+              mask={returnMask.CEP}
               value={updateClientAddressFormData?.zipCode || ''}
               onChange={handleCepChange}
               error={updateClientAddressFormErrors.zipCode}
@@ -637,6 +661,21 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     row6: 'phone',
   }
 
+  const suppliersMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.CNPJ),
+      mask: returnMask.CNPJ
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.ZIP_CODE),
+      mask: returnMask.CEP
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+      mask: returnMask.phone
+    },
+  ]
+
   const suppliersTableData = generateTableData(locale, companyData?.suppliers, suppliersColumnMapping)
 
   const handleCreateSupplierFormDataChange = (field: keyof CreateSupplierValidatorData) => (value: string) => {
@@ -688,8 +727,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.CNPJ)}
-            placeholder="00.000.000/0000-00"
-            mask='xx.xxx.xxx/xxxx-xx'
+            placeholder={returnMask.CNPJ}
+            mask={returnMask.CNPJ}
             type='text'
             allowNumbersOnly
             maxLength={14}
@@ -700,8 +739,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField
             label={translate(locale, TranslationKeysEnum.ZIP_CODE)}
             type='text'
-            placeholder='00000-000'
-            mask='xxxxx-xxx'
+            placeholder={returnMask.CEP}
+            mask={returnMask.CEP}
             allowNumbersOnly
             maxLength={8}
             value={createSupplierFormData?.CEP || ''}
@@ -718,8 +757,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}
             allowNumbersOnly
             maxLength={11}
             value={createSupplierFormData?.phone || ''}
@@ -800,8 +839,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.CNPJ)}
-            placeholder="00.000.000/0000-00"
-            mask='xx.xxx.xxx/xxxx-xx'
+            placeholder={returnMask.CNPJ}
+            mask={returnMask.CNPJ}
             type='text'
             allowNumbersOnly
             maxLength={14}
@@ -814,8 +853,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             type='text'
             allowNumbersOnly
             maxLength={8}
-            placeholder='00000-000'
-            mask='xxxxx-xxx'
+            placeholder={returnMask.CEP}
+            mask={returnMask.CEP}
             value={updateSupplierFormData?.CEP || ''}
             onChange={handleUpdateSupplierFormDataChange('CEP')}
             error={updateSupplierFormErrors.CEP}
@@ -830,8 +869,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'            
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}            
             allowNumbersOnly
             maxLength={11}
             value={updateSupplierFormData?.phone || ''}
@@ -885,6 +924,318 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     );
   };
 
+  // ################################ PRODUCT_PRODUCT ################################
+
+  const productsTableColumns = [
+    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.TYPE),
+    translate(locale, TranslationKeysEnum.CONDITION),
+    translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.PRICE),
+    translate(locale, TranslationKeysEnum.COST),
+    translate(locale, TranslationKeysEnum.QUANTITY),
+    translate(locale, TranslationKeysEnum.LOCALIZATION),
+    translate(locale, TranslationKeysEnum.SUPPLIER_ID),
+  ];
+
+  const productsColumnMapping = {
+    row1: 'id',
+    row2: 'type',
+    row3: 'condition',
+    row4: 'description',
+    row5: 'price',
+    row6: 'cost',
+    row7: 'quantity',
+    row8: 'localization',
+    row9: 'supplierId',
+  };
+
+  const productsCurrencyConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.PRICE),
+      locale: locale
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.COST),
+      locale: locale
+    }
+  ]
+
+  const companyDataOnlyProducts = !!companyData ? companyData?.products?.filter(product => (product.type === ProductTypeEnum.PRODUCT)) : []
+
+  const productsTableData = generateTableData(locale, companyDataOnlyProducts, productsColumnMapping)
+
+  const handleCreateProductFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number) => {
+    setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
+    setCreateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleCreateProductSubmit = async (closeModal: () => void) => {
+    try {
+      CreateProductValidator.parse(createProductFormData)
+
+      const entity: ICreateProduct = {
+        type: ProductTypeEnum.PRODUCT,
+        condition: createProductFormData?.condition,
+        description: createProductFormData?.description,
+        price: createProductFormData?.price,
+        cost: createProductFormData?.cost,
+        quantity: createProductFormData?.quantity,
+        localization: createProductFormData?.localization,
+        supplierId: createProductFormData?.supplierId,
+      };
+
+      await createProduct(entity)
+
+      toast.success(translate(locale, TranslationKeysEnum.PRODUCT_CREATE_SUCCESS))
+      
+      loadCompanyData()
+      setCreateProductFormData(createProductResetObject);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<CreateProductValidatorData>(locale, err, setCreateProductFormErrors)
+    }
+  }
+    
+  const suppliersOptions = generateOptionsDataWithLabel(companyData?.suppliers || [], 'name', 'id')
+
+  const returnCreateProductContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.PRODUCT)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setCreateProductFormData(createProductResetObject); setCreateProductFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.CONDITION)}
+            enumObject={ProductConditionEnum}
+            value={createProductFormData?.condition || ''}
+            onChange={handleCreateProductFormDataChange('condition')}
+            error={createProductFormErrors.condition}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+            maxLength={200}
+            value={createProductFormData?.description || ''}
+            onChange={handleCreateProductFormDataChange('description')}
+            error={createProductFormErrors.description}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRICE)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={createProductFormData?.price || ''}
+            onChange={value => handleCreateProductFormDataChange('price')(Number(value))}
+            error={createProductFormErrors.price}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.COST)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={createProductFormData?.cost || ''}
+            onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
+            error={createProductFormErrors.cost}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.QUANTITY)}
+            type='number'
+            allowNumbersOnly
+            value={createProductFormData?.quantity || ''}
+            onChange={value => handleCreateProductFormDataChange('quantity')(Number(value))}
+            error={createProductFormErrors.quantity}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.LOCALIZATION)}
+            value={createProductFormData?.localization || ''}
+            onChange={handleCreateProductFormDataChange('localization')}
+            error={createProductFormErrors.localization}
+          />
+          <SelectField  
+            label={translate(locale, TranslationKeysEnum.SUPPLIER)}
+            showPartialValue
+            options={suppliersOptions}
+            searchActivated
+            value={createProductFormData?.supplierId || ''}
+            onChange={handleCreateProductFormDataChange('supplierId')}
+            error={createProductFormErrors.supplierId}
+          />
+          </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleCreateProductSubmit(closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleUpdateProductFormDataChange = (field: keyof UpdateProductValidatorData) => (value: string | number) => {
+    setUpdateProductFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateProductSubmit = async (originalDataObject: Partial<IProduct>, closeModal: () => void) => {
+    try {
+      UpdateProductValidator.parse(updateProductFormData)
+
+      if (originalDataObject?.id && updateProductFormData) {
+        const entity: IUpdateProduct = {
+          condition: updateProductFormData?.condition !== originalDataObject.condition ? updateProductFormData?.condition : undefined,
+          description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
+          price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
+          cost: updateProductFormData?.cost !== originalDataObject.cost ? updateProductFormData?.cost : undefined,
+          quantity: updateProductFormData?.quantity !== originalDataObject.quantity ? updateProductFormData?.quantity : undefined,
+          localization: updateProductFormData?.localization !== originalDataObject.localization ? updateProductFormData?.localization : undefined,
+          supplierId: updateProductFormData?.supplierId !== originalDataObject.supplierId ? updateProductFormData?.supplierId : undefined,
+        };
+
+        await updateProduct(originalDataObject?.id, entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS))
+      }
+
+      loadCompanyData()
+      setUpdateProductFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateProductValidatorData>(locale, err, setUpdateProductFormErrors)
+    }
+  }
+
+  const returnProductEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsColumnMapping);
+
+    if (!updateProductFormData) {
+      setUpdateProductFormData({
+        condition: originalDataObject.condition,
+        description: originalDataObject.description,
+        price: originalDataObject.price,
+        cost: originalDataObject.cost,
+        quantity: originalDataObject.quantity,
+        localization: originalDataObject?.localization,
+        supplierId: originalDataObject?.supplierId,
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.PRODUCT)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateProductFormData(undefined); setUpdateProductFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.CONDITION)}
+            enumObject={ProductConditionEnum}
+            value={updateProductFormData?.condition || ''}
+            onChange={handleUpdateProductFormDataChange('condition')}
+            error={updateProductFormErrors.condition}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+            maxLength={200}
+            value={updateProductFormData?.description || ''}
+            onChange={handleUpdateProductFormDataChange('description')}
+            error={updateProductFormErrors.description}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRICE)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={updateProductFormData?.price || ''}
+            onChange={value => handleUpdateProductFormDataChange('price')(Number(value))}
+            error={updateProductFormErrors.price}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.COST)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={updateProductFormData?.cost || ''}
+            onChange={value => handleUpdateProductFormDataChange('cost')(Number(value))}
+            error={updateProductFormErrors.cost}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.QUANTITY)}
+            type='number'
+            allowNumbersOnly
+            value={updateProductFormData?.quantity || ''}
+            onChange={value => handleUpdateProductFormDataChange('quantity')(Number(value))}
+            error={updateProductFormErrors.quantity}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.LOCALIZATION)}
+            value={updateProductFormData?.localization || ''}
+            onChange={handleUpdateProductFormDataChange('localization')}
+            error={updateProductFormErrors.localization}
+          />
+          <SelectField  
+            label={translate(locale, TranslationKeysEnum.SUPPLIER)}
+            showPartialValue
+            options={suppliersOptions}
+            searchActivated
+            value={updateProductFormData?.supplierId || ''}
+            onChange={handleUpdateProductFormDataChange('supplierId')}
+            error={updateProductFormErrors.supplierId}
+          />
+        </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateProductSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleDeleteProductSubmit = async (originalDataObject: Partial<IProduct>, closeModal: () => void) => {
+    try {
+      if (!!originalDataObject?.id) {
+
+        await deleteProduct(originalDataObject?.id)
+
+        toast.success(translate(locale, TranslationKeysEnum.PRODUCT_DELETE_SUCCESS))
+      }
+
+      loadCompanyData()
+      closeModal();
+
+    } catch (err) {}
+  }
+
+  const returnProductDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsColumnMapping);
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.PRODUCT)}
+        description={originalDataObject.description || ''}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      >
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleDeleteProductSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
   // ################################ EMPLOYEE ################################
 
   const employeesTableColumns = [
@@ -902,6 +1253,17 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     row4: 'role',
     row5: 'phone',
   }
+
+  const employeesMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
+      mask: returnMask.CPF
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+      mask: returnMask.phone
+    },
+  ]
 
   const employeesTableData = generateTableData(locale, companyData?.employees, employeesColumnMapping)
 
@@ -953,8 +1315,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -972,8 +1334,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'            
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}            
             allowNumbersOnly
             maxLength={11}
             value={createEmployeeFormData?.phone || ''}
@@ -1051,8 +1413,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -1070,8 +1432,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
             type='text'
-            placeholder='(00) 00000-0000'
-            mask='(xx) xxxxx-xxxx'            
+            placeholder={returnMask.phone}
+            mask={returnMask.phone}            
             allowNumbersOnly
             maxLength={11}
             value={updateEmployeeFormData?.phone || ''}
@@ -1135,6 +1497,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
           columns={clientsTableColumns} 
           data={clientsTableData}
+          maskConfig={clientsMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
           editModalContent={returnClientEditContentModal}
@@ -1145,6 +1508,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SUPPLIER)} 
           columns={suppliersTableColumns} 
           data={suppliersTableData}
+          maskConfig={suppliersMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.NAME)}
           hasTranslation
           collapseItemsQuantity={2}
@@ -1153,9 +1517,22 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           deleteModalContent={returnSupplierDeleteContentModal}
           showTable={tableVisibility.suppliers}
         />
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_PRODUCT)} 
+          columns={productsTableColumns} 
+          data={productsTableData}
+          currencyConfig={productsCurrencyConfig}
+          sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+          hasTranslation
+          collapseItemsQuantity={2}
+          editModalContent={returnProductEditContentModal}
+          addRowContent={returnCreateProductContentModal}
+          deleteModalContent={returnProductDeleteContentModal}
+          showTable={tableVisibility.products}
+        />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
           columns={employeesTableColumns} 
           data={employeesTableData}
+          maskConfig={employeesMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
           hasTranslation
           collapseItemsQuantity={2}

@@ -15,6 +15,7 @@ import { createCompany } from '@/http/routes/company.routes'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { toast } from 'react-toastify'
 import { useLocale } from '../Contexts/LocaleContext'
+import { returnMask } from '@/utils/returnMask'
 
 const CreateAccountPage: React.FC = () => {
   const { locale } = useLocale();
@@ -70,8 +71,8 @@ const CreateAccountPage: React.FC = () => {
           >
             <InputField
               label={translate(locale, TranslationKeysEnum.CNPJ)}
-              placeholder="00.000.000/0000-00"
-              mask='xx.xxx.xxx/xxxx-xx'
+              placeholder={returnMask.CNPJ}
+              mask={returnMask.CNPJ}
               type='text'
               allowNumbersOnly
               maxLength={14}

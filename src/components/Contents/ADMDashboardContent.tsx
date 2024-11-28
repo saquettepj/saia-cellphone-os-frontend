@@ -35,6 +35,7 @@ import SelectFieldEnum from '../SelectFieldEnum'
 import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
 import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
+import { returnMask } from '@/utils/returnMask'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -131,6 +132,13 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row8: 'payDate'
   }
 
+  const companiesMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ),
+      mask: returnMask.CNPJ
+    },
+  ]
+
   const handleCompaniesRowClick = (rowData: { [key: string]: any }) => {
     setSelectedCompanyId(rowData.row3 === selectedCompanyId ? null : rowData.row3)
   };
@@ -211,8 +219,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
-            placeholder="00.000.000/0000-00"
-            mask='xx.xxx.xxx/xxxx-xx'
+            placeholder={returnMask.CNPJ}
+            mask={returnMask.CNPJ}
             type='text'
             allowNumbersOnly
             maxLength={14}
@@ -329,6 +337,17 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row5: 'phone'
   }
 
+  const employeesMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
+      mask: returnMask.CPF
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+      mask: returnMask.phone
+    },
+  ]
+
   const employeesData = selectedCompany ? selectedCompany.employees : [];
 
   const employeesTableData = generateTableData(locale, employeesData, employeesColumnMapping)
@@ -393,8 +412,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -446,6 +465,17 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row4: 'email',
     row5: 'phone',
   }
+
+  const clientsMaskConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
+      mask: returnMask.CPF
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+      mask: returnMask.phone
+    },
+  ]
 
   const clientsData = selectedCompany ? selectedCompany.clients : [];
 
@@ -512,8 +542,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
-            placeholder="000.000.000-00"
-            mask='xxx.xxx.xxx-xx'
+            placeholder={returnMask.CPF}
+            mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
@@ -835,6 +865,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           title={translate(locale, TranslationKeysEnum.TABLE_TITLE_COMPANIES)} 
           columns={companiesTableColumns} 
           data={companiesTableData}
+          maskConfig={companiesMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
           colorConfig={companiesColorConfig} 
           onRowClick={handleCompaniesRowClick} 
@@ -845,6 +876,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
           columns={clientsTableColumns} 
           data={clientsTableData}
+          maskConfig={clientsMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
           editModalContent={returnClientEditContentModal}
@@ -853,6 +885,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
           columns={employeesTableColumns} 
           data={employeesTableData}
+          maskConfig={employeesMaskConfig}
           hasTranslation
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
           collapseItemsQuantity={2}

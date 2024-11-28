@@ -9,7 +9,7 @@ export const CreateAccountFormValidator = z
       .length(14, { message: TranslationKeysEnum.VALIDATION_CNPJ_LENGTH })
       .regex(/^[0-9]+$/, { message: TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC }),
     email: z.string().email({ message: TranslationKeysEnum.VALIDATION_EMAIL_INVALID }),
-    name: z.string().nonempty({ message: TranslationKeysEnum.VALIDATION_NAME_REQUIRED }),
+    name: z.string().min(1, { message: TranslationKeysEnum.VALIDATION_NAME_REQUIRED }),
     password: z
       .string()
       .min(8, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH })

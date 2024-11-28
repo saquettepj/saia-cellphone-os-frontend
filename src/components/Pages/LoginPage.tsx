@@ -18,6 +18,7 @@ import Loading from '../Loading';
 import { AccountTypeEnum } from '@/i18n/enums/DataKeyEnum';
 import { useLocale } from '../Contexts/LocaleContext';
 import { useCompany } from '../Contexts/CompanyContext';
+import { returnMask } from '@/utils/returnMask';
 
 const LoginPage: React.FC = () => {
   const { locale } = useLocale();
@@ -98,8 +99,8 @@ const LoginPage: React.FC = () => {
           >
             <InputField
               label={translate(locale, TranslationKeysEnum.CNPJ)}
-              placeholder="00.000.000/0000-00"
-              mask='xx.xxx.xxx/xxxx-xx'
+              placeholder={returnMask.CNPJ}
+              mask={returnMask.CNPJ}
               type="text"
               allowNumbersOnly
               maxLength={14}

@@ -18,11 +18,23 @@ interface ColorConfigItem {
   };
 }
 
+interface MaskConfigItem {
+  columnName: string;
+  mask: string;
+}
+
+interface CurrencyConfigItem {
+  columnName: string;
+  locale: ILocale
+}
+
 interface CustomTableProps {
   title?: string;
   columns: string[];
   data: Array<{ [key: string]: any }>;
-  colorConfig?: ColorConfigItem[]; 
+  colorConfig?: ColorConfigItem[];
+  maskConfig?: MaskConfigItem[];
+  currencyConfig?: CurrencyConfigItem[];
   hasTranslation?: boolean;
   sortBy?: string;
   onRowClick?: (rowData: { [key: string]: any }) => void;
@@ -39,6 +51,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
   columns,
   data,
   colorConfig = [],
+  maskConfig = [],
+  currencyConfig = [],
   hasTranslation = false,
   sortBy,
   onRowClick,
@@ -102,6 +116,53 @@ const CustomTable: React.FC<CustomTableProps> = ({
     }
   
     return 'default';
+  };
+
+  const getFormattedValue = (
+    value: string | number,
+    locale: ILocale,
+    hasTranslation: boolean,
+    maskConfig?: MaskConfigItem[],
+    currencyConfig?: CurrencyConfigItem[],
+    columnName?: string
+  ): string => {
+    const translatedValue = hasTranslation
+      ? optionalTranslate(locale, value.toString())
+      : value;
+  
+    const currencyItem = currencyConfig?.find((item) => item.columnName === columnName);
+    if (currencyItem) {
+      return new Intl.NumberFormat(currencyItem.locale === 'pt' ? 'pt-BR' : 'en-US', {
+        style: 'currency',
+        currency: currencyItem.locale === 'pt' ? 'BRL' : 'USD',
+      }).format(Number(translatedValue));
+    }
+  
+    const maskItem = maskConfig?.find((item) => item.columnName === columnName);
+    if (maskItem && value) {
+      const applyMask = (value: string, mask: string): string => {
+        let maskedValue = '';
+        let valueIndex = 0;
+  
+        for (const char of mask) {
+          if (char === 'x' && valueIndex < value.length) {
+            maskedValue += value[valueIndex++];
+          } else if (char !== 'x') {
+            maskedValue += char;
+          }
+        }
+  
+        if (valueIndex < value.length) {
+          maskedValue += value.slice(valueIndex);
+        }
+  
+        return maskedValue;
+      };
+  
+      return applyMask(String(translatedValue), maskItem.mask);
+    }
+  
+    return String(translatedValue);
   };
 
   function parseDateByLocale(dateString: string): Date | null {
@@ -212,7 +273,14 @@ const CustomTable: React.FC<CustomTableProps> = ({
               {Object.keys(row).map((key, colIndex) => (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
-                    {hasTranslation ? optionalTranslate(locale, row[key]) : row[key]}
+                    {getFormattedValue(
+                      row[key],
+                      locale,
+                      hasTranslation,
+                      maskConfig,
+                      currencyConfig,
+                      columns[colIndex]
+                    )}
                   </StatusContainer>
                 </TableCell>
               ))}

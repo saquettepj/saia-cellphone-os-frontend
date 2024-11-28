@@ -58,6 +58,9 @@ export const ptBR = {
   [TranslationKeysEnum.SUPPLIER_CREATE_SUCCESS]: "Fornecedor criado com sucesso!",
   [TranslationKeysEnum.SUPPLIER_UPDATE_SUCCESS]: "Fornecedor atualizado com sucesso!",
   [TranslationKeysEnum.SUPPLIER_DELETE_SUCCESS]: "Fornecedor removido com sucesso!",
+  [TranslationKeysEnum.PRODUCT_CREATE_SUCCESS]: "Produto criado com sucesso!",
+  [TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS]: "Produto atualizado com sucesso!",
+  [TranslationKeysEnum.PRODUCT_DELETE_SUCCESS]: "Produto deletado com sucesso!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -83,7 +86,6 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "O status é obrigatório.",
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "A data de pagamento é obrigatória.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "O método de pagamento é obrigatório.",
-  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "A descrição é obrigatória.",
   [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "A quantidade deve ser no mínimo 1.",
   [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "O CPF deve ter exatamente 11 dígitos.",
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "O CPF deve conter apenas números.",
@@ -100,8 +102,16 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_ROLE_INVALID]: "O cargo selecionado é inválido.",
   [TranslationKeysEnum.VALIDATION_CEP_LENGTH]: 'O CEP deve ter exatamente 8 caracteres.',
   [TranslationKeysEnum.VALIDATION_CEP_NUMERIC]: 'O CEP deve conter apenas números.',
+  [TranslationKeysEnum.VALIDATION_PRODUCT_TYPE_INVALID]: "Tipo de produto inválido.",
+  [TranslationKeysEnum.VALIDATION_PRODUCT_CONDITION_INVALID]: "Condição do produto inválida.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "A descrição é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_DESCRIPTION_MAX_LENGTH]: "A descrição deve ter no máximo 200 caracteres.",
+  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "O preço deve ser um número positivo.",
+  [TranslationKeysEnum.VALIDATION_COST_MINIMUM]: "O custo deve ser um número positivo.",
+  [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "A localização é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "O ID do fornecedor deve ser um UUID válido.",
+  [TranslationKeysEnum.VALIDATION_PHONE_MIN_LENGTH]: "O número de telefone deve ter pelo menos 10 dígitos.",
   
-
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
 
@@ -164,6 +174,15 @@ export const ptBR = {
   [TranslationKeysEnum.ZIP_CODE]: "CEP",
   [TranslationKeysEnum.NAME]: 'Nome',
   [TranslationKeysEnum.ID]: 'ID',
+  [TranslationKeysEnum.EMAIL]: "E-mail",
+  [TranslationKeysEnum.PHONE]: "Telefone",
+  [TranslationKeysEnum.TYPE]: "Tipo",
+  [TranslationKeysEnum.CONDITION]: "Condição",
+  [TranslationKeysEnum.DESCRIPTION]: "Descrição",
+  [TranslationKeysEnum.PRICE]: "Preço",
+  [TranslationKeysEnum.COST]: "Custo",
+  [TranslationKeysEnum.LOCALIZATION]: "Localização",
+  [TranslationKeysEnum.SUPPLIER_ID]: "ID do Fornecedor",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -263,7 +282,10 @@ export const ptBR = {
   [TranslationKeysEnum.CHANGE_ADDRESS]: "Alterar endereço",
 
     // Table - Supplier
-    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Fornecedor',
+    [TranslationKeysEnum.TABLE_TITLE_SUPPLIER]: 'Fornecedores',
+
+    // Table - Product
+    [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Produtos',
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Painel do Técnico",
