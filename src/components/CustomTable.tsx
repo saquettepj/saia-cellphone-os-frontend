@@ -255,9 +255,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
       <Table>
         <TableHead>
           <tr>
-            {columns.map((column, index) => (
-              <TableHeaderCell key={index}>{column}</TableHeaderCell>
-            ))}
+            {columns.map((column, index) => (<TableHeaderCell key={index}>{column}</TableHeaderCell>))}
             {!!editModalContent && <TableHeaderCell isVisible={!!editModalContent}/>}
             {!!deleteModalContent && <TableHeaderCell isVisible={!!deleteModalContent}/>}
           </tr>
@@ -270,7 +268,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               clickable={!!onRowClick}
               isVisible={isTableVisible}
             >
-              {Object.keys(row).map((key, colIndex) => (
+              {Object.keys(row).map((key, colIndex) => colIndex < columns.length && (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
                     {getFormattedValue(

@@ -195,7 +195,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateTokenFormData(undefined); setUpdateTokenFormErrors({})}}
       >
-        <SelectField  
+        {!updateTokenFormData?.companyId && <SelectField  
           label={translate(locale, TranslationKeysEnum.COMPANY_CNPJ)}
           showPartialValue
           options={companiesOptions}
@@ -203,7 +203,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           value={updateTokenFormData?.companyId || ''}
           onChange={handleTokenFormDataChange('companyId')}
           error={updateTokenFormErrors.companyId}
-        />
+        />}
         <InputField  
           label={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_COMPANY_ID)}
           type='text'
@@ -214,6 +214,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
         />
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          disabled={!!updateTokenFormData?.companyId}
           size="max"
           variant="primary"
           onClick={() => handleUpdateTokenSubmit(originalDataObject, closeModal)}

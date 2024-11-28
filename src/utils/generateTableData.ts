@@ -8,10 +8,12 @@ interface ColumnMapping {
   [key: string]: string;
 }
 
-export function generateTableData( 
+const isStorageField = (key: string): boolean => key.startsWith("storage");
+
+export function generateTableData(
   locale: ILocale,
   data: { [key: string]: any } | Array<{ [key: string]: any }> | null | undefined,
-  columnMapping: ColumnMapping,
+  columnMapping: ColumnMapping
 ): TableData {
   if (!data) return [];
 
@@ -26,17 +28,19 @@ export function generateTableData(
       const attribute = columnMapping[rowKey];
       const value = item?.[attribute];
 
-      if (typeof value === 'boolean') {
+      if (isStorageField(rowKey)) {
+        rowData[rowKey] = value ?? null;
+        return;
+      }
+
+      if (typeof value === "boolean") {
         rowData[rowKey] = value
           ? translate(locale, TranslationKeysEnum.TRUE_LABEL)
           : translate(locale, TranslationKeysEnum.FALSE_LABEL);
-      }
-
-      else if (typeof value === 'string' && isoDateRegex.test(value)) {
+      } else if (typeof value === "string" && isoDateRegex.test(value)) {
         rowData[rowKey] = formatDate(locale, value);
-      }
-      else {
-        rowData[rowKey] = Array.isArray(value) ? value.length : value ?? '';
+      } else {
+        rowData[rowKey] = Array.isArray(value) ? value.length : value ?? "";
       }
     });
 
@@ -46,45 +50,29 @@ export function generateTableData(
 
 export function revertTableData(
   locale: ILocale,
-  tableData: Array<{ [key: string]: any }>,
+  tableData: TableData,
   columnMapping: ColumnMapping
 ): Array<{ [key: string]: any }> {
-  return tableData.map((row) => {
-    const originalData: { [key: string]: any } = {};
-
-    Object.keys(row).forEach((rowKey) => {
-      const originalKey = columnMapping[rowKey];
-      const value = row[rowKey];
-
-      if (typeof value === 'string') {
-        if (value === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
-          originalData[originalKey] = true;
-        } else if (value === translate(locale, TranslationKeysEnum.FALSE_LABEL)) {
-          originalData[originalKey] = false;
-        } else {
-          originalData[originalKey] = value;
-        }
-      } else {
-        originalData[originalKey] = value;
-      }
-    });
-
-    return originalData;
-  });
+  return tableData.map((row) => revertSingleRow(locale, row, columnMapping));
 }
 
 export function revertSingleRow(
-  locale: ILocale, 
+  locale: ILocale,
   row: { [key: string]: any },
   columnMapping: ColumnMapping
 ): { [key: string]: any } {
   const originalData: { [key: string]: any } = {};
 
-  Object.keys(row).forEach((rowKey) => {
+  Object.keys(columnMapping).forEach((rowKey) => {
     const originalKey = columnMapping[rowKey];
     const value = row[rowKey];
 
-    if (typeof value === 'string') {
+    if (isStorageField(rowKey)) {
+      originalData[originalKey] = value ?? null;
+      return;
+    }
+
+    if (typeof value === "string") {
       if (value === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
         originalData[originalKey] = true;
       } else if (value === translate(locale, TranslationKeysEnum.FALSE_LABEL)) {
@@ -99,4 +87,3 @@ export function revertSingleRow(
 
   return originalData;
 }
-

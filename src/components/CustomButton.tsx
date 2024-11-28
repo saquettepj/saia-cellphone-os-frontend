@@ -3,15 +3,22 @@ import { styled } from '@/styles'
 
 interface CustomButtonProps {
   text: string
+  disabled?: boolean,
   size?: 'md' | 'xl' | 'max'
   variant?: 'primary' | 'secondary'
   type?: 'button' | 'submit'
   onClick: () => void
 }
 
-const CustomButton: React.FC<CustomButtonProps> = ({ text, size = 'md', variant = 'primary', type = 'button', onClick }) => {
+const CustomButton: React.FC<CustomButtonProps> = ({ text, disabled = false, size = 'md', variant = 'primary', type = 'button', onClick }) => {
   return (
-    <StyledButton size={size} variant={variant} onClick={onClick} type={type}>
+    <StyledButton
+      size={size}
+      variant={variant}
+      onClick={disabled ? undefined : onClick}
+      type={type}
+      disabled={disabled}
+    >
       {text}
     </StyledButton>
   )
@@ -40,6 +47,15 @@ const StyledButton = styled('button', {
       md: { width: '200px' },
       xl: { width: '418px' },
       max: { width: '100%' },
+    },
+    disabled: {
+      true: {
+        opacity: '0.5',
+        cursor: 'not-allowed',
+        '&:hover': {
+          opacity: 0.5,
+        },
+      }
     },
     variant: {
       primary: {

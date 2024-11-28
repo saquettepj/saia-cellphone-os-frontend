@@ -61,6 +61,9 @@ export const ptBR = {
   [TranslationKeysEnum.PRODUCT_CREATE_SUCCESS]: "Produto criado com sucesso!",
   [TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS]: "Produto atualizado com sucesso!",
   [TranslationKeysEnum.PRODUCT_DELETE_SUCCESS]: "Produto deletado com sucesso!",
+  [TranslationKeysEnum.SERVICE_CREATE_SUCCESS]: "Serviço criado com sucesso",
+  [TranslationKeysEnum.SERVICE_UPDATE_SUCCESS]: "Serviço atualizado com sucesso",
+  [TranslationKeysEnum.SERVICE_DELETE_SUCCESS]: "Serviço removido com sucesso",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -183,6 +186,8 @@ export const ptBR = {
   [TranslationKeysEnum.COST]: "Custo",
   [TranslationKeysEnum.LOCALIZATION]: "Localização",
   [TranslationKeysEnum.SUPPLIER_ID]: "ID do Fornecedor",
+  [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Produtos e Serviços",
+  [TranslationKeysEnum.SERVICES]: "Serviços",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -286,6 +291,7 @@ export const ptBR = {
 
     // Table - Product
     [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Produtos',
+    [TranslationKeysEnum.TABLE_TITLE_SERVICE]: "Serviços",
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Painel do Técnico",

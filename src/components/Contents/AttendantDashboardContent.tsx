@@ -121,7 +121,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
       isActive: tableVisibility.suppliers
     },
     {
-      title: translate(locale, TranslationKeysEnum.PRODUCTS),
+      title: translate(locale, TranslationKeysEnum.PRODUCTS_AND_SERVICES),
       icon: '/images/infoIconBox.png',
       onClick: () =>  toggleTable('products'),
       isActive: tableVisibility.products
@@ -928,7 +928,6 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const productsTableColumns = [
     translate(locale, TranslationKeysEnum.ID),
-    translate(locale, TranslationKeysEnum.TYPE),
     translate(locale, TranslationKeysEnum.CONDITION),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
     translate(locale, TranslationKeysEnum.PRICE),
@@ -940,14 +939,14 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const productsColumnMapping = {
     row1: 'id',
-    row2: 'type',
-    row3: 'condition',
-    row4: 'description',
-    row5: 'price',
-    row6: 'cost',
-    row7: 'quantity',
-    row8: 'localization',
-    row9: 'supplierId',
+    row2: 'condition',
+    row3: 'description',
+    row4: 'price',
+    row5: 'cost',
+    row6: 'quantity',
+    row7: 'localization',
+    row8: 'supplierName',
+    storage1: 'supplierId'
   };
 
   const productsCurrencyConfig = [
@@ -961,7 +960,31 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     }
   ]
 
-  const companyDataOnlyProducts = !!companyData ? companyData?.products?.filter(product => (product.type === ProductTypeEnum.PRODUCT)) : []
+  const returnCompanyDataPlusSupplierNameOnProducts = (company: any) => {
+    if (company) {
+      const { products, suppliers } = company;
+    
+      if (!products || !suppliers) return company;
+    
+      return {
+        ...company,
+        products: products.map((product: any) => {
+          const supplier = suppliers.find(
+            (supplier: any) => supplier.id === product.supplierId
+          );
+    
+          return {
+            ...product,
+            supplierName: supplier ? supplier.name : undefined,
+          };
+        }),
+      };
+    } else return []
+  };
+  
+  const companyDataWithSupplierNameOnProducts = returnCompanyDataPlusSupplierNameOnProducts(companyData) as ICompany;
+
+  const companyDataOnlyProducts = !!companyData ? companyDataWithSupplierNameOnProducts?.products?.filter(product => (product.type === ProductTypeEnum.PRODUCT)) : []
 
   const productsTableData = generateTableData(locale, companyDataOnlyProducts, productsColumnMapping)
 
@@ -1231,6 +1254,249 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           size="max"
           variant="primary"
           onClick={() => handleDeleteProductSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  // ################################ PRODUCT_SERVICE ################################
+
+  const productsTypeServiceTableColumns = [
+    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.PRICE),
+    translate(locale, TranslationKeysEnum.COST),
+  ];
+
+  const productsTypeServiceColumnMapping = {
+    row1: 'id',
+    row2: 'description',
+    row3: 'price',
+    row4: 'cost',
+  };
+
+  const productsTypeServiceCurrencyConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.PRICE),
+      locale: locale
+    },
+    {
+      columnName: translate(locale, TranslationKeysEnum.COST),
+      locale: locale
+    }
+  ]
+
+  const companyDataOnlyProductsTypeService = !!companyData ? companyData?.products?.filter(product => (product.type === ProductTypeEnum.SERVICE)) : []
+
+  const productsTypeServiceTableData = generateTableData(locale, companyDataOnlyProductsTypeService, productsTypeServiceColumnMapping)
+
+  const handleCreateProductTypeServiceFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number) => {
+    setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
+    setCreateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleCreateProductTypeServiceSubmit = async (closeModal: () => void) => {
+    try {
+      CreateProductValidator.parse(createProductFormData)
+
+      const entity: ICreateProduct = {
+        type: ProductTypeEnum.SERVICE,
+        condition: ProductConditionEnum.GOOD,
+        description: createProductFormData?.description,
+        price: createProductFormData?.price,
+        cost: createProductFormData?.cost,
+        quantity: 1,
+      };
+
+      await createProduct(entity)
+
+      toast.success(translate(locale, TranslationKeysEnum.SERVICE_CREATE_SUCCESS))
+      
+      loadCompanyData()
+      setCreateProductFormData(createProductResetObject);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<CreateProductValidatorData>(locale, err, setCreateProductFormErrors)
+    }
+  }
+
+  const returnCreateProductTypeServiceContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.SERVICE)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setCreateProductFormData(createProductResetObject); setCreateProductFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+            maxLength={200}
+            value={createProductFormData?.description || ''}
+            onChange={handleCreateProductTypeServiceFormDataChange('description')}
+            error={createProductFormErrors.description}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRICE)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={createProductFormData?.price || ''}
+            onChange={value => handleCreateProductTypeServiceFormDataChange('price')(Number(value))}
+            error={createProductFormErrors.price}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.COST)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={createProductFormData?.cost || ''}
+            onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
+            error={createProductFormErrors.cost}
+          />
+          </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleCreateProductTypeServiceSubmit(closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleUpdateProductTypeServiceFormDataChange = (field: keyof UpdateProductValidatorData) => (value: string | number) => {
+    setUpdateProductFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateProductTypeServiceSubmit = async (originalDataObject: Partial<IProduct>, closeModal: () => void) => {
+    try {
+      UpdateProductValidator.parse(updateProductFormData)
+
+      if (originalDataObject?.id && updateProductFormData) {
+        const entity: IUpdateProduct = {
+          description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
+          price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
+          cost: updateProductFormData?.cost !== originalDataObject.cost ? updateProductFormData?.cost : undefined,
+        };
+
+        await updateProduct(originalDataObject?.id, entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS))
+      }
+
+      loadCompanyData()
+      setUpdateProductFormData(undefined);
+      closeModal();
+
+    } catch (err) {
+      handleZodErrors<UpdateProductValidatorData>(locale, err, setUpdateProductFormErrors)
+    }
+  }
+
+  const returnProductTypeServiceEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsColumnMapping);
+
+    if (!updateProductFormData) {
+      setUpdateProductFormData({
+        condition: originalDataObject.condition,
+        description: originalDataObject.description,
+        price: originalDataObject.price,
+        cost: originalDataObject.cost,
+        quantity: originalDataObject.quantity,
+        localization: originalDataObject?.localization,
+        supplierId: originalDataObject?.supplierId,
+      });
+    }
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.SERVICE)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+        resetDataFunction={() => {setUpdateProductFormData(undefined); setUpdateProductFormErrors({});}}
+      > 
+        <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+            maxLength={200}
+            value={updateProductFormData?.description || ''}
+            onChange={handleUpdateProductTypeServiceFormDataChange('description')}
+            error={updateProductFormErrors.description}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRICE)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={updateProductFormData?.price || ''}
+            onChange={value => handleUpdateProductTypeServiceFormDataChange('price')(Number(value))}
+            error={updateProductFormErrors.price}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.COST)}
+            maxLength={18}
+            allowNumbersOnly
+            currency={locale}
+            value={updateProductFormData?.cost || ''}
+            onChange={value => handleUpdateProductTypeServiceFormDataChange('cost')(Number(value))}
+            error={updateProductFormErrors.cost}
+          />
+          <SelectField  
+            label={translate(locale, TranslationKeysEnum.SUPPLIER)}
+            showPartialValue
+            options={suppliersOptions}
+            searchActivated
+            value={updateProductFormData?.supplierId || ''}
+            onChange={handleUpdateProductTypeServiceFormDataChange('supplierId')}
+            error={updateProductFormErrors.supplierId}
+          />
+        </GridContentWrapper>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleUpdateProductTypeServiceSubmit(originalDataObject, closeModal)}
+        />
+      </FormContainer>
+    );
+  };
+
+  const handleDeleteProductTypeServiceSubmit = async (originalDataObject: Partial<IProduct>, closeModal: () => void) => {
+    try {
+      if (!!originalDataObject?.id) {
+
+        await deleteProduct(originalDataObject?.id)
+
+        toast.success(translate(locale, TranslationKeysEnum.SERVICE_DELETE_SUCCESS))
+      }
+
+      loadCompanyData()
+      closeModal();
+
+    } catch (err) {}
+  }
+
+  const returnProductTypeServiceDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+    const originalDataObject: Partial<IProduct> = revertSingleRow(locale, data, productsColumnMapping);
+
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.SERVICE)}
+        description={originalDataObject.description || ''}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      >
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={() => handleDeleteProductTypeServiceSubmit(originalDataObject, closeModal)}
         />
       </FormContainer>
     );
@@ -1527,6 +1793,17 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           editModalContent={returnProductEditContentModal}
           addRowContent={returnCreateProductContentModal}
           deleteModalContent={returnProductDeleteContentModal}
+          showTable={tableVisibility.products}
+        />
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SERVICE)} 
+          columns={productsTypeServiceTableColumns} 
+          data={productsTypeServiceTableData}
+          currencyConfig={productsTypeServiceCurrencyConfig}
+          sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+          collapseItemsQuantity={2}
+          editModalContent={returnProductTypeServiceEditContentModal}
+          addRowContent={returnCreateProductTypeServiceContentModal}
+          deleteModalContent={returnProductTypeServiceDeleteContentModal}
           showTable={tableVisibility.products}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 

@@ -73,6 +73,9 @@ export const en = {
   [TranslationKeysEnum.PRODUCT_CREATE_SUCCESS]: "Product created successfully!",
   [TranslationKeysEnum.PRODUCT_UPDATE_SUCCESS]: "Product updated successfully!",
   [TranslationKeysEnum.PRODUCT_DELETE_SUCCESS]: "Product deleted successfully!",
+  [TranslationKeysEnum.SERVICE_CREATE_SUCCESS]: "Service successfully created",
+  [TranslationKeysEnum.SERVICE_UPDATE_SUCCESS]: "Service updated successfully",
+  [TranslationKeysEnum.SERVICE_DELETE_SUCCESS]: "Service deleted successfully",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -194,6 +197,8 @@ export const en = {
   [TranslationKeysEnum.COST]: "Cost",
   [TranslationKeysEnum.LOCALIZATION]: "Localization",
   [TranslationKeysEnum.SUPPLIER_ID]: "Supplier ID",
+  [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Products & Services",
+  [TranslationKeysEnum.SERVICES]: "Services",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -297,6 +302,7 @@ export const en = {
 
     // Table - Product
     [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Products',
+    [TranslationKeysEnum.TABLE_TITLE_SERVICE]: "Services",
   
   // Content - TechnicianDashboard
   [TranslationKeysEnum.TECHNICIAN_PANEL]: "Technician Panel",

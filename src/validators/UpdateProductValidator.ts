@@ -28,7 +28,6 @@ export const UpdateProductValidator = z
       .optional(),
     localization: z
       .string()
-      .min(1, { message: TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED })
       .optional(),
     supplierId: z
       .string()
