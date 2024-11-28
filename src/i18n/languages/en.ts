@@ -199,6 +199,7 @@ export const en = {
   [TranslationKeysEnum.SUPPLIER_ID]: "Supplier ID",
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Products & Services",
   [TranslationKeysEnum.SERVICES]: "Services",
+  [TranslationKeysEnum.SUPPLIER_NAME]: "Supplier Name",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

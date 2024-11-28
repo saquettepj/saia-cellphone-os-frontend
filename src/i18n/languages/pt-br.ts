@@ -8,7 +8,7 @@ export const ptBR = {
 
   [ProductConditionEnum.NEW]: "Novo",
   [ProductConditionEnum.USED]: "Usado",
-  [ProductConditionEnum.GOOD]: "Bom",
+  [ProductConditionEnum.GOOD]: "Boa",
   [ProductConditionEnum.BAD]: "Ruim",
 
   [ProductTypeEnum.PRODUCT]: "Produto",
@@ -188,6 +188,7 @@ export const ptBR = {
   [TranslationKeysEnum.SUPPLIER_ID]: "ID do Fornecedor",
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Produtos e Serviços",
   [TranslationKeysEnum.SERVICES]: "Serviços",
+  [TranslationKeysEnum.SUPPLIER_NAME]: "Nome do Fornecedor",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

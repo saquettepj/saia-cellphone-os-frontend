@@ -928,24 +928,24 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const productsTableColumns = [
     translate(locale, TranslationKeysEnum.ID),
-    translate(locale, TranslationKeysEnum.CONDITION),
+    translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.CONDITION),
     translate(locale, TranslationKeysEnum.PRICE),
     translate(locale, TranslationKeysEnum.COST),
     translate(locale, TranslationKeysEnum.QUANTITY),
     translate(locale, TranslationKeysEnum.LOCALIZATION),
-    translate(locale, TranslationKeysEnum.SUPPLIER_ID),
   ];
 
   const productsColumnMapping = {
     row1: 'id',
-    row2: 'condition',
+    row2: 'supplierName',
     row3: 'description',
-    row4: 'price',
-    row5: 'cost',
-    row6: 'quantity',
-    row7: 'localization',
-    row8: 'supplierName',
+    row4: 'condition',
+    row5: 'price',
+    row6: 'cost',
+    row7: 'quantity',
+    row8: 'localization',
     storage1: 'supplierId'
   };
 
@@ -1493,7 +1493,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const employeesTableColumns = [
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME),
-    translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ID),
+    translate(locale, TranslationKeysEnum.ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
