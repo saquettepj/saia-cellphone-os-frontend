@@ -256,8 +256,8 @@ const CustomTable: React.FC<CustomTableProps> = ({
         <TableHead>
           <tr>
             {columns.map((column, index) => (<TableHeaderCell key={index}>{column}</TableHeaderCell>))}
-            {!!editModalContent && <TableHeaderCell isVisible={!!editModalContent}/>}
-            {!!deleteModalContent && <TableHeaderCell isVisible={!!deleteModalContent}/>}
+            {!!editModalContent && <TableHeaderCell isActionColumn isVisible={!!editModalContent}/>}
+            {!!deleteModalContent && <TableHeaderCell isActionColumn isVisible={!!deleteModalContent}/>}
           </tr>
         </TableHead>
         <TableBody>
@@ -283,12 +283,12 @@ const CustomTable: React.FC<CustomTableProps> = ({
                 </TableCell>
               ))}
               {!!editModalContent && (
-                <TableCell isButtom>
+                <TableCell isActionColumn>
                   <EditWithModal editModalContent={editModalContent} data={row}/>
-                </TableCell>
+                </TableCell >
               )}
               {!!deleteModalContent && (
-                <TableCell isButtom>
+                <TableCell isActionColumn>
                   <DeleteWithModal deleteModalContent={deleteModalContent} data={row}/>
                 </TableCell>
               )}
@@ -316,7 +316,9 @@ const TableWrapper = styled('section', {
   transition: 'opacity 0.4s ease-in-out, transform 0.4s ease-in-out',
   variants: {
     isVisible: {
-      true: { animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` },
+      true: { 
+        animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` 
+      }
     },
   },
 });
@@ -423,6 +425,12 @@ const TableHeaderCell = styled('th', {
     borderBottomRightRadius: '$md',
   },
   variants: {
+    isActionColumn: {
+      true: {
+        width: '40px',
+        textAlign: 'right',
+      },
+    },
     isVisible: {
       false: {
         display: 'none'
@@ -458,11 +466,13 @@ const TableCell = styled('td', {
   fontWeight: 600,
   color: '$textPrimary',
   variants: {
-    isButtom: {
+    isActionColumn: {
       true: {
-        padding: '$sm'
-      }
-    }
+        width: 'fit-content', 
+        textAlign: 'right',
+        padding: '$sm',
+      },
+    },
   }
 });
 
