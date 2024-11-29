@@ -17,7 +17,7 @@ interface InputFieldProps {
   error?: string;
   allowNumbersOnly?: boolean;
   isFloatNumber?: boolean;
-  currency?: ILocale;
+  currency?: boolean;
   disableCopyPaste?: boolean;
   maxLength?: number;
 }
@@ -35,7 +35,7 @@ const InputField: React.FC<InputFieldProps> = ({
   error,
   allowNumbersOnly = false,
   isFloatNumber = false,
-  currency,
+  currency = false,
   disableCopyPaste = false,
   maxLength,
   mask
@@ -80,7 +80,7 @@ const InputField: React.FC<InputFieldProps> = ({
       inputValue = inputValue.replace(/[^0-9]/g, '');
     }
 
-    if (isFloatNumber || !!currency) {
+    if (isFloatNumber || currency) {
       const numericValue = parseFloat(inputValue);
       if (!isNaN(numericValue)) {
         inputValue = (numericValue / 100).toFixed(2);
@@ -102,9 +102,9 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const getDisplayValue = (): string => {
     if (currency) {
-      return new Intl.NumberFormat(currency === 'pt' ? 'pt-BR' : 'en-US', {
+      return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
-        currency: currency === 'pt' ? 'BRL' : 'USD',
+        currency: 'BRL',
       }).format(Number(value));
     }
   

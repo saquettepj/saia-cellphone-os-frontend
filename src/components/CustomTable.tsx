@@ -26,7 +26,6 @@ interface MaskConfigItem {
 
 interface CurrencyConfigItem {
   columnName: string;
-  locale: ILocale
 }
 
 interface CustomTableProps {
@@ -133,9 +132,9 @@ const CustomTable: React.FC<CustomTableProps> = ({
   
     const currencyItem = currencyConfig?.find((item) => item.columnName === columnName);
     if (currencyItem) {
-      return new Intl.NumberFormat(currencyItem.locale === 'pt' ? 'pt-BR' : 'en-US', {
+      return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
-        currency: currencyItem.locale === 'pt' ? 'BRL' : 'USD',
+        currency: 'BRL',
       }).format(Number(translatedValue));
     }
   

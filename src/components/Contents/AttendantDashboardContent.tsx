@@ -952,11 +952,9 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const productsCurrencyConfig = [
     {
       columnName: translate(locale, TranslationKeysEnum.PRICE),
-      locale: locale
     },
     {
       columnName: translate(locale, TranslationKeysEnum.COST),
-      locale: locale
     }
   ]
 
@@ -1051,7 +1049,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={createProductFormData?.price || ''}
             onChange={value => handleCreateProductFormDataChange('price')(Number(value))}
             error={createProductFormErrors.price}
@@ -1060,7 +1058,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.COST)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={createProductFormData?.cost || ''}
             onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
             error={createProductFormErrors.cost}
@@ -1175,7 +1173,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={updateProductFormData?.price || ''}
             onChange={value => handleUpdateProductFormDataChange('price')(Number(value))}
             error={updateProductFormErrors.price}
@@ -1184,7 +1182,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.COST)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={updateProductFormData?.cost || ''}
             onChange={value => handleUpdateProductFormDataChange('cost')(Number(value))}
             error={updateProductFormErrors.cost}
@@ -1278,11 +1276,9 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const productsTypeServiceCurrencyConfig = [
     {
       columnName: translate(locale, TranslationKeysEnum.PRICE),
-      locale: locale
     },
     {
       columnName: translate(locale, TranslationKeysEnum.COST),
-      locale: locale
     }
   ]
 
@@ -1342,7 +1338,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={createProductFormData?.price || ''}
             onChange={value => handleCreateProductTypeServiceFormDataChange('price')(Number(value))}
             error={createProductFormErrors.price}
@@ -1351,7 +1347,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.COST)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={createProductFormData?.cost || ''}
             onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
             error={createProductFormErrors.cost}
@@ -1428,7 +1424,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={updateProductFormData?.price || ''}
             onChange={value => handleUpdateProductTypeServiceFormDataChange('price')(Number(value))}
             error={updateProductFormErrors.price}
@@ -1437,7 +1433,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             label={translate(locale, TranslationKeysEnum.COST)}
             maxLength={18}
             allowNumbersOnly
-            currency={locale}
+            currency
             value={updateProductFormData?.cost || ''}
             onChange={value => handleUpdateProductTypeServiceFormDataChange('cost')(Number(value))}
             error={updateProductFormErrors.cost}
