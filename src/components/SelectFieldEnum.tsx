@@ -8,12 +8,14 @@ import { useLocale } from './Contexts/LocaleContext';
 
 interface SelectFieldEnumProps<TEnum> {
   label?: string;
+  marginOff?: boolean
   enumObject: TEnum;
   placeholder?: string;
   searchPlaceholder?: string;
   disabled?: boolean;
   linkedLabelText?: string;
   onLinkedLabelClick?: () => void;
+  
   value: keyof TEnum | string;
   onChange: (value: keyof TEnum) => void;
   error?: string;
@@ -23,6 +25,7 @@ interface SelectFieldEnumProps<TEnum> {
 
 const SelectFieldEnum = <TEnum extends Record<string, string>>({
   label,
+  marginOff,
   enumObject,
   placeholder = '',
   searchPlaceholder = '',
@@ -74,6 +77,7 @@ const SelectFieldEnum = <TEnum extends Record<string, string>>({
   return (
     <SelectWrapper
       disabled={disabled}
+      marginOff={marginOff}
       ref={selectRef}
       onBlur={handleBlur}
       onClick={!disabled ? () => setIsOpen(true) : () => {}}
@@ -81,6 +85,7 @@ const SelectFieldEnum = <TEnum extends Record<string, string>>({
     >
       <InputRow>
         {label && <InputLabel>{label}</InputLabel>}
+        {}
         {linkedLabelText && onLinkedLabelClick && (
           <LinkedLabel onClick={onLinkedLabelClick}>{linkedLabelText}</LinkedLabel>
         )}
@@ -137,6 +142,11 @@ const SelectWrapper = styled('div', {
   position: 'relative',
   fontFamily: '$primary',
   variants: {
+    marginOff: {
+      true: {
+        margin: 'unset'
+      }
+    },
     disabled: {
       true: { opacity: 0.6, cursor: 'not-allowed' },
     },
@@ -184,11 +194,13 @@ const SelectBox = styled('div', {
 });
 
 const SelectText = styled('span', {
-  flexGrow: 1,
+  flexGrow: 0,
+  width: '100%',
 });
 
 const SearchInput = styled('input', {
-  flexGrow: 1,
+  flexGrow: 0,
+  width: '100%',
   border: 'none',
   outline: 'none',
   backgroundColor: 'transparent',

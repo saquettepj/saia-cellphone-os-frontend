@@ -3,7 +3,7 @@ import { styled } from '@/styles';
 import { animations } from '@/styles/animations';
 
 interface DeleteWithModalProps {
-  deleteModalContent: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode;
+  deleteModalContent: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode;
   data: { [key: string]: any };
 }
 
@@ -22,7 +22,7 @@ const DeleteWithModal: React.FC<DeleteWithModalProps> = ({ deleteModalContent, d
       <ButtonWrapper onMouseDown={openModal}>
         <ButtonImage src={'/images/trashRedIcon.png'} alt="Edit" />
       </ButtonWrapper>
-      {isModalOpen && deleteModalContent(data, closeModal)}
+      {isModalOpen && deleteModalContent(closeModal, data)}
     </>
   );
 };

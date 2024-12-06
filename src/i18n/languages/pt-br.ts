@@ -18,7 +18,8 @@ export const ptBR = {
   [RoleEnum.ATTENDANT]: "Atendente",
 
   [OrderTypeEnum.SALE]: "Venda",
-
+  
+  [PaymentMethodEnum.PIX]: "Pix",
   [PaymentMethodEnum.CASH]: "Dinheiro",
   [PaymentMethodEnum.DEBIT_CARD]: "Cartão de Débito",
   [PaymentMethodEnum.CREDIT_CARD]: "Cartão de Crédito",
@@ -44,7 +45,6 @@ export const ptBR = {
   [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Conta criada com sucesso!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: "Empresa atualizada com sucesso!",
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: "Empresa removida com sucesso!",
-  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Pedido atualizado com sucesso!",
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: "Item atualizado com sucesso!",
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: "Chave de acesso atualizada com sucesso!",
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: "Chave de acesso criada com sucesso!",
@@ -64,6 +64,9 @@ export const ptBR = {
   [TranslationKeysEnum.SERVICE_CREATE_SUCCESS]: "Serviço criado com sucesso",
   [TranslationKeysEnum.SERVICE_UPDATE_SUCCESS]: "Serviço atualizado com sucesso",
   [TranslationKeysEnum.SERVICE_DELETE_SUCCESS]: "Serviço removido com sucesso",
+  [TranslationKeysEnum.ORDER_CREATE_SUCCESS]: "Pedido criado com sucesso.",
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Pedido atualizado com sucesso.",
+  [TranslationKeysEnum.ORDER_DELETE_SUCCESS]: "Pedido excluído com sucesso.",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -114,6 +117,10 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "A localização é obrigatória.",
   [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "O ID do fornecedor deve ser um UUID válido.",
   [TranslationKeysEnum.VALIDATION_PHONE_MIN_LENGTH]: "O número de telefone deve ter pelo menos 10 dígitos.",
+  [TranslationKeysEnum.VALIDATION_FIELDS_REQUIRED_INSTALLMENTS]: "Os campos primeira data de vencimento, data de vencimento, número de parcelas e juros são obrigatórios para o método de pagamento parcelamento.",
+  [TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS]: "Os campos primeira data de vencimento, data de vencimento, número de parcelas e juros devem ser indefinidos para métodos de pagamento diferentes de parcelamento.",
+  [TranslationKeysEnum.VALIDATION_FIRST_DUE_DATE_REQUIRED]: "A primeira data de vencimento é obrigatória.",
+  [TranslationKeysEnum.VALIDATION_VALID_DATE]: "Por favor, forneça uma data válida.",
   
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
@@ -189,6 +196,26 @@ export const ptBR = {
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Produtos e Serviços",
   [TranslationKeysEnum.SERVICES]: "Serviços",
   [TranslationKeysEnum.SUPPLIER_NAME]: "Nome do Fornecedor",
+  [TranslationKeysEnum.NUMBER_OF_ITEMS]: "Número de Itens",
+  [TranslationKeysEnum.CREATED_AT]: "Criado Em",
+  [TranslationKeysEnum.CLIENT_CPF]: "CPF do Cliente",
+  [TranslationKeysEnum.EMPLOYEE_NAME]: "Nome do Funcionário",
+  [TranslationKeysEnum.CLIENT_NAME]: "Nome do Cliente",
+  [TranslationKeysEnum.FIRST_DUE_DATE]: "Primeiro Vencimento",
+  [TranslationKeysEnum.DUE_DATE]: "Data de Vencimento",
+  [TranslationKeysEnum.NUMBER_OF_INSTALLMENTS]: "Número de Parcelas",
+  [TranslationKeysEnum.INTEREST]: "Juros",
+  [TranslationKeysEnum.ITEMS]: "Itens",
+  [TranslationKeysEnum.PRODUCT_NAME]: "Nome do Produto",
+  [TranslationKeysEnum.DISCOUNT]: "Desconto",
+  [TranslationKeysEnum.FIELD_FIRST_DUE_DATE]: "primeira data de vencimento",
+  [TranslationKeysEnum.FIELD_DUE_DATE]: "data de vencimento",
+  [TranslationKeysEnum.FIELD_NUMBER_OF_INSTALLMENTS]: "número de parcelas",
+  [TranslationKeysEnum.FIELD_INTEREST]: "juros",
+  [TranslationKeysEnum.RESPONSIBLE_EMPLOYEE]: "Funcionário Responsável",
+  [TranslationKeysEnum.IMEI]: "IMEI",
+  [TranslationKeysEnum.PRODUCT_SERVICE]: "Produto/Serviço",
+  [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Técnico Responsável",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

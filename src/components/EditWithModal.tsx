@@ -3,7 +3,7 @@ import { styled } from '@/styles';
 import { animations } from '@/styles/animations';
 
 interface EditWithModalProps {
-  editModalContent: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode;
+  editModalContent: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode;
   data: { [key: string]: any };
 }
 
@@ -20,9 +20,9 @@ const EditWithModal: React.FC<EditWithModalProps> = ({ editModalContent, data })
   return (
     <>
       <ButtonWrapper onMouseDown={openModal}>
-        <ButtonImage src={'/images/edit.png'} alt="Edit" />
+        <ButtonImage src={'/images/editIcon.png'} alt="Edit" />
       </ButtonWrapper>
-      {isModalOpen && editModalContent(data, closeModal)}
+      {isModalOpen && editModalContent(closeModal, data)}
     </>
   );
 };

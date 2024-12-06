@@ -4,17 +4,30 @@ import { styled } from '@/styles'
 interface CustomButtonProps {
   text: string
   disabled?: boolean,
+  verticalPosition?: 'start' | 'center' | 'end';
+  horizontalPosition?: 'start' | 'center' | 'end';
   size?: 'md' | 'xl' | 'max'
   variant?: 'primary' | 'secondary'
   type?: 'button' | 'submit'
   onClick: () => void
 }
 
-const CustomButton: React.FC<CustomButtonProps> = ({ text, disabled = false, size = 'md', variant = 'primary', type = 'button', onClick }) => {
+const CustomButton: React.FC<CustomButtonProps> = ({
+  text,
+  disabled = false,
+  size = 'md',
+  variant = 'primary',
+  type = 'button',
+  onClick,
+  verticalPosition,
+  horizontalPosition,
+}) => {
   return (
     <StyledButton
       size={size}
       variant={variant}
+      verticalPosition={verticalPosition}
+      horizontalPosition={horizontalPosition}
       onClick={disabled ? undefined : onClick}
       type={type}
       disabled={disabled}
@@ -43,6 +56,34 @@ const StyledButton = styled('button', {
     opacity: 0.9,
   },
   variants: {
+    verticalPosition: {
+      start: {
+        marginTop: '0',
+        marginBottom: 'auto',
+      },
+      center: {
+        marginTop: 'auto',
+        marginBottom: 'auto',
+      },
+      end: {
+        marginTop: 'auto',
+        marginBottom: '0',
+      },
+    },
+    horizontalPosition: {
+      start: {
+        marginLeft: '0',
+        marginRight: 'auto',
+      },
+      center: {
+        marginLeft: 'auto',
+        marginRight: 'auto',
+      },
+      end: {
+        marginLeft: 'auto',
+        marginRight: '0',
+      },
+    },
     size: {
       md: { width: '200px' },
       xl: { width: '418px' },

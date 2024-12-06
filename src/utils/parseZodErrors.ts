@@ -1,4 +1,3 @@
-// parseZodErrors.ts
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 import { ILocale, translate } from "@/i18n/translate";
 import { ZodError } from "zod";

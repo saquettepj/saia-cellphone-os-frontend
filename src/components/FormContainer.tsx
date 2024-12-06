@@ -8,6 +8,7 @@ interface FormContainerProps {
   description?: string;
   children: React.ReactNode;
   isModal?: boolean;
+  size?: "sm" | "md" | "lg" | "xl";
   hasContentFade?: boolean;
   closeModal?: () => void;
   resetDataFunction?: () => void;
@@ -18,9 +19,10 @@ const FormContainer: React.FC<FormContainerProps> = ({
   description, 
   children, 
   isModal = false, 
+  size = "sm",
   hasContentFade = false,
   closeModal, 
-  resetDataFunction 
+  resetDataFunction,
 }) => {
   const handlerCloseModal = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -34,7 +36,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
   };
 
   const content = (
-    <StyledFormContainer role="dialog" isModal={isModal} onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
+    <StyledFormContainer size={isModal ? size : 'sm'} role="dialog" isModal={isModal} onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
       {isModal && (
         <CloseButton onMouseDown={handlerCloseModal}>
           <img src={'/images/cancelRedBlackIcon.png'} alt="Close" />
@@ -89,6 +91,8 @@ const StyledFormContainer = styled('form', {
   boxShadow: `6px 6px 54px $shadowLight`,
   border: '1px solid $borderColor',
   width: '630px',
+  height: 'fit-content',
+  minHeight: '350px',
   maxWidth: '100%',
   maxHeight: '90%',
   flexDirection: 'column',
@@ -97,6 +101,21 @@ const StyledFormContainer = styled('form', {
   zIndex: 1000,
   overflow: 'hidden',
   variants: {
+    size: {
+      sm: {
+        width: "630px",
+      },
+      md: {
+        width: "760px",
+      },
+      lg: {
+        width: "900px",
+      },
+      xl: {
+        width: "1400px",
+        minHeight: '450px'
+      },
+    },
     isModal: {
       true: {
         position: 'relative',
@@ -107,11 +126,12 @@ const StyledFormContainer = styled('form', {
 });
 
 const ContentFadeWrapper = styled('div', {
-  position: 'relative',
-  width: '100%',
-  flex: 1,
+  
   display: 'flex',
   flexDirection: 'column',
+  position: 'relative',
+  width: '100%',
+  height: '100%',
   overflow: 'hidden',
 });
 
@@ -122,11 +142,10 @@ const ContentWrapper = styled('div', {
   width: '100%',
   alignItems: 'center',
   maxHeight: '100%',
-  paddingTop: '$xs',
+  paddingTop: '$sm',
   paddingRight: '$sm',
   paddingLeft: '$sm',
   paddingBottom: '$xl',
-  position: 'relative',
 });
 
 const CloseButton = styled('button', {

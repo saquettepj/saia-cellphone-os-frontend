@@ -31,7 +31,7 @@ export const en = {
 
   [OrderTypeEnum.SALE]: "Sale",
 
-  [PaymentMethodEnum.CASH]: "Cash",
+  [PaymentMethodEnum.PIX]: "Pix",
   [PaymentMethodEnum.DEBIT_CARD]: "Debit Card",
   [PaymentMethodEnum.CREDIT_CARD]: "Credit Card",
   [PaymentMethodEnum.ESTIMATE]: "Estimate",
@@ -56,7 +56,6 @@ export const en = {
   [TranslationKeysEnum.SUCCESS_ACCOUNT_CREATED]: "Account created successfully!",
   [TranslationKeysEnum.COMPANY_UPDATE_SUCCESS]: "Company updated successfully!",
   [TranslationKeysEnum.COMPANY_DELETE_SUCCESS]: "Company deleted successfully!",
-  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Order updated successfully!",
   [TranslationKeysEnum.ORDER_ITEM_UPDATE_SUCCESS]: "Order item updated successfully!",
   [TranslationKeysEnum.TOKEN_UPDATE_SUCCESS]: "Access token updated successfully!",
   [TranslationKeysEnum.TOKEN_CREATE_SUCCESS]: "Access token created successfully!",
@@ -76,6 +75,9 @@ export const en = {
   [TranslationKeysEnum.SERVICE_CREATE_SUCCESS]: "Service successfully created",
   [TranslationKeysEnum.SERVICE_UPDATE_SUCCESS]: "Service updated successfully",
   [TranslationKeysEnum.SERVICE_DELETE_SUCCESS]: "Service deleted successfully",
+  [TranslationKeysEnum.ORDER_CREATE_SUCCESS]: "Order created successfully.",
+  [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Order updated successfully.",
+  [TranslationKeysEnum.ORDER_DELETE_SUCCESS]: "Order deleted successfully.",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -126,6 +128,10 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "Localization is required.",
   [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "Supplier ID must be a valid UUID.",
   [TranslationKeysEnum.VALIDATION_PHONE_MIN_LENGTH]: "The phone number must have at least 10 digits.",
+  [TranslationKeysEnum.VALIDATION_FIELDS_REQUIRED_INSTALLMENTS]: "Fields first due date, due date, number of installments, and interest are required for the payment method installments.",
+  [TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS]: "Fields first due date, due date, number of installments, and interest must be undefined for payment methods other than installments.",
+  [TranslationKeysEnum.VALIDATION_FIRST_DUE_DATE_REQUIRED]: "The first due date is required.",
+  [TranslationKeysEnum.VALIDATION_VALID_DATE]: "Please provide a valid date.",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -200,6 +206,26 @@ export const en = {
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Products & Services",
   [TranslationKeysEnum.SERVICES]: "Services",
   [TranslationKeysEnum.SUPPLIER_NAME]: "Supplier Name",
+  [TranslationKeysEnum.NUMBER_OF_ITEMS]: "Number of Items",
+  [TranslationKeysEnum.CREATED_AT]: "Created At",
+  [TranslationKeysEnum.CLIENT_CPF]: "Client CPF",
+  [TranslationKeysEnum.EMPLOYEE_NAME]: "Employee Name",
+  [TranslationKeysEnum.CLIENT_NAME]: "Client Name",
+  [TranslationKeysEnum.FIRST_DUE_DATE]: "First Due Date",
+  [TranslationKeysEnum.DUE_DATE]: "Due Date",
+  [TranslationKeysEnum.NUMBER_OF_INSTALLMENTS]: "Number of Installments",
+  [TranslationKeysEnum.INTEREST]: "Interest",
+  [TranslationKeysEnum.ITEMS]: "Items",
+  [TranslationKeysEnum.PRODUCT_NAME]: "Product Name",
+  [TranslationKeysEnum.DISCOUNT]: "Discount",
+  [TranslationKeysEnum.FIELD_FIRST_DUE_DATE]: "first due date",
+  [TranslationKeysEnum.FIELD_DUE_DATE]: "due date",
+  [TranslationKeysEnum.FIELD_NUMBER_OF_INSTALLMENTS]: "number of installments",
+  [TranslationKeysEnum.FIELD_INTEREST]: "interest",
+  [TranslationKeysEnum.RESPONSIBLE_EMPLOYEE]: "Responsible Employee",
+  [TranslationKeysEnum.IMEI]: "IMEI",
+  [TranslationKeysEnum.PRODUCT_SERVICE]: "Product/Service",
+  [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Responsible Technician",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

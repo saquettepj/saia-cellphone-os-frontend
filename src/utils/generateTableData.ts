@@ -48,6 +48,15 @@ export function generateTableData(
   });
 }
 
+export function findColumnKeyByField(
+  field: string,
+  columnMapping: ColumnMapping
+): string | undefined {
+  return Object.keys(columnMapping).find(
+    (key) => columnMapping[key] === field
+  );
+}
+
 export function revertTableData(
   locale: ILocale,
   tableData: TableData,

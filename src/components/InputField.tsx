@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
-import { ILocale } from '@/i18n/translate';
 
 interface InputFieldProps {
+  marginOff?: boolean;
   label?: string;
   placeholder?: string;
   type?: string;
@@ -20,9 +20,11 @@ interface InputFieldProps {
   currency?: boolean;
   disableCopyPaste?: boolean;
   maxLength?: number;
+  isTextArea?: boolean;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
+  marginOff,
   label,
   placeholder = '',
   type = 'text',
@@ -38,14 +40,15 @@ const InputField: React.FC<InputFieldProps> = ({
   currency = false,
   disableCopyPaste = false,
   maxLength,
-  mask
+  mask,
+  isTextArea = false,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const applyMask = (value: string, mask: string): string => {
     let maskedValue = '';
     let valueIndex = 0;
-  
+
     for (let i = 0; i < mask.length; i++) {
       const char = mask[i];
       if (char === 'x' && valueIndex < value.length) {
@@ -56,41 +59,45 @@ const InputField: React.FC<InputFieldProps> = ({
         maskedValue += char;
       }
     }
-  
-    while (maskedValue.length > 0 && !/[a-zA-Z0-9]/.test(maskedValue[maskedValue.length - 1])) {
-      maskedValue = maskedValue.slice(0, -1);
-    }
-  
-    return maskedValue;
+
+    return maskedValue.replace(/[^a-zA-Z0-9]*$/, '');
   };
 
   const calculateMaxLengthWithMask = (maxLength: number, mask?: string): number => {
     if (!mask) return maxLength;
-    const floatCharacter = !!isFloatNumber ? 1 : 0
-  
     const specialCharactersCount = mask.replace(/x/g, '').length;
-  
-    return maxLength + specialCharactersCount + floatCharacter;
+    return maxLength + specialCharactersCount;
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     let inputValue = e.target.value;
 
     if (allowNumbersOnly) {
       inputValue = inputValue.replace(/[^0-9]/g, '');
     }
 
-    if (isFloatNumber || currency) {
-      const numericValue = parseFloat(inputValue);
-      if (!isNaN(numericValue)) {
-        inputValue = (numericValue / 100).toFixed(2);
+    if (isFloatNumber) {
+      if (inputValue !== '') {
+        const numericValue = parseFloat(inputValue);
+        inputValue = !isNaN(numericValue) ? numericValue.toString() : '';
       }
+    }
+
+    if (currency) {
+      if (inputValue !== '') {
+        const numericValue = parseFloat(inputValue.replace(/[^\d]/g, ''));
+        inputValue = !isNaN(numericValue) ? (numericValue / 100).toFixed(2) : '';
+      }
+    }
+
+    if (maxLength && inputValue.length > maxLength) {
+      inputValue = inputValue.slice(0, maxLength);
     }
 
     onChange(inputValue);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (
       disableCopyPaste &&
       (e.ctrlKey || e.metaKey) &&
@@ -105,26 +112,27 @@ const InputField: React.FC<InputFieldProps> = ({
       return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
         currency: 'BRL',
-      }).format(Number(value));
+      }).format(Number(value) || 0);
     }
-  
+
     if (mask && value) {
       return applyMask(String(value), mask);
     }
-  
+
     return String(value);
   };
 
   const inputType = type === 'password' && showPassword ? 'text' : type;
-
-  const displayedValue = getDisplayValue()
-
-  const effectiveMaxLength = maxLength
-  ? calculateMaxLengthWithMask(maxLength, mask)
-  : undefined;
+  const displayedValue = getDisplayValue();
+  const effectiveMaxLength = !!maxLength
+    ? calculateMaxLengthWithMask(maxLength, mask)
+    : (!!allowNumbersOnly && !maxLength || !!currency && !maxLength) ? 15 : undefined;
 
   return (
-    <InputWrapper disabled={disabled}>
+    <InputWrapper
+      disabled={disabled}
+      marginOff={marginOff}
+    >
       <InputRow>
         {showLabel && label && <InputLabel>{label}</InputLabel>}
         {linkedLabelText && onLinkedLabelClick && (
@@ -134,17 +142,29 @@ const InputField: React.FC<InputFieldProps> = ({
         )}
       </InputRow>
       <InputRow>
-        <StyledInput
-          type={inputType}
-          placeholder={placeholder}
-          value={displayedValue}
-          disabled={disabled}
-          onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          maxLength={effectiveMaxLength}
-          error={!!error}
-        />
-        {type === 'password' && (
+        {isTextArea ? (
+          <StyledTextArea
+            placeholder={placeholder}
+            value={displayedValue}
+            disabled={disabled}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            maxLength={effectiveMaxLength}
+            error={!!error}
+          />
+        ) : (
+          <StyledInput
+            type={inputType}
+            placeholder={placeholder}
+            value={displayedValue}
+            disabled={disabled}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            maxLength={effectiveMaxLength}
+            error={!!error}
+          />
+        )}
+        {type === 'password' && !isTextArea && (
           <ToggleVisibilityButton
             type="button"
             onClick={() => setShowPassword(!showPassword)}
@@ -172,6 +192,11 @@ const InputWrapper = styled('div', {
   marginTop: '$xxl',
   width: '100%',
   variants: {
+    marginOff: {
+      true: {
+        margin: 'unset',
+      },
+    },
     disabled: {
       true: {
         opacity: 0.6,
@@ -208,7 +233,39 @@ const StyledInput = styled('input', {
   fontSize: '$md',
   fontFamily: '$primary',
   border: '1px solid $borderColor',
+  flexGrow: 0,
+  width: '100%',
+  '&::placeholder': {
+    color: '$mutedText',
+  },
+  variants: {
+    disabled: {
+      true: {
+        cursor: 'not-allowed',
+      },
+    },
+    error: {
+      true: {
+        borderColor: '$error',
+      },
+    },
+  },
+});
+
+const StyledTextArea = styled('textarea', {
+  borderRadius: '$md',
+  outlineStyle: 'none',
+  backgroundColor: '$subtleBackground',
+  color: '$textSecondary',
+  letterSpacing: '-0.06px',
+  padding: '$md $lg',
+  fontWeight: 600,
+  fontSize: '$md',
+  fontFamily: '$primary',
+  border: '1px solid $borderColor',
   flexGrow: 1,
+  resize: 'vertical',
+  minHeight: '100px',
   '&::placeholder': {
     color: '$mutedText',
   },

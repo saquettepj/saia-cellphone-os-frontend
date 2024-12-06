@@ -188,8 +188,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnCompanyEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, data, companiesColumnMapping);
+  const returnCompanyEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, (data || []), companiesColumnMapping);
 
     if (!updateCompanyFormData) {
       setUpdateCompanyFormData({
@@ -288,8 +288,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnCompanyDeleteContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, data, companiesColumnMapping);
+  const returnCompanyDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<ICompany> = revertSingleRow(locale, (data || []), companiesColumnMapping);
 
     return (
       <FormContainer
@@ -383,8 +383,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnEmployeeEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IEmployee> = revertSingleRow(locale, data, employeesColumnMapping);
+  const returnEmployeeEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IEmployee> = revertSingleRow(locale, (data || []), employeesColumnMapping);
 
     if (!updateEmployeeFormData) {
       setUpdateEmployeeFormData({
@@ -512,8 +512,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnClientEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IClient> = revertSingleRow(locale, data, clientsColumnMapping);
+  const returnClientEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IClient> = revertSingleRow(locale, (data || []), clientsColumnMapping);
 
     if (!updateClientFormData) {
       setUpdateClientFormData({
@@ -652,8 +652,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnOrderEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IOrder> = revertSingleRow(locale, data, ordersColumnMapping);
+  const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IOrder> = revertSingleRow(locale, (data || []), ordersColumnMapping);
 
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
@@ -811,8 +811,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     }
   }
 
-  const returnOrderItemEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IOrderItemWithDescription> = revertSingleRow(locale, data, itemsColumnMapping);
+  const returnOrderItemEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IOrderItemWithDescription> = revertSingleRow(locale, (data || []), itemsColumnMapping);
 
     if (!updateOrderItemFormData) {
       setUpdateOrderItemFormData({
@@ -838,7 +838,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_QUANTITY)}
-          type='number'
           allowNumbersOnly
           value={updateOrderItemFormData?.quantity || 0}
           onChange={(value) => handleOrderItemFormDataChange('quantity')(Number(value))}

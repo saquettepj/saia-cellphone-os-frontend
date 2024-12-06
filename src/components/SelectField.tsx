@@ -13,7 +13,16 @@ interface SelectOption {
 
 interface SelectFieldProps {
   label?: string
-  options: SelectOption[]
+  labelButtonIcon?: {
+    modalContent: (closeModal: () => void) => React.ReactNode
+    iconPath: string
+  }
+  inputButtonIcon?: {
+    modalContent: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
+    iconPath: string
+  }
+  marginOff?: boolean
+  options: SelectOption[] | undefined
   placeholder?: string
   searchPlaceholder?: string
   disabled?: boolean
@@ -27,12 +36,15 @@ interface SelectFieldProps {
 }
 
 const SelectField: React.FC<SelectFieldProps> = ({
+  marginOff,
   label,
-  options,
+  options = [],
   placeholder = '',
   disabled = false,
   linkedLabelText,
   onLinkedLabelClick,
+  labelButtonIcon,
+  inputButtonIcon,
   value,
   onChange,
   error,
@@ -42,7 +54,29 @@ const SelectField: React.FC<SelectFieldProps> = ({
   const { locale } = useLocale();
   const [isOpen, setIsOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
+  const [isLabelModalOpen, setIsLabelModalOpen] = useState(false);
+  const [isInputModalOpen, setIsInputModalOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null)
+
+  const openLabelModal = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setIsLabelModalOpen(true);
+    setIsOpen(false);
+  };
+
+  const closeLabelModal = () => {
+    setIsLabelModalOpen(false)
+  };
+
+  const openInputModal = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setIsInputModalOpen(true);
+    setIsOpen(false);
+  };
+
+  const closeInputModal = () => {
+    setIsInputModalOpen(false)
+  };
 
   const selectedOption = options.find((option) => option.value === value)
   const filteredOptions = options.filter(option =>
@@ -71,60 +105,69 @@ const SelectField: React.FC<SelectFieldProps> = ({
   }
 
   return (
-    <SelectWrapper
-      disabled={disabled}
-      ref={selectRef}
-      onBlur={handleBlur}
-      onClick={!disabled ? () => setIsOpen(true) : () => {}}
-      tabIndex={0}
-    >
-      <InputRow>
-        {label && <InputLabel>{label}</InputLabel>}
-        {linkedLabelText && onLinkedLabelClick && (
-          <LinkedLabel onClick={onLinkedLabelClick}>{linkedLabelText}</LinkedLabel>
-        )}
-      </InputRow>
-      <SelectBox disabled={disabled} error={!!error} onClick={toggleDropdown}>
-        {searchActivated && isOpen ? (
-          <SearchInput
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder={!!searchActivated ? translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER) : placeholder}
-            autoFocus
-          />
-        ) : (
-          <SelectText>{selectedOption?.label || placeholder}</SelectText>
-        )}
-        <ArrowIcon src={'/images/arrowDown.png'} isOpen={isOpen} alt="Toggle icon" />
-      </SelectBox>
-      {isOpen && (
-        <DropdownBox>
-          {filteredOptions.length > 0 ? (
-            filteredOptions.map((option) => (
-              <DropdownItem
-                key={option.value}
-                isSelected={option.value === value}
-                onMouseDown={(e) => {
-                  e.preventDefault()
-                  handleOptionClick(option)
-                }}
-              >
-                {option.label}
-                {showPartialValue && (
-                  <PartialValue isSelected={option.value === value}>
-                    {option.value.toString().slice(0, 6)}...
-                  </PartialValue>
-                )}
-              </DropdownItem>
-            ))
-          ) : (
-            <NoOptionsMessage>{translate(locale, TranslationKeysEnum.NO_OPTIONS_FOUND)}</NoOptionsMessage>
+    <>
+      {labelButtonIcon && labelButtonIcon.modalContent && isLabelModalOpen && labelButtonIcon.modalContent(closeLabelModal)}
+      {inputButtonIcon && inputButtonIcon.modalContent && isInputModalOpen && inputButtonIcon.modalContent(closeInputModal)}
+      <SelectWrapper
+        disabled={disabled}
+        marginOff={marginOff}
+        ref={selectRef}
+        onBlur={handleBlur}
+        onClick={!disabled ? () => setIsOpen(true) : () => {}}
+        tabIndex={0}
+      >
+        <InputRow>
+          {label && <InputLabel>{label}</InputLabel>}
+          {labelButtonIcon && (<LabelButtonIcon src={labelButtonIcon.iconPath} alt="Select Button Icon" onMouseDown={openLabelModal} />)}
+          {linkedLabelText && onLinkedLabelClick && (
+            <LinkedLabel onClick={onLinkedLabelClick}>{linkedLabelText}</LinkedLabel>
           )}
-        </DropdownBox>
-      )}
-      {error && <ErrorText text={error} />}
-    </SelectWrapper>
+        </InputRow>
+        <SelectBox disabled={disabled} error={!!error} onClick={toggleDropdown}>
+          {searchActivated && isOpen ? (
+            <SearchInput
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder={!!searchActivated ? translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER) : placeholder}
+              autoFocus
+            />
+          ) : (
+            <>
+              <SelectText>{selectedOption?.label || placeholder}</SelectText>
+              {inputButtonIcon && selectedOption && (<InputButtonIcon src={inputButtonIcon.iconPath} alt="Select Button Icon" onMouseDown={openInputModal} />)}
+            </>
+          )}
+          <ArrowIcon src={'/images/arrowDown.png'} isOpen={isOpen} alt="Toggle icon" />
+        </SelectBox>
+        {isOpen && (
+          <DropdownBox>
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
+                <DropdownItem
+                  key={option.value}
+                  isSelected={option.value === value}
+                  onMouseDown={(e) => {
+                    e.preventDefault()
+                    handleOptionClick(option)
+                  }}
+                >
+                  {option.label}
+                  {showPartialValue && (
+                    <PartialValue isSelected={option.value === value}>
+                      {option.value.toString().slice(0, 6)}...
+                    </PartialValue>
+                  )}
+                </DropdownItem>
+              ))
+            ) : (
+              <NoOptionsMessage>{translate(locale, TranslationKeysEnum.NO_OPTIONS_FOUND)}</NoOptionsMessage>
+            )}
+          </DropdownBox>
+        )}
+        {error && <ErrorText text={error} />}
+      </SelectWrapper>
+    </>
   )
 }
 
@@ -136,27 +179,67 @@ const SelectWrapper = styled('div', {
   position: 'relative',
   fontFamily: '$primary',
   variants: {
+    marginOff: {
+      true: {
+        margin: 'unset'
+      }
+    },
     disabled: {
       true: { opacity: 0.6, cursor: 'not-allowed' },
     },
   },
 })
 
+const InputRow = styled('div', {
+  display: 'flex',
+  alignItems: 'center',
+  marginBottom: '$xs',
+  justifyContent: 'space-between',
+})
+
 const InputLabel = styled('label', {
   color: '$textPrimary',
   opacity: '80%',
   letterSpacing: '-0.06px',
-  marginBottom: '$xs',
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
 })
 
-const InputRow = styled('div', {
+const LabelButtonIcon = styled('img', {
   display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-})
+  marginLeft: '$xs',
+  marginRight: 'auto',
+  alignSelf: 'center',
+  width: '20px',
+  height: '20px',
+  cursor: 'pointer',
+  pointerEvents: 'all',
+  '&:hover': {
+    animation: `${animations.scaleUp} 0.3s forwards`,
+  },
+  '&:not(:hover)': {
+    animation: `${animations.scaleDown} 0.3s forwards`,
+  },
+});
+
+const InputButtonIcon = styled('img', {
+  display: 'flex',
+  marginTop: '-5px',
+  marginLeft: '$xs',
+  marginRight: 'auto',
+  alignSelf: 'center',
+  width: '18px',
+  height: '18px',
+  cursor: 'pointer',
+  pointerEvents: 'all',
+  '&:hover': {
+    animation: `${animations.scaleUp} 0.3s forwards`,
+  },
+  '&:not(:hover)': {
+    animation: `${animations.scaleDown} 0.3s forwards`,
+  },
+});
 
 const SelectBox = styled('div', {
   borderRadius: '$md',
@@ -183,11 +266,16 @@ const SelectBox = styled('div', {
 })
 
 const SelectText = styled('span', {
-  flexGrow: 1,
+  flexGrow: 0,
+  maxWidth: '340px',
+  overflow: 'hidden',
+  whiteSpace: 'nowrap',
+  textOverflow: 'ellipsis',
 })
 
 const SearchInput = styled('input', {
-  flexGrow: 1,
+  flexGrow: 0,
+  width: '100%',
   border: 'none',
   outline: 'none',
   backgroundColor: 'transparent',
@@ -217,7 +305,7 @@ const DropdownBox = styled('div', {
   opacity: 0.94,
   borderRadius: '$md',
   boxShadow: '$light',
-  zIndex: 1,
+  zIndex: 1, 
   marginTop: '$xs',
   maxHeight: '200px',
   overflowY: 'auto',

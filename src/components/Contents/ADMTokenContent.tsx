@@ -252,7 +252,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
     }
   }
 
-  const returnTokenAddContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
+  const returnTokenAddContentModal = (closeModal: () => void) => {
     const filteredCompaniesData = companiesData.filter(company => !company.accessToken)
     const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id')
 

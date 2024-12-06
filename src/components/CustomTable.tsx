@@ -41,9 +41,9 @@ interface CustomTableProps {
   hiddenWithNoData?: boolean;
   showTable?: boolean
   collapseItemsQuantity?: number;
-  editModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
-  deleteModalContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
-  addRowContent?: (data: { [key: string]: any }, closeModal: () => void) => React.ReactNode
+  editModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
+  deleteModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
+  addRowContent?: (closeModal: () => void) => React.ReactNode
 }
 
 const CustomTable: React.FC<CustomTableProps> = ({
@@ -294,7 +294,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
           <ExpandIcon isExpanded={isExpanded} src={'/images/collapseArrow.png'} alt="Expand/Collapse icon" />
         </ExpandButton>
       )}
-      {isCreateRowModalOpen && addRowContent && addRowContent({}, closeCreateRowModal)}
+      {isCreateRowModalOpen && addRowContent && addRowContent(closeCreateRowModal)}
     </TableWrapper>
   );
 };
