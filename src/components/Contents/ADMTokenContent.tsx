@@ -174,8 +174,8 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
     }
   }
 
-  const returnTokenEditContentModal = (data: { [key: string]: any }, closeModal: () => void) => {
-    const originalDataObject: Partial<IAccessToken> = revertSingleRow(locale, data, tokensColumnMapping);
+  const returnTokenEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IAccessToken> = revertSingleRow(locale, (data || []), tokensColumnMapping);
 
     if (!updateTokenFormData) {
       setUpdateTokenFormData({

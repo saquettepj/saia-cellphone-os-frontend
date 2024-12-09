@@ -217,9 +217,15 @@ const CustomTable: React.FC<CustomTableProps> = ({
   const sortedData = sortTableData(data, columns, sortBy);
 
   const filteredData = sortedData.filter((row) =>
-    Object.values(row).some((value) =>
-      value.toString().toLowerCase().includes(searchQuery.toLowerCase())
-    )
+    Object.values(row).some((value) => {
+      const translatedValue = hasTranslation
+      ? optionalTranslate(locale, value)
+      : value;
+
+      const formattedValue = translatedValue?.toString().toLowerCase();
+  
+      return formattedValue.includes(searchQuery.toLowerCase());
+    })
   );
 
   const displayData = collapseItemsQuantity && !isExpanded
@@ -271,7 +277,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               {Object.keys(row).map((key, colIndex) => colIndex < columns.length && (
                 <TableCell key={colIndex}>
                   <StatusContainer variant={getColorVariant(columns[colIndex], row[key])}>
-                    <OverFlowTextView value={getFormattedValue(row[key], locale, hasTranslation, maskConfig, currencyConfig, columns[colIndex])} />
+                    <OverFlowTextView value={getFormattedValue(row[key], locale, hasTranslation, maskConfig, currencyConfig, columns[colIndex])} maxLength={37}/>
                   </StatusContainer>
                 </TableCell>
               ))}

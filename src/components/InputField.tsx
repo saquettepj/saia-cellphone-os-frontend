@@ -124,7 +124,7 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const inputType = type === 'password' && showPassword ? 'text' : type;
   const displayedValue = getDisplayValue();
-  const effectiveMaxLength = !!maxLength
+  const effectiveMaxLength = type === 'date' ? 10 : !!maxLength
     ? calculateMaxLengthWithMask(maxLength, mask)
     : (!!allowNumbersOnly && !maxLength || !!currency && !maxLength) ? 15 : undefined;
 

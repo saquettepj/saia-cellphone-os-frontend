@@ -226,6 +226,7 @@ export const en = {
   [TranslationKeysEnum.IMEI]: "IMEI",
   [TranslationKeysEnum.PRODUCT_SERVICE]: "Product/Service",
   [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Responsible Technician",
+  [TranslationKeysEnum.PAYMENT_STATUS]: "Payment Status",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

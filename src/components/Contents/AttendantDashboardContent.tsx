@@ -51,6 +51,7 @@ import { createOrder, ICreateOrder } from '@/http/routes/order.routes'
 import RowList from '../Specific/OrderRowList'
 import { CreateOrderItemsArrayValidator, CreateOrderItemsArrayValidatorData, CreateOrderItemValidatorData } from '@/validators/CreateOrderItemsValidator'
 import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
+import { toBackendDateISO } from '@/utils/formatDateToISO'
 
 interface AttendantDashboardContentProps {}
 
@@ -687,9 +688,9 @@ const transformedOrders = (companyData?.orders || [])?.map(order =>
 
 const ordersTableColumns = [
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER),
-  translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE),
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
+  translate(locale, TranslationKeysEnum.PAYMENT_STATUS),
   translate(locale, TranslationKeysEnum.PRICE),
   translate(locale, TranslationKeysEnum.NUMBER_OF_ITEMS),
   translate(locale, TranslationKeysEnum.EMPLOYEE_NAME),
@@ -700,15 +701,16 @@ const ordersTableColumns = [
 
 const ordersColumnMapping = {
   row1: 'number',
-  row2: 'type',
-  row3: 'status',
-  row4: 'paymentMethod',
+  row2: 'status',
+  row3: 'paymentMethod',
+  row4: 'paymentStatus',
   row5: 'price',
   row6: 'numberOfItems',
   row7: 'employeeName',
   row8: 'clientCPF',
   row9: 'clientName',
   row10: 'createdAt',
+  storage1: 'type',
 }
 
 const ordersMaskConfig = [
@@ -729,6 +731,10 @@ const ordersTableData = generateTableData(locale, transformedOrders, ordersColum
 const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) => (value: string | number) => {
   setCreateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
+
+    if (field === "payDate" && value === '') {
+      updatedData.payDate = undefined;
+    }
 
     if (field === "paymentMethod") {
       updatedData.payDate = undefined;
@@ -803,7 +809,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       employeeId: createOrderFormData?.employeeId,
       type: createOrderFormData?.type,
       status: createOrderFormData?.status,
-      payDate: createOrderFormData?.payDate,
+      payDate: createOrderFormData?.payDate && toBackendDateISO(createOrderFormData?.payDate),
       paymentMethod: createOrderFormData?.paymentMethod,
       paymentStatus: createOrderFormData?.paymentStatus,
       firstDueDate: createOrderFormData?.firstDueDate,
@@ -821,6 +827,8 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
         } 
       })),
     };
+
+    console.log(entity)
     
     await createOrder(entity)
 
@@ -905,6 +913,13 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           value={createOrderFormData?.paymentMethod || ''}
           onChange={handleCreateOrderFormDataChange('paymentMethod')}
           error={createOrderFormErrors.paymentMethod}
+        />
+        <SelectFieldEnum
+          label={translate(locale, TranslationKeysEnum.PAYMENT_STATUS)}
+          enumObject={PaymentStatusEnum}
+          value={createOrderFormData?.paymentStatus || ''}
+          onChange={handleCreateOrderFormDataChange('paymentStatus')}
+          error={createOrderFormErrors.paymentStatus}
         />
         {createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS && (
           <InputField
@@ -1634,7 +1649,7 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
         cost: originalDataObject.cost,
         quantity: originalDataObject.quantity,
         localization: originalDataObject?.localization,
-        supplierId: originalDataObject?.supplierId,
+        supplierId: originalDataObject?.supplierId || undefined,
       });
     }
 

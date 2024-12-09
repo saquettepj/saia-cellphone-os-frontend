@@ -2,6 +2,7 @@ import React from 'react';
 import { styled } from '@/styles';
 import { keyframes } from '@/styles';
 import ReactDOM from 'react-dom';
+import OverFlowTextView from './OverFlowTextView';
 
 interface FormContainerProps {
   title: string;
@@ -43,7 +44,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
         </CloseButton>
       )}
       <FormTitle>{title}</FormTitle>
-      {description && <FormDescription>{description}</FormDescription>}
+      {description && <FormDescription><OverFlowTextView value={description} maxLength={65} size='xl'></OverFlowTextView></FormDescription>}
       
       <ContentFadeWrapper>
         {hasContentFade && <TopFade />}
@@ -92,7 +93,7 @@ const StyledFormContainer = styled('form', {
   border: '1px solid $borderColor',
   width: '630px',
   height: 'fit-content',
-  minHeight: '350px',
+  minHeight: '250px',
   maxWidth: '100%',
   maxHeight: '90%',
   flexDirection: 'column',
@@ -177,11 +178,15 @@ const FormTitle = styled('h1', {
 });
 
 const FormDescription = styled('p', {
+  display: 'flex',
+  paddingLeft: '$md',
+  paddingRight: '$md',
+  justifySelf: 'center',
+  justifyContent: 'center',
   color: '$textPrimary',
   opacity: '80%',
   letterSpacing: '-0.06px',
-  alignSelf: 'center',
-  marginTop: '$md',
+  marginTop: '$xxl',
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',

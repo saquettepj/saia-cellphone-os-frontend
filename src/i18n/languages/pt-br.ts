@@ -32,7 +32,7 @@ export const ptBR = {
   [OrderStatusEnum.AWAITING_SUPPLY]: "Aguardando Fornecimento",
 
   [PaymentStatusEnum.OPEN]: "Aberto",
-  [PaymentStatusEnum.ESTIMATED]: "Estimado",
+  [PaymentStatusEnum.ESTIMATED]: "Orçado",
   [PaymentStatusEnum.INVOICED]: "Faturado",
   [PaymentStatusEnum.FULFILLED]: "Concluído",
 
@@ -216,6 +216,7 @@ export const ptBR = {
   [TranslationKeysEnum.IMEI]: "IMEI",
   [TranslationKeysEnum.PRODUCT_SERVICE]: "Produto/Serviço",
   [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Técnico Responsável",
+  [TranslationKeysEnum.PAYMENT_STATUS]: "Status de Pagamento",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
