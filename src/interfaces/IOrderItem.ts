@@ -5,6 +5,7 @@ export interface IOrderItem {
   id: string;
   product: IProduct;
   productId: string;
+  registeredProductPrice: number;
   quantity: number;
   discount: number;
   initialQuantity: number;

@@ -35,6 +35,11 @@ const minScaleDown = keyframes({
   '100%': { transform: 'scale(1)' },
 });
 
+const slideInFromLeft = keyframes({
+  '0%': { opacity: 0, transform: 'translateX(-50px)' },
+  '100%': { opacity: 1, transform: 'translateX(0)' },
+});
+
 export const animations = {
   fadeInDown,
   fadeOutUp,
@@ -42,5 +47,6 @@ export const animations = {
   scaleUp,
   minScaleUp,
   scaleDown,
-  minScaleDown
+  minScaleDown,
+  slideInFromLeft
 };

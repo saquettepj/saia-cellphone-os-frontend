@@ -1,17 +1,21 @@
-import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum } from "@/i18n/enums/DataKeyEnum";
+import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum } from "@/i18n/enums/DataKeyEnum";
 import { IOrderItem } from "./IOrderItem";
 
 export interface IOrder {
   id: string;
-  companyId: string;
+  number: number;
+  IMEI?: string;
   clientId: string;
   employeeId: string;
-  number: number;
   type: OrderTypeEnum;
   status: OrderStatusEnum;
-  payDate: string;
+  payDate?: string;
   paymentMethod: PaymentMethodEnum;
-  price: number;
+  paymentStatus: PaymentStatusEnum;
+  firstDueDate?: string;
+  dueDate?: number;
+  numberOfInstallments?: number;
+  interest?: number;
   description?: string;
   createdAt: string;
   orderItems: IOrderItem[];

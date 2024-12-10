@@ -30,9 +30,6 @@ export const CreateOrderValidator = z
     dueDate: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).optional(),
     numberOfInstallments: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).optional(),
     interest: z.number().min(0, { message: TranslationKeysEnum.VALIDATION_VALUE_POSITIVE }).optional(),
-    price: z.number({
-      required_error: TranslationKeysEnum.VALIDATION_VALUE_REQUIRED,
-    }),
     description: z.string().default(""),
   })
   .strict()

@@ -113,7 +113,7 @@ const StyledFormContainer = styled('form', {
         width: "900px",
       },
       xl: {
-        width: "1400px",
+        width: "1600px",
         minHeight: '450px'
       },
     },

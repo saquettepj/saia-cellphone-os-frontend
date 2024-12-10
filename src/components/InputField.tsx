@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
+import { formatDateToISOInputView } from '@/utils/formatDate';
 
 interface InputFieldProps {
   marginOff?: boolean;
@@ -108,6 +109,10 @@ const InputField: React.FC<InputFieldProps> = ({
   };
 
   const getDisplayValue = (): string => {
+    if (type === 'date') {
+      return formatDateToISOInputView(String(value))
+    }
+
     if (currency) {
       return new Intl.NumberFormat('pt-BR', {
         style: 'currency',

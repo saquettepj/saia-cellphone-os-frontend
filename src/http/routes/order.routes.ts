@@ -9,6 +9,13 @@ export interface ICreateOrderItemOnOrder {
   employeeId?: number;
 }
 
+export interface IUpdateOrderItemOnOrder {
+  productId?: string;
+  quantity?: number;
+  discount?: number;
+  employeeId?: number;
+}
+
 export interface ICreateOrder {
   IMEI?: string;
   clientId: string;
@@ -22,21 +29,25 @@ export interface ICreateOrder {
   dueDate?: number;
   numberOfInstallments?: number;
   interest?: number;
-  price: number;
   description?: string;
   orderItems: ICreateOrderItemOnOrder[];
 }
 
 export interface IUpdateOrder {
+  IMEI?: string;
   clientId?: string;
   employeeId?: string;
-  number?: number;
-  type?: string;
-  status?: string;
+  type?: OrderTypeEnum;
+  status?: OrderStatusEnum;
   payDate?: string;
-  paymentMethod?: string;
-  price?: number;
+  paymentMethod?: PaymentMethodEnum;
+  paymentStatus?: PaymentStatusEnum;
+  firstDueDate?: string;
+  dueDate?: number;
+  numberOfInstallments?: number;
+  interest?: number;
   description?: string;
+  orderItems?: IUpdateOrderItemOnOrder[];
 }
 
 export async function createOrder(data: ICreateOrder): Promise<ICreateOrder> {
@@ -46,6 +57,7 @@ export async function createOrder(data: ICreateOrder): Promise<ICreateOrder> {
 
 
 export async function updateOrder(id: string, data: IUpdateOrder): Promise<IUpdateOrder> {
+  console.log(data)
   const response = await api.patch(`/order/${id}`, data);
   return response.data;
 }

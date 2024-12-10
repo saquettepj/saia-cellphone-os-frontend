@@ -1,18 +1,20 @@
 import { styled } from '@/styles';
+import { animations } from '@/styles/animations';
 import React from 'react';
 
 export interface SidebarItemProps {
   icon: string;
   label: string;
   isActive?: boolean;
+  isSidebarVisible?: boolean;
   onClick: () => void;
 }
 
-const SidebarItem: React.FC<SidebarItemProps> = ({ icon, label, isActive, onClick }) => {
+const SidebarItem: React.FC<SidebarItemProps> = ({ icon, label, isActive, isSidebarVisible, onClick }) => {
   return (
     <ItemWrapper itemIsActive={isActive} onClick={onClick}>
       <Icon src={icon} alt={`${label} icon`} itemIsActive={isActive} />
-      <Label>{label}</Label>
+      {isSidebarVisible && <Label>{label}</Label>}
     </ItemWrapper>
   );
 };
@@ -27,7 +29,6 @@ const ItemWrapper = styled('div', {
   cursor: 'pointer',
   borderTopRightRadius: '$md',
   borderBottomRightRadius: '$md',
-
   variants: {
     itemIsActive: {
       true: {
@@ -65,6 +66,7 @@ const Label = styled('span', {
   fontFamily: '$primary',
   fontWeight: 600,
   fontSize: '$sm',
+  animation: `${animations.slideInFromLeft} 1s ease forwards`,
 });
 
 export default SidebarItem;

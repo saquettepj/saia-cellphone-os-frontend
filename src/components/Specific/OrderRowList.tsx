@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { styled } from "@/styles";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 import InputField from "@/components/InputField";
@@ -12,6 +12,7 @@ import { ICompany } from "@/interfaces/ICompany";
 import { ProductTypeEnum, RoleEnum } from "@/i18n/enums/DataKeyEnum";
 import { findColumnKeyByField, generateTableData } from "@/utils/generateTableData";
 import { IProduct } from "@/interfaces/IProduct";
+import { IOrderItem } from "@/interfaces/IOrderItem";
 
 interface OrderItemListProps {
   productModalContents: {
@@ -27,7 +28,7 @@ interface OrderItemListProps {
     }
   }
   companyData: ICompany | undefined;
-  orderItemsData: (CreateOrderItemValidatorData)[];
+  orderItemsData: Partial<IOrderItem & {employeeId?: string}>[];
   orderFormErrors: { [key in keyof CreateOrderItemValidatorData]?: string }[];
   handleOrderItemsFormDataChange: (
     index: number,
@@ -47,7 +48,18 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
   removeOrderItem,
 }) => {
   const { locale } = useLocale();
-  const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
+  const [selectedProductIds, setSelectedProductIds] = useState<(string | undefined)[]>([]);
+
+  useEffect(() => {
+    const productIds = orderItemsData.map(item => item.productId);
+  
+    if (productIds.length < 1) {
+      setSelectedProductIds([]);
+      return;
+    }
+  
+    setSelectedProductIds(productIds);
+  }, [orderItemsData]);
 
   const returnCompanyDataPlusSupplierNameOnProducts = (company: any) => {
     if (company) {
@@ -133,20 +145,11 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
   
     return productOnTableFormat;
   };
-  
 
   return (
     <ListWrapper>
       <TitleContainer>
         <ListTitle>{translate(locale, TranslationKeysEnum.ITEMS)}</ListTitle>
-        <AddIcon
-          src="/images/addIcon.png"
-          alt="Add icon"
-          onMouseDown={(event) => {
-            event.stopPropagation();
-            addOrderItem();
-          }}
-        />
       </TitleContainer>
       <ContentWrapper>
         {orderItemsData.map((item, index) => (
@@ -154,9 +157,10 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
             <RowInputs>
               <BigWrapper>
                 <SelectField
+                  disabled={!!item?.registeredProductPrice}
                   label={translate(locale, TranslationKeysEnum.PRODUCT_SERVICE)}
                   labelButtonIcon={{modalContent: productModalContents.product.addModalContent, iconPath: '/images/addIcon.png'}}
-                  inputButtonIcon={
+                  inputButtonIcon={ item?.registeredProductPrice ? undefined :
                     {modalContent: (closeModal) => getProductById(index)?.type === ProductTypeEnum.PRODUCT ? 
                       productModalContents.product.editModalContent(closeModal, formattedProductDataToFetch(index)) :
                       productModalContents.service.editModalContent(closeModal, formattedProductDataToFetch(index))
@@ -197,13 +201,25 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
                   marginOff
                   allowNumbersOnly
                   currency
-                  value={
+                  value={item?.registeredProductPrice ? item.registeredProductPrice :
                     companyData?.products &&
                     companyData.products.find(
                       (product) => product.id === selectedProductIds[index]
                     )?.price || ""
                   }
                   onChange={() => {}}
+                />
+              </SmallWrapper>
+              <SmallWrapper>
+                <InputField
+                  label={translate(locale, TranslationKeysEnum.DISCOUNT)}
+                  marginOff
+                  value={item.discount || ""}
+                  currency
+                  onChange={(value) =>
+                    handleOrderItemsFormDataChange(index, "discount")(Number(value))
+                  }
+                  error={orderFormErrors[index]?.discount}
                 />
               </SmallWrapper>
               <SmallWrapper>
@@ -220,14 +236,13 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
               </SmallWrapper>
               <SmallWrapper>
                 <InputField
-                  label={translate(locale, TranslationKeysEnum.DISCOUNT)}
+                  label={translate(locale, TranslationKeysEnum.TOTAL)}
+                  disabled
                   marginOff
-                  value={item.discount || ""}
+                  allowNumbersOnly
                   currency
-                  onChange={(value) =>
-                    handleOrderItemsFormDataChange(index, "discount")(Number(value))
-                  }
-                  error={orderFormErrors[index]?.discount}
+                  value={Math.max((((item?.registeredProductPrice || (companyData?.products?.find((product) => product.id === selectedProductIds[index])?.price) || 0) - (item?.discount || 0)) * (item?.quantity || 1)),0)}
+                  onChange={() => {}}
                 />
               </SmallWrapper>
               <SelectField  
@@ -257,6 +272,14 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
           </Row>
         ))}
       </ContentWrapper>
+      <AddIcon
+        src="/images/addIcon.png"
+        alt="Add icon"
+        onMouseDown={(event) => {
+          event.stopPropagation();
+          addOrderItem();
+        }}
+      />
     </ListWrapper>
   );
 };
@@ -293,6 +316,8 @@ const ListTitle = styled("h1", {
 });
 
 const AddIcon = styled("img", {
+  display: 'flex',
+  alignSelf: 'center',
   width: "40px",
   height: "40px",
   marginLeft: "$sm",

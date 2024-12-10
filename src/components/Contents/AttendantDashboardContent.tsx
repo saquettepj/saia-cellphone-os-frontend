@@ -6,7 +6,7 @@ import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { useLocale } from '../Contexts/LocaleContext'
 import ButtonCards from '../ButtonCards'
-import { UpdateOrderValidatorData } from '@/validators/UpdateOrderValidator'
+import { UpdateOrderValidator, UpdateOrderValidatorData } from '@/validators/UpdateOrderValidator'
 import { getCompany } from '@/http/routes/company.routes'
 import { useCompany } from '../Contexts/CompanyContext'
 import CustomTable from '../CustomTable'
@@ -47,11 +47,13 @@ import { IProduct } from '@/interfaces/IProduct'
 import { returnMask } from '@/utils/returnMask'
 import { IOrder } from '@/interfaces/IOrder'
 import { CreateOrderValidator, CreateOrderValidatorData } from '@/validators/CreateOrderValidator'
-import { createOrder, ICreateOrder } from '@/http/routes/order.routes'
+import { createOrder, ICreateOrder, IUpdateOrder, updateOrder } from '@/http/routes/order.routes'
 import RowList from '../Specific/OrderRowList'
 import { CreateOrderItemsArrayValidator, CreateOrderItemsArrayValidatorData, CreateOrderItemValidatorData } from '@/validators/CreateOrderItemsValidator'
 import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
 import { toBackendDateISO } from '@/utils/formatDateToISO'
+import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
+import { formatDate, formatDateToISOInputView } from '@/utils/formatDate'
 
 interface AttendantDashboardContentProps {}
 
@@ -69,7 +71,6 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     status: OrderStatusEnum.PENDING,
     paymentMethod: PaymentMethodEnum.PIX,
     paymentStatus: PaymentStatusEnum.OPEN,
-    price: 0,
   } as CreateOrderValidatorData;
   const createOrderItemsResetObject = [{productId: '', quantity: 1}] as CreateOrderItemsArrayValidatorData;
   const createSupplierResetObject = {name: '', CNPJ: '', email: '', phone: '', CEP: ''} as CreateSupplierValidatorData
@@ -111,6 +112,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   const [createOrderItemsFormData, setCreateOrderItemsFormData] = useState<CreateOrderItemsArrayValidatorData>(createOrderItemsResetObject)
   const [createOrderItemsFormErrors, setCreateOrderItemsFormErrors] = useState<{ [key in keyof CreateOrderItemValidatorData]?: string }[]>([]);
+  const [updateOrderItemsFormData, setUpdateOrderItemsFormData] = useState<UpdateOrderItemsArrayValidatorData>([])
+  const [updateOrderItemsFormErrors, setUpdateOrderItemsFormErrors] = useState<{ [key in keyof UpdateOrderItemValidatorData]?: string }[]>([])
 
   const loadCompanyData = async () => {
     setIsLoaded(false)
@@ -668,6 +671,21 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
 // ################################ ORDERS ################################
 
+const getCreateOrderItemsTotalPrice = (): number => {
+  if (!createOrderItemsFormData || !companyData?.products) return 0;
+
+  return createOrderItemsFormData.reduce((total, orderItem) => {
+    const product = (companyData.products || []).find(
+      (product) => product.id === orderItem.productId
+    );
+
+    if (!product) return total;
+
+    const itemTotal = ((product.price || 0) - (orderItem.discount || 0)) * orderItem.quantity;
+    return total + Math.max(0, itemTotal);
+  }, 0);
+};
+
 function transformOrder(order: IOrder, clients: IClient[], employees: IEmployee[]) {
   const client = clients.find(client => client.id === order.clientId);
   const employee = employees.find(employee => employee.id === order.employeeId);
@@ -710,7 +728,13 @@ const ordersColumnMapping = {
   row8: 'clientCPF',
   row9: 'clientName',
   row10: 'createdAt',
-  storage1: 'type',
+  storage1: 'id',
+  storage2: 'type',
+  storage4: 'clientId',
+  storage5: 'employeeId',
+  storage6: 'IMEI',
+  storage7: 'description',
+  storage8: 'payDate',
 }
 
 const ordersMaskConfig = [
@@ -776,7 +800,7 @@ const handleCreateOrderItemsChange = (
   );
 };
 
-const removeOrderItem = (index: number) => {
+const removeCreateOrderItem = (index: number) => {
   setCreateOrderItemsFormData((prevData) =>
     prevData.filter((_, idx) => idx !== index)
   );
@@ -786,7 +810,7 @@ const removeOrderItem = (index: number) => {
   );
 };
 
-const addOrderItem = () => {
+const addCreateOrderItem = () => {
   setCreateOrderItemsFormData((prevData) => [
     ...prevData,
     { productId: "", quantity: 1 },
@@ -816,7 +840,6 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       dueDate: createOrderFormData?.dueDate,
       numberOfInstallments: createOrderFormData?.numberOfInstallments,
       interest: createOrderFormData?.interest,
-      price: createOrderFormData?.price,
       description: createOrderFormData?.description,
       orderItems: createOrderItemsFormData?.map((item) => ({
         productId: item?.productId,
@@ -827,8 +850,6 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
         } 
       })),
     };
-
-    console.log(entity)
     
     await createOrder(entity)
 
@@ -847,6 +868,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
 
 const employeesOptions = generateOptionsDataWithLabel(companyData?.employees || [], 'name', 'id')
 const clientsOptions = generateOptionsDataWithLabel(companyData?.clients || [], 'name', 'id')
+const createOrderPrice = getCreateOrderItemsTotalPrice()
 
 const returnCreateOrderContentModal = (closeModal: () => void) => {
   return (
@@ -894,12 +916,12 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         />
         <InputField
           label={translate(locale, TranslationKeysEnum.PRICE)}
+          disabled
           maxLength={18}
           allowNumbersOnly
           currency
-          value={createOrderFormData?.price || ''}
-          onChange={(value) => handleCreateOrderFormDataChange('price')(Number(value))}
-          error={createOrderFormErrors.price}
+          value={createOrderPrice}
+          onChange={() => {}}
         />
         <InputField
           label={translate(locale, TranslationKeysEnum.IMEI)}
@@ -988,8 +1010,8 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         orderItemsData={createOrderItemsFormData}
         orderFormErrors={createOrderItemsFormErrors}
         handleOrderItemsFormDataChange={handleCreateOrderItemsChange}
-        removeOrderItem={removeOrderItem}
-        addOrderItem={addOrderItem}
+        removeOrderItem={removeCreateOrderItem}
+        addOrderItem={addCreateOrderItem}
       />
       <CustomButton
         text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
@@ -1001,117 +1023,324 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
   );
 };
 
-/* const handleUpdateSupplierFormDataChange = (field: keyof UpdateSupplierValidatorData) => (value: string) => {
-  setUpdateSupplierFormData((prevData) => ({ ...prevData, [field]: value}));
-  setUpdateSupplierFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
-};
+const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | number) => {
+  setUpdateOrderFormData((prevData) => {
+    const updatedData = { ...prevData, [field]: value };
 
-const handleUpdateSupplierSubmit = async (originalDataObject: Partial<ISupplier>, closeModal: () => void) => {
-  try {
-    UpdateSupplierValidator.parse(updateSupplierFormData)
-
-    if (originalDataObject?.id && updateSupplierFormData) {
-      const entity: IUpdateSupplier = {
-        name: updateSupplierFormData?.name !== originalDataObject.name ? updateSupplierFormData?.name : undefined,
-        CNPJ: updateSupplierFormData?.CNPJ !== originalDataObject.CNPJ ? updateSupplierFormData?.CNPJ : undefined,
-        CEP: updateSupplierFormData?.CEP !== originalDataObject.CEP ? updateSupplierFormData?.CEP : undefined,
-        email: updateSupplierFormData?.email !== originalDataObject.email ? updateSupplierFormData?.email : undefined,
-        phone: updateSupplierFormData?.phone !== originalDataObject.phone ? updateSupplierFormData?.phone : undefined,
-      }
-
-      await updateSupplier(originalDataObject?.id, entity)
-
-      toast.success(translate(locale, TranslationKeysEnum.ORDER_UPDATE_SUCCESS))
+    if (field === "payDate" && value === '') {
+      updatedData.payDate = undefined;
     }
 
+    if (field === "paymentMethod") {
+      updatedData.payDate = undefined;
+      updatedData.firstDueDate = undefined;
+      updatedData.dueDate = undefined;
+      updatedData.numberOfInstallments = undefined;
+      updatedData.interest = undefined;
+    }
+
+    return updatedData;
+  });
+
+  setUpdateOrderFormErrors((prevErrors) => ({
+    ...prevErrors,
+    [field]: undefined,
+    ...(field === "paymentMethod" && {
+      payDate: undefined,
+      firstDueDate: undefined,
+      dueDate: undefined,
+      numberOfInstallments: undefined,
+      interest: undefined,
+    }),
+  }));
+};
+
+const handleUpdateOrderItemsChange = (
+  index: number,
+  field: keyof UpdateOrderItemValidatorData
+) => (value: string | number | undefined) => {
+  setUpdateOrderItemsFormData((prevData) =>
+    prevData.map((item, idx) =>
+      idx === index ? { ...item, [field]: value } : item
+    )
+  );
+  setUpdateOrderItemsFormErrors((prevErrors) =>
+    prevErrors.map((error, idx) =>
+      idx === index ? { ...error, [field]: undefined } : error
+    )
+  );
+};
+
+const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, closeModal: () => void) => {
+  try {
+    UpdateOrderValidator.parse(updateOrderFormData)
+    UpdateOrderItemsArrayValidator.parse(updateOrderItemsFormData)
+
+    if (originalDataObject?.id && updateOrderFormData && updateOrderItemsFormData) {
+      const orderItemsOriginalDataObject = companyData?.orders?.find(order => order.id === originalDataObject.id)?.orderItems || []
+
+      const entity: IUpdateOrder = {
+        IMEI: updateOrderFormData?.IMEI !== originalDataObject?.IMEI ? updateOrderFormData.IMEI : undefined,
+        clientId: updateOrderFormData?.clientId !== originalDataObject?.clientId ? updateOrderFormData.clientId : undefined,
+        employeeId: updateOrderFormData?.employeeId !== originalDataObject?.employeeId ? updateOrderFormData.employeeId : undefined,
+        type: updateOrderFormData?.type !== originalDataObject?.type ? updateOrderFormData?.type : undefined,
+        status: updateOrderFormData?.status !== originalDataObject?.status ? updateOrderFormData?.status : undefined,
+        payDate: updateOrderFormData?.payDate !== originalDataObject?.payDate ? toBackendDateISO(updateOrderFormData.payDate) : undefined,
+        paymentMethod: updateOrderFormData?.paymentMethod !== originalDataObject?.paymentMethod ? updateOrderFormData.paymentMethod : undefined,
+        paymentStatus: updateOrderFormData?.paymentStatus !== originalDataObject?.paymentStatus ? updateOrderFormData.paymentStatus : undefined,
+        firstDueDate: updateOrderFormData?.firstDueDate !== originalDataObject?.firstDueDate ? updateOrderFormData.firstDueDate : undefined,
+        dueDate: updateOrderFormData?.dueDate !== originalDataObject?.dueDate ? updateOrderFormData.dueDate : undefined,
+        numberOfInstallments: updateOrderFormData?.numberOfInstallments !== originalDataObject?.numberOfInstallments ? updateOrderFormData.numberOfInstallments : undefined,
+        interest: updateOrderFormData?.interest !== originalDataObject?.interest ? updateOrderFormData.interest : undefined,
+        description: updateOrderFormData?.description !== originalDataObject?.description ? updateOrderFormData.description : undefined,
+        orderItems: updateOrderItemsFormData?.map((item, index) => ({
+          productId: item?.productId !== orderItemsOriginalDataObject[index]?.productId ? item.productId : undefined,
+          quantity: item?.quantity !== orderItemsOriginalDataObject[index]?.quantity ? item.quantity : undefined,
+          discount: item?.discount !== orderItemsOriginalDataObject[index]?.discount ? item.discount : undefined,
+          service: { 
+            employeeId: item.employeeId !== orderItemsOriginalDataObject[index].service?.employeeId ? item.employeeId : undefined,
+          } 
+        })),
+      };
+      
+      await updateOrder(originalDataObject.id, entity)
+  
+      toast.success(translate(locale, TranslationKeysEnum.ORDER_UPDATE_SUCCESS))
+      
+    }
+    
     loadCompanyData()
-    setUpdateSupplierFormData(undefined);
+    setUpdateOrderFormData(undefined);
+    setUpdateOrderItemsFormData([])
     closeModal();
 
   } catch (err) {
-    handleZodErrors<UpdateSupplierValidatorData>(locale, err, setUpdateSupplierFormErrors)
+    console.log(err)
+    handleZodErrors<UpdateOrderValidatorData>(locale, err, setUpdateOrderFormErrors)
+    handleZodErrorsOnArray<UpdateOrderItemValidatorData>(locale, err, setUpdateOrderItemsFormErrors)
   }
 }
 
-const returnSupplierEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-  const originalDataObject: Partial<ISupplier> = revertSingleRow(locale, data, suppliersColumnMapping);
+const getUpdateOrderItemsTotalPrice = (): number => {
+  if (updateOrderItemsFormData.length < 1 || !companyData?.products) return 0;
 
-  if (!updateSupplierFormData) {
-    setUpdateSupplierFormData({
-      name: originalDataObject.name,
-      CNPJ: originalDataObject.CNPJ,
-      CEP: originalDataObject.CEP,
-      email: originalDataObject.email,
-      phone: originalDataObject.phone,
-    });
-  }
+  return updateOrderItemsFormData.reduce((total, orderItem) => {
+    const product = (companyData.products || []).find(
+      (product) => product.id === orderItem.productId
+    );
+
+    const itemTotal = ((orderItem?.registeredProductPrice ? orderItem.registeredProductPrice : (product?.price || 0)) - (orderItem.discount || 0)) * (orderItem.quantity || 1);
+    return total + Math.max(0, itemTotal);
+  }, 0);
+};
+
+const updateOrderPrice = getUpdateOrderItemsTotalPrice()
+
+const removeUpdateOrderItem = (index: number) => {
+  setUpdateOrderItemsFormData((prevData) =>
+    prevData.filter((_, idx) => idx !== index)
+  );
+
+  setUpdateOrderItemsFormErrors((prevErrors) =>
+    prevErrors.filter((_, idx) => idx !== index)
+  );
+};
+
+const addUpdateOrderItem = () => {
+  setUpdateOrderItemsFormData((prevData) => [
+    ...prevData,
+    { productId: "", quantity: 1 },
+  ]);
+}
+
+const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+  const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
+
+    if (!updateOrderFormData) {
+      setUpdateOrderFormData({
+        IMEI: originalDataObject.IMEI,
+        clientId: originalDataObject.clientId,
+        employeeId: originalDataObject.employeeId,
+        type: originalDataObject.type,
+        status: originalDataObject.status,
+        payDate: originalDataObject.payDate,
+        paymentMethod: originalDataObject.paymentMethod,
+        paymentStatus: originalDataObject.paymentStatus,
+        firstDueDate: originalDataObject.firstDueDate,
+        dueDate: originalDataObject.dueDate,
+        numberOfInstallments: originalDataObject.numberOfInstallments,
+        interest: originalDataObject.interest,
+        description: originalDataObject.description,
+      });
+    }
+
+    if (updateOrderItemsFormData.length < 1) {
+      const selectedOrderItems = companyData?.orders?.find(order => order.id === originalDataObject.id)?.orderItems || []
+      const formattedOrderItems: UpdateOrderItemValidatorData[] = selectedOrderItems.map(item => ({
+        productId: item.productId,
+        registeredProductPrice: item?.registeredProductPrice ? item.registeredProductPrice: undefined,
+        discount: item?.discount ? item.discount : 0,
+        quantity: item.quantity,
+        employeeId: item?.service?.employeeId ? item.service.employeeId : undefined
+      }))
+
+      setUpdateOrderItemsFormData(formattedOrderItems);
+    }
 
   return (
     <FormContainer
-      title={translate(locale, TranslationKeysEnum.SUPPLIER)}
+      title={translate(locale, TranslationKeysEnum.ORDER)}
+      description={`${translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)} ${originalDataObject.number}`}
       isModal
+      size='xl'
       hasContentFade
       closeModal={closeModal}
-      resetDataFunction={() => {setUpdateSupplierFormData(undefined); setUpdateSupplierFormErrors({});}}
+      resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({}); setUpdateOrderItemsFormData([]); setUpdateOrderItemsFormErrors([]); }}
     > 
-      <GridContentWrapper columnQuantity={2}>
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.NAME)}
-          type='text'
-          value={updateSupplierFormData?.name || ''}
-          onChange={handleUpdateSupplierFormDataChange('name')}
-          error={updateSupplierFormErrors.name}
+      <GridContentWrapper columnQuantity={4}>
+        <SelectField  
+          label={translate(locale, TranslationKeysEnum.RESPONSIBLE_EMPLOYEE)}
+          showPartialValue
+          options={employeesOptions}
+          searchActivated
+          value={updateOrderFormData?.employeeId || ''}
+          onChange={handleUpdateOrderFormDataChange('employeeId')}
+          error={updateOrderFormErrors.employeeId}
         />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.CNPJ)}
-          placeholder={returnMask.CNPJ}
-          mask={returnMask.CNPJ}
-          type='text'
-          allowNumbersOnly
-          maxLength={14}
-          value={updateSupplierFormData?.CNPJ || ''}
-          onChange={handleUpdateSupplierFormDataChange('CNPJ')}
-          error={updateSupplierFormErrors.CNPJ}
+        <SelectField  
+          label={translate(locale, TranslationKeysEnum.CLIENT)}
+          labelButtonIcon={{modalContent: returnCreateClientContentModal, iconPath: "/images/addIcon.png"}}
+          showPartialValue
+          options={clientsOptions}
+          searchActivated
+          value={updateOrderFormData?.clientId || ''}
+          onChange={handleUpdateOrderFormDataChange('clientId')}
+          error={updateOrderFormErrors.clientId}
+        />
+        <SelectFieldEnum
+          label={translate(locale, TranslationKeysEnum.TYPE)}
+          enumObject={OrderTypeEnum}
+          value={updateOrderFormData?.type || ''}
+          onChange={handleUpdateOrderFormDataChange('type')}
+          error={updateOrderFormErrors.type}
+        />
+        <SelectFieldEnum
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
+          enumObject={OrderStatusEnum}
+          value={updateOrderFormData?.status || ''}
+          onChange={handleUpdateOrderFormDataChange('status')}
+          error={updateOrderFormErrors.status}
         />
         <InputField
-          label={translate(locale, TranslationKeysEnum.ZIP_CODE)}
-          type='text'
+          label={translate(locale, TranslationKeysEnum.PRICE)}
+          disabled
+          maxLength={18}
           allowNumbersOnly
-          maxLength={8}
-          placeholder={returnMask.CEP}
-          mask={returnMask.CEP}
-          value={updateSupplierFormData?.CEP || ''}
-          onChange={handleUpdateSupplierFormDataChange('CEP')}
-          error={updateSupplierFormErrors.CEP}
+          currency
+          value={updateOrderPrice}
+          onChange={() => {}}
         />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.EMAIL_LABEL)}
-          type='email'
-          value={updateSupplierFormData?.email || ''}
-          onChange={handleUpdateSupplierFormDataChange('email')}
-          error={updateSupplierFormErrors.email}
+        <InputField
+          label={translate(locale, TranslationKeysEnum.IMEI)}
+          value={updateOrderFormData?.IMEI || ''}
+          onChange={handleUpdateOrderFormDataChange('IMEI')}
+          error={updateOrderFormErrors.IMEI}
         />
-        <InputField  
-          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE)}
-          type='text'
-          placeholder={returnMask.phone}
-          mask={returnMask.phone}            
-          allowNumbersOnly
-          maxLength={11}
-          value={updateSupplierFormData?.phone || ''}
-          onChange={handleUpdateSupplierFormDataChange('phone')}
-          error={updateSupplierFormErrors.phone}
+        <SelectFieldEnum
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
+          enumObject={PaymentMethodEnum}
+          value={updateOrderFormData?.paymentMethod || ''}
+          onChange={handleUpdateOrderFormDataChange('paymentMethod')}
+          error={updateOrderFormErrors.paymentMethod}
         />
+        <SelectFieldEnum
+          label={translate(locale, TranslationKeysEnum.PAYMENT_STATUS)}
+          enumObject={PaymentStatusEnum}
+          value={updateOrderFormData?.paymentStatus || ''}
+          onChange={handleUpdateOrderFormDataChange('paymentStatus')}
+          error={updateOrderFormErrors.paymentStatus}
+        />
+        {updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS && (
+          <InputField
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
+            type="date"
+            value={updateOrderFormData?.payDate || ''}
+            onChange={(value) => handleUpdateOrderFormDataChange('payDate')(value)}
+            error={updateOrderFormErrors.payDate}
+          />
+        )}
       </GridContentWrapper>
+      { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={4}>
+        <InputField
+          disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
+          label={translate(locale, TranslationKeysEnum.FIRST_DUE_DATE)}
+          type="date"
+          value={updateOrderFormData?.firstDueDate || ''}
+          onChange={(value) => handleUpdateOrderFormDataChange('firstDueDate')(value)}
+          error={updateOrderFormErrors.firstDueDate}
+        />
+        <InputField
+          disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
+          label={translate(locale, TranslationKeysEnum.DUE_DATE)}
+          type="date"
+          value={updateOrderFormData?.dueDate || ''}
+          onChange={(value) => handleUpdateOrderFormDataChange('dueDate')(value)}
+          error={updateOrderFormErrors.dueDate}
+        />
+        <InputField
+          disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
+          label={translate(locale, TranslationKeysEnum.NUMBER_OF_INSTALLMENTS)}
+          allowNumbersOnly
+          value={updateOrderFormData?.numberOfInstallments || ''}
+          onChange={(value) =>
+            handleUpdateOrderFormDataChange('numberOfInstallments')(Number(value))
+          }
+          error={updateOrderFormErrors.numberOfInstallments}
+        />
+        <InputField
+          disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
+          label={translate(locale, TranslationKeysEnum.INTEREST)}
+          maxLength={5}
+          allowNumbersOnly
+          value={updateOrderFormData?.interest || ''}
+          onChange={(value) =>
+            handleUpdateOrderFormDataChange('interest')(Number(value))
+          }
+          error={updateOrderFormErrors.interest}
+        />
+      </GridContentWrapper>}
+      <InputField
+          label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+          isTextArea
+          value={updateOrderFormData?.description || ''}
+          onChange={handleUpdateOrderFormDataChange('description')}
+          error={updateOrderFormErrors.description}
+        />
+      <RowList
+        productModalContents={
+          {
+            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: productsColumnMapping},
+            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: productsTypeServiceColumnMapping}
+          }
+        }
+        companyData={companyData}
+        orderItemsData={updateOrderItemsFormData}
+        orderFormErrors={updateOrderItemsFormErrors}
+        handleOrderItemsFormDataChange={handleUpdateOrderItemsChange}
+        removeOrderItem={removeUpdateOrderItem}
+        addOrderItem={addUpdateOrderItem}
+      />
       <CustomButton
         text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
         size="max"
         variant="primary"
-        onClick={() => handleUpdateSupplierSubmit(originalDataObject, closeModal)}
+        onClick={() => handleUpdateOrderSubmit(originalDataObject, closeModal)}
       />
     </FormContainer>
   );
 };
+
+/*
 
 const handleDeleteSupplierSubmit = async (originalDataObject: Partial<ISupplier>, closeModal: () => void) => {
   try {
@@ -2390,6 +2619,7 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
           sortBy={translate(locale, TranslationKeysEnum.CREATED_AT)}
           collapseItemsQuantity={2}
           addRowContent={returnCreateOrderContentModal}
+          editModalContent={returnOrderEditContentModal}
           showTable={tableVisibility.orders}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SUPPLIER)} 
