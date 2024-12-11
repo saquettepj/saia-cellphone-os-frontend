@@ -3,6 +3,9 @@ import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 
 export const UpdateOrderItemValidator = z
   .object({
+    id: z
+      .string()
+      .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),
     productId: z
       .string()
       .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),

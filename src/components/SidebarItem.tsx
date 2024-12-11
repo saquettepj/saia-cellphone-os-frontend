@@ -23,7 +23,7 @@ const ItemWrapper = styled('div', {
   display: 'flex',
   alignItems: 'center',
   gap: '$md',
-  padding: '13px 40px',
+  padding: '13px 30px',
   backgroundColor: 'transparent',
   color: '$textPrimary',
   cursor: 'pointer',
@@ -48,6 +48,7 @@ const Icon = styled('img', {
   height: '22px',
   objectFit: 'contain',
   filter: 'none',
+  zIndex: 2,
 
   variants: {
     itemIsActive: {
@@ -67,6 +68,7 @@ const Label = styled('span', {
   fontWeight: 600,
   fontSize: '$sm',
   animation: `${animations.slideInFromLeft} 1s ease forwards`,
+  zIndex: 1,
 });
 
 export default SidebarItem;

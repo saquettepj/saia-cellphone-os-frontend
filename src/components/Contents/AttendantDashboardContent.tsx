@@ -484,10 +484,10 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
     if (!updateClientFormData) {
       setUpdateClientFormData({
-        name: originalClientDataObject.name,
-        CPF: originalClientDataObject.CPF,
-        email: originalClientDataObject.email,
-        phone: originalClientDataObject.phone
+        name: originalClientDataObject?.name || undefined,
+        CPF: originalClientDataObject?.CPF || undefined,
+        email: originalClientDataObject?.email || undefined,
+        phone: originalClientDataObject?.phone || undefined,
       });
     }
 
@@ -1094,12 +1094,13 @@ const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, clos
         interest: updateOrderFormData?.interest !== originalDataObject?.interest ? updateOrderFormData.interest : undefined,
         description: updateOrderFormData?.description !== originalDataObject?.description ? updateOrderFormData.description : undefined,
         orderItems: updateOrderItemsFormData?.map((item, index) => ({
-          productId: item?.productId !== orderItemsOriginalDataObject[index]?.productId ? item.productId : undefined,
+          id: item.id,
+          productId: item.productId,
           quantity: item?.quantity !== orderItemsOriginalDataObject[index]?.quantity ? item.quantity : undefined,
           discount: item?.discount !== orderItemsOriginalDataObject[index]?.discount ? item.discount : undefined,
-          service: { 
-            employeeId: item.employeeId !== orderItemsOriginalDataObject[index].service?.employeeId ? item.employeeId : undefined,
-          } 
+          service: {
+            employeeId: item.employeeId !== orderItemsOriginalDataObject[index]?.service?.employeeId ? item.employeeId : undefined,
+          }
         })),
       };
       
@@ -1115,7 +1116,6 @@ const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, clos
     closeModal();
 
   } catch (err) {
-    console.log(err)
     handleZodErrors<UpdateOrderValidatorData>(locale, err, setUpdateOrderFormErrors)
     handleZodErrorsOnArray<UpdateOrderItemValidatorData>(locale, err, setUpdateOrderItemsFormErrors)
   }
@@ -1158,30 +1158,31 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
 
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
-        IMEI: originalDataObject.IMEI,
-        clientId: originalDataObject.clientId,
-        employeeId: originalDataObject.employeeId,
-        type: originalDataObject.type,
-        status: originalDataObject.status,
-        payDate: originalDataObject.payDate,
-        paymentMethod: originalDataObject.paymentMethod,
-        paymentStatus: originalDataObject.paymentStatus,
-        firstDueDate: originalDataObject.firstDueDate,
-        dueDate: originalDataObject.dueDate,
-        numberOfInstallments: originalDataObject.numberOfInstallments,
-        interest: originalDataObject.interest,
-        description: originalDataObject.description,
+        IMEI: originalDataObject?.IMEI || undefined,
+        clientId: originalDataObject?.clientId || undefined,
+        employeeId: originalDataObject?.employeeId || undefined,
+        type: originalDataObject?.type || undefined,
+        status: originalDataObject?.status || undefined,
+        payDate: originalDataObject?.payDate || undefined,
+        paymentMethod: originalDataObject?.paymentMethod || undefined,
+        paymentStatus: originalDataObject?.paymentStatus || undefined,
+        firstDueDate: originalDataObject?.firstDueDate || undefined,
+        dueDate: originalDataObject?.dueDate || undefined,
+        numberOfInstallments: originalDataObject?.numberOfInstallments || undefined,
+        interest: originalDataObject?.interest || undefined,
+        description: originalDataObject?.description || undefined,
       });
     }
 
     if (updateOrderItemsFormData.length < 1) {
       const selectedOrderItems = companyData?.orders?.find(order => order.id === originalDataObject.id)?.orderItems || []
       const formattedOrderItems: UpdateOrderItemValidatorData[] = selectedOrderItems.map(item => ({
-        productId: item.productId,
-        registeredProductPrice: item?.registeredProductPrice ? item.registeredProductPrice: undefined,
+        id: item.id,
+        productId: item?.productId || undefined,
+        registeredProductPrice: item.registeredProductPrice || undefined,
         discount: item?.discount ? item.discount : 0,
-        quantity: item.quantity,
-        employeeId: item?.service?.employeeId ? item.service.employeeId : undefined
+        quantity: item?.quantity || undefined,
+        employeeId: item?.service?.employeeId || undefined
       }))
 
       setUpdateOrderItemsFormData(formattedOrderItems);
@@ -1550,11 +1551,11 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
     if (!updateSupplierFormData) {
       setUpdateSupplierFormData({
-        name: originalDataObject.name,
-        CNPJ: originalDataObject.CNPJ,
-        CEP: originalDataObject.CEP,
-        email: originalDataObject.email,
-        phone: originalDataObject.phone,
+        name: originalDataObject?.name || undefined,
+        CNPJ: originalDataObject?.CNPJ || undefined,
+        CEP: originalDataObject?.CEP || undefined,
+        email: originalDataObject?.email || undefined,
+        phone: originalDataObject?.phone || undefined,
       });
     }
 
@@ -1665,8 +1666,8 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
   const productsTableColumns = [
     translate(locale, TranslationKeysEnum.ID),
-    translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
     translate(locale, TranslationKeysEnum.CONDITION),
     translate(locale, TranslationKeysEnum.COST),
     translate(locale, TranslationKeysEnum.PRICE),
@@ -1676,8 +1677,8 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
   const productsColumnMapping = {
     row1: 'id',
-    row2: 'supplierName',
-    row3: 'description',
+    row2: 'description',
+    row3: 'supplierName',
     row4: 'condition',
     row5: 'cost',
     row6: 'price',
@@ -1872,12 +1873,12 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
-        condition: originalDataObject.condition,
-        description: originalDataObject.description,
-        price: originalDataObject.price,
-        cost: originalDataObject.cost,
-        quantity: originalDataObject.quantity,
-        localization: originalDataObject?.localization,
+        condition: originalDataObject?.condition || undefined,
+        description: originalDataObject?.description || undefined,
+        price: originalDataObject?.price || undefined,
+        cost: originalDataObject?.cost || undefined,
+        quantity: originalDataObject?.quantity || undefined,
+        localization: originalDataObject?.localization || undefined,
         supplierId: originalDataObject?.supplierId || undefined,
       });
     }
@@ -2133,9 +2134,9 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
-        description: originalDataObject.description,
-        price: originalDataObject.price,
-        cost: originalDataObject.cost,
+        description: originalDataObject?.description || undefined,
+        price: originalDataObject?.price || undefined,
+        cost: originalDataObject?.cost || undefined,
       });
     }
 
@@ -2494,9 +2495,9 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
 
     if (!updateEmployeeFormData) {
       setUpdateEmployeeFormData({
-        name: originalDataObject.name,
-        CPF: originalDataObject.CPF,
-        role: originalDataObject.role,
+        name: originalDataObject?.name || undefined,
+        CPF: originalDataObject?.CPF || undefined,
+        role: originalDataObject?.role || undefined,
       });
     }
 

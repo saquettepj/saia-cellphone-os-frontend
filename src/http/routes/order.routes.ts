@@ -10,6 +10,7 @@ export interface ICreateOrderItemOnOrder {
 }
 
 export interface IUpdateOrderItemOnOrder {
+  id?: string;
   productId?: string;
   quantity?: number;
   discount?: number;
@@ -57,7 +58,6 @@ export async function createOrder(data: ICreateOrder): Promise<ICreateOrder> {
 
 
 export async function updateOrder(id: string, data: IUpdateOrder): Promise<IUpdateOrder> {
-  console.log(data)
   const response = await api.patch(`/order/${id}`, data);
   return response.data;
 }

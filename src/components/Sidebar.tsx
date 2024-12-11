@@ -57,7 +57,7 @@ const SidebarWrapper = styled('aside', {
   display: 'flex',
   position: 'relative',
   backgroundColor: '$background',
-  width: '200px',
+  width: '190px',
   height: '100%',
   paddingBottom: '25px',
   flexDirection: 'column',
@@ -65,8 +65,8 @@ const SidebarWrapper = styled('aside', {
   transition: 'width 0.3s ease-in-out',
   variants: {
     isVisible: {
-      true: { width: '200px' },
-      false: { width: '80px' },
+      true: { width: '190px' },
+      false: { width: '65px' },
     },
   },
 });
