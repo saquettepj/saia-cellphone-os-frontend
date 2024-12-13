@@ -1,3 +1,4 @@
+import { ISimpleId } from "@/interfaces/ISimpleId";
 import api from "../Interceptors/apiConfig";
 
 import { OrderTypeEnum, OrderStatusEnum, PaymentMethodEnum, PaymentStatusEnum } from "@/i18n/enums/DataKeyEnum";
@@ -59,5 +60,10 @@ export async function createOrder(data: ICreateOrder): Promise<ICreateOrder> {
 
 export async function updateOrder(id: string, data: IUpdateOrder): Promise<IUpdateOrder> {
   const response = await api.patch(`/order/${id}`, data);
+  return response.data;
+}
+
+export async function deleteOrder(id: string): Promise<ISimpleId> {
+  const response = await api.delete(`/order/${id}`);
   return response.data;
 }

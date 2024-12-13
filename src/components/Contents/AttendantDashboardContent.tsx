@@ -47,7 +47,7 @@ import { IProduct } from '@/interfaces/IProduct'
 import { returnMask } from '@/utils/returnMask'
 import { IOrder } from '@/interfaces/IOrder'
 import { CreateOrderValidator, CreateOrderValidatorData } from '@/validators/CreateOrderValidator'
-import { createOrder, ICreateOrder, IUpdateOrder, updateOrder } from '@/http/routes/order.routes'
+import { createOrder, deleteOrder, ICreateOrder, IUpdateOrder, updateOrder } from '@/http/routes/order.routes'
 import RowList from '../Specific/OrderRowList'
 import { CreateOrderItemsArrayValidator, CreateOrderItemsArrayValidatorData, CreateOrderItemValidatorData } from '@/validators/CreateOrderItemsValidator'
 import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
@@ -1341,13 +1341,13 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
   );
 };
 
-/*
 
-const handleDeleteSupplierSubmit = async (originalDataObject: Partial<ISupplier>, closeModal: () => void) => {
+
+const handleDeleteOrderSubmit = async (originalDataObject: Partial<IOrder>, closeModal: () => void) => {
   try {
     if (!!originalDataObject?.id) {
 
-      await deleteSupplier(originalDataObject?.id)
+      await deleteOrder(originalDataObject?.id)
 
       toast.success(translate(locale, TranslationKeysEnum.ORDER_DELETE_SUCCESS))
     }
@@ -1358,13 +1358,12 @@ const handleDeleteSupplierSubmit = async (originalDataObject: Partial<ISupplier>
   } catch (err) {}
 }
 
-const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-  const originalDataObject: Partial<ISupplier> = revertSingleRow(locale, data, suppliersColumnMapping);
+const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+  const originalDataObject: Partial<IOrder> = revertSingleRow(locale, (data || []), ordersColumnMapping);
 
   return (
     <FormContainer
-      title={translate(locale, TranslationKeysEnum.SUPPLIER)}
-      description={originalDataObject.name || ''}
+      title={`${translate(locale, TranslationKeysEnum.ORDER)} ${translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)} ${(originalDataObject?.number || '').toString()}`}
       isModal
       hasContentFade
       closeModal={closeModal}
@@ -1373,11 +1372,11 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
         text={translate(locale, TranslationKeysEnum.DELETE_LABEL)}
         size="max"
         variant="primary"
-        onClick={() => handleDeleteSupplierSubmit(originalDataObject, closeModal)}
+        onClick={() => handleDeleteOrderSubmit(originalDataObject, closeModal)}
       />
     </FormContainer>
   );
-}; */
+};
 
   // ################################ SUPPLIER ################################
 
@@ -2621,6 +2620,7 @@ const returnSupplierDeleteContentModal = (closeModal: () => void, data?: { [key:
           collapseItemsQuantity={2}
           addRowContent={returnCreateOrderContentModal}
           editModalContent={returnOrderEditContentModal}
+          deleteModalContent={returnOrderDeleteContentModal}
           showTable={tableVisibility.orders}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SUPPLIER)} 
