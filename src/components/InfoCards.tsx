@@ -73,7 +73,7 @@ const CardTitle = styled('h2', {
 });
 
 const CardValue = styled('p', {
-  fontSize: '$xl',
+  fontSize: '$xxl',
   fontWeight: 700,
   letterSpacing: '1px',
   color: '$textPrimary',

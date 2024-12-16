@@ -9,7 +9,6 @@ interface CheckboxWithLabelProps {
   clickableLabel?: boolean
   checked: boolean
   onChange: (checked: boolean) => void
-  isRequired?: boolean
   error?: string | null
   linkLabel?: string
   linkText?: string
@@ -23,13 +22,18 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   clickableLabel = false,
   checked,
   onChange,
-  isRequired = false,
   error,
   linkLabel,
   linkText,
   onLinkClick,
   marginTop = 'xl',
 }) => {
+  const handleLabelClick = (e: React.MouseEvent<HTMLLabelElement>) => {
+    if (!clickableLabel) {
+      e.preventDefault();
+    }
+  };
+
   return (
     <CheckboxWithLabelWrapper marginTop={marginTop}>
       <CheckboxRow>
@@ -43,7 +47,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
           <CheckboxLabel
             htmlFor="checkboxWithLabel"
             clickable={clickableLabel}
-            onClick={clickableLabel ? () => onChange(!checked) : undefined}
+            onClick={handleLabelClick}
           >
             {label}
           </CheckboxLabel>
@@ -123,6 +127,7 @@ const CheckboxLabel = styled('label', {
         },
       },
       false: {
+        cursor: 'default',
         color: '$textPrimary',
       },
     },

@@ -361,7 +361,7 @@ const TableHeader = styled('div', {
 });
 
 const Title = styled('h2', {
-  fontSize: '$xl',
+  fontSize: '$xxl',
   fontWeight: 700,
   color: '$textPrimary',
 });

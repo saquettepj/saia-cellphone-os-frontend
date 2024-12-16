@@ -323,7 +323,7 @@ const DashboardTitle = styled('h1', {
   letterSpacing: '-0.11px',
   fontFamily: '$primary',
   fontWeight: 700,
-  fontSize: '$xl',
+  fontSize: '$xxl',
 })
 
 export default ADMTokenContent

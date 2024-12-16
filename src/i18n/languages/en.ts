@@ -228,6 +228,10 @@ export const en = {
   [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Responsible Technician",
   [TranslationKeysEnum.PAYMENT_STATUS]: "Payment Status",
   [TranslationKeysEnum.TOTAL]: "Total",
+  [TranslationKeysEnum.CHECKLISTS]: "Checklists",
+  [TranslationKeysEnum.CHECKLIST]: "Checklist",
+  [TranslationKeysEnum.YES]: "Yes",
+  [TranslationKeysEnum.NO]: "No",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

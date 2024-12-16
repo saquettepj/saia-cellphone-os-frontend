@@ -311,7 +311,7 @@ const ListTitle = styled("h1", {
   color: "$textPrimary",
   letterSpacing: "0.8px",
   fontWeight: 600,
-  fontSize: "$xl",
+  fontSize: "$xxl",
   fontFamily: "$primary",
 });
 

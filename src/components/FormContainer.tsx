@@ -173,7 +173,7 @@ const FormTitle = styled('h1', {
   letterSpacing: '-0.11px',
   alignSelf: 'center',
   fontWeight: 700,
-  fontSize: '$xl',
+  fontSize: '$xxl',
   fontFamily: '$primary',
 });
 

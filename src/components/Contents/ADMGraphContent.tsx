@@ -223,7 +223,7 @@ const DashboardTitle = styled('h1', {
   letterSpacing: '-0.11px',
   fontFamily: '$primary',
   fontWeight: 700,
-  fontSize: '$xl',
+  fontSize: '$xxl',
 })
 
 const BigCardWrapper = styled('div', {
@@ -277,7 +277,7 @@ const CardContent = styled('div', {
 const CardTitle = styled('h2', {
   display: 'flex',
   paddingRight: '$sm',
-  fontSize: '$xl',
+  fontSize: '$xxl',
   fontWeight: 600,
   color: '$textPrimary',
 });

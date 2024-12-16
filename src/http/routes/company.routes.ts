@@ -52,6 +52,10 @@ export interface IDeleteCompany {
   password: string
 }
 
+interface IUpdateCompanyListsResponse {
+  lists: string[]
+}
+
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
   const response = await api.post('/company', data);
   return response.data;
@@ -79,6 +83,13 @@ export async function getCompany(id: string): Promise<IGetCompanyResponse> {
 
 export async function getCompanies(): Promise<IGetCompaniesResponse> {
   const response = await api.get('/company');
+  return response.data;
+}
+
+export async function updateCheckList(id: string, data: string[]): Promise<IUpdateCompanyListsResponse> {
+  const serializedLists = data.map((item) => JSON.stringify(item));
+
+  const response = await api.patch('/company/update-lists', serializedLists);
   return response.data;
 }
 

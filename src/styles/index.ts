@@ -31,7 +31,8 @@ export const {
       primary: 'Nunito Sans, sans-serif', // Fonte principal do projeto
     },
     fontSizes: {
-      xl: '32px', // Títulos grandes
+      xxl: '32px', // Títulos muito grandes
+      xl: '22px', // Títulos grandes
       lg: '18px', // Texto padrão
       md: '16px', // Texto menor
       sm: '14px', // Texto menor para legendas ou itens menos destacados

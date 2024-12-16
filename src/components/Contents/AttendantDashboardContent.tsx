@@ -54,6 +54,8 @@ import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
 import { toBackendDateISO } from '@/utils/formatDateToISO'
 import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
 import { formatDate, formatDateToISOInputView } from '@/utils/formatDate'
+import CheckListDescription from '../Specific/CheckListDescription'
+import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
 
 interface AttendantDashboardContentProps {}
 
@@ -62,6 +64,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const { locale } = useLocale()
   const { tableVisibility, toggleTable } = useTableVisibility();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
 
   const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
   const createOrderResetObject = {
@@ -826,7 +829,9 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
   try {
     CreateOrderValidator.parse(createOrderFormData)
     CreateOrderItemsArrayValidator.parse(createOrderItemsFormData)
-
+    
+    const checklistDescription = formatChecklistDescription(locale, selectedChecklistResponses);
+    
     const entity: ICreateOrder = {
       IMEI: createOrderFormData?.IMEI,
       clientId: createOrderFormData?.clientId,
@@ -840,7 +845,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       dueDate: createOrderFormData?.dueDate,
       numberOfInstallments: createOrderFormData?.numberOfInstallments,
       interest: createOrderFormData?.interest,
-      description: createOrderFormData?.description,
+      description: `${createOrderFormData?.description || ""} ${checklistDescription}`,
       orderItems: createOrderItemsFormData?.map((item) => ({
         productId: item?.productId,
         quantity: item?.quantity,
@@ -878,7 +883,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
       size='xl'
       hasContentFade
       closeModal={closeModal}
-      resetDataFunction={() => {setCreateOrderFormData(createOrderResetObject); setCreateOrderFormErrors({}); setCreateOrderItemsFormData(createOrderItemsResetObject); setCreateOrderItemsFormErrors([]); }}
+      resetDataFunction={() => {setCreateOrderFormData(createOrderResetObject); setCreateOrderFormErrors({}); setCreateOrderItemsFormData(createOrderItemsResetObject); setCreateOrderItemsFormErrors([]); setSelectedChecklistResponses({});}}
     > 
       <GridContentWrapper columnQuantity={4}>
         <SelectField  
@@ -992,6 +997,10 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           error={createOrderFormErrors.interest}
         />
       </GridContentWrapper>}
+      <CheckListDescription
+        companyData={companyData}
+        onChecklistUpdate={(responses) => setSelectedChecklistResponses(responses)}
+      />
       <InputField
           label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
           isTextArea
@@ -2685,7 +2694,7 @@ const DashboardTitle = styled('h1', {
   letterSpacing: '-0.11px',
   fontFamily: '$primary',
   fontWeight: 700,
-  fontSize: '$xl',
+  fontSize: '$xxl',
 })
 
 export default AttendantDashboardContent

@@ -18,6 +18,7 @@ export interface ICompany {
   createdAt: Date;
   payDate: Date;
   termsDate: Date;
+  list?: string[];
   products?: IProduct[];
   orders?: IOrder[];
   clients?: IClient[];

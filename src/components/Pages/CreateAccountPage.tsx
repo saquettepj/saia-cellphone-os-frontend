@@ -121,7 +121,6 @@ const CreateAccountPage: React.FC = () => {
                 setTermsAndConditions(checked)
                 if (checked) setTermsError(null)
               }}
-              isRequired={true}
               error={termsError}
             />
             <CustomButton

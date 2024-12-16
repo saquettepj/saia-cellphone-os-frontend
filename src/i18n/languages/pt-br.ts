@@ -218,6 +218,10 @@ export const ptBR = {
   [TranslationKeysEnum.RESPONSIBLE_TECHNICIAN]: "Técnico Responsável",
   [TranslationKeysEnum.PAYMENT_STATUS]: "Status de Pagamento",
   [TranslationKeysEnum.TOTAL]: "Total",
+  [TranslationKeysEnum.CHECKLISTS]: "Checklists",
+  [TranslationKeysEnum.CHECKLIST]: "Checklist",
+  [TranslationKeysEnum.YES]: "Sim",
+  [TranslationKeysEnum.NO]: "Não",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
