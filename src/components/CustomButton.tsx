@@ -7,14 +7,16 @@ interface CustomButtonProps {
   verticalPosition?: 'start' | 'center' | 'end';
   horizontalPosition?: 'start' | 'center' | 'end';
   size?: 'md' | 'xl' | 'max'
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'danger'
   type?: 'button' | 'submit'
+  marginOff?: boolean
   onClick: () => void
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
   text,
   disabled = false,
+  marginOff = false,
   size = 'md',
   variant = 'primary',
   type = 'button',
@@ -24,6 +26,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 }) => {
   return (
     <StyledButton
+      marginOff={marginOff}
       size={size}
       variant={variant}
       verticalPosition={verticalPosition}
@@ -56,6 +59,11 @@ const StyledButton = styled('button', {
     opacity: 0.9,
   },
   variants: {
+    marginOff: {
+      true: {
+        margin: 0
+      }
+    },
     verticalPosition: {
       start: {
         marginTop: '0',
@@ -104,8 +112,18 @@ const StyledButton = styled('button', {
         color: '$background',
       },
       secondary: {
-        backgroundColor: '$secondaryColor',
+        backgroundColor: '$primaryColorLight',
         color: '$textPrimary',
+        '&:hover': {
+          opacity: 0.8,
+        },
+      },
+      danger: {
+        backgroundColor: '$tableRed',
+        color: '$background',
+        '&:hover': {
+          opacity: 0.8,
+        },
       },
     },
   },

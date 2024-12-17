@@ -28,6 +28,7 @@
 
 *::-webkit-scrollbar {
   width: 8px;
+  height: 80%;
 }
 
 *::-webkit-scrollbar-track {

@@ -7,6 +7,7 @@ import { translate } from '@/i18n/translate'
 import router from 'next/router'
 import AttendantDashboardContent from '../Contents/AttendantDashboardContent'
 import { useLocale } from '../Contexts/LocaleContext'
+import AttendantListsContent from '../Contents/AttendantListsContent'
 
 interface UserPageProps {}
 
@@ -26,9 +27,9 @@ const UserPage: React.FC<UserPageProps> = () => {
       onClick: () => setContent(<></>),
     },
     { 
-      icon: '/images/tokenIcon.png', 
-      label: translate(locale, TranslationKeysEnum.SIDEBAR_TOKENS), 
-      onClick: () => setContent(<></>),
+      icon: '/images/checklistIcon.png', 
+      label: translate(locale, TranslationKeysEnum.LISTS), 
+      onClick: () => setContent(<AttendantListsContent />),
     },
     { 
       icon: '/images/settingsIcon.png', 

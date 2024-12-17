@@ -121,6 +121,8 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS]: "Os campos primeira data de vencimento, data de vencimento, número de parcelas e juros devem ser indefinidos para métodos de pagamento diferentes de parcelamento.",
   [TranslationKeysEnum.VALIDATION_FIRST_DUE_DATE_REQUIRED]: "A primeira data de vencimento é obrigatória.",
   [TranslationKeysEnum.VALIDATION_VALID_DATE]: "Por favor, forneça uma data válida.",
+  [TranslationKeysEnum.VALIDATION_AT_LEAST_ONE_ITEM]: "É necessário pelo menos um item.",
+  [TranslationKeysEnum.VALIDATION_ALL_FIELDS_REQUIRED]: "É necessário preencher todos os campos.",
   
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
@@ -222,6 +224,12 @@ export const ptBR = {
   [TranslationKeysEnum.CHECKLIST]: "Checklist",
   [TranslationKeysEnum.YES]: "Sim",
   [TranslationKeysEnum.NO]: "Não",
+  [TranslationKeysEnum.LIST_PANEL]: "Painel de listas",
+  [TranslationKeysEnum.CANCEL]: "Cancelar",
+  [TranslationKeysEnum.CONFIRM]: "Confirmar",
+  [TranslationKeysEnum.NEW_FIELD]: "Novo campo",
+  [TranslationKeysEnum.LIST]: "Lista",
+  [TranslationKeysEnum.NEW_LIST]: "Lista nova",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

@@ -53,7 +53,6 @@ import { CreateOrderItemsArrayValidator, CreateOrderItemsArrayValidatorData, Cre
 import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
 import { toBackendDateISO } from '@/utils/formatDateToISO'
 import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
-import { formatDate, formatDateToISOInputView } from '@/utils/formatDate'
 import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
 

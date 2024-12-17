@@ -294,6 +294,7 @@ const ListWrapper = styled("div", {
   alignContent: 'space-between',
   gap: "$md",
   width: "100%",
+  boxShadow: '$light',
 });
 
 const TitleContainer = styled("div", {

@@ -1,3 +1,4 @@
+import { ICheckList } from "@/interfaces/ICheckList";
 import api from "../Interceptors/apiConfig";
 import { ICompany } from "@/interfaces/ICompany";
 
@@ -86,10 +87,15 @@ export async function getCompanies(): Promise<IGetCompaniesResponse> {
   return response.data;
 }
 
-export async function updateCheckList(id: string, data: string[]): Promise<IUpdateCompanyListsResponse> {
+export async function updateCheckList(data: ICheckList[]): Promise<IUpdateCompanyListsResponse> {
   const serializedLists = data.map((item) => JSON.stringify(item));
+  console.log(serializedLists)
 
-  const response = await api.patch('/company/update-lists', serializedLists);
+  const entity = {
+    lists: serializedLists
+  }
+
+  const response = await api.patch('/company/update-lists', entity);
   return response.data;
 }
 

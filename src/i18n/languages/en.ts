@@ -132,6 +132,8 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS]: "Fields first due date, due date, number of installments, and interest must be undefined for payment methods other than installments.",
   [TranslationKeysEnum.VALIDATION_FIRST_DUE_DATE_REQUIRED]: "The first due date is required.",
   [TranslationKeysEnum.VALIDATION_VALID_DATE]: "Please provide a valid date.",
+  [TranslationKeysEnum.VALIDATION_AT_LEAST_ONE_ITEM]: "At least one item is required.",
+  [TranslationKeysEnum.VALIDATION_ALL_FIELDS_REQUIRED]: "All fields are required.",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -232,6 +234,12 @@ export const en = {
   [TranslationKeysEnum.CHECKLIST]: "Checklist",
   [TranslationKeysEnum.YES]: "Yes",
   [TranslationKeysEnum.NO]: "No",
+  [TranslationKeysEnum.LIST_PANEL]: "List Panel",
+  [TranslationKeysEnum.CANCEL]: "Cancel",
+  [TranslationKeysEnum.CONFIRM]: "Confirm",
+  [TranslationKeysEnum.NEW_FIELD]: "New field",
+  [TranslationKeysEnum.LIST]: "list",
+  [TranslationKeysEnum.NEW_LIST]: "New list",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

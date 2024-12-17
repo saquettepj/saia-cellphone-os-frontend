@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { styled } from "@/styles";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 import { translate } from "@/i18n/translate";
@@ -7,6 +7,7 @@ import { ICompany } from "@/interfaces/ICompany";
 import GridContentWrapper from "../GridContentWrapper";
 import { ICheckList } from "@/interfaces/ICheckList";
 import CheckboxWithLabel from "../CheckboxWithLabel";
+import { transformListStringsOnObject } from "@/utils/transformListStringsOnObject";
 
 interface CheckListDescriptionProps {
   companyData: ICompany | undefined;
@@ -19,31 +20,19 @@ const CheckListDescription: React.FC<CheckListDescriptionProps> = ({
 }) => {
   const { locale } = useLocale();
 
-  const mock = [
-    '{"name":"Celulares","input":["Riscado?", "Trincado?", "Molhado?"],"pin":false}',
-    '{"name":"Eletrônicos","input":["Ligado?", "Completos?"],"pin":true}',
-  ];
-
-  const formatDataToObject = (lists: string[] | undefined): ICheckList[] => {
-    if (!lists || lists.length < 1) return [];
-    return lists
-      .map((item) => {
-        try {
-          return JSON.parse(item) as ICheckList;
-        } catch (error) {
-          return null;
-        }
-      })
-      .filter((item): item is ICheckList => item !== null);
-  };
-
-  const checklists = formatDataToObject(mock);
-
-  const [selectedChecklistNames, setSelectedChecklistNames] = useState<string[]>(
-    checklists.filter((checklist) => checklist.pin).map((checklist) => checklist.name)
-  );
-
+  const [checklists, setChecklists] = useState<ICheckList[]>([]);
+  const [selectedChecklistIndexes, setSelectedChecklistIndexes] = useState<number[]>([]);
   const [responses, setResponses] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (companyData?.lists) {
+      const lists = transformListStringsOnObject(companyData.lists);
+      setChecklists(lists);
+      setSelectedChecklistIndexes(
+        lists.map((list, index) => (list.pin ? index : null)).filter((index) => index !== null) as number[]
+      );
+    }
+  }, [companyData]);
 
   const handleCheckboxChange = (input: string, checked: boolean) => {
     setResponses((prev) => {
@@ -53,11 +42,11 @@ const CheckListDescription: React.FC<CheckListDescriptionProps> = ({
     });
   };
 
-  const toggleChecklistSelection = (name: string) => {
-    setSelectedChecklistNames((prev) =>
-      prev.includes(name)
-        ? prev.filter((item) => item !== name)
-        : [...prev, name]
+  const toggleChecklistSelection = (index: number) => {
+    setSelectedChecklistIndexes((prev) =>
+      prev.includes(index)
+        ? prev.filter((item) => item !== index)
+        : [...prev, index]
     );
   };
 
@@ -72,24 +61,25 @@ const CheckListDescription: React.FC<CheckListDescriptionProps> = ({
           {checklists.map((checklist, index) => (
             <ChecklistButton
               key={index}
-              isSelected={selectedChecklistNames.includes(checklist.name)}
-              onClick={() => toggleChecklistSelection(checklist.name)}
+              isSelected={selectedChecklistIndexes.includes(index)}
+              onClick={() => toggleChecklistSelection(index)}
             >
               {checklist.name}
             </ChecklistButton>
           ))}
         </ChecklistSelector>
+
         <GridContentWrapper columnQuantity={2}>
           {checklists
-            .filter((checklist) => selectedChecklistNames.includes(checklist.name))
+            .filter((_, index) => selectedChecklistIndexes.includes(index))
             .map((item, index) => (
               <CheckListContent key={index}>
                 <CheckListTitle>{item.name}</CheckListTitle>
                 <CheckList>
                   <GridContentWrapper columnQuantity={2}>
-                    {item.input.map((input, index) => (
+                    {item.input.map((input, inputIndex) => (
                       <CheckboxWithLabel
-                        key={index}
+                        key={inputIndex}
                         label={input}
                         clickableLabel={false}
                         checked={responses[input] || false}
@@ -117,6 +107,7 @@ const ListWrapper = styled("div", {
   alignContent: "space-between",
   gap: "$md",
   width: "100%",
+  boxShadow: "$light",
 });
 
 const TitleContainer = styled("div", {
@@ -193,6 +184,7 @@ const CheckListContent = styled("div", {
   padding: "$xl",
   border: "1px solid $borderColor",
   borderRadius: "$lg",
+  boxShadow: "$slim",
 });
 
 const CheckListTitle = styled("h2", {
