@@ -2624,7 +2624,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           hasTranslation
           maskConfig={ordersMaskConfig}
           currencyConfig={ordersCurrencyConfig}
-          sortBy={translate(locale, TranslationKeysEnum.CREATED_AT)}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           collapseItemsQuantity={2}
           addRowContent={returnCreateOrderContentModal}
           editModalContent={returnOrderEditContentModal}

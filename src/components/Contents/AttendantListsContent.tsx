@@ -78,6 +78,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
     setLists((prevLists) => {
       const updatedLists = prevLists.filter((_, idx) => idx !== listIndex);
       handleConfirmEdit(updatedLists);
+      setDeleteIndex(null)
       return updatedLists;
     });
   };
@@ -161,7 +162,6 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
       toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED));
 
       setEditIndex(null);
-      setDeleteIndex(null)
       setListErrors([]);
       loadCompanyData()
     } catch (err) {
@@ -191,6 +191,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
             <GridContentWrapper columnQuantity={2}>
               {lists.map((list, index) => (
                 <CheckListContent key={index} error={listErrors.some((error) => error?.name || error?.input)}>
+
                   {(editIndex === null) && (deleteIndex === null) && <FavoriteImageWrapper onMouseDown={() => handleEditPin(index)} isFavorite={!!list?.pin}>
                     <FavoriteImage src={"/images/heartIcon.png"} alt="Remove item" />
                   </FavoriteImageWrapper>}
@@ -227,7 +228,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
                         />
                       </SmallWrapper>
                     ) : (
-                      <CheckListTitle><OverFlowTextView value={list.name} maxLength={23} size="md"/></CheckListTitle>
+                      <CheckListTitle>{<OverFlowTextView value={list.name} maxLength={23} size="md" fontSize="xl"/>}</CheckListTitle>
                     )}
 
                     <CheckList>
@@ -255,13 +256,15 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
                               />
                             </InputFieldWithButtonWrapper>
                           ) : (
-                            <CheckboxWithLabel
-                              key={inputIndex}
-                              marginTop="xxl"
-                              label={input}
-                              checked={false}
-                              onChange={() => {}}
-                            />
+                            <SmallBox>
+                              <CheckboxWithLabel
+                                marginTop="none"
+                                key={inputIndex}
+                                label={input}
+                                checked={false}
+                                onChange={() => {}}
+                              />
+                            </SmallBox>
                           )
                         )}
                         {editIndex === index && (
@@ -335,14 +338,15 @@ const DashboardTitle = styled("h1", {
 
 const Content = styled("div", {
   display: "flex",
-  minHeight: "400px",
+  maxWidth: "600px",
   flexDirection: "column",
   marginTop: "$xl",
 });
 
 const CheckListContent = styled("div", {
   display: "flex",
-  minWidth: '550px',
+  minWidth: "550px",
+  backgroundColor: '$background',
   overflow: 'auto',
   position: "relative",
   marginTop: "$sm",
@@ -350,11 +354,10 @@ const CheckListContent = styled("div", {
   alignItems: "center",
   justifyContent: "flex-start",
   width: "100%",
-  height: "420px",
+  height: "520px",
   textAlign: "center",
   gap: "$md",
   padding: "$xl",
-  border: "1px solid $borderColor",
   boxShadow: "$slim",
   borderRadius: "$lg",
   variants: {
@@ -458,16 +461,20 @@ const SmallWrapper = styled("div", {
   alignItems: "center",
 });
 
+const SmallBox = styled("div", {
+  display: "flex",
+  height: "70px",
+});
+
 const CheckListTitle = styled("h2", {
-  fontWeight: 600,
   maxWidth: '70%',
-  overflow: "hidden",
   fontSize: "$xl",
   color: "$textPrimary",
 });
 
 const CheckList = styled("div", {
   display: "flex",
+  marginTop: '$md',
   width: "100%",
   alignItems: "center",
 });

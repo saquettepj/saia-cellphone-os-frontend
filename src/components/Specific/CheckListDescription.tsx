@@ -8,6 +8,7 @@ import GridContentWrapper from "../GridContentWrapper";
 import { ICheckList } from "@/interfaces/ICheckList";
 import CheckboxWithLabel from "../CheckboxWithLabel";
 import { transformListStringsOnObject } from "@/utils/transformListStringsOnObject";
+import OverFlowTextView from "../OverFlowTextView";
 
 interface CheckListDescriptionProps {
   companyData: ICompany | undefined;
@@ -74,17 +75,19 @@ const CheckListDescription: React.FC<CheckListDescriptionProps> = ({
             .filter((_, index) => selectedChecklistIndexes.includes(index))
             .map((item, index) => (
               <CheckListContent key={index}>
-                <CheckListTitle>{item.name}</CheckListTitle>
+                <CheckListTitle>{<OverFlowTextView value={item.name} maxLength={35} size="xl" fontSize="xl"/>}</CheckListTitle>
                 <CheckList>
                   <GridContentWrapper columnQuantity={2}>
                     {item.input.map((input, inputIndex) => (
-                      <CheckboxWithLabel
-                        key={inputIndex}
-                        label={input}
-                        clickableLabel={false}
-                        checked={responses[input] || false}
-                        onChange={(checked) => handleCheckboxChange(input, checked)}
-                      />
+                      <SmallBox>
+                        <CheckboxWithLabel
+                          key={inputIndex}
+                          label={input}
+                          clickableLabel={false}
+                          checked={responses[input] || false}
+                          onChange={(checked) => handleCheckboxChange(input, checked)}
+                        />
+                      </SmallBox>
                     ))}
                   </GridContentWrapper>
                 </CheckList>
@@ -188,7 +191,7 @@ const CheckListContent = styled("div", {
 });
 
 const CheckListTitle = styled("h2", {
-  fontWeight: 600,
+  maxWidth: '80%',
   fontSize: "$xl",
   color: "$textPrimary",
 });
@@ -197,6 +200,11 @@ const CheckList = styled("div", {
   display: "flex",
   width: "100%",
   alignItems: "center",
+});
+
+const SmallBox = styled("div", {
+  display: "flex",
+  height: "70px",
 });
 
 export default CheckListDescription;

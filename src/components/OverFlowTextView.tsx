@@ -5,6 +5,7 @@ interface OverFlowTextViewProps {
   value: string;
   maxLength: number;
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  fontSize?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl'
 }
 
 const Container = styled('div', {
@@ -47,6 +48,23 @@ const Container = styled('div', {
       xl: {
         maxWidth: '450px'
       },
+    },
+    fontSize: {
+      sm: {
+        fontSize: '$sm',
+      },
+      md: {
+        fontSize: '$md'
+      },
+      lg: {
+        fontSize: '$lg'
+      },
+      xl: {
+        fontSize: '$xl'
+      },
+      xxl: {
+        fontSize: '$xxl'
+      },
     }
   },
 });
@@ -64,11 +82,11 @@ const ScrollableContent = styled('div', {
   scrollbarWidth: 'none',
 });
 
-const OverFlowTextView: React.FC<OverFlowTextViewProps> = ({ value, maxLength, size = 'sm' }) => {
+const OverFlowTextView: React.FC<OverFlowTextViewProps> = ({ value, maxLength, size = 'sm', fontSize = 'md'}) => {
   const isLongText = maxLength ? new RegExp(`\\S{${maxLength},}`).test(value) : false;
 
   return (
-    <Container isScrollable={isLongText} size={isLongText ? size: undefined}>
+    <Container isScrollable={isLongText} size={isLongText ? size: undefined} fontSize={fontSize}>
       {isLongText ? (
         <ScrollableContent>{value}</ScrollableContent>
       ) : (

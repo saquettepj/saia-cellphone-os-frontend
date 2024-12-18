@@ -2,6 +2,7 @@ import React from 'react'
 import { styled } from '@/styles'
 import ErrorText from './ErrorText'
 import TextWithTextLink from './TextWithTextLink'
+import OverFlowTextView from './OverFlowTextView'
 
 interface CheckboxWithLabelProps {
   label: string
@@ -13,7 +14,7 @@ interface CheckboxWithLabelProps {
   linkLabel?: string
   linkText?: string
   onLinkClick?: () => void
-  marginTop?: 'md' | 'xl' | 'xxl'
+  marginTop?: 'none' | 'md' | 'xl' | 'xxl'
 }
 
 const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
@@ -49,7 +50,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
             clickable={clickableLabel}
             onClick={handleLabelClick}
           >
-            {label}
+            <OverFlowTextView value={label} maxLength={30} size='md'/>
           </CheckboxLabel>
         )}
         {linkLabel && linkText && onLinkClick && (
@@ -63,7 +64,6 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
 
 const CheckboxWithLabelWrapper = styled('div', {
   display: 'flex',
-  alignSelf: 'flex-start',
   flexDirection: 'column',
   gap: '$sm',
   color: '$textPrimary',
@@ -71,9 +71,11 @@ const CheckboxWithLabelWrapper = styled('div', {
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+  alignSelf: 'center',
 
   variants: {
     marginTop: {
+      none: { marginTop: 0 },
       md: { marginTop: '$md' },
       xl: { marginTop: '$xl' },
       xxl: { marginTop: '$xxl' },
@@ -94,6 +96,7 @@ const CheckboxInput = styled('input', {
   justifyContent: 'center',
   width: '24px',
   height: '24px',
+  minWidth: '24px',
   borderRadius: '$md',
   border: '1px solid $borderColor',
   appearance: 'none',
