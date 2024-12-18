@@ -302,6 +302,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
         </GridContentWrapper>
         <CheckboxWithLabel
+          align='start'
           label={translate(locale, TranslationKeysEnum.CHANGE_ADDRESS)}
           checked={withClientAddress}
           onChange={() => {setWithClientAddress(!withClientAddress); setUpdateClientAddressFormErrors({});}}
@@ -560,6 +561,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
           />
         </GridContentWrapper>
         <CheckboxWithLabel
+          align='start'
           label={translate(locale, TranslationKeysEnum.CHANGE_ADDRESS)}
           checked={withClientAddress}
           onChange={() => {setWithClientAddress(!withClientAddress); setUpdateClientAddressFormErrors({});}}

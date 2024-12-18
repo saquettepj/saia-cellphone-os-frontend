@@ -122,6 +122,7 @@ const LoginPage: React.FC = () => {
             />
             <CheckboxWithLabel
               label={translate(locale, TranslationKeysEnum.REMEMBER_PASSWORD)}
+              align='start'
               checked={rememberPassword}
               onChange={(checked) => setRememberPassword(checked)}
               showLabel={true}

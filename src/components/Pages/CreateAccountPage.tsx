@@ -115,6 +115,7 @@ const CreateAccountPage: React.FC = () => {
               error={errors.passwordConfirmation}
             />
             <CheckboxWithLabel
+              align='start'
               label={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
               checked={termsAndConditions}
               onChange={(checked) => {

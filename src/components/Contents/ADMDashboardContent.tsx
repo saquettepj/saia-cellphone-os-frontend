@@ -243,7 +243,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             error={updateCompanyFormErrors.payDate}
           />
         </GridContentWrapper>
-        <CheckboxWithLabel 
+        <CheckboxWithLabel
+          align='start'
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
           checked={!!updateCompanyFormData?.emailChecked}
           onChange={handleCompanyFormDataChange('emailChecked')}
