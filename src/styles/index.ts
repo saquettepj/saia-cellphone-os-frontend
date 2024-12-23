@@ -52,7 +52,7 @@ export const {
       rounded: '50%', // Para ícones circulares ou avatares
     },
     shadows: {
-      light: '1px 6px 5px 2px rgba(0, 0, 0, 0.1)', // Sombra para elementos elevados
+      light: '1px 6px 5px 5px rgba(0, 0, 0, 0.1)', // Sombra para elementos elevados
       slim: '1px 1px 1px 1px rgba(0, 0, 0, 0.05)', // Sombra minima
     },
   },

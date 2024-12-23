@@ -9,6 +9,7 @@ import DeleteWithModal from './DeleteWithModal';
 import { optionalTranslate } from '@/i18n/optionalTranslate';
 import { useLocale } from './Contexts/LocaleContext';
 import OverFlowTextView from './OverFlowTextView';
+import CustomIconWithModal from './CustomIconWithModal';
 
 interface ColorConfigItem {
   columnName: string;
@@ -41,6 +42,7 @@ interface CustomTableProps {
   hiddenWithNoData?: boolean;
   showTable?: boolean
   collapseItemsQuantity?: number;
+  customModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   editModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   deleteModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   addRowContent?: (closeModal: () => void) => React.ReactNode
@@ -59,6 +61,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   hiddenWithNoData = false,
   showTable = true,
   collapseItemsQuantity,
+  customModalContent,
   editModalContent,
   deleteModalContent,
   addRowContent,
@@ -205,10 +208,10 @@ const CustomTable: React.FC<CustomTableProps> = ({
   
       if (!aDate && bDate) return 1;
       if (!bDate && aDate) return -1;
-      if (aDate && bDate) return aDate.getTime() - bDate.getTime();
+      if (aDate && bDate) return bDate.getTime() - aDate.getTime();
   
-      if (typeof aValue === 'string' && typeof bValue === 'string') return aValue.localeCompare(bValue);
-      if (typeof aValue === 'number' && typeof bValue === 'number') return bValue - aValue;
+      if (typeof aValue === 'string' && typeof bValue === 'string') return bValue.localeCompare(aValue);
+      if (typeof aValue === 'number' && typeof bValue === 'number') return aValue - bValue;
   
       return 0;
     });
@@ -262,6 +265,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
         <TableHead>
           <tr>
             {columns.map((column, index) => (<TableHeaderCell key={index}>{column}</TableHeaderCell>))}
+            {!!customModalContent && <TableHeaderCell isActionColumn isVisible={!!customModalContent}/>}
             {!!editModalContent && <TableHeaderCell isActionColumn isVisible={!!editModalContent}/>}
             {!!deleteModalContent && <TableHeaderCell isActionColumn isVisible={!!deleteModalContent}/>}
           </tr>
@@ -281,6 +285,11 @@ const CustomTable: React.FC<CustomTableProps> = ({
                   </StatusContainer>
                 </TableCell>
               ))}
+              {!!customModalContent && (
+                <TableCell isActionColumn>
+                  <CustomIconWithModal iconPath='/images/technicalReportIcon.png' customModalContent={customModalContent} data={row}/>
+                </TableCell >
+              )}
               {!!editModalContent && (
                 <TableCell isActionColumn>
                   <EditWithModal editModalContent={editModalContent} data={row}/>
@@ -306,6 +315,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
 };
 
 const TableWrapper = styled('section', {
+  width: '100%',
   borderRadius: '$lg',
   backgroundColor: '$background',
   boxShadow: '$light',

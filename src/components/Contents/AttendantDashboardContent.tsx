@@ -23,7 +23,7 @@ import GridContentWrapper from '../GridContentWrapper'
 import CheckboxWithLabel from '../CheckboxWithLabel'
 import { UpdateClientAddressValidator, UpdateClientAddressValidatorData } from '@/validators/UpdateClientAddressValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
-import { BrazilStatesEnum, CountryEnum, OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
+import { BrazilStatesEnum, CountryEnum, OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, ServiceStatusEnum } from '@/i18n/enums/DataKeyEnum'
 import { fetchAddressByCep } from '@/http/routes/external.routes'
 import { createClientAddress, IUpdateClientAddress, updateClientAddress } from '@/http/routes/address.routes'
 import { CreateClientValidator, CreateClientValidatorData } from '@/validators/CreateClientValidator'
@@ -55,6 +55,7 @@ import { toBackendDateISO } from '@/utils/formatDateToISO'
 import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
 import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
+import { IService } from '@/interfaces/IService'
 
 interface AttendantDashboardContentProps {}
 
@@ -64,6 +65,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const { tableVisibility, toggleTable } = useTableVisibility();
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
+  const [selectedServiceProductDesc, setSelectedServiceProductDesc] = useState<string>();
 
   const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
   const createOrderResetObject = {
@@ -710,28 +712,39 @@ const transformedOrders = (companyData?.orders || [])?.map(order =>
 
 const ordersTableColumns = [
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER),
-  translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
+  translate(locale, TranslationKeysEnum.CREATED_AT),
+  translate(locale, TranslationKeysEnum.PRICE),
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
   translate(locale, TranslationKeysEnum.PAYMENT_STATUS),
-  translate(locale, TranslationKeysEnum.PRICE),
   translate(locale, TranslationKeysEnum.NUMBER_OF_ITEMS),
   translate(locale, TranslationKeysEnum.EMPLOYEE_NAME),
   translate(locale, TranslationKeysEnum.CLIENT_CPF),
   translate(locale, TranslationKeysEnum.CLIENT_NAME),
-  translate(locale, TranslationKeysEnum.CREATED_AT),
+  translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
 ];
+
+const ordersColorConfig = [
+  {
+    columnName: translate(locale, TranslationKeysEnum.PAYMENT_STATUS),
+    colors: { green: PaymentStatusEnum.FULFILLED, red: PaymentStatusEnum.OPEN}
+  },
+  {
+    columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
+    colors: { yellow: OrderStatusEnum.PENDING, green: OrderStatusEnum.COMPLETED, red: OrderStatusEnum.CANCELED}
+  },
+]
 
 const ordersColumnMapping = {
   row1: 'number',
-  row2: 'status',
-  row3: 'paymentMethod',
-  row4: 'paymentStatus',
-  row5: 'price',
+  row2: 'createdAt',
+  row3: 'price',
+  row4: 'paymentMethod',
+  row5: 'paymentStatus',
   row6: 'numberOfItems',
   row7: 'employeeName',
   row8: 'clientCPF',
   row9: 'clientName',
-  row10: 'createdAt',
+  row10: 'status',
   storage1: 'id',
   storage2: 'type',
   storage4: 'clientId',
@@ -756,7 +769,7 @@ const ordersCurrencyConfig = [
 
 const ordersTableData = generateTableData(locale, transformedOrders, ordersColumnMapping)
 
-const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) => (value: string | number) => {
+const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) => (value: string | number | undefined) => {
   setCreateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
 
@@ -1033,7 +1046,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
   );
 };
 
-const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | number) => {
+const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | number | undefined) => {
   setUpdateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
 
@@ -1162,6 +1175,122 @@ const addUpdateOrderItem = () => {
     { productId: "", quantity: 1 },
   ]);
 }
+
+const getAllServices = () => {
+  return (companyData?.orders || []).flatMap((order) =>
+    order.orderItems
+      .filter((item) => item.service)
+      .map((item) => ({
+        orderId: order.id,
+        orderNumber: order.number,
+        serviceId: item.service?.id,
+        productDescription: item.product?.description,
+        employeeId: item.service?.employeeId,
+        status: item.service?.status,
+        hasReport: !!item.service?.report,
+        report: item.service?.report,
+      }))
+  );
+};
+
+const getServicesByOrderId = (orderId: string) => {
+  const order = companyData?.orders?.find((o) => o.id === orderId);
+
+  if (!order) {
+    return [];
+  }
+
+  return order.orderItems
+    .filter((item) => item.service)
+    .map((item) => ({
+      orderId: order.id,
+      orderNumber: order.number,
+      serviceId: item.service?.id,
+      productDescription: item.product?.description,
+      employeeId: item.service?.employeeId,
+      status: item.service?.status,
+      hasReport: !!item.service?.report,
+      report: item.service?.report,
+    }));
+};
+
+const handleServiceRowClick = (rowData: { [key: string]: any }) => {
+  if (rowData.row4 === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
+    setSelectedServiceProductDesc(rowData.row2 === selectedServiceProductDesc ? null : rowData.row2);
+  }
+};
+
+const returnServiceReportModal = (closeModal: () => void) => {
+  const services = getAllServices()
+  const selectedService = services.find(service => service.productDescription === selectedServiceProductDesc)
+
+  return (
+    <FormContainer
+      title={translate(locale, TranslationKeysEnum.TECHNICAL_REPORT)}
+      description={selectedService?.productDescription || ''}
+      isModal
+      size='xl'
+      hasContentFade
+      closeModal={closeModal}
+      resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({}); setUpdateOrderItemsFormData([]); setUpdateOrderItemsFormErrors([]); }}
+    > 
+    <InputField isTextArea value={selectedService?.report || ''} onChange={() => {}} disabled/>
+    </FormContainer>
+  );
+}
+
+const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+  const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
+
+  const servicesGroupedByOrder = getServicesByOrderId(originalDataObject?.id || '');
+
+  const servicesTableColumns = [
+      translate(locale, TranslationKeysEnum.ORDER_NUMBER),
+      translate(locale, TranslationKeysEnum.DESCRIPTION),
+      translate(locale, TranslationKeysEnum.STATUS),
+      translate(locale, TranslationKeysEnum.HAS_REPORT),
+    ];
+  
+  const servicesColorConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.STATUS),
+      colors: { green: ServiceStatusEnum.COMPLETED, red: ServiceStatusEnum.PENDING, yellow: ServiceStatusEnum.AWAITING_ADJUSTMENT}
+    },
+  ]
+
+  const servicesColumnMapping = {
+    row1: 'orderNumber',
+    row2: 'productDescription',
+    row3: 'status',
+    row4: 'hasReport',
+    storage1: 'id',
+    storage2: 'report'
+  }
+
+  const servicesTableData = generateTableData(locale, servicesGroupedByOrder, servicesColumnMapping)
+
+  return (
+    <FormContainer
+      title={translate(locale, TranslationKeysEnum.REPORT)}
+      description={`${translate(locale, TranslationKeysEnum.ORDER_NUMBER)} ${originalDataObject.number}`}
+      isModal
+      size='xl'
+      hasContentFade
+      closeModal={closeModal}
+      resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({}); setUpdateOrderItemsFormData([]); setUpdateOrderItemsFormErrors([]); }}
+    > 
+    {!!selectedServiceProductDesc && returnServiceReportModal(() => setSelectedServiceProductDesc(undefined))}
+    <CustomTable title={translate(locale, TranslationKeysEnum.JOBS)} 
+      columns={servicesTableColumns}
+      colorConfig={servicesColorConfig}
+      data={servicesTableData}
+      sortBy={translate(locale, TranslationKeysEnum.NAME)}
+      onRowClick={handleServiceRowClick}
+      hasTranslation
+    />
+    </FormContainer>
+  );
+};
 
 const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
   const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
@@ -1350,8 +1479,6 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
     </FormContainer>
   );
 };
-
-
 
 const handleDeleteOrderSubmit = async (originalDataObject: Partial<IOrder>, closeModal: () => void) => {
   try {
@@ -1733,7 +1860,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   const productsTableData = generateTableData(locale, companyDataOnlyProducts, productsColumnMapping)
 
-  const handleCreateProductFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number) => {
+  const handleCreateProductFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number | undefined) => {
     setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
     setCreateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
@@ -1843,7 +1970,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     );
   };
 
-  const handleUpdateProductFormDataChange = (field: keyof UpdateProductValidatorData) => (value: string | number) => {
+  const handleUpdateProductFormDataChange = (field: keyof UpdateProductValidatorData) => (value: string | number | undefined) => {
     setUpdateProductFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
@@ -2623,11 +2750,13 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
           columns={ordersTableColumns} 
           data={ordersTableData}
+          colorConfig={ordersColorConfig}
           hasTranslation
           maskConfig={ordersMaskConfig}
           currencyConfig={ordersCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           collapseItemsQuantity={2}
+          customModalContent={returnOrderReportContentModal}
           addRowContent={returnCreateOrderContentModal}
           editModalContent={returnOrderEditContentModal}
           deleteModalContent={returnOrderDeleteContentModal}

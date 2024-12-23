@@ -240,6 +240,15 @@ export const en = {
   [TranslationKeysEnum.NEW_FIELD]: "New field",
   [TranslationKeysEnum.LIST]: "list",
   [TranslationKeysEnum.NEW_LIST]: "New list",
+  [TranslationKeysEnum.JOBS]: "Jobs",
+  [TranslationKeysEnum.JOB]: "Job",
+  [TranslationKeysEnum.CLEAR_SELECTION]: 'Clear Selection',
+  [TranslationKeysEnum.ORDER_NUMBER]: "Order Number",
+  [TranslationKeysEnum.STATUS]: "Status",
+  [TranslationKeysEnum.HAS_REPORT]: "Has Report",
+  [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Unassigned technical responsible works",
+  [TranslationKeysEnum.REPORT]: "Report",
+  [TranslationKeysEnum.TECHNICAL_REPORT]: "Technical Report",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -345,8 +354,8 @@ export const en = {
     [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Products',
     [TranslationKeysEnum.TABLE_TITLE_SERVICE]: "Services",
   
-  // Content - TechnicianDashboard
-  [TranslationKeysEnum.TECHNICIAN_PANEL]: "Technician Panel",
+  // Content - JobsDashboard
+  [TranslationKeysEnum.JOBS_PANEL]: "Jobs Panel",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Search",

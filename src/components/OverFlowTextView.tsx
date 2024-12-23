@@ -11,6 +11,7 @@ interface OverFlowTextViewProps {
 const Container = styled('div', {
   display: 'flex',
   width: '100%',
+  fontFamily: '$primary',
   fontSize: '$md',
   fontWeight: 600,
   color: '$textPrimary',

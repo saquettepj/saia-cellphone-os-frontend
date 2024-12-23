@@ -44,7 +44,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
         </CloseButton>
       )}
       <FormTitle>{title}</FormTitle>
-      {description && <FormDescription><OverFlowTextView value={description} maxLength={65} size='xl'></OverFlowTextView></FormDescription>}
+      {description && <FormDescription><OverFlowTextView value={description} maxLength={65} size='xl' fontSize='xl'></OverFlowTextView></FormDescription>}
       
       <ContentFadeWrapper>
         {hasContentFade && <TopFade />}
@@ -85,6 +85,7 @@ const Overlay = styled('div', {
 
 const StyledFormContainer = styled('form', {
   display: 'flex',
+  fontFamily: '$primary',
   alignItems: 'center',
   position: 'relative',
   borderRadius: '$lg',
@@ -127,7 +128,6 @@ const StyledFormContainer = styled('form', {
 });
 
 const ContentFadeWrapper = styled('div', {
-  
   display: 'flex',
   flexDirection: 'column',
   position: 'relative',

@@ -8,6 +8,7 @@ import router from 'next/router'
 import AttendantDashboardContent from '../Contents/AttendantDashboardContent'
 import { useLocale } from '../Contexts/LocaleContext'
 import AttendantListsContent from '../Contents/AttendantListsContent'
+import TechnicianDashboardContent from '../Contents/TechnicianDashboardContent'
 
 interface UserPageProps {}
 
@@ -22,14 +23,19 @@ const UserPage: React.FC<UserPageProps> = () => {
       onClick: () => setContent(<AttendantDashboardContent />),
     },
     { 
-      icon: '/images/graphIcon.png', 
-      label: translate(locale, TranslationKeysEnum.SIDEBAR_GRAPHICS), 
-      onClick: () => setContent(<></>),
+      icon: '/images/jobIcon.png', 
+      label: translate(locale, TranslationKeysEnum.JOBS), 
+      onClick: () => setContent(<TechnicianDashboardContent />),
     },
     { 
       icon: '/images/checklistIcon.png', 
       label: translate(locale, TranslationKeysEnum.LISTS), 
       onClick: () => setContent(<AttendantListsContent />),
+    },
+    { 
+      icon: '/images/graphIcon.png', 
+      label: translate(locale, TranslationKeysEnum.SIDEBAR_GRAPHICS), 
+      onClick: () => setContent(<></>),
     },
     { 
       icon: '/images/settingsIcon.png', 

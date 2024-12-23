@@ -10,5 +10,10 @@ const translations = {
 
 export function optionalTranslate(locale: ILocale, key: string): string {
   const dictionary: { [key: string]: string } = translations[locale];
+
+  if (key === null) {
+    return ''
+  }
+  
   return dictionary[key] || key;
 }

@@ -146,8 +146,8 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
   const tokensTableData = generateTableData(locale, tokensData, tokensColumnMapping)
 
-  const handleTokenFormDataChange = (field: keyof UpdateAccessTokenValidatorData) => (value: string | number) => {
-    setUpdateTokenFormData((prevData) => ({ ...prevData, [field]: value.toString()}));
+  const handleTokenFormDataChange = (field: keyof UpdateAccessTokenValidatorData) => (value: string | number | undefined) => {
+    setUpdateTokenFormData((prevData) => ({ ...prevData, [field]: (value || '').toString()}));
     setUpdateTokenFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
 
@@ -223,8 +223,8 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
     );
   };
 
-  const handleCreateTokenFormDataChange = (field: keyof CreateAccessTokenValidatorData) => (value: string | number) => {
-    setCreateTokenFormData((prevData) => ({ ...prevData, [field]: value.toString()}));
+  const handleCreateTokenFormDataChange = (field: keyof CreateAccessTokenValidatorData) => (value: string | number | undefined) => {
+    setCreateTokenFormData((prevData) => ({ ...prevData, [field]: (value || '').toString()}));
     setCreateTokenFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
 

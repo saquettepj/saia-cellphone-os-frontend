@@ -622,7 +622,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
   const ordersTableData = generateTableData(locale, ordersData, ordersColumnMapping)
 
-  const handleOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | boolean | number | symbol) => {
+  const handleOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | boolean | number | symbol | undefined) => {
     setUpdateOrderFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateOrderFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };

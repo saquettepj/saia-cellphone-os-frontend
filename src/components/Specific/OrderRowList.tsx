@@ -174,7 +174,7 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
                     locale,
                     TranslationKeysEnum.SEARCH_PLACEHOLDER
                   )}
-                  onChange={(value) => handleProductChange(index, value.toString())}
+                  onChange={(value) => handleProductChange(index, (value || '').toString())}
                   error={orderFormErrors[index]?.productId}
                 />
               </BigWrapper>
@@ -245,12 +245,13 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
                   onChange={() => {}}
                 />
               </SmallWrapper>
-              <SelectField  
+              <SelectField
                 label={translate(locale, TranslationKeysEnum.RESPONSIBLE_TECHNICIAN)}
                 disabled={!!(companyData?.products?.find((product) => product.id === selectedProductIds[index])?.type  === ProductTypeEnum.PRODUCT)}
                 marginOff
                 showPartialValue
                 options={employeesOptions}
+                clearOption
                 searchActivated
                 value={item.employeeId || ''}
                 onChange={value => handleOrderItemsFormDataChange(index, "employeeId")(value)}

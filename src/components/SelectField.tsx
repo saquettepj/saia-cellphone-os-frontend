@@ -23,13 +23,14 @@ interface SelectFieldProps {
   }
   marginOff?: boolean
   options: SelectOption[] | undefined
+  clearOption?: boolean
   placeholder?: string
   searchPlaceholder?: string
   disabled?: boolean
   linkedLabelText?: string
   onLinkedLabelClick?: () => void
   value: string | number
-  onChange: (value: string | number) => void
+  onChange: (value: string | number | undefined) => void
   error?: string
   showPartialValue?: boolean
   searchActivated?: boolean
@@ -39,6 +40,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
   marginOff,
   label,
   options = [],
+  clearOption = false,
   placeholder = '',
   disabled = false,
   linkedLabelText,
@@ -76,6 +78,14 @@ const SelectField: React.FC<SelectFieldProps> = ({
 
   const closeInputModal = () => {
     setIsInputModalOpen(false)
+  };
+
+  const handleClearSelection = () => {
+    if (!disabled) {
+      onChange(undefined);
+      setIsOpen(false);
+      setSearchTerm('');
+    }
   };
 
   const selectedOption = options.find((option) => option.value === value)
@@ -162,6 +172,18 @@ const SelectField: React.FC<SelectFieldProps> = ({
               ))
             ) : (
               <NoOptionsMessage>{translate(locale, TranslationKeysEnum.NO_OPTIONS_FOUND)}</NoOptionsMessage>
+            )}
+            {clearOption && (
+            <DropdownItem
+              key="clear-option"
+              isSelected={false}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleClearSelection();
+              }}
+            >
+              {translate(locale, TranslationKeysEnum.CLEAR_SELECTION)}
+            </DropdownItem>
             )}
           </DropdownBox>
         )}

@@ -230,6 +230,15 @@ export const ptBR = {
   [TranslationKeysEnum.NEW_FIELD]: "Novo campo",
   [TranslationKeysEnum.LIST]: "Lista",
   [TranslationKeysEnum.NEW_LIST]: "Lista nova",
+  [TranslationKeysEnum.JOBS]: "Trabalhos",
+  [TranslationKeysEnum.JOB]: "Trabalho",
+  [TranslationKeysEnum.CLEAR_SELECTION]: 'Limpar seleção',
+  [TranslationKeysEnum.ORDER_NUMBER]: "Número do Pedido",
+  [TranslationKeysEnum.STATUS]: "Status",
+  [TranslationKeysEnum.HAS_REPORT]: "Possui Relatório",
+  [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Trabalhos sem responsável técnico",
+  [TranslationKeysEnum.REPORT]: "Relatório",
+  [TranslationKeysEnum.TECHNICAL_REPORT]: "Relatório técnico",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -335,8 +344,8 @@ export const ptBR = {
     [TranslationKeysEnum.TABLE_TITLE_PRODUCT]: 'Produtos',
     [TranslationKeysEnum.TABLE_TITLE_SERVICE]: "Serviços",
   
-  // Content - TechnicianDashboard
-  [TranslationKeysEnum.TECHNICIAN_PANEL]: "Painel do Técnico",
+  // Content - JobsDashboard
+  [TranslationKeysEnum.JOBS_PANEL]: "Painel dos Trabalhos",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",
