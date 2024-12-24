@@ -1238,7 +1238,7 @@ const getServicesByOrderId = (orderId: string) => {
 };
 
 const handleServiceRowClick = (rowData: { [key: string]: any }) => {
-  if (rowData.row4 === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
+  if (rowData.row5 === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
     setSelectedServiceId(rowData.storage1 === selectedServiceId ? null : rowData.storage1);
   }
 };
