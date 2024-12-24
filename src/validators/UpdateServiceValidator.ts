@@ -4,10 +4,11 @@ import { ServiceStatusEnum } from '@/i18n/enums/DataKeyEnum';
 
 export const UpdateServiceValidator = z
   .object({
+    orderItemId: z
+    .string()
+    .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }),
     status: z
-      .nativeEnum(ServiceStatusEnum, {
-        errorMap: () => ({ message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED }),
-      })
+      .nativeEnum(ServiceStatusEnum, { message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED })
       .optional(),
     report: z
       .string()

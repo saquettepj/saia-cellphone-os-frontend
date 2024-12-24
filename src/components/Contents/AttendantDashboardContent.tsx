@@ -51,11 +51,10 @@ import { createOrder, deleteOrder, ICreateOrder, IUpdateOrder, updateOrder } fro
 import RowList from '../Specific/OrderRowList'
 import { CreateOrderItemsArrayValidator, CreateOrderItemsArrayValidatorData, CreateOrderItemValidatorData } from '@/validators/CreateOrderItemsValidator'
 import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
-import { toBackendDateISO } from '@/utils/formatDateToISO'
 import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
 import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
-import { IService } from '@/interfaces/IService'
+import { toBackendDateISO } from '@/utils/formatDate'
 
 interface AttendantDashboardContentProps {}
 
@@ -65,7 +64,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const { tableVisibility, toggleTable } = useTableVisibility();
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
-  const [selectedServiceProductDesc, setSelectedServiceProductDesc] = useState<string>();
+  const [selectedServiceId, setSelectedServiceId] = useState<string>();
 
   const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
   const createOrderResetObject = {
@@ -716,9 +715,8 @@ const ordersTableColumns = [
   translate(locale, TranslationKeysEnum.PRICE),
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD),
   translate(locale, TranslationKeysEnum.PAYMENT_STATUS),
-  translate(locale, TranslationKeysEnum.NUMBER_OF_ITEMS),
-  translate(locale, TranslationKeysEnum.EMPLOYEE_NAME),
-  translate(locale, TranslationKeysEnum.CLIENT_CPF),
+  translate(locale, TranslationKeysEnum.ITEMS),
+  translate(locale, TranslationKeysEnum.ATTENDANT_NAME),
   translate(locale, TranslationKeysEnum.CLIENT_NAME),
   translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS),
 ];
@@ -742,16 +740,16 @@ const ordersColumnMapping = {
   row5: 'paymentStatus',
   row6: 'numberOfItems',
   row7: 'employeeName',
-  row8: 'clientCPF',
-  row9: 'clientName',
-  row10: 'status',
+  row8: 'clientName',
+  row9: 'status',
   storage1: 'id',
   storage2: 'type',
   storage4: 'clientId',
-  storage5: 'employeeId',
-  storage6: 'IMEI',
-  storage7: 'description',
-  storage8: 'payDate',
+  storage5: 'clientCPF',
+  storage6: 'employeeId',
+  storage7: 'IMEI',
+  storage8: 'description',
+  storage9: 'payDate',
 }
 
 const ordersMaskConfig = [
@@ -772,6 +770,10 @@ const ordersTableData = generateTableData(locale, transformedOrders, ordersColum
 const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) => (value: string | number | undefined) => {
   setCreateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
+
+    if (field === "IMEI" && value === '') {
+      updatedData.IMEI = undefined;
+    }
 
     if (field === "payDate" && value === '') {
       updatedData.payDate = undefined;
@@ -901,7 +903,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
     > 
       <GridContentWrapper columnQuantity={4}>
         <SelectField  
-          label={translate(locale, TranslationKeysEnum.RESPONSIBLE_EMPLOYEE)}
+          label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
           showPartialValue
           options={employeesOptions}
           searchActivated
@@ -1050,6 +1052,10 @@ const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) 
   setUpdateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
 
+    if (field === "IMEI" && value === '') {
+      updatedData.IMEI = undefined;
+    }
+
     if (field === "payDate" && value === '') {
       updatedData.payDate = undefined;
     }
@@ -1180,18 +1186,27 @@ const getAllServices = () => {
   return (companyData?.orders || []).flatMap((order) =>
     order.orderItems
       .filter((item) => item.service)
-      .map((item) => ({
-        orderId: order.id,
-        orderNumber: order.number,
-        serviceId: item.service?.id,
-        productDescription: item.product?.description,
-        employeeId: item.service?.employeeId,
-        status: item.service?.status,
-        hasReport: !!item.service?.report,
-        report: item.service?.report,
-      }))
+      .map((item) => {
+        const employee = companyData?.employees?.find(
+          (emp) => emp.id === item.service?.employeeId
+        );
+
+        return {
+          id: item.service?.id,
+          orderId: order.id,
+          orderNumber: order.number,
+          serviceId: item.service?.id,
+          productDescription: item.product?.description,
+          employeeId: item.service?.employeeId,
+          employeeName: employee?.name || undefined,
+          status: item.service?.status,
+          hasReport: !!item.service?.report,
+          report: item.service?.report,
+        };
+      })
   );
 };
+
 
 const getServicesByOrderId = (orderId: string) => {
   const order = companyData?.orders?.find((o) => o.id === orderId);
@@ -1202,27 +1217,35 @@ const getServicesByOrderId = (orderId: string) => {
 
   return order.orderItems
     .filter((item) => item.service)
-    .map((item) => ({
-      orderId: order.id,
-      orderNumber: order.number,
-      serviceId: item.service?.id,
-      productDescription: item.product?.description,
-      employeeId: item.service?.employeeId,
-      status: item.service?.status,
-      hasReport: !!item.service?.report,
-      report: item.service?.report,
-    }));
+    .map((item) => {
+      const employee = companyData?.employees?.find(
+        (emp) => emp.id === item.service?.employeeId
+      );
+
+      return {
+        id: item.service?.id,
+        orderId: order.id,
+        orderNumber: order.number,
+        serviceId: item.service?.id,
+        productDescription: item.product?.description,
+        employeeId: item.service?.employeeId,
+        employeeName: employee?.name || undefined,
+        status: item.service?.status,
+        hasReport: !!item.service?.report,
+        report: item.service?.report,
+      };
+    });
 };
 
 const handleServiceRowClick = (rowData: { [key: string]: any }) => {
   if (rowData.row4 === translate(locale, TranslationKeysEnum.TRUE_LABEL)) {
-    setSelectedServiceProductDesc(rowData.row2 === selectedServiceProductDesc ? null : rowData.row2);
+    setSelectedServiceId(rowData.storage1 === selectedServiceId ? null : rowData.storage1);
   }
 };
 
 const returnServiceReportModal = (closeModal: () => void) => {
   const services = getAllServices()
-  const selectedService = services.find(service => service.productDescription === selectedServiceProductDesc)
+  const selectedService = services.find(service => service.id === selectedServiceId)
 
   return (
     <FormContainer
@@ -1247,6 +1270,7 @@ const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: st
   const servicesTableColumns = [
       translate(locale, TranslationKeysEnum.ORDER_NUMBER),
       translate(locale, TranslationKeysEnum.DESCRIPTION),
+      translate(locale, TranslationKeysEnum.RESPONSIBLE_TECHNICIAN),
       translate(locale, TranslationKeysEnum.STATUS),
       translate(locale, TranslationKeysEnum.HAS_REPORT),
     ];
@@ -1261,8 +1285,9 @@ const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: st
   const servicesColumnMapping = {
     row1: 'orderNumber',
     row2: 'productDescription',
-    row3: 'status',
-    row4: 'hasReport',
+    row3: 'employeeName',
+    row4: 'status',
+    row5: 'hasReport',
     storage1: 'id',
     storage2: 'report'
   }
@@ -1279,7 +1304,7 @@ const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: st
       closeModal={closeModal}
       resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({}); setUpdateOrderItemsFormData([]); setUpdateOrderItemsFormErrors([]); }}
     > 
-    {!!selectedServiceProductDesc && returnServiceReportModal(() => setSelectedServiceProductDesc(undefined))}
+    {!!selectedServiceId && returnServiceReportModal(() => setSelectedServiceId(undefined))}
     <CustomTable title={translate(locale, TranslationKeysEnum.JOBS)} 
       columns={servicesTableColumns}
       colorConfig={servicesColorConfig}
@@ -1294,6 +1319,8 @@ const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: st
 
 const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
   const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
+
+  console.log(originalDataObject?.payDate)
 
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
@@ -1339,7 +1366,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
     > 
       <GridContentWrapper columnQuantity={4}>
         <SelectField  
-          label={translate(locale, TranslationKeysEnum.RESPONSIBLE_EMPLOYEE)}
+          label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
           showPartialValue
           options={employeesOptions}
           searchActivated
@@ -2755,7 +2782,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           maskConfig={ordersMaskConfig}
           currencyConfig={ordersCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
-          collapseItemsQuantity={2}
+          collapseItemsQuantity={5}
           customModalContent={returnOrderReportContentModal}
           addRowContent={returnCreateOrderContentModal}
           editModalContent={returnOrderEditContentModal}

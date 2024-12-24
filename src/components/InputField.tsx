@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
-import { formatDateToISOInputView } from '@/utils/formatDate';
 
 interface InputFieldProps {
   marginOff?: boolean;
@@ -46,6 +45,37 @@ const InputField: React.FC<InputFieldProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
 
+  const convertISOToDateFormat = (isoDate: string): string => {
+    if (!isoDate) return '';
+    const date = new Date(isoDate);
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const year = date.getUTCFullYear();
+    return `${day}${month}${year}`;
+  };
+
+  const formatDateInput = (inputValue: string): string => {
+    inputValue = inputValue.replace(/[^0-9]/g, '');
+
+    const day = parseInt(inputValue.slice(0, 2), 10);
+    if (day > 31) {
+      inputValue = `31${inputValue.slice(2)}`;
+    }
+
+    if (inputValue.length > 2) {
+      const month = parseInt(inputValue.slice(2, 4), 10);
+      if (month > 12) {
+        inputValue = `${inputValue.slice(0, 2)}12${inputValue.slice(4)}`;
+      }
+    }
+
+    if (inputValue.length > 8) {
+      inputValue = inputValue.slice(0, 8);
+    }
+
+    return inputValue;
+  };
+
   const applyMask = (value: string, mask: string): string => {
     let maskedValue = '';
     let valueIndex = 0;
@@ -73,26 +103,30 @@ const InputField: React.FC<InputFieldProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     let inputValue = e.target.value;
 
-    if (allowNumbersOnly) {
-      inputValue = inputValue.replace(/[^0-9]/g, '');
-    }
-
-    if (isFloatNumber) {
-      if (inputValue !== '') {
-        const numericValue = parseFloat(inputValue);
-        inputValue = !isNaN(numericValue) ? numericValue.toString() : '';
+    if (type === 'date') {
+      inputValue = formatDateInput(inputValue);
+    } else {
+      if (allowNumbersOnly) {
+        inputValue = inputValue.replace(/[^0-9]/g, '');
       }
-    }
 
-    if (currency) {
-      if (inputValue !== '') {
-        const numericValue = parseFloat(inputValue.replace(/[^\d]/g, ''));
-        inputValue = !isNaN(numericValue) ? (numericValue / 100).toFixed(2) : '';
+      if (isFloatNumber) {
+        if (inputValue !== '') {
+          const numericValue = parseFloat(inputValue);
+          inputValue = !isNaN(numericValue) ? numericValue.toString() : '';
+        }
       }
-    }
 
-    if (maxLength && inputValue.length > maxLength) {
-      inputValue = inputValue.slice(0, maxLength);
+      if (currency) {
+        if (inputValue !== '') {
+          const numericValue = parseFloat(inputValue.replace(/[^\d]/g, ''));
+          inputValue = !isNaN(numericValue) ? (numericValue / 100).toFixed(2) : '';
+        }
+      }
+
+      if (maxLength && inputValue.length > maxLength) {
+        inputValue = inputValue.slice(0, maxLength);
+      }
     }
 
     onChange(inputValue);
@@ -100,7 +134,7 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (
-      disableCopyPaste &&
+      (disableCopyPaste) &&
       (e.ctrlKey || e.metaKey) &&
       (e.key === 'c' || e.key === 'v')
     ) {
@@ -110,7 +144,9 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const getDisplayValue = (): string => {
     if (type === 'date') {
-      return formatDateToISOInputView(String(value))
+      return typeof value === 'string' && value.includes('T')
+        ? applyMask(convertISOToDateFormat(value), 'xx/xx/xxxx')
+        : applyMask(String(value), 'xx/xx/xxxx')
     }
 
     if (currency) {
@@ -129,9 +165,13 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const inputType = type === 'password' && showPassword ? 'text' : type;
   const displayedValue = getDisplayValue();
-  const effectiveMaxLength = type === 'date' ? 10 : !!maxLength
+  const effectiveMaxLength = !!maxLength
     ? calculateMaxLengthWithMask(maxLength, mask)
-    : (!!allowNumbersOnly && !maxLength || !!currency && !maxLength) ? 15 : undefined;
+    : !!allowNumbersOnly && !maxLength
+    ? 15
+    : !!currency && !maxLength
+    ? 15
+    : undefined;
 
   return (
     <InputWrapper
@@ -159,8 +199,8 @@ const InputField: React.FC<InputFieldProps> = ({
           />
         ) : (
           <StyledInput
-            type={inputType}
-            placeholder={placeholder}
+            type={inputType !== 'date' ? inputType : undefined}
+            placeholder={type === 'date' ? 'dd/mm/aaaa' : placeholder}
             value={displayedValue}
             disabled={disabled}
             onChange={handleInputChange}

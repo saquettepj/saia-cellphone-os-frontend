@@ -2,6 +2,7 @@ import api from "../Interceptors/apiConfig";
 import { IService } from "@/interfaces/IService";
 
 export interface IUpdateService{
+  orderItemId: string
   status?: string | null
   report?: string | null
 }

@@ -208,7 +208,6 @@ export const en = {
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Products & Services",
   [TranslationKeysEnum.SERVICES]: "Services",
   [TranslationKeysEnum.SUPPLIER_NAME]: "Supplier Name",
-  [TranslationKeysEnum.NUMBER_OF_ITEMS]: "Number of Items",
   [TranslationKeysEnum.CREATED_AT]: "Created At",
   [TranslationKeysEnum.CLIENT_CPF]: "Client CPF",
   [TranslationKeysEnum.EMPLOYEE_NAME]: "Employee Name",
@@ -249,6 +248,7 @@ export const en = {
   [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Unassigned technical responsible works",
   [TranslationKeysEnum.REPORT]: "Report",
   [TranslationKeysEnum.TECHNICAL_REPORT]: "Technical Report",
+  [TranslationKeysEnum.ATTENDANT_NAME]: "Attendant Name",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

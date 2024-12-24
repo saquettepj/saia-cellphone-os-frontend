@@ -1,6 +1,6 @@
 import { ILocale, translate } from "@/i18n/translate";
-import { formatDate } from "./formatDate";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
+import { formatDateToLocale } from "./formatDate";
 
 type TableData = Array<{ [key: string]: any }>;
 
@@ -19,8 +19,6 @@ export function generateTableData(
 
   const dataArray = Array.isArray(data) ? data : [data];
 
-  const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?)?$/;
-
   return dataArray.map((item) => {
     const rowData: { [key: string]: any } = {};
 
@@ -37,10 +35,10 @@ export function generateTableData(
         rowData[rowKey] = value
           ? translate(locale, TranslationKeysEnum.TRUE_LABEL)
           : translate(locale, TranslationKeysEnum.FALSE_LABEL);
-      } else if (typeof value === "string" && isoDateRegex.test(value)) {
-        rowData[rowKey] = formatDate(locale, value);
+      } else if (Array.isArray(value)) {
+        rowData[rowKey] = value.length; 
       } else {
-        rowData[rowKey] = Array.isArray(value) ? value.length : value ?? "";
+        rowData[rowKey] = value || "";
       }
     });
 

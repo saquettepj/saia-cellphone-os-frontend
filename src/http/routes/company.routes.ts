@@ -89,7 +89,6 @@ export async function getCompanies(): Promise<IGetCompaniesResponse> {
 
 export async function updateCheckList(data: ICheckList[]): Promise<IUpdateCompanyListsResponse> {
   const serializedLists = data.map((item) => JSON.stringify(item));
-  console.log(serializedLists)
 
   const entity = {
     lists: serializedLists

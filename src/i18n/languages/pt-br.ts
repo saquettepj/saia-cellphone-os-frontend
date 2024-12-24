@@ -198,7 +198,6 @@ export const ptBR = {
   [TranslationKeysEnum.PRODUCTS_AND_SERVICES]: "Produtos e Serviços",
   [TranslationKeysEnum.SERVICES]: "Serviços",
   [TranslationKeysEnum.SUPPLIER_NAME]: "Nome do Fornecedor",
-  [TranslationKeysEnum.NUMBER_OF_ITEMS]: "Número de Itens",
   [TranslationKeysEnum.CREATED_AT]: "Criado Em",
   [TranslationKeysEnum.CLIENT_CPF]: "CPF do Cliente",
   [TranslationKeysEnum.EMPLOYEE_NAME]: "Nome do Funcionário",
@@ -239,6 +238,7 @@ export const ptBR = {
   [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Trabalhos sem responsável técnico",
   [TranslationKeysEnum.REPORT]: "Relatório",
   [TranslationKeysEnum.TECHNICAL_REPORT]: "Relatório técnico",
+  [TranslationKeysEnum.ATTENDANT_NAME]: "Nome do Atendente",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

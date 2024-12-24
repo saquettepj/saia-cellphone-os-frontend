@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { styled } from '@/styles';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
 import { ILocale, translate } from '@/i18n/translate';
-import { formatDateToVisualizeOnInputs } from '@/utils/formatDateToISO';
 import { animations } from '@/styles/animations';
 import EditWithModal from './EditWithModal';
 import DeleteWithModal from './DeleteWithModal';
@@ -10,6 +9,7 @@ import { optionalTranslate } from '@/i18n/optionalTranslate';
 import { useLocale } from './Contexts/LocaleContext';
 import OverFlowTextView from './OverFlowTextView';
 import CustomIconWithModal from './CustomIconWithModal';
+import { formatDateToLocale } from '@/utils/formatDate';
 
 interface ColorConfigItem {
   columnName: string;
@@ -38,6 +38,7 @@ interface CustomTableProps {
   currencyConfig?: CurrencyConfigItem[];
   hasTranslation?: boolean;
   sortBy?: string;
+  descendingSort?: boolean
   onRowClick?: (rowData: { [key: string]: any }) => void;
   hiddenWithNoData?: boolean;
   showTable?: boolean
@@ -57,6 +58,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   currencyConfig = [],
   hasTranslation = false,
   sortBy,
+  descendingSort = false,
   onRowClick,
   hiddenWithNoData = false,
   showTable = true,
@@ -96,8 +98,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
       referenceDate.setDate(referenceDate.getDate() - 30); 
   
       if (typeof value === 'string') {
-        const normalizedValue = value.includes('/') ? formatDateToVisualizeOnInputs(locale, value) : value;
-        const dateValue = new Date(normalizedValue);
+        const dateValue = new Date(value);
   
         if (configItem.colors.green === 'dateBefore' && dateValue < referenceDate) {
           return 'green';
@@ -132,8 +133,15 @@ const CustomTable: React.FC<CustomTableProps> = ({
     const translatedValue = hasTranslation
       ? optionalTranslate(locale, value.toString())
       : value;
+
+    const isoDateRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+
+    if (typeof value === "string" && isoDateRegex.test(value)) {
+      return formatDateToLocale(locale, value);
+    }
   
     const currencyItem = currencyConfig?.find((item) => item.columnName === columnName);
+
     if (currencyItem) {
       return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
@@ -167,23 +175,6 @@ const CustomTable: React.FC<CustomTableProps> = ({
   
     return String(translatedValue);
   };
-
-  function parseDateByLocale(dateString: string): Date | null {
-    const savedLocale = (localStorage.getItem("locale") as ILocale) || 'pt';
-    const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?)?$/;
-    const customDateRegex = /^\d{2}\/\d{2}\/\d{2}$/;
-  
-    if (isoDateRegex.test(dateString)) {
-      return new Date(dateString);
-    } else if (customDateRegex.test(dateString)) {
-      const [part1, part2, year] = dateString.split('/');
-      const fullYear = `20${year}`;
-      return savedLocale === 'pt'
-        ? new Date(Number(fullYear), Number(part2) - 1, Number(part1))
-        : new Date(Number(fullYear), Number(part1) - 1, Number(part2));
-    }
-    return null;
-  }
   
   function sortTableData(
     data: Array<{ [key: string]: any }>,
@@ -202,16 +193,9 @@ const CustomTable: React.FC<CustomTableProps> = ({
       const bValue = b[Object.keys(b)[sortByIndex]];
   
       if (aValue === undefined || bValue === undefined) return 0;
-  
-      const aDate = typeof aValue === 'string' ? parseDateByLocale(aValue) : null;
-      const bDate = typeof bValue === 'string' ? parseDateByLocale(bValue) : null;
-  
-      if (!aDate && bDate) return 1;
-      if (!bDate && aDate) return -1;
-      if (aDate && bDate) return bDate.getTime() - aDate.getTime();
-  
-      if (typeof aValue === 'string' && typeof bValue === 'string') return bValue.localeCompare(aValue);
-      if (typeof aValue === 'number' && typeof bValue === 'number') return aValue - bValue;
+      
+      if (typeof aValue === 'string' && typeof bValue === 'string') return descendingSort ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+      if (typeof aValue === 'number' && typeof bValue === 'number') return descendingSort ? aValue - bValue : bValue - aValue;
   
       return 0;
     });

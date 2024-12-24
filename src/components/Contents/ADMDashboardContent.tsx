@@ -15,7 +15,6 @@ import CheckboxWithLabel from '../CheckboxWithLabel'
 import CustomButton from '../CustomButton'
 import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
-import { formatDateToVisualizeOnInputs, toBackendDateISO } from '@/utils/formatDateToISO'
 import { UpdateOrderValidator, UpdateOrderValidatorData } from '@/validators/UpdateOrderValidator'
 import { IOrder } from '@/interfaces/IOrder'
 import { IUpdateOrder, updateOrder } from '@/http/routes/order.routes'
@@ -36,6 +35,7 @@ import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i
 import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
 import { returnMask } from '@/utils/returnMask'
+import { toBackendDateISO } from '@/utils/formatDate'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -191,13 +191,15 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const returnCompanyEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalDataObject: Partial<ICompany> = revertSingleRow(locale, (data || []), companiesColumnMapping);
 
+    console.log(originalDataObject?.payDate)
+
     if (!updateCompanyFormData) {
       setUpdateCompanyFormData({
         CNPJ: originalDataObject.CNPJ,
         email: originalDataObject.email,
         name: originalDataObject.name,
         emailChecked: !!originalDataObject.emailChecked,
-        payDate: formatDateToVisualizeOnInputs(locale, originalDataObject?.payDate),
+        payDate: originalDataObject?.payDate || undefined,
       });
     }
 
@@ -867,6 +869,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           data={companiesTableData}
           maskConfig={companiesMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
+          descendingSort
           colorConfig={companiesColorConfig} 
           onRowClick={handleCompaniesRowClick} 
           collapseItemsQuantity={2} 

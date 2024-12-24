@@ -17,13 +17,13 @@ import InputField from '../InputField'
 import GridContentWrapper from '../GridContentWrapper'
 import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
 import SelectField from '../SelectField'
-import { returnMask } from '@/utils/returnMask'
 import { animations } from '@/styles/animations'
 import { UpdateServiceValidator, UpdateServiceValidatorData } from '@/validators/UpdateServiceValidator'
 import { IService } from '@/interfaces/IService'
-import { RoleEnum, ServiceStatusEnum } from '@/i18n/enums/DataKeyEnum'
+import { OrderStatusEnum, RoleEnum, ServiceStatusEnum } from '@/i18n/enums/DataKeyEnum'
 import { IUpdateService, updateService } from '@/http/routes/service.routes'
 import SelectFieldEnum from '../SelectFieldEnum'
+import { compareJSONObjects } from '@/utils/compareJSONObjects'
 
 interface TechnicianDashboardContentProps {}
 
@@ -35,9 +35,10 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
   const [companyData, setCompanyData] = useState<ICompany>();
   const [selectedEmployee, setSelectedEmployee] = useState<string>();
 
-  const [updateServiceFormData, setUpdateServiceFormData] = useState<UpdateServiceValidatorData>()
-  const [updateServiceFormErrors, setUpdateServiceFormErrors] = useState<{ [key in keyof UpdateServiceValidatorData]?: string }>({})
+  const updateServiceResetObject: UpdateServiceValidatorData = {orderItemId: ''}
 
+  const [updateServiceFormData, setUpdateServiceFormData] = useState<UpdateServiceValidatorData>(updateServiceResetObject)
+  const [updateServiceFormErrors, setUpdateServiceFormErrors] = useState<{ [key in keyof UpdateServiceValidatorData]?: string }>({})
 
   const loadCompanyData = async () => {
     setIsLoaded(false)
@@ -80,15 +81,19 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
     row3: 'status',
     row4: 'hasReport',
     storage1: 'id',
-    storage2: 'report'
+    storage2: 'report',
+    storage3: 'orderItemId'
   }
 
-  const services = (companyData?.orders || []).flatMap((order) => 
+  const activeOrders = (companyData?.orders || []).filter(order => order.status !== OrderStatusEnum.CANCELED)
+
+  const services = activeOrders.flatMap((order) => 
     order.orderItems
       .filter((item) => item.service)
       .map((item) => ({
         orderNumber: order?.number,
         id: item?.service?.id,
+        orderItemId: item?.service?.orderItemId,
         productDescription: item?.product?.description,
         employeeId: item?.service?.employeeId,
         status: item?.service?.status,
@@ -113,6 +118,7 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
 
       if (originalDataObject?.id && updateServiceFormData) {
         const entity: IUpdateService = {
+          orderItemId: updateServiceFormData.orderItemId,
           status: updateServiceFormData?.status !== originalDataObject.status ? updateServiceFormData?.status : undefined,
           report: updateServiceFormData?.report !== originalDataObject.report ? updateServiceFormData?.report : undefined,
         }
@@ -123,10 +129,11 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
       }
 
       loadCompanyData()
-      setUpdateServiceFormData(undefined);
+      setUpdateServiceFormData(updateServiceResetObject);
       closeModal();
 
     } catch (err) {
+      console.log(err)
       handleZodErrors<UpdateServiceValidatorData>(locale, err, setUpdateServiceFormErrors)
     }
   }
@@ -134,8 +141,9 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
   const returnServiceEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalDataObject: Partial<IService & {orderNumber: number; productDescription: string}> = data ? revertSingleRow(locale, data, servicesColumnMapping) : {};
 
-    if (!updateServiceFormData) {
+    if (compareJSONObjects(updateServiceFormData, updateServiceResetObject)) {
       setUpdateServiceFormData({
+        orderItemId: originalDataObject?.orderItemId!,
         status: originalDataObject?.status || undefined,
         report: originalDataObject?.report || undefined,
       });
@@ -148,7 +156,7 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
         isModal
         hasContentFade
         closeModal={closeModal}
-        resetDataFunction={() => {setUpdateServiceFormData(undefined); setUpdateServiceFormErrors({});}}
+        resetDataFunction={() => {setUpdateServiceFormData(updateServiceResetObject); setUpdateServiceFormErrors({});}}
       > 
         <GridContentWrapper columnQuantity={2}>
           <InputField  
@@ -218,7 +226,6 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
           data={servicesTableData}
           sortBy={translate(locale, TranslationKeysEnum.NAME)}
           hasTranslation
-          collapseItemsQuantity={2}
           editModalContent={returnServiceEditContentModal}
         />
       </ContentArea>
