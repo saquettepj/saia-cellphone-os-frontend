@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
+import { animations } from '@/styles/animations';
 
 interface InputFieldProps {
   marginOff?: boolean;
   label?: string;
+  labelButtonIcon?: {
+    function?: () => void
+    modalContent?: (closeModal: () => void) => React.ReactNode
+    iconPath: string
+  }
   placeholder?: string;
   type?: string;
   showLabel?: boolean;
@@ -42,8 +48,19 @@ const InputField: React.FC<InputFieldProps> = ({
   maxLength,
   mask,
   isTextArea = false,
+  labelButtonIcon,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [isLabelModalOpen, setIsLabelModalOpen] = useState(false);
+
+  const openLabelModal = (event: React.MouseEvent) => {
+      event.stopPropagation();
+      setIsLabelModalOpen(true);
+    };
+  
+    const closeLabelModal = () => {
+      setIsLabelModalOpen(false)
+    };
 
   const convertISOToDateFormat = (isoDate: string): string => {
     if (!isoDate) return '';
@@ -56,25 +73,33 @@ const InputField: React.FC<InputFieldProps> = ({
 
   const formatDateInput = (inputValue: string): string => {
     inputValue = inputValue.replace(/[^0-9]/g, '');
-
-    const day = parseInt(inputValue.slice(0, 2), 10);
-    if (day > 31) {
-      inputValue = `31${inputValue.slice(2)}`;
+  
+    if (inputValue.length >= 2) {
+      const day = parseInt(inputValue.slice(0, 2), 10);
+      const correctedDay = Math.min(day, 31);
+      inputValue = `${correctedDay.toString().padStart(2, '0')}${inputValue.slice(2)}`;
     }
-
-    if (inputValue.length > 2) {
+  
+    if (inputValue.length >= 4) {
       const month = parseInt(inputValue.slice(2, 4), 10);
-      if (month > 12) {
-        inputValue = `${inputValue.slice(0, 2)}12${inputValue.slice(4)}`;
+      const correctedMonth = Math.min(month, 12);
+      inputValue = `${inputValue.slice(0, 2)}${correctedMonth.toString().padStart(2, '0')}${inputValue.slice(4)}`;
+    }
+  
+    if (inputValue.length >= 6) {
+      const day = parseInt(inputValue.slice(0, 2), 10);
+      const month = parseInt(inputValue.slice(2, 4), 10);
+      const year = parseInt(inputValue.slice(4, 8), 10);
+  
+      const daysInMonth = new Date(year, month, 0).getDate();
+      if (day > daysInMonth) {
+        inputValue = `${daysInMonth.toString().padStart(2, '0')}${inputValue.slice(2)}`;
       }
     }
-
-    if (inputValue.length > 8) {
-      inputValue = inputValue.slice(0, 8);
-    }
-
+  
     return inputValue;
   };
+  
 
   const applyMask = (value: string, mask: string): string => {
     let maskedValue = '';
@@ -174,60 +199,77 @@ const InputField: React.FC<InputFieldProps> = ({
     : undefined;
 
   return (
-    <InputWrapper
-      disabled={disabled}
-      marginOff={marginOff}
-    >
-      <InputRow>
-        {showLabel && label && <InputLabel>{label}</InputLabel>}
-        {linkedLabelText && onLinkedLabelClick && (
-          <LinkedLabel onClick={onLinkedLabelClick}>
-            {linkedLabelText}
-          </LinkedLabel>
-        )}
-      </InputRow>
-      <InputRow>
-        {isTextArea ? (
-          <StyledTextArea
-            placeholder={placeholder}
-            value={displayedValue}
-            disabled={disabled}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            maxLength={effectiveMaxLength}
-            error={!!error}
-          />
-        ) : (
-          <StyledInput
-            type={inputType !== 'date' ? inputType : undefined}
-            placeholder={type === 'date' ? 'dd/mm/aaaa' : placeholder}
-            value={displayedValue}
-            disabled={disabled}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            maxLength={effectiveMaxLength}
-            error={!!error}
-          />
-        )}
-        {type === 'password' && !isTextArea && (
-          <ToggleVisibilityButton
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            disabled={disabled}
-          >
-            <img
-              src={showPassword ? '/images/openEyeIcon.png' : '/images/closeEyeIcon.png'}
-              alt={showPassword ? 'Hide password' : 'Show password'}
-              style={{
-                width: '20px',
-                height: '20px',
+    <>
+      {labelButtonIcon && labelButtonIcon.modalContent && isLabelModalOpen && labelButtonIcon.modalContent(closeLabelModal)}
+      <InputWrapper
+        disabled={disabled}
+        marginOff={marginOff}
+      >
+        <InputRow>
+          {showLabel && label && <InputLabel>{label}</InputLabel>}
+          {labelButtonIcon && (
+            <LabelButtonIcon
+              src={labelButtonIcon.iconPath}
+              alt="Label Button Icon"
+              onMouseDown={(e) => {
+                e.stopPropagation();
+                if (labelButtonIcon.function) {
+                  labelButtonIcon.function();
+                } else if (labelButtonIcon.modalContent) {
+                  openLabelModal(e);
+                }
               }}
             />
-          </ToggleVisibilityButton>
-        )}
-      </InputRow>
-      {error && <ErrorText text={error} />}
-    </InputWrapper>
+          )}
+          {linkedLabelText && onLinkedLabelClick && (
+            <LinkedLabel onClick={onLinkedLabelClick}>
+              {linkedLabelText}
+            </LinkedLabel>
+          )}
+        </InputRow>
+        <InputRow>
+          {isTextArea ? (
+            <StyledTextArea
+              placeholder={placeholder}
+              value={displayedValue}
+              disabled={disabled}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              maxLength={effectiveMaxLength}
+              error={!!error}
+            />
+          ) : (
+            <StyledInput
+              type={inputType !== 'date' ? inputType : undefined}
+              placeholder={type === 'date' ? 'dd/mm/aaaa' : placeholder}
+              value={displayedValue}
+              disabled={disabled}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              maxLength={effectiveMaxLength}
+              error={!!error}
+            />
+          )}
+          {type === 'password' && !isTextArea && (
+            <ToggleVisibilityButton
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              disabled={disabled}
+            >
+              <img
+                src={showPassword ? '/images/openEyeIcon.png' : '/images/closeEyeIcon.png'}
+                alt={showPassword ? 'Hide password' : 'Show password'}
+                style={{
+                  width: '20px',
+                  height: '20px',
+                }}
+              />
+            </ToggleVisibilityButton>
+          )}
+        </InputRow>
+        {error && <ErrorText text={error} />}
+      </InputWrapper>
+    </>
   );
 };
 
@@ -254,16 +296,33 @@ const InputLabel = styled('label', {
   color: '$textPrimary',
   opacity: '80%',
   letterSpacing: '-0.06px',
-  marginBottom: '$xs',
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+});
+
+const LabelButtonIcon = styled('img', {
+  display: 'flex',
+  marginLeft: '$xs',
+  marginRight: 'auto',
+  alignSelf: 'center',
+  width: '20px',
+  height: '20px',
+  cursor: 'pointer',
+  pointerEvents: 'all',
+  '&:hover': {
+    animation: `${animations.scaleUp} 0.3s forwards`,
+  },
+  '&:not(:hover)': {
+    animation: `${animations.scaleDown} 0.3s forwards`,
+  },
 });
 
 const InputRow = styled('div', {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+  marginBottom: '$xs',
   position: 'relative',
 });
 

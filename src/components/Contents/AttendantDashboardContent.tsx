@@ -946,6 +946,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         />
         <InputField
           label={translate(locale, TranslationKeysEnum.IMEI)}
+          labelButtonIcon={{function: () => window.open('https://www.gov.br/anatel/pt-br/assuntos/celular-legal/consulte-sua-situacao', '_blank'), iconPath: "/images/searchIcon.png"}}
           value={createOrderFormData?.IMEI || ''}
           onChange={handleCreateOrderFormDataChange('IMEI')}
           error={createOrderFormErrors.IMEI}
@@ -1409,6 +1410,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         />
         <InputField
           label={translate(locale, TranslationKeysEnum.IMEI)}
+          labelButtonIcon={{function: () => window.open('https://www.gov.br/anatel/pt-br/assuntos/celular-legal/consulte-sua-situacao', '_blank'), iconPath: "/images/searchIcon.png"}}
           value={updateOrderFormData?.IMEI || ''}
           onChange={handleUpdateOrderFormDataChange('IMEI')}
           error={updateOrderFormErrors.IMEI}
