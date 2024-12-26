@@ -35,7 +35,6 @@ import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i
 import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
 import { returnMask } from '@/utils/returnMask'
-import { toBackendDateISO } from '@/utils/formatDate'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -171,7 +170,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           CNPJ: updateCompanyFormData.CNPJ !== originalDataObject.CNPJ ? updateCompanyFormData.CNPJ : undefined,
           email: updateCompanyFormData.email !== originalDataObject.email ? updateCompanyFormData.email : undefined,
           emailChecked: updateCompanyFormData.emailChecked !== originalDataObject.emailChecked ? updateCompanyFormData.emailChecked : undefined,
-          payDate: updateCompanyFormData.payDate !== originalDataObject.payDate ? toBackendDateISO(updateCompanyFormData?.payDate) : undefined,
+          payDate: updateCompanyFormData.payDate !== originalDataObject.payDate ? updateCompanyFormData?.payDate : undefined,
         }
 
         await superUpdateCompany(originalDataObject?.id, entity)

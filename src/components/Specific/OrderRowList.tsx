@@ -362,12 +362,12 @@ const RowInputs = styled("div", {
 
 const SmallWrapper = styled('div', {
   display: 'flex',
-  width: '70%',
+  width: '55%',
 });
 
 const BigWrapper = styled('div', {
   display: 'flex',
-  width: '160%',
+  width: '170%',
 });
 
 const ButtonWrapper = styled("div", {

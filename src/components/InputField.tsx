@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { styled } from '@/styles';
 import ErrorText from './ErrorText';
 import { animations } from '@/styles/animations';
+import { toBackendDateISO, toFrontDateISO } from '@/utils/formatDate';
 
 interface InputFieldProps {
   marginOff?: boolean;
@@ -24,6 +25,7 @@ interface InputFieldProps {
   allowNumbersOnly?: boolean;
   isFloatNumber?: boolean;
   currency?: boolean;
+  endSymbol?: string;
   disableCopyPaste?: boolean;
   maxLength?: number;
   isTextArea?: boolean;
@@ -49,6 +51,7 @@ const InputField: React.FC<InputFieldProps> = ({
   mask,
   isTextArea = false,
   labelButtonIcon,
+  endSymbol
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLabelModalOpen, setIsLabelModalOpen] = useState(false);
@@ -62,43 +65,46 @@ const InputField: React.FC<InputFieldProps> = ({
       setIsLabelModalOpen(false)
     };
 
-  const convertISOToDateFormat = (isoDate: string): string => {
-    if (!isoDate) return '';
-    const date = new Date(isoDate);
-    const day = String(date.getUTCDate()).padStart(2, '0');
-    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-    const year = date.getUTCFullYear();
-    return `${day}${month}${year}`;
-  };
-
-  const formatDateInput = (inputValue: string): string => {
-    inputValue = inputValue.replace(/[^0-9]/g, '');
-  
-    if (inputValue.length >= 2) {
-      const day = parseInt(inputValue.slice(0, 2), 10);
-      const correctedDay = Math.min(day, 31);
-      inputValue = `${correctedDay.toString().padStart(2, '0')}${inputValue.slice(2)}`;
-    }
-  
-    if (inputValue.length >= 4) {
-      const month = parseInt(inputValue.slice(2, 4), 10);
-      const correctedMonth = Math.min(month, 12);
-      inputValue = `${inputValue.slice(0, 2)}${correctedMonth.toString().padStart(2, '0')}${inputValue.slice(4)}`;
-    }
-  
-    if (inputValue.length >= 6) {
-      const day = parseInt(inputValue.slice(0, 2), 10);
-      const month = parseInt(inputValue.slice(2, 4), 10);
-      const year = parseInt(inputValue.slice(4, 8), 10);
-  
-      const daysInMonth = new Date(year, month, 0).getDate();
-      if (day > daysInMonth) {
-        inputValue = `${daysInMonth.toString().padStart(2, '0')}${inputValue.slice(2)}`;
+    const formatDateInput = (inputValue: string): string => {
+      inputValue = inputValue.replace(/[^0-9]/g, '');
+    
+      if (inputValue.length > 8) {
+        inputValue = inputValue.slice(0, 8);
       }
-    }
-  
-    return inputValue;
-  };
+    
+      if (inputValue.length >= 2) {
+        const day = parseInt(inputValue.slice(0, 2), 10);
+        const correctedDay = Math.min(day, 31);
+        inputValue = `${correctedDay.toString().padStart(2, '0')}${inputValue.slice(2)}`;
+      }
+    
+      if (inputValue.length >= 4) {
+        const month = parseInt(inputValue.slice(2, 4), 10);
+        const correctedMonth = Math.min(month, 12)
+        inputValue = `${inputValue.slice(0, 2)}${correctedMonth.toString().padStart(2, '0')}${inputValue.slice(4)}`;
+      }
+    
+      if (inputValue.length === 8) {
+        const day = parseInt(inputValue.slice(0, 2), 10);
+        const month = parseInt(inputValue.slice(2, 4), 10);
+        let year = parseInt(inputValue.slice(4, 8), 10);
+    
+        const daysInMonth = new Date(year, month, 0).getDate();
+        if (day > daysInMonth) {
+          inputValue = `${daysInMonth.toString().padStart(2, '0')}${inputValue.slice(2)}`;
+        }
+    
+        const currentYear = new Date().getFullYear();
+        year = Math.max(1900, Math.min(year, currentYear + 1));
+        inputValue = `${inputValue.slice(0, 4)}${year}`;
+      }
+    
+      if (inputValue.length === 8) {
+        inputValue = toBackendDateISO(inputValue) || '';
+      }
+    
+      return inputValue;
+    };
   
 
   const applyMask = (value: string, mask: string): string => {
@@ -135,14 +141,7 @@ const InputField: React.FC<InputFieldProps> = ({
         inputValue = inputValue.replace(/[^0-9]/g, '');
       }
 
-      if (isFloatNumber) {
-        if (inputValue !== '') {
-          const numericValue = parseFloat(inputValue);
-          inputValue = !isNaN(numericValue) ? numericValue.toString() : '';
-        }
-      }
-
-      if (currency) {
+      if (currency || isFloatNumber) {
         if (inputValue !== '') {
           const numericValue = parseFloat(inputValue.replace(/[^\d]/g, ''));
           inputValue = !isNaN(numericValue) ? (numericValue / 100).toFixed(2) : '';
@@ -170,7 +169,7 @@ const InputField: React.FC<InputFieldProps> = ({
   const getDisplayValue = (): string => {
     if (type === 'date') {
       return typeof value === 'string' && value.includes('T')
-        ? applyMask(convertISOToDateFormat(value), 'xx/xx/xxxx')
+        ? applyMask(toFrontDateISO(value), 'xx/xx/xxxx')
         : applyMask(String(value), 'xx/xx/xxxx')
     }
 
@@ -179,6 +178,10 @@ const InputField: React.FC<InputFieldProps> = ({
         style: 'currency',
         currency: 'BRL',
       }).format(Number(value) || 0);
+    }
+
+    if (isFloatNumber) {
+      return !isNaN(Number(value)) ? Number(value).toFixed(2) : "0.00";
     }
 
     if (mask && value) {
@@ -250,6 +253,7 @@ const InputField: React.FC<InputFieldProps> = ({
               error={!!error}
             />
           )}
+          {endSymbol && <Symbol>{endSymbol}</Symbol>}
           {type === 'password' && !isTextArea && (
             <ToggleVisibilityButton
               type="button"
@@ -354,6 +358,15 @@ const StyledInput = styled('input', {
       },
     },
   },
+});
+
+const Symbol = styled('span', {
+  position: 'absolute',
+  right: '$lg',
+  color: '$textSecondary',
+  pointerEvents: 'none',
+  fontSize: '$md',
+  fontWeight: 600,
 });
 
 const StyledTextArea = styled('textarea', {

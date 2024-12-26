@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum } from "@/i18n/enums/DataKeyEnum";
+import { isBackendDateISO } from "@/utils/formatDate";
 
 export const UpdateOrderValidator = z
   .object({
@@ -13,21 +14,15 @@ export const UpdateOrderValidator = z
     status: z.nativeEnum(OrderStatusEnum, {
       message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED,
     }).optional(),
-    payDate: z
-      .string()
-      .min(1 , { message: TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED })
-      .optional(),
+    payDate: z.string().refine(isBackendDateISO, { message: TranslationKeysEnum.VALIDATION_VALID_DATE }).optional(),
     paymentMethod: z.nativeEnum(PaymentMethodEnum, {
       message: TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED,
     }).optional(),
     paymentStatus: z.nativeEnum(PaymentStatusEnum, {
       message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED,
     }).optional(),
-    firstDueDate: z
-      .string()
-      .min(1, { message: TranslationKeysEnum.VALIDATION_FIRST_DUE_DATE_REQUIRED })
-      .optional(),
-    dueDate: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).optional(),
+    firstDueDate: z.string().refine(isBackendDateISO, { message: TranslationKeysEnum.VALIDATION_VALID_DATE }).optional(),
+    dueDate: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).max(28, {message: TranslationKeysEnum.VALIDATION_QUANTITY_MAXIMUM}).optional(),
     numberOfInstallments: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).optional(),
     interest: z.number().min(0, { message: TranslationKeysEnum.VALIDATION_VALUE_POSITIVE }).optional(),
     description: z.string().optional(),

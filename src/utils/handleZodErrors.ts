@@ -10,3 +10,16 @@ export function handleZodErrors<T>(locale: ILocale, err: unknown, setErrors: Set
     setErrors(fieldErrors)
   }
 }
+
+type ErrorState<T> = { [key in keyof T]?: string | undefined };
+
+export function setFieldError<T>(
+  field: keyof T,
+  value: string | undefined,
+  setErrors: React.Dispatch<React.SetStateAction<ErrorState<T>>>
+): void {
+  setErrors((prevErrors) => ({
+    ...prevErrors,
+    [field]: value,
+  }));
+}

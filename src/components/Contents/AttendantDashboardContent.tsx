@@ -15,7 +15,7 @@ import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
 import { IClient } from '@/interfaces/IClient'
 import { createClient, deleteClient, ICreateClientWithAddress, IUpdateClient, updateClient } from '@/http/routes/client.routes'
 import { toast } from 'react-toastify'
-import { handleZodErrors } from '@/utils/handleZodErrors'
+import { handleZodErrors, setFieldError } from '@/utils/handleZodErrors'
 import CustomButton from '../CustomButton'
 import FormContainer from '../FormContainer'
 import InputField from '../InputField'
@@ -54,7 +54,7 @@ import { handleZodErrorsOnArray } from '@/utils/handleZodErrorsOnArray'
 import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, UpdateOrderItemValidatorData } from '@/validators/UpdateOrderItemsValidator'
 import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
-import { toBackendDateISO } from '@/utils/formatDate'
+import { simulateInstallmentsOptions } from '@/utils/simulateInstallmentsOptions'
 
 interface AttendantDashboardContentProps {}
 
@@ -750,6 +750,10 @@ const ordersColumnMapping = {
   storage7: 'IMEI',
   storage8: 'description',
   storage9: 'payDate',
+  storage10: 'firstDueDate',
+  storage11: 'dueDate',
+  storage12: 'numberOfInstallments',
+  storage13: 'interest',
 }
 
 const ordersMaskConfig = [
@@ -780,11 +784,22 @@ const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) 
     }
 
     if (field === "paymentMethod") {
-      updatedData.payDate = undefined;
-      updatedData.firstDueDate = undefined;
-      updatedData.dueDate = undefined;
-      updatedData.numberOfInstallments = undefined;
-      updatedData.interest = undefined;
+      if (value === PaymentMethodEnum.INSTALLMENTS) {
+        updatedData.payDate = undefined;
+        updatedData.firstDueDate = '';
+        updatedData.dueDate = 0;
+        updatedData.numberOfInstallments = 0;
+        updatedData.interest = 0;
+      } else {
+        updatedData.firstDueDate = undefined;
+        updatedData.dueDate = undefined;
+        updatedData.numberOfInstallments = undefined;
+        updatedData.interest = undefined;
+      }
+    }
+
+    if (!!updatedData.firstDueDate && !!updatedData.dueDate && !!updatedData.numberOfInstallments) {
+      setFieldError('paymentMethod', undefined, setCreateOrderFormErrors);
     }
 
     return updatedData;
@@ -842,6 +857,7 @@ const addCreateOrderItem = () => {
 };
 
 const handleCreateOrderSubmit = async (closeModal: () => void) => {
+  console.log(createOrderFormData)
   try {
     CreateOrderValidator.parse(createOrderFormData)
     CreateOrderItemsArrayValidator.parse(createOrderItemsFormData)
@@ -854,7 +870,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       employeeId: createOrderFormData?.employeeId,
       type: createOrderFormData?.type,
       status: createOrderFormData?.status,
-      payDate: createOrderFormData?.payDate && toBackendDateISO(createOrderFormData?.payDate),
+      payDate: createOrderFormData?.payDate,
       paymentMethod: createOrderFormData?.paymentMethod,
       paymentStatus: createOrderFormData?.paymentStatus,
       firstDueDate: createOrderFormData?.firstDueDate,
@@ -890,6 +906,8 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
 const employeesOptions = generateOptionsDataWithLabel(companyData?.employees || [], 'name', 'id')
 const clientsOptions = generateOptionsDataWithLabel(companyData?.clients || [], 'name', 'id')
 const createOrderPrice = getCreateOrderItemsTotalPrice()
+
+const simulateOptions = simulateInstallmentsOptions(locale, createOrderPrice, createOrderFormData?.numberOfInstallments, createOrderFormData?.interest)
 
 const returnCreateOrderContentModal = (closeModal: () => void) => {
   return (
@@ -987,15 +1005,17 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         <InputField
           disabled={createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.DUE_DATE)}
-          type="date"
+          allowNumbersOnly
+          maxLength={2}
           value={createOrderFormData?.dueDate || ''}
-          onChange={(value) => handleCreateOrderFormDataChange('dueDate')(value)}
+          onChange={(value) => handleCreateOrderFormDataChange('dueDate')(Number(value))}
           error={createOrderFormErrors.dueDate}
         />
         <InputField
           disabled={createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.NUMBER_OF_INSTALLMENTS)}
           allowNumbersOnly
+          maxLength={2}
           value={createOrderFormData?.numberOfInstallments || ''}
           onChange={(value) =>
             handleCreateOrderFormDataChange('numberOfInstallments')(Number(value))
@@ -1005,13 +1025,20 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         <InputField
           disabled={createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.INTEREST)}
+          isFloatNumber
           maxLength={5}
-          allowNumbersOnly
+          endSymbol='%'
           value={createOrderFormData?.interest || ''}
           onChange={(value) =>
             handleCreateOrderFormDataChange('interest')(Number(value))
           }
           error={createOrderFormErrors.interest}
+        />
+        <SelectField
+          label={translate(locale, TranslationKeysEnum.INSTALLMENT_SIMULATION)}
+          options={simulateOptions}
+          value={simulateOptions[0]?.value || ''}
+          onChange={() => {}}
         />
       </GridContentWrapper>}
       <CheckListDescription
@@ -1049,7 +1076,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
   );
 };
 
-const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) => (value: string | number | undefined) => {
+const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData, originalDataObject?: Partial<IOrder>) => (value: string | number | undefined) => {
   setUpdateOrderFormData((prevData) => {
     const updatedData = { ...prevData, [field]: value };
 
@@ -1062,11 +1089,24 @@ const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData) 
     }
 
     if (field === "paymentMethod") {
-      updatedData.payDate = undefined;
-      updatedData.firstDueDate = undefined;
-      updatedData.dueDate = undefined;
-      updatedData.numberOfInstallments = undefined;
-      updatedData.interest = undefined;
+      if (value !== PaymentMethodEnum.INSTALLMENTS) {
+        updatedData.payDate = originalDataObject?.payDate || undefined
+        updatedData.firstDueDate =  undefined
+        updatedData.dueDate =  undefined
+        updatedData.numberOfInstallments = undefined
+        updatedData.interest = undefined
+      } 
+      else {
+        updatedData.payDate = undefined
+        updatedData.firstDueDate = originalDataObject?.firstDueDate || undefined
+        updatedData.dueDate = originalDataObject?.dueDate || undefined
+        updatedData.numberOfInstallments = originalDataObject?.numberOfInstallments || undefined
+        updatedData.interest = originalDataObject?.interest || undefined
+      }
+    }
+
+    if (!!updatedData.firstDueDate && !!updatedData.dueDate && !!updatedData.numberOfInstallments) {
+      setFieldError('paymentMethod', undefined, setCreateOrderFormErrors);
     }
 
     return updatedData;
@@ -1115,13 +1155,13 @@ const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, clos
         employeeId: updateOrderFormData?.employeeId !== originalDataObject?.employeeId ? updateOrderFormData.employeeId : undefined,
         type: updateOrderFormData?.type !== originalDataObject?.type ? updateOrderFormData?.type : undefined,
         status: updateOrderFormData?.status !== originalDataObject?.status ? updateOrderFormData?.status : undefined,
-        payDate: updateOrderFormData?.payDate !== originalDataObject?.payDate ? toBackendDateISO(updateOrderFormData.payDate) : undefined,
-        paymentMethod: updateOrderFormData?.paymentMethod !== originalDataObject?.paymentMethod ? updateOrderFormData.paymentMethod : undefined,
+        payDate: updateOrderFormData?.payDate !== originalDataObject?.payDate ? updateOrderFormData.payDate : undefined,
+        paymentMethod: updateOrderFormData?.paymentMethod || undefined,
         paymentStatus: updateOrderFormData?.paymentStatus !== originalDataObject?.paymentStatus ? updateOrderFormData.paymentStatus : undefined,
-        firstDueDate: updateOrderFormData?.firstDueDate !== originalDataObject?.firstDueDate ? updateOrderFormData.firstDueDate : undefined,
-        dueDate: updateOrderFormData?.dueDate !== originalDataObject?.dueDate ? updateOrderFormData.dueDate : undefined,
-        numberOfInstallments: updateOrderFormData?.numberOfInstallments !== originalDataObject?.numberOfInstallments ? updateOrderFormData.numberOfInstallments : undefined,
-        interest: updateOrderFormData?.interest !== originalDataObject?.interest ? updateOrderFormData.interest : undefined,
+        firstDueDate: updateOrderFormData?.firstDueDate || undefined,
+        dueDate: updateOrderFormData?.dueDate || undefined,
+        numberOfInstallments: updateOrderFormData?.numberOfInstallments || undefined,
+        interest: updateOrderFormData?.interest || undefined,
         description: updateOrderFormData?.description !== originalDataObject?.description ? updateOrderFormData.description : undefined,
         orderItems: updateOrderItemsFormData?.map((item, index) => ({
           id: item.id,
@@ -1142,6 +1182,7 @@ const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, clos
     
     loadCompanyData()
     setUpdateOrderFormData(undefined);
+    setUpdateOrderFormErrors({})
     setUpdateOrderItemsFormData([])
     closeModal();
 
@@ -1165,6 +1206,8 @@ const getUpdateOrderItemsTotalPrice = (): number => {
 };
 
 const updateOrderPrice = getUpdateOrderItemsTotalPrice()
+
+const simulateOnUpdateOptions = simulateInstallmentsOptions(locale, updateOrderPrice, updateOrderFormData?.numberOfInstallments, updateOrderFormData?.interest)
 
 const removeUpdateOrderItem = (index: number) => {
   setUpdateOrderItemsFormData((prevData) =>
@@ -1321,8 +1364,6 @@ const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: st
 const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
   const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
 
-  console.log(originalDataObject?.payDate)
-
     if (!updateOrderFormData) {
       setUpdateOrderFormData({
         IMEI: originalDataObject?.IMEI || undefined,
@@ -1419,7 +1460,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAYMENT_METHOD)}
           enumObject={PaymentMethodEnum}
           value={updateOrderFormData?.paymentMethod || ''}
-          onChange={handleUpdateOrderFormDataChange('paymentMethod')}
+          onChange={handleUpdateOrderFormDataChange('paymentMethod', originalDataObject)}
           error={updateOrderFormErrors.paymentMethod}
         />
         <SelectFieldEnum
@@ -1451,15 +1492,17 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         <InputField
           disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.DUE_DATE)}
-          type="date"
+          allowNumbersOnly
+          maxLength={2}
           value={updateOrderFormData?.dueDate || ''}
-          onChange={(value) => handleUpdateOrderFormDataChange('dueDate')(value)}
+          onChange={(value) => handleUpdateOrderFormDataChange('dueDate')(Number(value))}
           error={updateOrderFormErrors.dueDate}
         />
         <InputField
           disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.NUMBER_OF_INSTALLMENTS)}
           allowNumbersOnly
+          maxLength={2}
           value={updateOrderFormData?.numberOfInstallments || ''}
           onChange={(value) =>
             handleUpdateOrderFormDataChange('numberOfInstallments')(Number(value))
@@ -1469,13 +1512,20 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         <InputField
           disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.INTEREST)}
+          isFloatNumber
           maxLength={5}
-          allowNumbersOnly
+          endSymbol='%'
           value={updateOrderFormData?.interest || ''}
           onChange={(value) =>
             handleUpdateOrderFormDataChange('interest')(Number(value))
           }
           error={updateOrderFormErrors.interest}
+        />
+        <SelectField
+          label={translate(locale, TranslationKeysEnum.INSTALLMENT_SIMULATION)}
+          options={simulateOnUpdateOptions}
+          value={simulateOnUpdateOptions[0]?.value || ''}
+          onChange={() => {}}
         />
       </GridContentWrapper>}
       <InputField

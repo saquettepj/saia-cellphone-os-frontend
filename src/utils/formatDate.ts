@@ -22,6 +22,15 @@ export function formatDateToLocale(locale: ILocale, dateString: Date | string | 
   return `${month}/${day}/${year}`;
 }
 
+export function toFrontDateISO(backendDateISO: string): string {
+  if (!backendDateISO) return '';
+  const date = new Date(backendDateISO);
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+  return `${day}${month}${year}`;
+}
+
 export function toBackendDateISO(dateInput: string | undefined): string | undefined {
   if (!dateInput) return undefined;
 
@@ -37,5 +46,25 @@ export function toBackendDateISO(dateInput: string | undefined): string | undefi
     return date.toISOString();
   }
 
-  return undefined; 
+  return 'invalidDate'; 
 }
+
+export const isBackendDateISO = (dateAsString: string): boolean => {
+  const isoRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+
+  if (!isoRegex.test(dateAsString)) {
+    return false;
+  }
+
+  const date = new Date(dateAsString);
+  if (isNaN(date.getTime())) {
+    return false;
+  }
+
+  const year = date.getUTCFullYear();
+  if (year <= 1900) {
+    return false;
+  }
+
+  return true;
+};

@@ -6,7 +6,7 @@ import { translate } from '@/i18n/translate'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { useLocale } from './Contexts/LocaleContext'
 
-interface SelectOption {
+export interface SelectOption {
   value: string | number
   label: string
 }

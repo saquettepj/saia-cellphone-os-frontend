@@ -32,6 +32,7 @@ export const en = {
   [OrderTypeEnum.SALE]: "Sale",
 
   [PaymentMethodEnum.PIX]: "Pix",
+  [PaymentMethodEnum.CASH]: "Cash",
   [PaymentMethodEnum.DEBIT_CARD]: "Debit Card",
   [PaymentMethodEnum.CREDIT_CARD]: "Credit Card",
   [PaymentMethodEnum.ESTIMATE]: "Estimate",
@@ -104,6 +105,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "Payment date is required.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "Payment method is required.",
   [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "Quantity must be at least 1.",
+  [TranslationKeysEnum.VALIDATION_QUANTITY_MAXIMUM]: "Quantity must not exceed the maximum limit.",
   [TranslationKeysEnum.VALIDATION_CPF_LENGTH]: "CPF must be exactly 11 digits.",
   [TranslationKeysEnum.VALIDATION_CPF_NUMERIC]: "CPF must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_PHONE_REQUIRED]: "Phone number is required.",
@@ -249,6 +251,9 @@ export const en = {
   [TranslationKeysEnum.REPORT]: "Report",
   [TranslationKeysEnum.TECHNICAL_REPORT]: "Technical Report",
   [TranslationKeysEnum.ATTENDANT_NAME]: "Attendant Name",
+  [TranslationKeysEnum.INSTALLMENT_SIMULATION]: "Installment Simulation",
+  [TranslationKeysEnum.TOTAL_WITH_INTEREST_PREFIX]: "of R$",
+  [TranslationKeysEnum.INSTALLMENT_LABEL]: "Installment",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
