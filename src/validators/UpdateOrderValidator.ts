@@ -35,7 +35,6 @@ export const UpdateOrderValidator = z
       (data.firstDueDate &&
         data.dueDate &&
         data.numberOfInstallments &&
-        data.amountPaid &&
         data.interest !== undefined),
     {
       message: TranslationKeysEnum.VALIDATION_FIELDS_REQUIRED_INSTALLMENTS,
@@ -48,7 +47,6 @@ export const UpdateOrderValidator = z
       (!data.firstDueDate &&
         !data.dueDate &&
         !data.numberOfInstallments &&
-        !data.amountPaid &&
         !data.interest),
     {
       message: TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS,

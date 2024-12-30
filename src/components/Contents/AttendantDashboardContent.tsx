@@ -556,6 +556,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     const selectedClientWithAllData = (companyData?.clients || []).find((client) => client.id === originalClientDataObject.id);
 
     if (compareJSONObjects(updateClientAddressFormData, addressResetObject) && selectedClientWithAllData?.address) {
+      setWithClientAddress(true)
       setUpdateClientAddressFormData({
       country: 'Brasil',
       zipCode: selectedClientWithAllData.address?.zipCode || '',
@@ -919,6 +920,7 @@ const addCreateOrderItem = () => {
 
 const handleCreateOrderSubmit = async (closeModal: () => void) => {
   try {
+    console.log(createOrderFormData)
     CreateOrderValidator.parse(createOrderFormData)
     CreateOrderItemsArrayValidator.parse(createOrderItemsFormData)
     
@@ -1216,6 +1218,7 @@ const handleUpdateOrderItemsChange = (
 
 const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, closeModal: () => void) => {
   try {
+    console.log(updateOrderFormData)
     UpdateOrderValidator.parse(updateOrderFormData)
     UpdateOrderItemsArrayValidator.parse(updateOrderItemsFormData)
 

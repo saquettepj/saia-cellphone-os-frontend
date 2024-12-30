@@ -21,6 +21,7 @@ import { fetchAddressByCep } from '@/http/routes/external.routes'
 import { CreateCompanyAddressValidator, CreateCompanyAddressValidatorData } from '@/validators/CreateCompanyAddressValidator'
 import { UpdateCompanyConfigValidator, UpdateCompanyConfigValidatorData } from '@/validators/UpdateCompanyConfigValidator'
 import CheckboxWithLabel from '../CheckboxWithLabel'
+import Separator from '../Separator'
 
 interface UserSettingsContentProps {}
 
@@ -250,9 +251,10 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
             onChange={handleCompanyConfigFormDataChange('textMessage')}
             error={updateCompanyConfigFormErrors.textMessage}
           />
+          <Separator size='equal' margin='xl'/>
           <CheckboxWithLabel
             align='start'
-            marginTop='xxl'
+            marginTop='none'
             label={translate(locale, TranslationKeysEnum.SHOW_COST)}
             checked={updateCompanyConfigFormData.hasCost}
             onChange={handleCompanyConfigFormDataChange('hasCost')}
