@@ -9,6 +9,7 @@ import AttendantDashboardContent from '../Contents/AttendantDashboardContent'
 import { useLocale } from '../Contexts/LocaleContext'
 import AttendantListsContent from '../Contents/AttendantListsContent'
 import TechnicianDashboardContent from '../Contents/TechnicianDashboardContent'
+import UserSettingsContent from '../Contents/UserSettingsContent'
 
 interface UserPageProps {}
 
@@ -40,7 +41,7 @@ const UserPage: React.FC<UserPageProps> = () => {
     { 
       icon: '/images/settingsIcon.png', 
       label: translate(locale, TranslationKeysEnum.SIDEBAR_SETTINGS), 
-      onClick: () => setContent(<></>),
+      onClick: () => setContent(<UserSettingsContent />),
     },
     { 
       icon: '/images/logoutIcon.png', 

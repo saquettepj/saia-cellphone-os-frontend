@@ -23,12 +23,10 @@ export const simulateInstallmentsOptions = (
     label: `${translate(locale, TranslationKeysEnum.TOTAL)}: ${totalWithInterest.toFixed(2)}`,
   });
   
-  for (let i = 1; i <= numberOfInstallments; i++) {
-    options.push({
-      value: i + 1,
-      label: `${translate(locale, TranslationKeysEnum.INSTALLMENT_LABEL)} ${i} ${translate(locale, TranslationKeysEnum.TOTAL_WITH_INTEREST_PREFIX)} ${installmentValue.toFixed(2)}`,
-    });
-  }
+  options.push({
+    value: '1',
+    label: `${translate(locale, TranslationKeysEnum.INSTALLMENT_LABEL)} ${translate(locale, TranslationKeysEnum.TOTAL_WITH_INTEREST_PREFIX)} ${installmentValue.toFixed(2)}`,
+  });
 
   return options;
 };

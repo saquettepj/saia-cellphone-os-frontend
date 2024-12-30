@@ -1,0 +1,309 @@
+import React, { useEffect, useState } from 'react'
+import { styled } from '@/styles'
+import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
+import { translate } from '@/i18n/translate'
+import { getCompany, IUpdateCompanyHasCost, IUpdateCompanyTextMessage, updateCompanyHasCost, updateCompanyTextMessage } from '@/http/routes/company.routes'
+import Loading from '../Loading'
+import { ICompany } from '@/interfaces/ICompany'
+import { useLocale } from '../Contexts/LocaleContext'
+import { useCompany } from '../Contexts/CompanyContext'
+import { createCompanyAddress, IUpdateCompanyAddress, updateCompanyAddress } from '@/http/routes/address.routes'
+import { toast } from 'react-toastify'
+import { handleZodErrors } from '@/utils/handleZodErrors'
+import GridContentWrapper from '../GridContentWrapper'
+import InputField from '../InputField'
+import CustomButton from '../CustomButton'
+import { compareJSONObjects } from '@/utils/compareJSONObjects'
+import { returnMask } from '@/utils/returnMask'
+import { BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
+import SelectFieldEnum from '../SelectFieldEnum'
+import { fetchAddressByCep } from '@/http/routes/external.routes'
+import { CreateCompanyAddressValidator, CreateCompanyAddressValidatorData } from '@/validators/CreateCompanyAddressValidator'
+import { UpdateCompanyConfigValidator, UpdateCompanyConfigValidatorData } from '@/validators/UpdateCompanyConfigValidator'
+import CheckboxWithLabel from '../CheckboxWithLabel'
+
+interface UserSettingsContentProps {}
+
+const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
+  const { company } = useCompany();
+  const { locale } = useLocale();
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
+  const companyConfigResetObject = {hasCost: false, textMessage: 'undefined'} as UpdateCompanyConfigValidatorData
+
+  const [updateCompanyAddressFormData, setUpdateCompanyAddressFormData] = useState<CreateCompanyAddressValidatorData>(addressResetObject)
+  const [updateCompanyAddressFormErrors, setUpdateCompanyAddressFormErrors] = useState<{ [key in keyof CreateCompanyAddressValidatorData]?: string }>({})
+
+  const [updateCompanyConfigFormData, setUpdateCompanyConfigFormData] = useState<UpdateCompanyConfigValidatorData>(companyConfigResetObject)
+  const [updateCompanyConfigFormErrors, setUpdateCompanyConfigFormErrors] = useState<{ [key in keyof UpdateCompanyConfigValidatorData]?: string }>({})
+
+  const [companyData, setCompanyData] = useState<ICompany>();
+
+  const loadCompanyData = async () => {
+      setIsLoaded(false)
+      if (company?.id) {
+        getCompany(company.id).then((response) => setCompanyData(response.company)).catch(() => {})
+      }
+      setIsLoaded(true)
+    };
+  
+  useEffect(() => {
+    loadCompanyData()
+  }, []);
+
+  const handleCepChange = (() => {
+    let isFetching = false;
+  
+    return async (value: string) => {
+      const sanitizedValue = value.replace(/\D/g, '');
+      handleCompanyAddressFormDataChange('zipCode')(sanitizedValue);
+  
+      if (sanitizedValue.length === 8 && !isFetching) {
+        isFetching = true;
+  
+        fetchAddressByCep(sanitizedValue)
+          .then((address) => {
+            setUpdateCompanyAddressFormData((prevData) => ({
+              ...prevData,
+              street: address.logradouro,
+              neighborhood: address.bairro,
+              city: address.localidade,
+              state: address.uf,
+            }));
+          })
+          .catch((error) => {
+            toast.error(error.message);
+          })
+          .finally(() => {
+            isFetching = false;
+          });
+      }
+    };
+  })();
+
+  const handleCompanyAddressFormDataChange = (field: keyof CreateCompanyAddressValidatorData) => (value: string) => {
+    setUpdateCompanyAddressFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompanyAddressFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanyAddressSubmit = async () => {
+    try {
+      CreateCompanyAddressValidator.parse({...updateCompanyAddressFormData, country: 'Brasil'})
+
+      if (companyData && updateCompanyAddressFormData) {
+        const entity: IUpdateCompanyAddress = {
+          country: 'Brasil',
+          city: updateCompanyAddressFormData.city !== companyData.address?.city ? updateCompanyAddressFormData.city : undefined,
+          state: updateCompanyAddressFormData.state !== companyData.address?.state ? updateCompanyAddressFormData.state : undefined,
+          neighborhood: updateCompanyAddressFormData.neighborhood !== companyData.address?.neighborhood ? updateCompanyAddressFormData.neighborhood : undefined,
+          street: updateCompanyAddressFormData.street !== companyData.address?.street ? updateCompanyAddressFormData.street : undefined,
+          streetNumber: updateCompanyAddressFormData.streetNumber !== companyData.address?.streetNumber ? updateCompanyAddressFormData.streetNumber : undefined,
+          zipCode: updateCompanyAddressFormData.zipCode !== companyData.address?.zipCode ? updateCompanyAddressFormData.zipCode : undefined,
+        }
+
+        if (!!companyData.address) {
+          await updateCompanyAddress(entity)
+        } else {
+          await createCompanyAddress(entity)
+        }
+
+        toast.success(translate(locale, TranslationKeysEnum.ADDRESS_UPDATE_SUCCESS))
+      }
+
+    } catch (error) {
+      handleZodErrors<CreateCompanyAddressValidatorData>(locale, error, setUpdateCompanyAddressFormErrors)
+    }
+  }
+
+  const handleCompanyConfigFormDataChange = (field: keyof UpdateCompanyConfigValidatorData) => (value: string | boolean) => {
+    setUpdateCompanyConfigFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompanyConfigFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanyConfigSubmit = async () => {
+    try {
+      UpdateCompanyConfigValidator.parse(updateCompanyConfigFormData)
+
+      if (companyData && updateCompanyAddressFormData) {
+        const entity: IUpdateCompanyHasCost & IUpdateCompanyTextMessage = {
+          hasCost: (updateCompanyConfigFormData.hasCost !== companyData.hasCost) ? updateCompanyConfigFormData.hasCost : undefined,
+          textMessage: updateCompanyConfigFormData.textMessage !== companyData.textMessage ? updateCompanyConfigFormData.textMessage : undefined,
+        }
+
+        if (entity?.hasCost !== undefined) {
+          await updateCompanyHasCost({ hasCost: entity.hasCost})
+        }
+
+        if (entity.textMessage !== undefined) {
+          await updateCompanyTextMessage({ textMessage: entity.textMessage})
+        }
+
+        toast.success(translate(locale, TranslationKeysEnum.SYSTEM_CONFIGURATION_UPDATED_SUCCESS))
+      }
+
+    } catch (error) {
+      handleZodErrors<UpdateCompanyConfigValidatorData>(locale, error, setUpdateCompanyConfigFormErrors)
+    }
+  }
+
+
+  if (!isLoaded) {
+    return <Loading isLoading={!isLoaded} size='lg'/>
+  } else {
+    if (compareJSONObjects(updateCompanyAddressFormData, addressResetObject) && companyData?.address) {
+      setUpdateCompanyAddressFormData({
+      country: 'Brasil',
+      zipCode: companyData.address?.zipCode || '',
+      city: companyData.address?.city || '',
+      state: companyData.address?.state || '',
+      neighborhood: companyData.address?.neighborhood || '',
+      street: companyData.address?.street || '',
+      streetNumber: companyData.address?.streetNumber || '',
+      });
+    }
+
+    if (compareJSONObjects(updateCompanyConfigFormData, companyConfigResetObject) && !!companyData) {
+      setUpdateCompanyConfigFormData({
+        hasCost: companyData.hasCost || false,
+        textMessage: companyData.textMessage || '',
+      });
+    }
+
+    return (
+      <ContentArea>
+        <DashboardTitle>{translate(locale, TranslationKeysEnum.SETTINGS_PANEL)}</DashboardTitle>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.COMPANY_ADDRESS)}</ContentTitle>
+          <GridContentWrapper columnQuantity={2}>
+            <InputField
+              disabled
+              disableCopyPaste
+              label={translate(locale, TranslationKeysEnum.COUNTRY)}
+              type='text'
+              value={'Brasil'}
+              onChange={() => {}}
+              error={updateCompanyAddressFormErrors.country}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.ZIP_CODE)}
+              type='text'
+              allowNumbersOnly
+              maxLength={8}
+              placeholder={returnMask.CEP}
+              mask={returnMask.CEP}
+              value={updateCompanyAddressFormData?.zipCode || ''}
+              onChange={handleCepChange}
+              error={updateCompanyAddressFormErrors.zipCode}
+            />
+            <SelectFieldEnum 
+              label={translate(locale, TranslationKeysEnum.STATE)}
+              enumObject={BrazilStatesEnum}
+              searchActivated
+              value={updateCompanyAddressFormData?.state || ''}
+              onChange={handleCompanyAddressFormDataChange('state')}
+              error={updateCompanyAddressFormErrors.state}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.CITY)}
+              type='text'
+              value={updateCompanyAddressFormData?.city || ''}
+              onChange={handleCompanyAddressFormDataChange('city')}
+              error={updateCompanyAddressFormErrors.city}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.NEIGHBORHOOD)}
+              type='text'
+              value={updateCompanyAddressFormData?.neighborhood || ''}
+              onChange={handleCompanyAddressFormDataChange('neighborhood')}
+              error={updateCompanyAddressFormErrors.neighborhood}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.STREET)}
+              type='text'
+              value={updateCompanyAddressFormData?.street || ''}
+              onChange={handleCompanyAddressFormDataChange('street')}
+              error={updateCompanyAddressFormErrors.street}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.STREET_NUMBER)}
+              type='text'
+              value={updateCompanyAddressFormData?.streetNumber || ''}
+              onChange={handleCompanyAddressFormDataChange('streetNumber')}
+              error={updateCompanyAddressFormErrors.streetNumber}
+            />
+          </GridContentWrapper>
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={() => handleUpdateCompanyAddressSubmit()}
+          />
+        </Content>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.SYSTEM_CONFIGURATION)}</ContentTitle>
+          <InputField
+            label={translate(locale, TranslationKeysEnum.WHATSAPP_INTRO_TEXT)}
+            isTextArea
+            maxLength={500}
+            value={updateCompanyConfigFormData.textMessage}
+            onChange={handleCompanyConfigFormDataChange('textMessage')}
+            error={updateCompanyConfigFormErrors.textMessage}
+          />
+          <CheckboxWithLabel
+            align='start'
+            marginTop='xxl'
+            label={translate(locale, TranslationKeysEnum.SHOW_COST)}
+            checked={updateCompanyConfigFormData.hasCost}
+            onChange={handleCompanyConfigFormDataChange('hasCost')}
+            error={updateCompanyConfigFormErrors.hasCost}
+          />
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={() => handleUpdateCompanyConfigSubmit()}
+          />
+        </Content>
+      </ContentArea>
+    )
+  }
+}
+
+const ContentArea = styled('div', {
+  display: 'flex',
+  fontFamily: '$primary',
+  flexDirection: 'column',
+})
+
+const DashboardTitle = styled('h1', {
+  color: '$textPrimary',
+  letterSpacing: '-0.11px',
+  fontFamily: '$primary',
+  fontWeight: 700,
+  fontSize: '$xxl',
+})
+
+const ContentTitle = styled('h2', {
+  color: '$textPrimary',
+  letterSpacing: '-0.11px',
+  fontFamily: '$primary',
+  fontWeight: 700,
+  fontSize: '$xl',
+})
+
+const Content = styled('div', {
+  display: 'flex',
+  flexDirection: "column",
+  maxWidth: '50%',
+  minWidth: '600px',
+  marginTop: "$xl",
+  padding: "$xl",
+  boxShadow: "$slim",
+  borderRadius: "$lg",
+  backgroundColor: '$background'
+})
+
+export default UserSettingsContent
+
+

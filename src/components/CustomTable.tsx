@@ -43,6 +43,7 @@ interface CustomTableProps {
   hiddenWithNoData?: boolean;
   showTable?: boolean
   collapseItemsQuantity?: number;
+  customIconPath?: string;
   customModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   editModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   deleteModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
@@ -67,6 +68,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   editModalContent,
   deleteModalContent,
   addRowContent,
+  customIconPath = ''
 }) => {
   const { locale } = useLocale();
   const [isTableVisible, setIsTableVisible] = useState(true);
@@ -271,7 +273,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               ))}
               {!!customModalContent && (
                 <TableCell isActionColumn>
-                  <CustomIconWithModal iconPath='/images/technicalReportIcon.png' customModalContent={customModalContent} data={row}/>
+                  <CustomIconWithModal iconPath={customIconPath} customModalContent={customModalContent} data={row}/>
                 </TableCell >
               )}
               {!!editModalContent && (

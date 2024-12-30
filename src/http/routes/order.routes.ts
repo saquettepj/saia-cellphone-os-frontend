@@ -31,6 +31,7 @@ export interface ICreateOrder {
   dueDate?: number;
   numberOfInstallments?: number;
   interest?: number;
+  amountPaid?: number,
   description?: string;
   orderItems: ICreateOrderItemOnOrder[];
 }
@@ -48,6 +49,7 @@ export interface IUpdateOrder {
   dueDate?: number;
   numberOfInstallments?: number;
   interest?: number;
+  amountPaid?: number,
   description?: string;
   orderItems?: IUpdateOrderItemOnOrder[];
 }

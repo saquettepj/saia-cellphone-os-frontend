@@ -64,6 +64,7 @@ export const en = {
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: "Client updated successfully!",
   [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: "Client deleted successfully!",
   [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: "Client and address updated successfully!",
+  [TranslationKeysEnum.ADDRESS_UPDATE_SUCCESS]: "Address updated successfully!",
   [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: "Employee created successfully!",
   [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: "Employee updated successfully!",
   [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: "Employee deleted successfully!",
@@ -79,6 +80,7 @@ export const en = {
   [TranslationKeysEnum.ORDER_CREATE_SUCCESS]: "Order created successfully.",
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Order updated successfully.",
   [TranslationKeysEnum.ORDER_DELETE_SUCCESS]: "Order deleted successfully.",
+  [TranslationKeysEnum.SYSTEM_CONFIGURATION_UPDATED_SUCCESS]: "System configuration updated successfully.",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -254,6 +256,16 @@ export const en = {
   [TranslationKeysEnum.INSTALLMENT_SIMULATION]: "Installment Simulation",
   [TranslationKeysEnum.TOTAL_WITH_INTEREST_PREFIX]: "of R$",
   [TranslationKeysEnum.INSTALLMENT_LABEL]: "Installment",
+  [TranslationKeysEnum.IN_DEBT]: "In debt",
+  [TranslationKeysEnum.AMOUNT_PAID]: "Amount paid",
+  [TranslationKeysEnum.ADDRESS]: "Address",
+  [TranslationKeysEnum.COMPANY_ADDRESS]: "Company Address",
+  [TranslationKeysEnum.SYSTEM_CONFIGURATION]: "System Configuration",
+  [TranslationKeysEnum.SHOW_COST]: "Show Cost",
+  [TranslationKeysEnum.WHATSAPP_INTRO_TEXT]: "Introduction Text for Whatsapp",
+  [TranslationKeysEnum.CONTACT_WITH]: "Contact with",
+  [TranslationKeysEnum.CONTACT]: "Contact",
+  [TranslationKeysEnum.CLIENT_NO_PHONE_NUMBER]: "Client does not have a phone number registered.",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -361,6 +373,9 @@ export const en = {
   
   // Content - JobsDashboard
   [TranslationKeysEnum.JOBS_PANEL]: "Jobs Panel",
+
+  // Content - SettingDashboard
+  [TranslationKeysEnum.SETTINGS_PANEL]: "Settings Panel",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Search",

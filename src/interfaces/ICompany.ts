@@ -18,6 +18,8 @@ export interface ICompany {
   createdAt: string;
   payDate: string;
   termsDate: string;
+  hasCost: boolean;
+  textMessage: string;
   lists?: string[];
   products?: IProduct[];
   orders?: IOrder[];

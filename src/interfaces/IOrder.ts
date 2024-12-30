@@ -16,6 +16,7 @@ export interface IOrder {
   dueDate?: number;
   numberOfInstallments?: number;
   interest?: number;
+  amountPaid?: number;
   description?: string;
   createdAt: string;
   orderItems: IOrderItem[];

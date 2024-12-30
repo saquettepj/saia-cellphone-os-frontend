@@ -25,6 +25,7 @@ export const UpdateOrderValidator = z
     dueDate: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).max(28, {message: TranslationKeysEnum.VALIDATION_QUANTITY_MAXIMUM}).optional(),
     numberOfInstallments: z.number().min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }).optional(),
     interest: z.number().min(0, { message: TranslationKeysEnum.VALIDATION_VALUE_POSITIVE }).optional(),
+    amountPaid: z.number({ message: TranslationKeysEnum.VALIDATION_NUMBER_REQUIRED}).optional(),
     description: z.string().optional(),
   })
   .strict()
@@ -34,6 +35,7 @@ export const UpdateOrderValidator = z
       (data.firstDueDate &&
         data.dueDate &&
         data.numberOfInstallments &&
+        data.amountPaid &&
         data.interest !== undefined),
     {
       message: TranslationKeysEnum.VALIDATION_FIELDS_REQUIRED_INSTALLMENTS,
@@ -46,6 +48,7 @@ export const UpdateOrderValidator = z
       (!data.firstDueDate &&
         !data.dueDate &&
         !data.numberOfInstallments &&
+        !data.amountPaid &&
         !data.interest),
     {
       message: TranslationKeysEnum.VALIDATION_FIELDS_UNDEFINED_NON_INSTALLMENTS,

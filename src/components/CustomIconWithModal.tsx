@@ -21,7 +21,7 @@ const CustomIconWithModal: React.FC<CustomIconWithModalProps> = ({ iconPath, cus
   return (
     <>
       <ButtonWrapper onMouseDown={openModal}>
-        <ButtonImage src={iconPath} alt="Edit" />
+        <ButtonImage src={iconPath} alt="customButton" />
       </ButtonWrapper>
       {isModalOpen && customModalContent(closeModal, data)}
     </>

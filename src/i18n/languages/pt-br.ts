@@ -52,6 +52,7 @@ export const ptBR = {
   [TranslationKeysEnum.CLIENT_UPDATE_SUCCESS]: "Cliente atualizado com sucesso!",
   [TranslationKeysEnum.CLIENT_DELETE_SUCCESS]: "Cliente removido com sucesso!",
   [TranslationKeysEnum.CLIENT_AND_ADDRESS_UPDATE_SUCCESS]: "Cliente e endereço atualizados com sucesso!",
+  [TranslationKeysEnum.ADDRESS_UPDATE_SUCCESS]: "Endereço atualizado com sucesso!",
   [TranslationKeysEnum.EMPLOYEE_CREATE_SUCCESS]: "Funcionário criado com sucesso!",
   [TranslationKeysEnum.EMPLOYEE_UPDATE_SUCCESS]: "Funcionário atualizado com sucesso!",
   [TranslationKeysEnum.EMPLOYEE_DELETE_SUCCESS]: "Funcionário removido com sucesso!",
@@ -67,6 +68,7 @@ export const ptBR = {
   [TranslationKeysEnum.ORDER_CREATE_SUCCESS]: "Pedido criado com sucesso.",
   [TranslationKeysEnum.ORDER_UPDATE_SUCCESS]: "Pedido atualizado com sucesso.",
   [TranslationKeysEnum.ORDER_DELETE_SUCCESS]: "Pedido excluído com sucesso.",
+  [TranslationKeysEnum.SYSTEM_CONFIGURATION_UPDATED_SUCCESS]: "Configuração do sistema atualizada com sucesso.",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -243,6 +245,16 @@ export const ptBR = {
   [TranslationKeysEnum.INSTALLMENT_SIMULATION]: "Simulação das Parcelas",
   [TranslationKeysEnum.TOTAL_WITH_INTEREST_PREFIX]: "de R$",
   [TranslationKeysEnum.INSTALLMENT_LABEL]: "Parcela",
+  [TranslationKeysEnum.IN_DEBT]: "Em dívida",
+  [TranslationKeysEnum.AMOUNT_PAID]: "Valor pago",
+  [TranslationKeysEnum.ADDRESS]: "Endereço",
+  [TranslationKeysEnum.COMPANY_ADDRESS]: "Endereço da Empresa",
+  [TranslationKeysEnum.SYSTEM_CONFIGURATION]: "Configuração do Sistema",
+  [TranslationKeysEnum.SHOW_COST]: "Mostrar Custo",
+  [TranslationKeysEnum.WHATSAPP_INTRO_TEXT]: "Texto de Introdução para Whatsapp",
+  [TranslationKeysEnum.CONTACT_WITH]: "Entrar em contato com",
+  [TranslationKeysEnum.CONTACT]: "Contatar",
+  [TranslationKeysEnum.CLIENT_NO_PHONE_NUMBER]: "Cliente não possui número de celular cadastrado.",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -350,6 +362,9 @@ export const ptBR = {
   
   // Content - JobsDashboard
   [TranslationKeysEnum.JOBS_PANEL]: "Painel dos Trabalhos",
+
+  // Content - SettingDashboard
+  [TranslationKeysEnum.SETTINGS_PANEL]: "Painel de Configurações",
 
   // Component - Table
   [TranslationKeysEnum.SEARCH_PLACEHOLDER]: "Pesquisar",

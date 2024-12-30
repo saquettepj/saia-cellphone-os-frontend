@@ -55,6 +55,7 @@ import { UpdateOrderItemsArrayValidator, UpdateOrderItemsArrayValidatorData, Upd
 import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
 import { simulateInstallmentsOptions } from '@/utils/simulateInstallmentsOptions'
+import Separator from '../Separator'
 
 interface AttendantDashboardContentProps {}
 
@@ -165,12 +166,28 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
 
   // ################################ CLIENTS ################################
 
+  const returnClientsWithDebtStatus = (companyData: ICompany | undefined): IClient[] => {
+    return (companyData?.clients || []).map((client) => {
+      const hasOpenOrder = (companyData?.orders || []).some(
+        (order) => order.clientId === client.id && order.paymentStatus === PaymentStatusEnum.OPEN
+      );
+  
+      return {
+        ...client,
+        inDebt: hasOpenOrder ? TranslationKeysEnum.TRUE_LABEL : TranslationKeysEnum.FALSE_LABEL,
+      };
+    });
+  };
+
+  const clientsWithDebtStatus = returnClientsWithDebtStatus(companyData);
+
   const clientsTableColumns = [
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_ID),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_PHONE),
+    translate(locale, TranslationKeysEnum.IN_DEBT),
   ];
 
   const clientsColumnMapping = {
@@ -179,7 +196,15 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     row3: 'CPF',
     row4: 'email',
     row5: 'phone',
+    row6: 'inDebt',
   }
+
+  const clientColorConfig = [
+    {
+      columnName: translate(locale, TranslationKeysEnum.IN_DEBT),
+      colors: { green: TranslationKeysEnum.FALSE_LABEL, red: TranslationKeysEnum.TRUE_LABEL}
+    },
+  ]
 
   const clientsMaskConfig = [
     {
@@ -192,7 +217,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     },
   ]
 
-  const clientsTableData = generateTableData(locale, companyData?.clients, clientsColumnMapping)
+  const clientsTableData = generateTableData(locale, clientsWithDebtStatus, clientsColumnMapping)
 
   const handleCreateClientFormDataChange = (field: keyof CreateClientValidatorData) => (value: string) => {
     setCreateClientFormData((prevData) => ({ ...prevData, [field]: value }));
@@ -483,6 +508,39 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     }
   }
 
+  const returnClientWhatsappMessageContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
+    const originalDataObject: Partial<IClient> = data ? revertSingleRow(locale, data, clientsColumnMapping) : {};
+
+    const handleWhatsAppContact = (phoneNumber: string | undefined) => {
+      if (phoneNumber) {
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${companyData?.textMessage ? companyData.textMessage : ''}`;
+        window.open(whatsappUrl, "_blank");
+      }
+    };
+  
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.CONTACT_WITH)}
+        description={!!originalDataObject?.phone ? originalDataObject.name : undefined}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      > 
+      {!originalDataObject?.phone ?
+      <WrapperWithMarginTop>
+        <TextWarning>{translate(locale, TranslationKeysEnum.CLIENT_NO_PHONE_NUMBER)}</TextWarning>
+      </WrapperWithMarginTop>
+      :
+      <>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.CONTACT)} 
+          onClick={() => handleWhatsAppContact(originalDataObject?.phone)} 
+        />
+      </>}
+      </FormContainer>
+    );
+  };
+
   const returnClientEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalClientDataObject: Partial<IClient> = data ? revertSingleRow(locale, data, clientsColumnMapping) : {};
 
@@ -754,6 +812,7 @@ const ordersColumnMapping = {
   storage11: 'dueDate',
   storage12: 'numberOfInstallments',
   storage13: 'interest',
+  storage14: 'amountPaid',
 }
 
 const ordersMaskConfig = [
@@ -790,11 +849,13 @@ const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) 
         updatedData.dueDate = 0;
         updatedData.numberOfInstallments = 0;
         updatedData.interest = 0;
+        updatedData.amountPaid = 0;
       } else {
         updatedData.firstDueDate = undefined;
         updatedData.dueDate = undefined;
         updatedData.numberOfInstallments = undefined;
         updatedData.interest = undefined;
+        updatedData.amountPaid = undefined;
       }
     }
 
@@ -877,6 +938,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       dueDate: createOrderFormData?.dueDate,
       numberOfInstallments: createOrderFormData?.numberOfInstallments,
       interest: createOrderFormData?.interest,
+      amountPaid: createOrderFormData?.amountPaid,
       description: `${createOrderFormData?.description || ""} ${checklistDescription}`,
       orderItems: createOrderItemsFormData?.map((item) => ({
         productId: item?.productId,
@@ -993,6 +1055,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           />
         )}
       </GridContentWrapper>
+      { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
       { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={4}>
         <InputField
           disabled={createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
@@ -1040,11 +1103,20 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           value={simulateOptions[0]?.value || ''}
           onChange={() => {}}
         />
+        <InputField
+          label={translate(locale, TranslationKeysEnum.AMOUNT_PAID)}
+          allowNumbersOnly
+          currency
+          value={createOrderFormData?.amountPaid || 0}
+          onChange={(value) => handleCreateOrderFormDataChange('amountPaid')(Number(value))}
+          error={createOrderFormErrors.amountPaid}
+        />
       </GridContentWrapper>}
-      <CheckListDescription
+      { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
+      {!!((companyData?.lists || []).length > 0) && <CheckListDescription
         companyData={companyData}
         onChecklistUpdate={(responses) => setSelectedChecklistResponses(responses)}
-      />
+      />}
       <InputField
           label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
           isTextArea
@@ -1095,6 +1167,7 @@ const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData, 
         updatedData.dueDate =  undefined
         updatedData.numberOfInstallments = undefined
         updatedData.interest = undefined
+        updatedData.amountPaid = undefined
       } 
       else {
         updatedData.payDate = undefined
@@ -1102,6 +1175,7 @@ const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData, 
         updatedData.dueDate = originalDataObject?.dueDate || undefined
         updatedData.numberOfInstallments = originalDataObject?.numberOfInstallments || undefined
         updatedData.interest = originalDataObject?.interest || undefined
+        updatedData.amountPaid = originalDataObject?.amountPaid || undefined
       }
     }
 
@@ -1378,6 +1452,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         dueDate: originalDataObject?.dueDate || undefined,
         numberOfInstallments: originalDataObject?.numberOfInstallments || undefined,
         interest: originalDataObject?.interest || undefined,
+        amountPaid: originalDataObject?.amountPaid || undefined,
         description: originalDataObject?.description || undefined,
       });
     }
@@ -1480,6 +1555,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
           />
         )}
       </GridContentWrapper>
+      { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
       { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={4}>
         <InputField
           disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
@@ -1527,7 +1603,16 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
           value={simulateOnUpdateOptions[0]?.value || ''}
           onChange={() => {}}
         />
+        <InputField
+          label={translate(locale, TranslationKeysEnum.AMOUNT_PAID)}
+          allowNumbersOnly
+          currency
+          value={updateOrderFormData?.amountPaid || 0}
+          onChange={(value) => handleUpdateOrderFormDataChange('amountPaid')(Number(value))}
+          error={updateOrderFormErrors.amountPaid}
+        />
       </GridContentWrapper>}
+      { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
       <InputField
           label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
           isTextArea
@@ -2818,9 +2903,13 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
           columns={clientsTableColumns} 
           data={clientsTableData}
+          hasTranslation
+          colorConfig={clientColorConfig}
           maskConfig={clientsMaskConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
+          customIconPath='/images/whatsappIcon.png'
+          customModalContent={returnClientWhatsappMessageContentModal}
           editModalContent={returnClientEditContentModal}
           addRowContent={returnCreateClientContentModal}
           deleteModalContent={returnClientDeleteContentModal}
@@ -2835,6 +2924,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           currencyConfig={ordersCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           collapseItemsQuantity={5}
+          customIconPath={'/images/technicalReportIcon.png'}
           customModalContent={returnOrderReportContentModal}
           addRowContent={returnCreateOrderContentModal}
           editModalContent={returnOrderEditContentModal}
@@ -2904,6 +2994,23 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+})
+
+const WrapperWithMarginTop = styled('div', {
+  display: 'flex',
+  width: '100%',
+  marginTop: '$xxl'
+})
+
+const TextWarning = styled('h3', {
+  display: 'flex',
+  fontWeight: 'bold',
+  fontSize: '$xl',
+  fontFamily: '$primary',
+  color: '$tableRed',
+  width: '100%',
+  marginTop: '$xl',
+  justifyContent: 'center',
 })
 
 export default AttendantDashboardContent

@@ -57,6 +57,14 @@ interface IUpdateCompanyListsResponse {
   lists: string[]
 }
 
+export interface IUpdateCompanyHasCost {
+  hasCost?: boolean
+}
+
+export interface IUpdateCompanyTextMessage {
+  textMessage?: string
+}
+
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
   const response = await api.post('/company', data);
   return response.data;
@@ -102,3 +110,15 @@ export async function superUpdateCompany(id: string, data: Partial<IUpdateCompan
   const response = await api.patch(`/super/company/${id}`, data);
   return response.data;
 }
+
+export async function updateCompanyHasCost(data: IUpdateCompanyHasCost) {
+  const response = await api.patch('/company/update-has-cost', data);
+  return response.data;
+}
+
+
+export async function updateCompanyTextMessage(data: IUpdateCompanyTextMessage) {
+  const response = await api.patch('/company/update-text-message', data);
+  return response.data;
+}
+

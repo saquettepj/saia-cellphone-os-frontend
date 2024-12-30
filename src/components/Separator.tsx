@@ -14,7 +14,9 @@ const Separator: React.FC<SeparatorProps> = ({
 };
 
 const StyledSeparator = styled('div', {
-  height: '1px',
+  display: 'flex',
+  minHeight: '1px',
+  maxHeight: '1px',
   backgroundColor: '$borderColor',
   alignSelf: 'center',
 
