@@ -918,7 +918,6 @@ const addCreateOrderItem = () => {
 };
 
 const handleCreateOrderSubmit = async (closeModal: () => void) => {
-  console.log(createOrderFormData)
   try {
     CreateOrderValidator.parse(createOrderFormData)
     CreateOrderItemsArrayValidator.parse(createOrderItemsFormData)
@@ -1127,8 +1126,8 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
       <RowList
         productModalContents={
           {
-            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: productsColumnMapping},
-            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: productsTypeServiceColumnMapping}
+            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
+            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
           }
         }
         companyData={companyData}
@@ -1623,8 +1622,8 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
       <RowList
         productModalContents={
           {
-            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: productsColumnMapping},
-            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: productsTypeServiceColumnMapping}
+            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
+            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
           }
         }
         companyData={companyData}
@@ -1987,6 +1986,28 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     storage1: 'supplierId'
   };
 
+  const productsWithoutCostTableColumns = [
+    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
+    translate(locale, TranslationKeysEnum.CONDITION),
+    translate(locale, TranslationKeysEnum.PRICE),
+    translate(locale, TranslationKeysEnum.QUANTITY),
+    translate(locale, TranslationKeysEnum.LOCALIZATION),
+  ];
+
+  const productsWithoutCostColumnMapping = {
+    row1: 'id',
+    row2: 'description',
+    row3: 'supplierName',
+    row4: 'condition',
+    row5: 'price',
+    row6: 'quantity',
+    row7: 'localization',
+    storage1: 'supplierId',
+    storage2: 'cost',
+  };
+
   const productsCurrencyConfig = [
     {
       columnName: translate(locale, TranslationKeysEnum.PRICE),
@@ -2022,7 +2043,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   const companyDataOnlyProducts = !!companyData ? companyDataWithSupplierNameOnProducts?.products?.filter(product => (product.type === ProductTypeEnum.PRODUCT)) : []
 
-  const productsTableData = generateTableData(locale, companyDataOnlyProducts, productsColumnMapping)
+  const productsTableData = generateTableData(locale, companyDataOnlyProducts, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping)
 
   const handleCreateProductFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number | undefined) => {
     setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
@@ -2083,7 +2104,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             onChange={handleCreateProductFormDataChange('description')}
             error={createProductFormErrors.description}
           />
-          <InputField  
+          {companyData?.hasCost && 
+            <InputField  
             label={translate(locale, TranslationKeysEnum.COST)}
             maxLength={18}
             allowNumbersOnly
@@ -2092,6 +2114,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
             error={createProductFormErrors.cost}
           />
+          }
           <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
@@ -2148,7 +2171,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           condition: updateProductFormData?.condition !== originalDataObject.condition ? updateProductFormData?.condition : undefined,
           description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
           price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
-          cost: updateProductFormData?.cost !== originalDataObject.cost ? updateProductFormData?.cost : undefined,
+          cost: (updateProductFormData?.cost !== originalDataObject.cost && companyData?.hasCost) ? updateProductFormData?.cost : undefined,
           quantity: updateProductFormData?.quantity !== originalDataObject.quantity ? updateProductFormData?.quantity : undefined,
           localization: updateProductFormData?.localization !== originalDataObject.localization ? updateProductFormData?.localization : undefined,
           supplierId: updateProductFormData?.supplierId !== originalDataObject.supplierId ? updateProductFormData?.supplierId : undefined,
@@ -2169,7 +2192,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   }
 
   const returnProductEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, productsColumnMapping) : {};
+    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping) : {};
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
@@ -2206,15 +2229,17 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             onChange={handleUpdateProductFormDataChange('description')}
             error={updateProductFormErrors.description}
           />
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.COST)}
-            maxLength={18}
-            allowNumbersOnly
-            currency
-            value={updateProductFormData?.cost || ''}
-            onChange={value => handleUpdateProductFormDataChange('cost')(Number(value))}
-            error={updateProductFormErrors.cost}
-          />
+          {companyData?.hasCost && 
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.COST)}
+              maxLength={18}
+              allowNumbersOnly
+              currency
+              value={updateProductFormData?.cost || ''}
+              onChange={value => handleUpdateProductFormDataChange('cost')(Number(value))}
+              error={updateProductFormErrors.cost}
+            />
+          }
           <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
@@ -2273,7 +2298,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   }
 
   const returnProductDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, productsColumnMapping) : {};
+    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping) : {};
 
     return (
       <FormContainer
@@ -2309,6 +2334,19 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row4: 'price',
   };
 
+  const productsTypeServiceWithoutCostTableColumns = [
+    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.PRICE),
+  ];
+
+  const productsTypeServiceWithoutCostColumnMapping = {
+    row1: 'id',
+    row2: 'description',
+    row3: 'price',
+    storage1: 'cost',
+  };
+
   const productsTypeServiceCurrencyConfig = [
     {
       columnName: translate(locale, TranslationKeysEnum.PRICE),
@@ -2320,7 +2358,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   const companyDataOnlyProductsTypeService = !!companyData ? companyData?.products?.filter(product => (product.type === ProductTypeEnum.SERVICE)) : []
 
-  const productsTypeServiceTableData = generateTableData(locale, companyDataOnlyProductsTypeService, productsTypeServiceColumnMapping)
+  const productsTypeServiceTableData = generateTableData(locale, companyDataOnlyProductsTypeService, companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping)
 
   const handleCreateProductTypeServiceFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number) => {
     setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
@@ -2370,15 +2408,17 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             onChange={handleCreateProductTypeServiceFormDataChange('description')}
             error={createProductFormErrors.description}
           />
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.COST)}
-            maxLength={18}
-            allowNumbersOnly
-            currency
-            value={createProductFormData?.cost || ''}
-            onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
-            error={createProductFormErrors.cost}
-          />
+          {companyData?.hasCost && 
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.COST)}
+              maxLength={18}
+              allowNumbersOnly
+              currency
+              value={createProductFormData?.cost || ''}
+              onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
+              error={createProductFormErrors.cost}
+            />
+          }
           <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
@@ -2412,7 +2452,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         const entity: IUpdateProduct = {
           description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
           price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
-          cost: updateProductFormData?.cost !== originalDataObject.cost ? updateProductFormData?.cost : undefined,
+          cost: (updateProductFormData?.cost !== originalDataObject.cost && companyData?.hasCost) ? updateProductFormData?.cost : undefined,
         };
 
         await updateProduct(originalDataObject?.id, entity)
@@ -2430,7 +2470,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   }
 
   const returnProductTypeServiceEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, productsTypeServiceColumnMapping) : {};
+    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping) : {};
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
@@ -2456,15 +2496,17 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             onChange={handleUpdateProductTypeServiceFormDataChange('description')}
             error={updateProductFormErrors.description}
           />
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.COST)}
-            maxLength={18}
-            allowNumbersOnly
-            currency
-            value={updateProductFormData?.cost || ''}
-            onChange={value => handleUpdateProductTypeServiceFormDataChange('cost')(Number(value))}
-            error={updateProductFormErrors.cost}
-          />
+          {companyData?.hasCost &&          
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.COST)}
+              maxLength={18}
+              allowNumbersOnly
+              currency
+              value={updateProductFormData?.cost || ''}
+              onChange={value => handleUpdateProductTypeServiceFormDataChange('cost')(Number(value))}
+              error={updateProductFormErrors.cost}
+            />
+          }
           <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
@@ -2501,7 +2543,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   }
 
   const returnProductTypeServiceDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, productsColumnMapping) : {};
+    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping) : {};
 
     return (
       <FormContainer
@@ -2555,15 +2597,17 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
                 onChange={handleCreateProductFormDataChange('description')}
                 error={createProductFormErrors.description}
               />
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.COST)}
-                maxLength={18}
-                allowNumbersOnly
-                currency
-                value={createProductFormData?.cost || ''}
-                onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
-                error={createProductFormErrors.cost}
-              />
+              {companyData?.hasCost && 
+                <InputField  
+                  label={translate(locale, TranslationKeysEnum.COST)}
+                  maxLength={18}
+                  allowNumbersOnly
+                  currency
+                  value={createProductFormData?.cost || ''}
+                  onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
+                  error={createProductFormErrors.cost}
+                />
+              }
               <InputField  
                 label={translate(locale, TranslationKeysEnum.PRICE)}
                 maxLength={18}
@@ -2611,15 +2655,17 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
                 onChange={handleCreateProductTypeServiceFormDataChange('description')}
                 error={createProductFormErrors.description}
               />
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.COST)}
-                maxLength={18}
-                allowNumbersOnly
-                currency
-                value={createProductFormData?.cost || ''}
-                onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
-                error={createProductFormErrors.cost}
-              />
+              {companyData?.hasCost && 
+                <InputField  
+                  label={translate(locale, TranslationKeysEnum.COST)}
+                  maxLength={18}
+                  allowNumbersOnly
+                  currency
+                  value={createProductFormData?.cost || ''}
+                  onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
+                  error={createProductFormErrors.cost}
+                />
+              }
               <InputField  
                 label={translate(locale, TranslationKeysEnum.PRICE)}
                 maxLength={18}
@@ -2944,7 +2990,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           showTable={tableVisibility.suppliers}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_PRODUCT)} 
-          columns={productsTableColumns} 
+          columns={companyData?.hasCost ? productsTableColumns : productsWithoutCostTableColumns} 
           data={productsTableData}
           currencyConfig={productsCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
@@ -2956,7 +3002,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           showTable={tableVisibility.products}
         />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SERVICE)} 
-          columns={productsTypeServiceTableColumns} 
+          columns={companyData?.hasCost ? productsTypeServiceTableColumns : productsTypeServiceWithoutCostTableColumns} 
           data={productsTypeServiceTableData}
           currencyConfig={productsTypeServiceCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}

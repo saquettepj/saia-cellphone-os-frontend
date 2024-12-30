@@ -178,22 +178,24 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
                   error={orderFormErrors[index]?.productId}
                 />
               </BigWrapper>
-              <SmallWrapper>
-                <InputField
-                  label={translate(locale, TranslationKeysEnum.COST)}
-                  disabled
-                  marginOff
-                  allowNumbersOnly
-                  currency
-                  value={
-                    companyData?.products &&
-                    companyData.products.find(
-                      (product) => product.id === selectedProductIds[index]
-                    )?.cost || ""
-                  }
-                  onChange={() => {}}
-                />
-              </SmallWrapper>
+              {companyData?.hasCost && 
+                <SmallWrapper>
+                  <InputField
+                    label={translate(locale, TranslationKeysEnum.COST)}
+                    disabled
+                    marginOff
+                    allowNumbersOnly
+                    currency
+                    value={
+                      companyData?.products &&
+                      companyData.products.find(
+                        (product) => product.id === selectedProductIds[index]
+                      )?.cost || ""
+                    }
+                    onChange={() => {}}
+                  />
+                </SmallWrapper>
+              }
               <SmallWrapper>
                 <InputField
                   label={translate(locale, TranslationKeysEnum.PRICE)}

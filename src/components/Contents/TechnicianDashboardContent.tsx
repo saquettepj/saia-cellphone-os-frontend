@@ -133,7 +133,6 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
       closeModal();
 
     } catch (err) {
-      console.log(err)
       handleZodErrors<UpdateServiceValidatorData>(locale, err, setUpdateServiceFormErrors)
     }
   }

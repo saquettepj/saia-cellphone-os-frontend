@@ -190,8 +190,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
   const returnCompanyEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalDataObject: Partial<ICompany> = revertSingleRow(locale, (data || []), companiesColumnMapping);
 
-    console.log(originalDataObject?.payDate)
-
     if (!updateCompanyFormData) {
       setUpdateCompanyFormData({
         CNPJ: originalDataObject.CNPJ,
