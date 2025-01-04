@@ -9,9 +9,25 @@ interface ICreateCompany {
   password: string;
 }
 
-interface IUpdateCompanyPassword {
-  password: string;
+export interface IUpdateCompany {
+  email?: string;
+  name?: string;
+}
+
+export interface IUpdateCompanyPassword {
+  currentPassword: string;
   newPassword: string;
+  passwordConfirmation: string;
+}
+
+export interface IUpdateForgotCompanyPassword {
+  CNPJ: string,
+  email: string
+}
+
+export interface IResetCompanyPassword {
+  token: string,
+  newPassword: string
 }
 
 interface ICreateCompanyResponse {
@@ -41,7 +57,7 @@ interface IGetCompanyResponse {
   company: ICompany
 }
 
-export interface IUpdateCompany {
+export interface ISuperUpdateCompany {
   CNPJ?: string
   email?: string
   name?: string
@@ -70,6 +86,11 @@ export async function createCompany(data: ICreateCompany): Promise<ICreateCompan
   return response.data;
 }
 
+export async function updateCompany(data: Partial<IUpdateCompany>): Promise<IUpdateCompany> {
+  const response = await api.patch(`/company`, data);
+  return response.data;
+}
+
 export async function authenticateCompany(credentials: { CNPJ: string; password: string }): Promise<IAuthenticateCompanyResponse> {
   const response = await api.post('/company/authenticate', credentials);
   return response.data;
@@ -77,6 +98,16 @@ export async function authenticateCompany(credentials: { CNPJ: string; password:
 
 export async function updateCompanyPassword(passwordData: IUpdateCompanyPassword) {
   const response = await api.patch('/company/update-password', passwordData);
+  return response.data;
+}
+
+export async function updateForgotCompanyPassword(data: IUpdateForgotCompanyPassword) {
+  const response = await api.patch('/company/forgot-password', data);
+  return response.data;
+}
+
+export async function resetCompanyPassword(data: IResetCompanyPassword) {
+  const response = await api.post('/generic-list', data);
   return response.data;
 }
 
@@ -106,7 +137,7 @@ export async function updateCheckList(data: ICheckList[]): Promise<IUpdateCompan
   return response.data;
 }
 
-export async function superUpdateCompany(id: string, data: Partial<IUpdateCompany>): Promise<IUpdateCompany> {
+export async function superUpdateCompany(id: string, data: Partial<ISuperUpdateCompany>): Promise<ISuperUpdateCompany> {
   const response = await api.patch(`/super/company/${id}`, data);
   return response.data;
 }
@@ -116,9 +147,13 @@ export async function updateCompanyHasCost(data: IUpdateCompanyHasCost) {
   return response.data;
 }
 
-
 export async function updateCompanyTextMessage(data: IUpdateCompanyTextMessage) {
   const response = await api.patch('/company/update-text-message', data);
+  return response.data;
+}
+
+export async function updateCompanyTerms() {
+  const response = await api.patch('/company/update-terms');
   return response.data;
 }
 

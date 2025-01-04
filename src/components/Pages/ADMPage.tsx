@@ -9,6 +9,7 @@ import ADMTokenContent from '../Contents/ADMTokenContent'
 import router from 'next/router'
 import ADMGraphContent from '../Contents/ADMGraphContent'
 import { useLocale } from '../Contexts/LocaleContext'
+import ADMSettingsContent from '../Contents/ADMSettingsContent'
 
 interface ADMPageProps {}
 
@@ -35,7 +36,7 @@ const ADMPage: React.FC<ADMPageProps> = () => {
     { 
       icon: '/images/settingsIcon.png', 
       label: translate(locale, TranslationKeysEnum.SIDEBAR_SETTINGS), 
-      onClick: () => setContent(<></>),
+      onClick: () => setContent(<ADMSettingsContent />),
     },
     { 
       icon: '/images/logoutIcon.png', 

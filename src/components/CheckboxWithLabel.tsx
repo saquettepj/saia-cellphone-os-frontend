@@ -3,11 +3,13 @@ import { styled } from '@/styles'
 import ErrorText from './ErrorText'
 import TextWithTextLink from './TextWithTextLink'
 import OverFlowTextView from './OverFlowTextView'
+import { boolean } from 'zod'
 
 interface CheckboxWithLabelProps {
   label: string
   showLabel?: boolean
   clickableLabel?: boolean
+  onClickLabel?: () => void
   checked: boolean
   onChange: (checked: boolean) => void
   error?: string | null
@@ -25,6 +27,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   align = 'center',
   checked,
   onChange,
+  onClickLabel,
   error,
   linkLabel,
   linkText,
@@ -32,8 +35,14 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   marginTop = 'xl',
 }) => {
   const handleLabelClick = (e: React.MouseEvent<HTMLLabelElement>) => {
-    if (!clickableLabel) {
-      e.preventDefault();
+    e.preventDefault();
+    
+    if (clickableLabel && !onClickLabel) {
+      onChange(!checked);
+    }
+
+    if (!!onClickLabel) {
+      onClickLabel();
     }
   };
 
@@ -49,7 +58,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
         {showLabel && (
           <CheckboxLabel
             htmlFor="checkboxWithLabel"
-            clickable={clickableLabel}
+            clickable={clickableLabel || !!onClickLabel}
             onClick={handleLabelClick}
           >
             <OverFlowTextView value={label} maxLength={30} size='md'/>

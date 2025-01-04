@@ -3,6 +3,7 @@ import { styled } from '@/styles';
 import { keyframes } from '@/styles';
 import ReactDOM from 'react-dom';
 import OverFlowTextView from './OverFlowTextView';
+import { animations } from '@/styles/animations';
 
 interface FormContainerProps {
   title: string;
@@ -37,7 +38,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
   };
 
   const content = (
-    <StyledFormContainer size={isModal ? size : 'sm'} role="dialog" isModal={isModal} onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
+    <StyledFormContainer size={isModal ? size : 'sm'} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
       {isModal && (
         <CloseButton onMouseDown={handlerCloseModal}>
           <img src={'/images/cancelRedBlackIcon.png'} alt="Close" />
@@ -63,11 +64,6 @@ const FormContainer: React.FC<FormContainerProps> = ({
   return isModal ? ReactDOM.createPortal(contentWithOverlay, document.body) : content;
 };
 
-const fadeInDown = keyframes({
-  '0%': { opacity: 0, transform: 'translateY(-20px)' },
-  '100%': { opacity: 1, transform: 'translateY(0)' },
-});
-
 const Overlay = styled('div', {
   position: 'fixed',
   top: 0,
@@ -90,8 +86,7 @@ const StyledFormContainer = styled('form', {
   position: 'relative',
   borderRadius: '$lg',
   backgroundColor: '$background',
-  boxShadow: `6px 6px 54px $shadowLight`,
-  border: '1px solid $borderColor',
+  boxShadow: `$light`,
   width: '630px',
   height: 'fit-content',
   minHeight: '250px',
@@ -99,8 +94,8 @@ const StyledFormContainer = styled('form', {
   maxHeight: '90%',
   flexDirection: 'column',
   padding: '$xxl $xl $xl $xl',
-  animation: `${fadeInDown} 0.4s ease-in-out forwards`,
-  zIndex: 1000,
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+  zIndex: 99,
   overflow: 'hidden',
   variants: {
     size: {
@@ -117,12 +112,7 @@ const StyledFormContainer = styled('form', {
         width: "1600px",
         minHeight: '450px'
       },
-    },
-    isModal: {
-      true: {
-        position: 'relative',
-      },
-    },
+    }
   },
   pointerEvents: 'auto',
 });

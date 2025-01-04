@@ -5,7 +5,7 @@ import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import { generateTableData, revertSingleRow } from '@/utils/generateTableData'
-import { getCompanies, IDeleteCompany, IUpdateCompany, superDeleteCompany, superUpdateCompany } from '@/http/routes/company.routes'
+import { getCompanies, IDeleteCompany, ISuperUpdateCompany, superDeleteCompany, superUpdateCompany } from '@/http/routes/company.routes'
 import { ICompany } from '@/interfaces/ICompany'
 import Loading from '../Loading'
 import FormContainer from '../FormContainer'
@@ -165,7 +165,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       SuperUpdateCompanyValidator.parse(updateCompanyFormData)
 
       if (originalDataObject?.id && updateCompanyFormData) {
-        const entity: IUpdateCompany = {
+        const entity: ISuperUpdateCompany = {
           name: updateCompanyFormData.name !== originalDataObject.name ? updateCompanyFormData.name : undefined,
           CNPJ: updateCompanyFormData.CNPJ !== originalDataObject.CNPJ ? updateCompanyFormData.CNPJ : undefined,
           email: updateCompanyFormData.email !== originalDataObject.email ? updateCompanyFormData.email : undefined,
@@ -302,7 +302,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       >
         <InputField  
           label={translate(locale, TranslationKeysEnum.SECRET_KEY_LABEL)}
-          type='text'
+          placeholder="••••••••"
+          type="password"
           value={deleteCompanyFormData?.password || ''}
           onChange={handleCompanyDeleteFormDataChange('password')}
           error={deleteCompanyFormErrors.password}

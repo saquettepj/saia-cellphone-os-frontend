@@ -18,7 +18,7 @@ const TopBar: React.FC<TopBarProps> = () => {
   useEffect(() => {
     setCompanyName(company?.name || '');
     setIsLoaded(true);
-  }, []);
+  }, [company]);
 
   const handleLocaleChange = (newLocale: ILocale) => {
     setLocale(newLocale);

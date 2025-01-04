@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
-import { getCompany, IUpdateCompanyHasCost, IUpdateCompanyTextMessage, updateCompanyHasCost, updateCompanyTextMessage } from '@/http/routes/company.routes'
+import { getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTextMessage } from '@/http/routes/company.routes'
 import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { useLocale } from '../Contexts/LocaleContext'
@@ -22,16 +22,27 @@ import { CreateCompanyAddressValidator, CreateCompanyAddressValidatorData } from
 import { UpdateCompanyConfigValidator, UpdateCompanyConfigValidatorData } from '@/validators/UpdateCompanyConfigValidator'
 import CheckboxWithLabel from '../CheckboxWithLabel'
 import Separator from '../Separator'
+import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators/UpdateCompanyValidator'
+import { UpdateCompanyPasswordValidator, UpdateCompanyPasswordValidatorData } from '@/validators/UpdateCompanyPasswordValidator'
+import router from 'next/router'
 
 interface UserSettingsContentProps {}
 
 const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
-  const { company } = useCompany();
+  const { company, setCompany } = useCompany();
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
+  const updateCompanyResetObject = {name: 'undefined', email: 'undefined'} as UpdateCompanyValidatorData
+  const updateCompanyPasswordResetObject = {currentPassword: '', newPassword: '', passwordConfirmation: ''} as UpdateCompanyPasswordValidatorData
+  const addressResetObject = {city: 'undefined', country: 'undefined', neighborhood: 'undefined', state: 'undefined', street: 'undefined', streetNumber: 'undefined', zipCode: 'undefined'} as CreateCompanyAddressValidatorData
   const companyConfigResetObject = {hasCost: false, textMessage: 'undefined'} as UpdateCompanyConfigValidatorData
+
+  const [updateCompanyFormData, setUpdateCompanyFormData] = useState<UpdateCompanyValidatorData>(updateCompanyResetObject)
+  const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof UpdateCompanyValidatorData]?: string }>({})
+
+  const [updateCompanyPasswordFormData, setUpdateCompanyPasswordFormData] = useState<UpdateCompanyPasswordValidatorData>(updateCompanyPasswordResetObject)
+  const [updateCompanyPasswordFormErrors, setUpdateCompanyPasswordFormErrors] = useState<{ [key in keyof UpdateCompanyPasswordValidatorData]?: string }>({})
 
   const [updateCompanyAddressFormData, setUpdateCompanyAddressFormData] = useState<CreateCompanyAddressValidatorData>(addressResetObject)
   const [updateCompanyAddressFormErrors, setUpdateCompanyAddressFormErrors] = useState<{ [key in keyof CreateCompanyAddressValidatorData]?: string }>({})
@@ -82,6 +93,60 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
       }
     };
   })();
+
+  const handleUpdateCompanyFormDataChange = (field: keyof UpdateCompanyValidatorData) => (value: string) => {
+    setUpdateCompanyFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompanyFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanySubmit = async () => {
+    try {
+      UpdateCompanyValidator.parse(updateCompanyFormData)
+
+      const entity: IUpdateCompany = {
+        name: updateCompanyFormData?.name !== companyData?.name ? updateCompanyFormData?.name : undefined,
+        email: updateCompanyFormData?.email !== companyData?.email ? updateCompanyFormData?.email : undefined,
+      }
+
+      await updateCompany(entity)
+
+      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany)
+
+      toast.success(translate(locale, TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
+
+    } catch (error) {
+      console.log(error)
+      handleZodErrors<UpdateCompanyValidatorData>(locale, error, setUpdateCompanyFormErrors)
+    }
+  }
+
+  const handleUpdateCompanyPasswordFormDataChange = (field: keyof UpdateCompanyPasswordValidatorData) => (value: string) => {
+    setUpdateCompanyPasswordFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompanyPasswordFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanyPasswordSubmit = async () => {
+    try {
+      UpdateCompanyPasswordValidator.parse(updateCompanyPasswordFormData)
+
+      const entity: IUpdateCompanyPassword = {
+        currentPassword: updateCompanyPasswordFormData.currentPassword,
+        newPassword: updateCompanyPasswordFormData.newPassword,
+        passwordConfirmation: updateCompanyPasswordFormData.passwordConfirmation,
+      }
+
+      await updateCompanyPassword(entity)
+
+      localStorage.removeItem('authToken');
+      router.push('/')
+
+      toast.success(translate(locale, TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY))
+
+    } catch (error) {
+      console.log(error)
+      handleZodErrors<UpdateCompanyPasswordValidatorData>(locale, error, setUpdateCompanyPasswordFormErrors)
+    }
+  }
 
   const handleCompanyAddressFormDataChange = (field: keyof CreateCompanyAddressValidatorData) => (value: string) => {
     setUpdateCompanyAddressFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -152,6 +217,13 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
+    if (compareJSONObjects(updateCompanyFormData, updateCompanyResetObject)  && !!companyData) {
+      setUpdateCompanyFormData({
+        name: companyData?.name || '',
+        email: companyData?.email || '',
+      });
+    }
+
     if (compareJSONObjects(updateCompanyAddressFormData, addressResetObject) && companyData?.address) {
       setUpdateCompanyAddressFormData({
       country: 'Brasil',
@@ -164,16 +236,39 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
       });
     }
 
-    if (compareJSONObjects(updateCompanyConfigFormData, companyConfigResetObject) && !!companyData) {
+    if (compareJSONObjects(updateCompanyConfigFormData, companyConfigResetObject)  && !!companyData) {
       setUpdateCompanyConfigFormData({
-        hasCost: companyData.hasCost || false,
-        textMessage: companyData.textMessage || '',
+        hasCost: companyData?.hasCost || false,
+        textMessage: companyData?.textMessage || '',
       });
     }
 
     return (
       <ContentArea>
         <DashboardTitle>{translate(locale, TranslationKeysEnum.SETTINGS_PANEL)}</DashboardTitle>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.COMPANY)}</ContentTitle>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.COMPANY_NAME_LABEL)}
+            type='text'
+            value={updateCompanyFormData?.name || ''}
+            onChange={handleUpdateCompanyFormDataChange('name')}
+            error={updateCompanyFormErrors.name}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.EMAIL)}
+            type='email'
+            value={updateCompanyFormData?.email || ''}
+            onChange={handleUpdateCompanyFormDataChange('email')}
+            error={updateCompanyFormErrors.email}
+          />
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={handleUpdateCompanySubmit}
+          />
+        </Content>
         <Content>
           <ContentTitle>{translate(locale, TranslationKeysEnum.COMPANY_ADDRESS)}</ContentTitle>
           <GridContentWrapper columnQuantity={2}>
@@ -239,6 +334,40 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
             size="max"
             variant="primary"
             onClick={() => handleUpdateCompanyAddressSubmit()}
+          />
+        </Content>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.SECURITY_SETTINGS)}</ContentTitle>
+          <InputField
+            label={translate(locale, TranslationKeysEnum.CURRENT_PASSWORD)}
+            placeholder="••••••••"
+            type="password"
+            value={updateCompanyPasswordFormData.currentPassword}
+            onChange={handleUpdateCompanyPasswordFormDataChange('currentPassword')}
+            error={updateCompanyPasswordFormErrors.currentPassword}
+          />
+          <InputField
+            label={translate(locale, TranslationKeysEnum.NEW_PASSWORD)}
+            placeholder="••••••••"
+            type="password"
+            value={updateCompanyPasswordFormData.newPassword}
+            onChange={handleUpdateCompanyPasswordFormDataChange('newPassword')}
+            error={updateCompanyPasswordFormErrors.newPassword}
+          />
+          <InputField
+            label={translate(locale, TranslationKeysEnum.CONFIRM_NEW_PASSWORD)}
+            placeholder="••••••••"
+            type="password"
+            disableCopyPaste
+            value={updateCompanyPasswordFormData.passwordConfirmation}
+            onChange={handleUpdateCompanyPasswordFormDataChange('passwordConfirmation')}
+            error={updateCompanyPasswordFormErrors.passwordConfirmation}
+          />
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={handleUpdateCompanyPasswordSubmit}
           />
         </Content>
         <Content>

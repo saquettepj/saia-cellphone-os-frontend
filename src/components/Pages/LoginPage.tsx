@@ -13,28 +13,54 @@ import { useRouter } from 'next/router'
 import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
-import { authenticateCompany } from '@/http/routes/company.routes'
+import { authenticateCompany, getCompany, IResetCompanyPassword, IUpdateForgotCompanyPassword, resetCompanyPassword, updateCompanyTerms, updateForgotCompanyPassword } from '@/http/routes/company.routes'
 import Loading from '../Loading';
 import { AccountTypeEnum } from '@/i18n/enums/DataKeyEnum';
 import { useLocale } from '../Contexts/LocaleContext';
 import { useCompany } from '../Contexts/CompanyContext';
 import { returnMask } from '@/utils/returnMask';
+import { getSystemConfig } from '@/http/routes/system.routes';
+import { ISystemConfig } from '@/interfaces/ISystemConfig';
+import { UpdateForgotCompanyPasswordValidator, UpdateForgotCompanyPasswordValidatorData } from '@/validators/UpdateForgotCompanyPasswordValidator';
 
 const LoginPage: React.FC = () => {
   const { locale } = useLocale();
+  const router = useRouter()
   const { setCompany } = useCompany();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoadedModal, setIsLoadedModal] = useState(true);
   const [formData, setFormData] = useState<LoginFormValidatorData>({
     CNPJ: '',
     password: '',
   })
   const [errors, setErrors] = useState<{ [key in keyof LoginFormValidatorData]?: string }>({})
   const [rememberPassword, setRememberPassword] = useState(false)
-  const router = useRouter()
+
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false)
+  const [updateForgotCompanyPasswordFormData, setUpdateForgotCompanyPasswordFormData] = useState<UpdateForgotCompanyPasswordValidatorData>({
+    CNPJ: '',
+    email: '',
+  })
+  const [updateForgotCompanyPasswordFormErrors, setUpdateForgotCompanyPasswordFormErrors] = useState<{ [key in keyof UpdateForgotCompanyPasswordValidatorData]?: string }>({})
+
+  const [showTermsAndConditionsModal, setShowTermsAndConditionsModal] = useState(false)
+  const [systemConfig, setSystemConfig] = useState<ISystemConfig>();
 
   useEffect(() => {
     const savedCNPJ = localStorage.getItem('rememberedCNPJ')
     const savedPassword = localStorage.getItem('rememberedPassword')
+
+    if (router.asPath) {
+      const queryString = router.asPath.split('?')[1]
+      const searchParams = new URLSearchParams(queryString);
+
+      const token = searchParams.get('token');
+      const newPassword = searchParams.get('password');
+
+      if (!!token && !!newPassword) {
+        resetPassword(token, newPassword)
+      }
+    }
 
     if (savedCNPJ && savedPassword) {
       setFormData({ CNPJ: savedCNPJ, password: savedPassword })
@@ -43,14 +69,138 @@ const LoginPage: React.FC = () => {
     setIsLoaded(true);
   }, [])
 
+  const resetPassword = async (token: string, newPassword: string) => {
+    try {
+      const entity: IResetCompanyPassword = {
+        token,
+        newPassword
+      }
+
+      await resetCompanyPassword(entity)
+
+      console.log(newPassword)
+
+      handleChange('password')(newPassword)
+
+    } catch (error) {}
+  }
+
   const handleChange = (field: keyof LoginFormValidatorData) => (value: string) => {
     setFormData((prevData) => ({ ...prevData, [field]: value }))
     setErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }))
   }
 
+  const handleUpdateForgotCompanyPasswordFormDataChange = (field: keyof UpdateForgotCompanyPasswordValidatorData) => (value: string | boolean) => {
+    setUpdateForgotCompanyPasswordFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateForgotCompanyPasswordFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleForgotPasswordSubmit = async () => {
+    try {
+      UpdateForgotCompanyPasswordValidator.parse(updateForgotCompanyPasswordFormData)
+
+      const entity: IUpdateForgotCompanyPassword = {
+        CNPJ: updateForgotCompanyPasswordFormData.CNPJ,
+        email: updateForgotCompanyPasswordFormData.email
+      }
+
+      setIsLoadedModal(false)
+
+      await updateForgotCompanyPassword(entity)
+
+      setShowForgotPasswordModal(false)
+      setIsLoadedModal(true)
+
+      toast.success(translate(locale, TranslationKeysEnum.CHECK_YOUR_EMAIL))
+
+    } catch (error) {
+      setIsLoadedModal(true)
+      handleZodErrors<UpdateForgotCompanyPasswordValidatorData>(locale, error, setUpdateForgotCompanyPasswordFormErrors)
+    }
+  }
+
+  const forgotPasswordModal = (closeModal: () => void) => {
+    return (
+      <FormContainer
+        title={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
+        description={translate(locale, TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT)}
+        isModal
+        hasContentFade
+        closeModal={closeModal}
+      >
+        {!isLoadedModal ? <Box><Loading isLoading={!isLoadedModal} size='md'/></Box> :
+          <>
+            <InputField
+              label={translate(locale, TranslationKeysEnum.CNPJ)}
+              placeholder={returnMask.CNPJ}
+              mask={returnMask.CNPJ}
+              type='text'
+              allowNumbersOnly
+              maxLength={14}
+              value={updateForgotCompanyPasswordFormData.CNPJ}
+              onChange={handleUpdateForgotCompanyPasswordFormDataChange('CNPJ')}
+              error={updateForgotCompanyPasswordFormErrors.CNPJ}
+            />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.EMAIL_LABEL)}
+              placeholder="esteban_schiller@gmail.com"
+              type="email"
+              value={updateForgotCompanyPasswordFormData.email}
+              onChange={handleUpdateForgotCompanyPasswordFormDataChange('email')}
+              error={updateForgotCompanyPasswordFormErrors.email}
+            />
+            <CustomButton
+              text={translate(locale, TranslationKeysEnum.SEND)}
+              size="max"
+              variant="primary"
+              onClick={handleForgotPasswordSubmit}
+            />
+          </>
+        }
+      </FormContainer>
+    );
+  };
+
+  const handleTermsSubmit = async () => {
+    updateCompanyTerms().then((response) => {setSystemConfig(response); handleSubmit(); toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED))}).catch(() => {})
+  }
+
+  const termsContentModal = (closeModal: () => void) => {
+    if (!systemConfig || !systemConfig?.terms) {
+      setIsLoaded(false)
+    }
+
+    if (!isLoaded) {
+      return <Loading isLoading={!isLoaded} size='md'/>
+    } else {
+      return (
+        <FormContainer
+          title={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
+          isModal
+          size='lg'
+          hasContentFade
+          closeModal={closeModal}
+        >
+          <TextBox>
+            {systemConfig?.terms}
+          </TextBox>
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.ACCEPTED)}
+            size="max"
+            variant="primary"
+            onClick={handleTermsSubmit}
+          />
+        </FormContainer>
+      );
+    }
+  };
+
   const handleSubmit = async () => {
     try {
       LoginFormValidator.parse(formData)
+
+      const systemConfig = await getSystemConfig()
+      setSystemConfig(systemConfig)
 
       const authenticateCompanyResponse = await authenticateCompany(formData)
       
@@ -60,8 +210,7 @@ const LoginPage: React.FC = () => {
       setCompany(company);
       
       Cookies.set('company', JSON.stringify(company), { expires: 1 })
-
-      toast.success(translate(locale, TranslationKeysEnum.SUCCESS_LOGIN))
+      Cookies.set('systemConfig', JSON.stringify(systemConfig), { expires: 1 })
 
       if (rememberPassword) {
         localStorage.setItem('rememberedCNPJ', formData.CNPJ)
@@ -74,7 +223,14 @@ const LoginPage: React.FC = () => {
       if (company.accountType === AccountTypeEnum.ADMIN) {
         router.push('/super/dashboard');
       } else {
-        router.push('/user/dashboard');
+        const companyData = await getCompany(company.id)
+
+        if (!companyData?.company?.termsDate || (new Date(systemConfig?.termsUpdateAt)) > (new Date(companyData?.company?.termsDate))) {
+          setShowTermsAndConditionsModal(true)
+        } else {
+          toast.success(translate(locale, TranslationKeysEnum.SUCCESS_LOGIN))
+          router.push('/user/dashboard');
+        }
       }
 
     } catch (err) {
@@ -90,6 +246,8 @@ const LoginPage: React.FC = () => {
 
   return (
     <LoginContainer>
+      {showForgotPasswordModal && forgotPasswordModal(() => setShowForgotPasswordModal(false))}
+      {showTermsAndConditionsModal && termsContentModal(() => setShowTermsAndConditionsModal(false))}
       <MainBackground>
         <ContentWrapper>
           <BackgroundImage src='/images/backgroundLoginImage.png'/>
@@ -116,12 +274,11 @@ const LoginPage: React.FC = () => {
               onChange={handleChange('password')}
               error={errors.password}
               linkedLabelText={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
-              onLinkedLabelClick={() => {
-                console.log('Forgot password clicked')
-              }}
+              onLinkedLabelClick={() => setShowForgotPasswordModal(true)}
             />
             <CheckboxWithLabel
               label={translate(locale, TranslationKeysEnum.REMEMBER_PASSWORD)}
+              clickableLabel
               align='start'
               checked={rememberPassword}
               onChange={(checked) => setRememberPassword(checked)}
@@ -170,6 +327,22 @@ const ContentWrapper = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   padding: '$xxl $xl',
+})
+
+const TextBox = styled('p', {
+  display: 'flex',
+  textAlign: 'justify',
+  whiteSpace: 'pre-wrap', 
+  marginTop: '$xxl',
+  height: '100%',
+})
+
+const Box = styled('div', {
+  display: 'flex',
+  height: '200px',
+  flexDirection: 'column',
+  alignContent: 'center',
+  alignItems: 'center'
 })
 
 export default LoginPage

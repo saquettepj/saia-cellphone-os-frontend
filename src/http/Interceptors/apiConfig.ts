@@ -3,6 +3,8 @@ import { ILocale, translate } from "@/i18n/translate";
 import axios from "axios";
 import { toast } from "react-toastify";
 import Router from "next/router";
+import { updateEmailConfirmationStatus } from "@/utils/contextManager";
+import { sendEmailConfirmation } from "../routes/email.routes";
 
 const BASE_URL = "http://localhost:3000";
 
@@ -32,7 +34,14 @@ api.interceptors.response.use(
     const errorMessage =
       error?.response?.data?.message || translate(locale, TranslationKeysEnum.ERROR_UNKNOWN);
 
-    if (status === 401 && (errorName === TranslationKeysEnum.ERROR_INVALID_TOKEN || errorName === TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED)) {
+    if (errorName === TranslationKeysEnum.ERROR_PREREQUISITE_EMAIL_CONFIRMATION) {
+      sendEmailConfirmation().then(() => toast.success(translate(locale, TranslationKeysEnum.CONFIRMATION_CODE_EMAIL_SUCCESS))).catch()
+      if (!!updateEmailConfirmationStatus) {        
+        updateEmailConfirmationStatus(TranslationKeysEnum.TRUE_LABEL);
+      }
+    }
+
+    if (status === 401 && (errorName === TranslationKeysEnum.ERROR_INVALID_TOKEN || errorName === TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED || errorName === TranslationKeysEnum.ERROR_TOKEN_MISSING)) {
       Router.push("/");
     } else {
       if (!status) {

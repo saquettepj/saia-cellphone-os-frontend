@@ -10,11 +10,14 @@ import { useLocale } from '../Contexts/LocaleContext'
 import AttendantListsContent from '../Contents/AttendantListsContent'
 import TechnicianDashboardContent from '../Contents/TechnicianDashboardContent'
 import UserSettingsContent from '../Contents/UserSettingsContent'
+import EmailModalWarning from '../Specific/EmailModalWarning'
+import { useEmailConfirmationRequested } from '../Contexts/EmailConfirmationRequestedContext'
 
 interface UserPageProps {}
 
 const UserPage: React.FC<UserPageProps> = () => {
   const { locale } = useLocale();
+  const { emailConfirmationRequested } = useEmailConfirmationRequested()
   const [content, setContent] = useState<React.ReactNode>(<AttendantDashboardContent />);
   
   const sidebarItems = [
@@ -52,6 +55,7 @@ const UserPage: React.FC<UserPageProps> = () => {
 
   return (
     <UserPageWrapper>
+    { emailConfirmationRequested === TranslationKeysEnum.TRUE_LABEL && <EmailModalWarning/>}
       <Sidebar items={sidebarItems} />
       <MainWrapper>
         <TopBar />

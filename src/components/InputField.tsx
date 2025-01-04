@@ -12,6 +12,7 @@ interface InputFieldProps {
     modalContent?: (closeModal: () => void) => React.ReactNode
     iconPath: string
   }
+  transparent?: boolean;
   placeholder?: string;
   type?: string;
   showLabel?: boolean;
@@ -22,6 +23,7 @@ interface InputFieldProps {
   mask?: string; // 'xx-xxxx.xxxx%xx'
   onChange: (value: string) => void;
   error?: string;
+  noMessageError?: boolean;
   allowNumbersOnly?: boolean;
   isFloatNumber?: boolean;
   currency?: boolean;
@@ -43,6 +45,7 @@ const InputField: React.FC<InputFieldProps> = ({
   value,
   onChange,
   error,
+  noMessageError = false,
   allowNumbersOnly = false,
   isFloatNumber = false,
   currency = false,
@@ -51,7 +54,8 @@ const InputField: React.FC<InputFieldProps> = ({
   mask,
   isTextArea = false,
   labelButtonIcon,
-  endSymbol
+  endSymbol,
+  transparent = false
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLabelModalOpen, setIsLabelModalOpen] = useState(false);
@@ -251,6 +255,7 @@ const InputField: React.FC<InputFieldProps> = ({
               onKeyDown={handleKeyDown}
               maxLength={effectiveMaxLength}
               error={!!error}
+              transparent={transparent}
             />
           )}
           {endSymbol && <Symbol>{endSymbol}</Symbol>}
@@ -271,7 +276,7 @@ const InputField: React.FC<InputFieldProps> = ({
             </ToggleVisibilityButton>
           )}
         </InputRow>
-        {error && <ErrorText text={error} />}
+        {error && !noMessageError && <ErrorText text={error} />}
       </InputWrapper>
     </>
   );
@@ -357,6 +362,11 @@ const StyledInput = styled('input', {
         borderColor: '$error',
       },
     },
+    transparent: {
+      true: {
+        backgroundColor: '$subtleTransparentBackground'
+      }
+    }
   },
 });
 

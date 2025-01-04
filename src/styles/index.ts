@@ -18,6 +18,7 @@ export const {
       textPrimary: '#202224', // Cor do texto principal
       textSecondary: '#6b6f82', // Cor de texto secundário
       subtleBackground: '#f1f4f9', // Fundo sutil para elementos como inputs
+      subtleTransparentBackground: 'rgba(241, 244, 249, 0.7)', // Fundo sutil para elementos como inputs
       borderColor: '#d8d8d8', // Cor da borda de inputs e botões
       linkColor: '#5a8cff', // Cor para links
       mutedText: '#a6a6a6', // Cor de texto desabilitado ou placeholder

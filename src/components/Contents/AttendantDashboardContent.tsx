@@ -920,7 +920,6 @@ const addCreateOrderItem = () => {
 
 const handleCreateOrderSubmit = async (closeModal: () => void) => {
   try {
-    console.log(createOrderFormData)
     CreateOrderValidator.parse(createOrderFormData)
     CreateOrderItemsArrayValidator.parse(createOrderItemsFormData)
     
@@ -1218,7 +1217,6 @@ const handleUpdateOrderItemsChange = (
 
 const handleUpdateOrderSubmit = async (originalDataObject: Partial<IOrder>, closeModal: () => void) => {
   try {
-    console.log(updateOrderFormData)
     UpdateOrderValidator.parse(updateOrderFormData)
     UpdateOrderItemsArrayValidator.parse(updateOrderItemsFormData)
 

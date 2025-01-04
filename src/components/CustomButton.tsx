@@ -6,7 +6,7 @@ interface CustomButtonProps {
   disabled?: boolean,
   verticalPosition?: 'start' | 'center' | 'end';
   horizontalPosition?: 'start' | 'center' | 'end';
-  size?: 'md' | 'xl' | 'max'
+  size?: 'sm' | 'md' | 'xl' | 'max'
   variant?: 'primary' | 'secondary' | 'danger'
   type?: 'button' | 'submit'
   marginOff?: boolean
@@ -93,6 +93,7 @@ const StyledButton = styled('button', {
       },
     },
     size: {
+      sm: { width: '150px' },
       md: { width: '200px' },
       xl: { width: '418px' },
       max: { width: '100%' },

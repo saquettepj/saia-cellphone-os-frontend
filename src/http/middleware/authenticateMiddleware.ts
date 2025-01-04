@@ -1,4 +1,4 @@
-import { getCompanyCookie } from "@/utils/getCompanyCookie";
+import { getCompanyCookie } from "@/utils/getCookie";
 import { NextRequest, NextResponse } from "next/server";
 
 export function authenticateMiddleware(req: NextRequest) {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { styled } from '@/styles'
 import dynamic from 'next/dynamic'
 import BackgroundImage from '../BackgroundImage'
@@ -16,9 +16,19 @@ import { handleZodErrors } from '@/utils/handleZodErrors'
 import { toast } from 'react-toastify'
 import { useLocale } from '../Contexts/LocaleContext'
 import { returnMask } from '@/utils/returnMask'
+import { ISystemConfig } from '@/interfaces/ISystemConfig'
+import { getSystemConfig } from '@/http/routes/system.routes'
+import Loading from '../Loading'
 
 const CreateAccountPage: React.FC = () => {
   const { locale } = useLocale();
+  const router = useRouter()
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [systemConfig, setSystemConfig] = useState<ISystemConfig>();
+  const [termsAndConditions, setTermsAndConditions] = useState(false)
+  const [showTermsAndConditions, setShowTermsAndConditions] = useState(false)
+  const [termsError, setTermsError] = useState<string | null>(null)
+  
   const [formData, setFormData] = useState<CreateAccountFormValidatorData>({
     CNPJ: '',
     email: '',
@@ -27,10 +37,18 @@ const CreateAccountPage: React.FC = () => {
     passwordConfirmation: '',
   })
   const [errors, setErrors] = useState<{ [key in keyof CreateAccountFormValidatorData]?: string }>({})
-  const [termsAndConditions, setTermsAndConditions] = useState(false)
-  const [termsError, setTermsError] = useState<string | null>(null)
-
-  const router = useRouter()
+  
+  const loadSystemConfig = async () => {
+      setIsLoaded(false)
+      if (!systemConfig) {
+        getSystemConfig().then((response) => setSystemConfig(response)).catch(() => {})
+      }
+      setIsLoaded(true)
+    };
+  
+  useEffect(() => {
+    loadSystemConfig()
+  }, []);
 
   const handleChange = (field: keyof CreateAccountFormValidatorData) => (value: string) => {
     setFormData((prevData) => ({ ...prevData, [field]: value }))
@@ -60,8 +78,39 @@ const CreateAccountPage: React.FC = () => {
     router.push('/')
   }
 
+  const termsContentModal = (closeModal: () => void) => {
+    if (!systemConfig || !systemConfig?.terms) {
+      setIsLoaded(false)
+    }
+
+    if (!isLoaded) {
+      return <Loading isLoading={!isLoaded} size='md'/>
+    } else {
+      return (
+        <FormContainer
+          title={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
+          isModal
+          size='lg'
+          hasContentFade
+          closeModal={closeModal}
+        >
+          <TextBox>
+            {systemConfig?.terms}
+          </TextBox>
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.ACCEPTED)}
+            size="max"
+            variant="primary"
+            onClick={() => {setTermsAndConditions(true); closeModal();}}
+          />
+        </FormContainer>
+      );
+    }
+  };
+
   return (
     <CreateAccountContainer>
+      {showTermsAndConditions && termsContentModal(() => setShowTermsAndConditions(false))}
       <MainBackground>
         <ContentWrapper>
           <BackgroundImage src='/images/backgroundLoginImage.png' />
@@ -116,7 +165,8 @@ const CreateAccountPage: React.FC = () => {
             />
             <CheckboxWithLabel
               align='start'
-              label={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
+              onClickLabel={() => setShowTermsAndConditions(true)}
+              label={translate(locale, TranslationKeysEnum.ACCEPT_TERMS_AND_CONDITIONS)}
               checked={termsAndConditions}
               onChange={(checked) => {
                 setTermsAndConditions(checked)
@@ -167,6 +217,14 @@ const ContentWrapper = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   padding: '$xxl $xl',
+})
+
+const TextBox = styled('p', {
+  display: 'flex',
+  textAlign: 'justify',
+  whiteSpace: 'pre-wrap', 
+  marginTop: '$xxl',
+  height: '100%',
 })
 
 export default dynamic(() => Promise.resolve(CreateAccountPage), { ssr: false })
