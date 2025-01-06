@@ -83,6 +83,7 @@ export const ptBR = {
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Solicitação não permitida!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token ausente!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Token inválido!',
+  [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Erro ao processar o pagamento:",
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "Campo obrigatório.",
@@ -90,8 +91,7 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "O CNPJ deve conter apenas números.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Endereço de e-mail inválido.",
   [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "O nome é obrigatório.",
-  [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "A senha deve ter pelo menos 8 caracteres.",
-  [TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY]: "A senha deve ter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.",
+  [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "A senha deve ter pelo menos 12 caracteres.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "As senhas não correspondem.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "Você deve aceitar os Termos e Condições.",
   [TranslationKeysEnum.VALIDATION_UUID_INVALID]: "Formato de UUID inválido.",
@@ -271,6 +271,9 @@ export const ptBR = {
   [TranslationKeysEnum.CONFIRM_NEW_PASSWORD]: "Confirmação da senha nova",
   [TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT]: "Uma nova senha será enviada ao e-mail cadastrado",
   [TranslationKeysEnum.SEND]: "Enviar",
+  [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Dias de acesso gratuito disponíveis:",
+  [TranslationKeysEnum.PAYMENT_TITLE]: "Pagamento",
+  [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Renovação da mensalidade",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

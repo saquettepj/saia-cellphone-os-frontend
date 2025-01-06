@@ -3,4 +3,6 @@ export interface ICompanyCookie {
   email: string
   accountType: string
   termsDate: string
+  payDate: string
+  accessTokenActivatedAt: string
 }

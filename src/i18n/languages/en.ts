@@ -95,6 +95,7 @@ export const en = {
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Request not allowed!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token missing!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Invalid token!',
+  [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Error processing payment:",
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "This field is mandatory.",
@@ -102,8 +103,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC]: "CNPJ must contain only numbers.",
   [TranslationKeysEnum.VALIDATION_EMAIL_INVALID]: "Invalid email address.",
   [TranslationKeysEnum.VALIDATION_NAME_REQUIRED]: "Name is required.",
-  [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "Password must be at least 8 characters.",
-  [TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY]: "Password must have at least one uppercase letter, one lowercase letter, one number, and one special character.",
+  [TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH]: "Password must be at least 12 characters.",
   [TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH]: "Passwords do not match.",
   [TranslationKeysEnum.VALIDATION_TERMS_REQUIRED]: "You must accept the Terms and Conditions.",
   [TranslationKeysEnum.VALIDATION_UUID_INVALID]: "Invalid UUID format.",
@@ -282,6 +282,9 @@ export const en = {
   [TranslationKeysEnum.CONFIRM_NEW_PASSWORD]: "Confirm new password",
   [TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT]: "A new password will be sent to the registered email",
   [TranslationKeysEnum.SEND]: "Send",
+  [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Free access days available:",
+  [TranslationKeysEnum.PAYMENT_TITLE]: "Payment",
+  [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Monthly payment renewal",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

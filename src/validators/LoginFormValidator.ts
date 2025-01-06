@@ -8,10 +8,7 @@ export const LoginFormValidator = z.object({
     .regex(/^[0-9]+$/, { message: TranslationKeysEnum.VALIDATION_CNPJ_NUMERIC }),
   password: z
     .string()
-    .min(8, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH })
-    .regex(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#%])/, {
-      message: TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY,
-    }),
+    .min(12, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH }),
 }).strict();
 
 export type LoginFormValidatorData = z.infer<typeof LoginFormValidator>;

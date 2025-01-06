@@ -69,6 +69,10 @@ const LoginPage: React.FC = () => {
     setIsLoaded(true);
   }, [])
 
+  const handleCreateAccountRedirectClick = () => {
+    router.push('/create-account')
+  }
+
   const resetPassword = async (token: string, newPassword: string) => {
     try {
       const entity: IResetCompanyPassword = {
@@ -205,6 +209,7 @@ const LoginPage: React.FC = () => {
       const authenticateCompanyResponse = await authenticateCompany(formData)
       
       const { token, company } = authenticateCompanyResponse;
+      console.log(company)
 
       localStorage.setItem('authToken', token);
       setCompany(company);
@@ -223,12 +228,46 @@ const LoginPage: React.FC = () => {
       if (company.accountType === AccountTypeEnum.ADMIN) {
         router.push('/super/dashboard');
       } else {
-        const companyData = await getCompany(company.id)
-
-        if (!companyData?.company?.termsDate || (new Date(systemConfig?.termsUpdateAt)) > (new Date(companyData?.company?.termsDate))) {
+        if (!company?.termsDate || (new Date(systemConfig?.termsUpdateAt)) > (new Date(company?.termsDate))) {
           setShowTermsAndConditionsModal(true)
         } else {
           toast.success(translate(locale, TranslationKeysEnum.SUCCESS_LOGIN))
+
+          if (company?.accessTokenActivatedAt) {
+            const referenceDateNow = new Date();
+            const accessTokenActivatedAt = new Date(company.accessTokenActivatedAt);
+            const oneWeekLater = new Date(accessTokenActivatedAt);
+            oneWeekLater.setDate(accessTokenActivatedAt.getDate() + 7);
+      
+            if (oneWeekLater > referenceDateNow) {
+              const differenceInHours = Math.abs(
+                (referenceDateNow.getTime() - accessTokenActivatedAt.getTime()) / (60 * 60 * 1000)
+              );
+
+              const differenceInDays = Math.floor(differenceInHours / 24);
+
+              const remainingDays = 7 - differenceInDays;
+
+
+              toast.success(`${translate(locale, TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE)} ${remainingDays}`)
+
+              router.push('/user/dashboard')
+              return
+            }
+          }
+
+          if (company?.payDate) {
+            const referenceDateNow = new Date();
+            const payDate = new Date(company.payDate);
+            const oneMonthLater = new Date(payDate);
+            oneMonthLater.setMonth(payDate.getMonth() + 1);
+      
+            if (oneMonthLater < referenceDateNow) {
+              router.push('/user/payment')
+            }
+            return
+          }
+
           router.push('/user/dashboard');
         }
       }
@@ -236,10 +275,6 @@ const LoginPage: React.FC = () => {
     } catch (err) {
       handleZodErrors<LoginFormValidatorData>(locale, err, setErrors)
     }
-  }
-
-  const handleCreateAccountRedirectClick = () => {
-    router.push('/create-account')
   }
 
   if (!isLoaded) return <Loading isLoading={!isLoaded} size='xl'/>;
@@ -329,7 +364,7 @@ const ContentWrapper = styled('div', {
   padding: '$xxl $xl',
 })
 
-const TextBox = styled('p', {
+const TextBox = styled('span', {
   display: 'flex',
   textAlign: 'justify',
   whiteSpace: 'pre-wrap', 

@@ -95,23 +95,24 @@ const CustomTable: React.FC<CustomTableProps> = ({
   const getColorVariant = (column: string, value: string) => {
     const configItem = colorConfig.find((config) => config.columnName === column);
   
-    if (configItem) {
-      const referenceDate = new Date();
-      referenceDate.setDate(referenceDate.getDate() - 30); 
-  
+    if (configItem) {  
       if (typeof value === 'string') {
         const dateValue = new Date(value);
+        const referenceDateNow = new Date();
+
+        const oneMonthLater = new Date(dateValue);
+        oneMonthLater.setMonth(dateValue.getMonth() + 1);
   
-        if (configItem.colors.green === 'dateBefore' && dateValue < referenceDate) {
+        if (configItem.colors.green === 'dateBefore' && oneMonthLater < referenceDateNow) {
           return 'green';
         }
-        if (configItem.colors.red === 'dateAfter' && dateValue > referenceDate) {
+        if (configItem.colors.red === 'dateAfter' && oneMonthLater > referenceDateNow) {
           return 'red';
         }
-        if (configItem.colors.green === 'dateAfter' && dateValue > referenceDate) {
+        if (configItem.colors.green === 'dateAfter' && oneMonthLater > referenceDateNow) {
           return 'green';
         }
-        if (configItem.colors.red === 'dateBefore' && dateValue < referenceDate) {
+        if (configItem.colors.red === 'dateBefore' && oneMonthLater < referenceDateNow) {
           return 'red';
         }
   

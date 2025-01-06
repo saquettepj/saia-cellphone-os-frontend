@@ -12,16 +12,10 @@ export const CreateAccountFormValidator = z
     name: z.string().min(1, { message: TranslationKeysEnum.VALIDATION_NAME_REQUIRED }),
     password: z
       .string()
-      .min(8, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH })
-      .regex(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#%])/, {
-        message: TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY,
-      }),
+      .min(12, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH }),
     passwordConfirmation: z
     .string()
-    .min(8, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH })
-    .regex(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#%])/, {
-      message: TranslationKeysEnum.VALIDATION_PASSWORD_COMPLEXITY,
-    }),
+    .min(12, { message: TranslationKeysEnum.VALIDATION_PASSWORD_MIN_LENGTH })
   }).strict()
   .refine((data) => data.password === data.passwordConfirmation, {
     message: TranslationKeysEnum.VALIDATION_PASSWORD_CONFIRM_MATCH,

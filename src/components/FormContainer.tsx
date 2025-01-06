@@ -167,12 +167,13 @@ const FormTitle = styled('h1', {
   fontFamily: '$primary',
 });
 
-const FormDescription = styled('p', {
+const FormDescription = styled('span', {
   display: 'flex',
   paddingLeft: '$md',
   paddingRight: '$md',
   justifySelf: 'center',
   justifyContent: 'center',
+  textAlign: 'center',
   color: '$textPrimary',
   opacity: '80%',
   letterSpacing: '-0.06px',

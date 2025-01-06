@@ -219,7 +219,7 @@ const ContentWrapper = styled('div', {
   padding: '$xxl $xl',
 })
 
-const TextBox = styled('p', {
+const TextBox = styled('span', {
   display: 'flex',
   textAlign: 'justify',
   whiteSpace: 'pre-wrap', 

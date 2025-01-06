@@ -72,7 +72,7 @@ const CardTitle = styled('h2', {
   color: '$textPrimary',
 });
 
-const CardValue = styled('p', {
+const CardValue = styled('span', {
   fontSize: '$xxl',
   fontWeight: 700,
   letterSpacing: '1px',

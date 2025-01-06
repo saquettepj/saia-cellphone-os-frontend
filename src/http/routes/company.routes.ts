@@ -45,6 +45,7 @@ interface IAuthenticateCompanyResponse {
     accountType: string
     payDate: string | null,
 		termsDate: string | null
+    accessTokenActivatedAt: Date | null
   }
   token: string
 }

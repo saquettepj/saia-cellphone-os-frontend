@@ -7,6 +7,7 @@ interface Company {
   accountType: string;
   payDate: string | null;
   termsDate: string | null;
+  accessTokenActivatedAt: Date | null
 }
 
 interface CompanyContextProps {
