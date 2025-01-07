@@ -14,11 +14,8 @@ export function middleware(req: NextRequest) {
     const termsResponse = termsMiddleware(req);
     if (termsResponse) return termsResponse;
 
-    if (!url.startsWith('/user/payment')) {
-      console.log('Caiu')
-      const paymentResponse = paymentMiddleware(req);
-      if (paymentResponse) return paymentResponse;
-    }
+    const paymentResponse = paymentMiddleware(req);
+    if (paymentResponse) return paymentResponse;
   }
 
   return NextResponse.next();

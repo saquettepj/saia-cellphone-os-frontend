@@ -110,12 +110,11 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
 
       await updateCompany(entity)
 
-      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany)
+      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany & {accessTokenActivatedAt: Date})
 
       toast.success(translate(locale, TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
 
     } catch (error) {
-      console.log(error)
       handleZodErrors<UpdateCompanyValidatorData>(locale, error, setUpdateCompanyFormErrors)
     }
   }
@@ -143,7 +142,6 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
       toast.success(translate(locale, TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY))
 
     } catch (error) {
-      console.log(error)
       handleZodErrors<UpdateCompanyPasswordValidatorData>(locale, error, setUpdateCompanyPasswordFormErrors)
     }
   }

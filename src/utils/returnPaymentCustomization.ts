@@ -4,6 +4,10 @@ export const returnPaymentCustomization = (): IPaymentBrickCustomization => ({
   paymentMethods: {
     creditCard: "all",
     debitCard: "all",
-    bankTransfer: ["pix"]
+    bankTransfer: ["pix"],
+  },
+  visual: {
+    hideFormTitle: true,
+    hidePaymentButton: false
   },
 });

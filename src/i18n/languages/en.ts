@@ -90,12 +90,13 @@ export const en = {
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Unknown error",
   [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
-  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'ZIP Code not found!',
-  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Error fetching ZIP Code!',
+  [TranslationKeysEnum.ERROR_GENERATING_PAYMENT_PANEL]: "Error generating payment panel!",
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Request not allowed!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token missing!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Invalid token!',
   [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Error processing payment:",
+  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'ZIP Code not found!',
+  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Error fetching ZIP Code!',
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "This field is mandatory.",
@@ -285,6 +286,9 @@ export const en = {
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Free access days available:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Payment",
   [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Monthly payment renewal",
+  [TranslationKeysEnum.CHANGE_PAYMENT_METHOD]: "Change payment method",
+  [TranslationKeysEnum.VERIFY_PAYMENT]: "Verify payment",
+  [TranslationKeysEnum.ONLY_FOR]: "Only for",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

@@ -8,11 +8,13 @@ import { useRouter } from 'next/router'
 import Loading from '../Loading';
 import { useLocale } from '../Contexts/LocaleContext';
 import { useCompany } from '../Contexts/CompanyContext';
-import { initMercadoPago } from '@mercadopago/sdk-react'
-import { Payment } from '@mercadopago/sdk-react';
-import { IProcessPayment, processPayment } from '@/http/routes/payment.routes'
+import { getPaymentStatus, IProcessPayment, processPayment } from '@/http/routes/payment.routes'
 import { returnPaymentCustomization } from '@/utils/returnPaymentCustomization'
 import StatusScreenBrick from '../Specific/StatusScreenBrick'
+import { IPaymentStatus } from '@/interfaces/IPaymentStatus'
+import CustomButton from '../CustomButton'
+import Separator from '../Separator'
+import PaymentBrick from '../Specific/PaymentBrick'
 
 const PaymentPage: React.FC = () => {
   const { locale } = useLocale();
@@ -20,10 +22,23 @@ const PaymentPage: React.FC = () => {
   const router = useRouter()
 
   const [isLoaded, setIsLoaded] = useState(false);
-  const [paymentId, setPaymentId] = useState<string | undefined>(undefined);
+
+  const [paymentId, setPaymentId] = useState<string | number | undefined>(undefined);
+
+  const loadPaymentData = async () => {
+    setIsLoaded(false)
+    getPaymentStatus().then((response) => {response?.status === 'Pending' && setPaymentId(response.id)}).catch(() => {setIsLoaded(true)})
+    setIsLoaded(true)
+  };
+
+  const checkPayment = async () => {
+    if (company?.id) {
+      getPaymentStatus().then((response) => {response?.status === 'Success' && router.push('/user/dashboard')}).catch()
+    }
+  };
 
   useEffect(() => {
-    initMercadoPago(process.env.NEXT_PUBLIC_MERCADO_PAGO_KEY || '', );
+    loadPaymentData()
 
     if (company?.payDate) {
       const referenceDateNow = new Date();
@@ -40,24 +55,13 @@ const PaymentPage: React.FC = () => {
   }, []);
 
   const onPaymentSubmit = async (data: IProcessPayment) => {
-    console.log(data)
-    const processPaymentResponse = await processPayment(data)
-    setPaymentId(processPaymentResponse?.id)
-    return processPaymentResponse
+    await processPayment(data)
+    checkPayment()
   }
-
-  const handlePaymentSuccessfullyAccountRedirect = () => {
-    router.push('/user/dashboard')
-  }
-
-  const initialization = {
-    amount: 1,
-    preferenceId: company?.id,
-   };
-
-  const customization = returnPaymentCustomization()
 
   if (!isLoaded) return <Loading isLoading={!isLoaded} size='lg'/>;
+
+  const amount = 1
 
   return (
     <PaymentPageContainer>
@@ -66,16 +70,22 @@ const PaymentPage: React.FC = () => {
           <BackgroundImage src='/images/backgroundLoginImage.png'/>
           <FormContainer
             title={translate(locale, TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL)}
+            description={`${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.`}
           >
-            <MarginTopWrapper>
-            {!!paymentId ? <StatusScreenBrick paymentId={paymentId} onReady={handlePaymentSuccessfullyAccountRedirect}/> : 
-              <Payment 
-                initialization={initialization}
-                customization={customization}
+            {!!paymentId && <ButtonContainer>
+                  <CustomButton text={translate(locale, TranslationKeysEnum.CHANGE_PAYMENT_METHOD)} onClick={() => setPaymentId(undefined)} size='max'/>
+                  <CustomButton text={translate(locale, TranslationKeysEnum.VERIFY_PAYMENT)} onClick={() => router.push("/user/dashboard")} size='max'/>
+                  <Separator size='lesser' margin='xxl'/>
+                </ButtonContainer>
+              }
+            {!!paymentId ? <StatusScreenBrick paymentId={paymentId}/> :
+              isLoaded === true && <PaymentBrick
+                locale={locale}
+                companyId={company?.id || ''}
+                amount={amount}
                 onSubmit={onPaymentSubmit}
               />
             }
-            </MarginTopWrapper>
           </FormContainer>
         </ContentWrapper>
       </MainBackground>
@@ -110,10 +120,9 @@ const ContentWrapper = styled('div', {
   padding: '$xxl $xl',
 })
 
-const MarginTopWrapper = styled('div', {
+const ButtonContainer = styled('div', {
   display: 'flex',
-  minHeight: '300px',
-  marginTop: '$xxl'
+  flexDirection: 'column',
 })
 
 export default PaymentPage

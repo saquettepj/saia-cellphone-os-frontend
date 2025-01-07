@@ -38,7 +38,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
   };
 
   const content = (
-    <StyledFormContainer size={isModal ? size : 'sm'} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
+    <StyledFormContainer size={size} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
       {isModal && (
         <CloseButton onMouseDown={handlerCloseModal}>
           <img src={'/images/cancelRedBlackIcon.png'} alt="Close" />

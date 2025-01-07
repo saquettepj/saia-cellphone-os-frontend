@@ -4,14 +4,14 @@ import React, { useEffect } from "react";
 import { styled } from "@/styles";
 
 interface IStatusScreenBrickProps {
-  paymentId: string;
+  paymentId: string | number;
   locale?: string;
   customization?: {
     hideStatusDetails?: boolean;
     hideTransactionDate?: boolean;
     theme?: "default" | "dark" | "bootstrap" | "flat";
   };
-  onReady?: () => void;
+  onReady?: (value: any) => void;
   onError?: (error: any) => void;
 }
 
@@ -23,12 +23,8 @@ const StatusScreenBrick: React.FC<IStatusScreenBrickProps> = ({
     hideTransactionDate: true,
     theme: "default",
   },
-  onReady = () => {
-    console.log("Status Screen Brick is ready!");
-  },
-  onError = (error) => {
-    console.error("Error in Status Screen Brick:", error);
-  },
+  onReady = () => {},
+  onError = (error) => {},
 }) => {
   useEffect(() => {
     const script = document.createElement("script");

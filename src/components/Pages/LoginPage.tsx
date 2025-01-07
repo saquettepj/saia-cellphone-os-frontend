@@ -82,8 +82,6 @@ const LoginPage: React.FC = () => {
 
       await resetCompanyPassword(entity)
 
-      console.log(newPassword)
-
       handleChange('password')(newPassword)
 
     } catch (error) {}
@@ -209,7 +207,6 @@ const LoginPage: React.FC = () => {
       const authenticateCompanyResponse = await authenticateCompany(formData)
       
       const { token, company } = authenticateCompanyResponse;
-      console.log(company)
 
       localStorage.setItem('authToken', token);
       setCompany(company);
@@ -227,13 +224,14 @@ const LoginPage: React.FC = () => {
 
       if (company.accountType === AccountTypeEnum.ADMIN) {
         router.push('/super/dashboard');
+        return
       } else {
         if (!company?.termsDate || (new Date(systemConfig?.termsUpdateAt)) > (new Date(company?.termsDate))) {
           setShowTermsAndConditionsModal(true)
         } else {
           toast.success(translate(locale, TranslationKeysEnum.SUCCESS_LOGIN))
 
-          if (company?.accessTokenActivatedAt) {
+          if (!!company?.accessTokenActivatedAt) {
             const referenceDateNow = new Date();
             const accessTokenActivatedAt = new Date(company.accessTokenActivatedAt);
             const oneWeekLater = new Date(accessTokenActivatedAt);
@@ -248,12 +246,15 @@ const LoginPage: React.FC = () => {
 
               const remainingDays = 7 - differenceInDays;
 
-
               toast.success(`${translate(locale, TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE)} ${remainingDays}`)
-
               router.push('/user/dashboard')
               return
             }
+          }
+
+          if (!company?.payDate) {
+            router.push('/payment')
+            return
           }
 
           if (company?.payDate) {
@@ -263,7 +264,7 @@ const LoginPage: React.FC = () => {
             oneMonthLater.setMonth(payDate.getMonth() + 1);
       
             if (oneMonthLater < referenceDateNow) {
-              router.push('/user/payment')
+              router.push('/payment')
             }
             return
           }

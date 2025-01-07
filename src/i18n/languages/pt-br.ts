@@ -78,12 +78,13 @@ export const ptBR = {
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Erro desconhecido",
   [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
-  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'CEP não encontrado!',
-  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Erro ao buscar CEP!',
+  [TranslationKeysEnum.ERROR_GENERATING_PAYMENT_PANEL]: "Erro ao gerar painel de pagamento!",
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Solicitação não permitida!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token ausente!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Token inválido!',
   [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Erro ao processar o pagamento:",
+  [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'CEP não encontrado!',
+  [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Erro ao buscar CEP!',
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "Campo obrigatório.",
@@ -274,6 +275,9 @@ export const ptBR = {
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Dias de acesso gratuito disponíveis:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Pagamento",
   [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Renovação da mensalidade",
+  [TranslationKeysEnum.CHANGE_PAYMENT_METHOD]: "Trocar método de pagamento",
+  [TranslationKeysEnum.VERIFY_PAYMENT]: "Verificar pagamento",
+  [TranslationKeysEnum.ONLY_FOR]: "Apenas por",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

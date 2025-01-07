@@ -7,7 +7,7 @@ export function paymentMiddleware(req: NextRequest) {
   let hasFreePass = false;
 
   if (!isAdmin) {
-    if (company?.accessTokenActivatedAt) {
+    if (!!company?.accessTokenActivatedAt) {
       const referenceDateNow = new Date();
       const accessTokenActivatedAt = new Date(company.accessTokenActivatedAt);
       const oneWeekLater = new Date(accessTokenActivatedAt);
@@ -18,6 +18,10 @@ export function paymentMiddleware(req: NextRequest) {
       }
     }
 
+    if (!hasFreePass && !company?.payDate) {
+      return NextResponse.redirect(new URL('/payment', req.url));
+    }
+
     if (!hasFreePass && company?.payDate) {
       const referenceDateNow = new Date();
       const payDate = new Date(company.payDate);
@@ -25,7 +29,7 @@ export function paymentMiddleware(req: NextRequest) {
       oneMonthLater.setMonth(payDate.getMonth() + 1);
 
       if (oneMonthLater < referenceDateNow) {
-        return NextResponse.redirect(new URL('/user/payment', req.url));
+        return NextResponse.redirect(new URL('/payment', req.url));
       }
     }
   }
