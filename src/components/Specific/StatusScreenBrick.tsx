@@ -27,15 +27,41 @@ const StatusScreenBrick: React.FC<IStatusScreenBrickProps> = ({
   onError = (error) => {},
 }) => {
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://sdk.mercadopago.com/js/v2";
-    script.async = true;
-    script.onload = () => {
+    const loadMercadoPagoScript = () => {
+      return new Promise<void>((resolve, reject) => {
+        const existingScript = document.querySelector(
+          'script[src="https://sdk.mercadopago.com/js/v2"]'
+        );
+        if (existingScript) {
+          resolve();
+          return;
+        }
 
-      const mp = new (window as any).MercadoPago(process.env.NEXT_PUBLIC_MERCADO_PAGO_KEY || '', { locale });
-      const bricksBuilder = mp.bricks();
+        const script = document.createElement("script");
+        script.src = "https://sdk.mercadopago.com/js/v2";
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error("Failed to load Mercado Pago script"));
+        document.body.appendChild(script);
+      });
+    };
 
-      const renderStatusScreenBrick = async () => {
+    const renderStatusScreenBrick = async () => {
+      try {
+        await loadMercadoPagoScript();
+
+        const mp = new (window as any).MercadoPago(
+          process.env.NEXT_PUBLIC_MERCADO_PAGO_KEY || "",
+          { locale }
+        );
+        const bricksBuilder = mp.bricks();
+
+        const container = document.getElementById("statusScreenBrick_container");
+
+        if (!container) {
+          return;
+        }
+
         const settings = {
           initialization: {
             paymentId,
@@ -50,30 +76,22 @@ const StatusScreenBrick: React.FC<IStatusScreenBrickProps> = ({
             },
           },
           callbacks: {
-            onReady: onReady,
-            onError: onError,
+            onReady,
+            onError,
           },
         };
 
-        try {
-          await bricksBuilder.create(
-            "statusScreen",
-            "statusScreenBrick_container",
-            settings
-          );
-        } catch (error) {
-          console.error("Failed to render Status Screen Brick:", error);
-        }
-      };
-
-      renderStatusScreenBrick();
+        await bricksBuilder.create("statusScreen", "statusScreenBrick_container", settings);
+      } catch (error) {}
     };
 
-    document.body.appendChild(script);
+    renderStatusScreenBrick();
 
     return () => {
-      const scriptTag = document.querySelector('script[src="https://sdk.mercadopago.com/js/v2"]');
-      if (scriptTag) scriptTag.remove();
+      const container = document.getElementById("statusScreenBrick_container");
+      if (container) {
+        container.innerHTML = "";
+      }
     };
   }, [paymentId, locale, customization, onReady, onError]);
 

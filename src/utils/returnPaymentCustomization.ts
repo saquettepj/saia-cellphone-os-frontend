@@ -8,6 +8,11 @@ export const returnPaymentCustomization = (): IPaymentBrickCustomization => ({
   },
   visual: {
     hideFormTitle: true,
-    hidePaymentButton: false
+    hidePaymentButton: false,
+    style: {
+      customVariables: {
+        borderRadiusMedium: '10px'
+      }
+    }
   },
 });

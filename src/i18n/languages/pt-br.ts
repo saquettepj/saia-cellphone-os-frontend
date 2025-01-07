@@ -73,12 +73,12 @@ export const ptBR = {
   [TranslationKeysEnum.CONFIRMATION_CODE_EMAIL_SUCCESS]: "Código de confirmação enviado ao e-mail cadastrado com sucesso!",
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Senha da empresa atualizada com sucesso!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Verifique seu email!",
+  [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Seu sistema foi ativado com sucesso!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Erro desconhecido",
   [TranslationKeysEnum.ERROR_API_CALL]: "Erro na chamada de API:",
-  [TranslationKeysEnum.ERROR_GENERATING_PAYMENT_PANEL]: "Erro ao gerar painel de pagamento!",
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Solicitação não permitida!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token ausente!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Token inválido!',

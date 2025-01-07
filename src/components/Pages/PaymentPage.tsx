@@ -7,38 +7,53 @@ import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { useRouter } from 'next/router'
 import Loading from '../Loading';
 import { useLocale } from '../Contexts/LocaleContext';
-import { useCompany } from '../Contexts/CompanyContext';
+import { Company, useCompany } from '../Contexts/CompanyContext';
 import { getPaymentStatus, IProcessPayment, processPayment } from '@/http/routes/payment.routes'
-import { returnPaymentCustomization } from '@/utils/returnPaymentCustomization'
 import StatusScreenBrick from '../Specific/StatusScreenBrick'
-import { IPaymentStatus } from '@/interfaces/IPaymentStatus'
 import CustomButton from '../CustomButton'
 import Separator from '../Separator'
 import PaymentBrick from '../Specific/PaymentBrick'
+import { toast } from 'react-toastify'
 
 const PaymentPage: React.FC = () => {
   const { locale } = useLocale();
-  const { company } = useCompany();
+  const { company, setCompany } = useCompany();
   const router = useRouter()
 
+  const [isPageLoaded, setIsPageLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const [paymentId, setPaymentId] = useState<string | number | undefined>(undefined);
 
-  const loadPaymentData = async () => {
+  const checkPaymentStatus = (status: string | undefined, id: string | number | undefined, date_approved?: string | undefined) =>  {
     setIsLoaded(false)
-    getPaymentStatus().then((response) => {response?.status === 'Pending' && setPaymentId(response.id)}).catch(() => {setIsLoaded(true)})
-    setIsLoaded(true)
-  };
+    if (status && status === 'approved' && date_approved) {
+      setCompany({...company, payDate: !!date_approved ? new Date(date_approved) : null} as Company)
+      toast.success(translate(locale, TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY))
 
-  const checkPayment = async () => {
-    if (company?.id) {
-      getPaymentStatus().then((response) => {response?.status === 'Success' && router.push('/user/dashboard')}).catch()
+      router.push("/")
+      setIsLoaded(true)
+      return
+    }
+    if (status && status !== 'approved' && id) {
+      setPaymentId(id)
+      setIsLoaded(true)
+      return
+    }
+  }
+
+  const loadPaymentData = async () => {
+    setIsLoaded(false);
+    try {
+      const response = await getPaymentStatus();
+      checkPaymentStatus(response.status, response.id, response?.date_approved);
+    } catch (error) {} finally {
+      setIsLoaded(true);
     }
   };
 
   useEffect(() => {
-    loadPaymentData()
+    setIsPageLoaded(false)
 
     if (company?.payDate) {
       const referenceDateNow = new Date();
@@ -51,17 +66,21 @@ const PaymentPage: React.FC = () => {
       }
     }
 
-    setIsLoaded(true)
+    loadPaymentData()
+
+    setIsPageLoaded(true)
   }, []);
 
   const onPaymentSubmit = async (data: IProcessPayment) => {
-    await processPayment(data)
-    checkPayment()
+    const paymentResponse = await processPayment(data)
+    checkPaymentStatus(paymentResponse.status, paymentResponse.id, paymentResponse?.date_approved)
   }
 
-  if (!isLoaded) return <Loading isLoading={!isLoaded} size='lg'/>;
-
   const amount = 1
+
+  if (!isPageLoaded) {
+    return <Loading isLoading={!isPageLoaded} size='lg'/>
+  }
 
   return (
     <PaymentPageContainer>
@@ -72,20 +91,22 @@ const PaymentPage: React.FC = () => {
             title={translate(locale, TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL)}
             description={`${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.`}
           >
-            {!!paymentId && <ButtonContainer>
-                  <CustomButton text={translate(locale, TranslationKeysEnum.CHANGE_PAYMENT_METHOD)} onClick={() => setPaymentId(undefined)} size='max'/>
-                  <CustomButton text={translate(locale, TranslationKeysEnum.VERIFY_PAYMENT)} onClick={() => router.push("/user/dashboard")} size='max'/>
-                  <Separator size='lesser' margin='xxl'/>
-                </ButtonContainer>
+            {!isLoaded ? <MarginTopWrapper><Loading isLoading={!isLoaded} size='md'/></MarginTopWrapper> : <>
+              {!!paymentId && <ButtonContainer>
+                    <CustomButton text={translate(locale, TranslationKeysEnum.CHANGE_PAYMENT_METHOD)} onClick={() => setPaymentId(undefined)} size='max'/>
+                    <CustomButton text={translate(locale, TranslationKeysEnum.VERIFY_PAYMENT)} onClick={loadPaymentData} size='max'/>
+                    <Separator size='lesser' margin='xxl'/>
+                  </ButtonContainer>
+                }
+              {!!paymentId ? <StatusScreenBrick paymentId={paymentId}/> :
+                isLoaded === true && <PaymentBrick
+                  locale={locale}
+                  companyId={company?.id || ''}
+                  amount={amount}
+                  onSubmit={onPaymentSubmit}
+                />
               }
-            {!!paymentId ? <StatusScreenBrick paymentId={paymentId}/> :
-              isLoaded === true && <PaymentBrick
-                locale={locale}
-                companyId={company?.id || ''}
-                amount={amount}
-                onSubmit={onPaymentSubmit}
-              />
-            }
+            </>}
           </FormContainer>
         </ContentWrapper>
       </MainBackground>
@@ -118,6 +139,12 @@ const ContentWrapper = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   padding: '$xxl $xl',
+})
+
+const MarginTopWrapper = styled('div', {
+  display: 'flex',
+  flexDirection: 'column',
+  marginTop: '$xxl',
 })
 
 const ButtonContainer = styled('div', {

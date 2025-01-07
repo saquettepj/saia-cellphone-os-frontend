@@ -79,10 +79,6 @@ const CreateAccountPage: React.FC = () => {
   }
 
   const termsContentModal = (closeModal: () => void) => {
-    if (!systemConfig || !systemConfig?.terms) {
-      setIsLoaded(false)
-    }
-
     if (!isLoaded) {
       return <Loading isLoading={!isLoaded} size='md'/>
     } else {
@@ -101,7 +97,7 @@ const CreateAccountPage: React.FC = () => {
             text={translate(locale, TranslationKeysEnum.ACCEPTED)}
             size="max"
             variant="primary"
-            onClick={() => {setTermsAndConditions(true); closeModal();}}
+            onClick={() => {systemConfig?.terms && setTermsAndConditions(true); closeModal();}}
           />
         </FormContainer>
       );
@@ -165,11 +161,11 @@ const CreateAccountPage: React.FC = () => {
             />
             <CheckboxWithLabel
               align='start'
-              onClickLabel={() => setShowTermsAndConditions(true)}
+              onClickLabel={() => {systemConfig?.terms && setShowTermsAndConditions(true)}}
               label={translate(locale, TranslationKeysEnum.ACCEPT_TERMS_AND_CONDITIONS)}
               checked={termsAndConditions}
               onChange={(checked) => {
-                setTermsAndConditions(checked)
+                systemConfig?.terms && setTermsAndConditions(checked)
                 if (checked) setTermsError(null)
               }}
               error={termsError}

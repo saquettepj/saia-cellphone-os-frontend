@@ -14,8 +14,6 @@ const envSchema = z.object({
   NEXT_PUBLIC_MERCADO_PAGO_KEY: z.string(),
 })
 
-console.log(process.env)
-
 const _env = envSchema.safeParse(process.env)
 
 if (!_env.success) {

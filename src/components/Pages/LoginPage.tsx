@@ -13,7 +13,7 @@ import { useRouter } from 'next/router'
 import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
-import { authenticateCompany, getCompany, IResetCompanyPassword, IUpdateForgotCompanyPassword, resetCompanyPassword, updateCompanyTerms, updateForgotCompanyPassword } from '@/http/routes/company.routes'
+import { authenticateCompany, IResetCompanyPassword, IUpdateForgotCompanyPassword, resetCompanyPassword, updateCompanyTerms, updateForgotCompanyPassword } from '@/http/routes/company.routes'
 import Loading from '../Loading';
 import { AccountTypeEnum } from '@/i18n/enums/DataKeyEnum';
 import { useLocale } from '../Contexts/LocaleContext';
@@ -265,11 +265,11 @@ const LoginPage: React.FC = () => {
       
             if (oneMonthLater < referenceDateNow) {
               router.push('/payment')
+            } else {
+              router.push('/user/dashboard')
             }
             return
           }
-
-          router.push('/user/dashboard');
         }
       }
 
@@ -367,6 +367,7 @@ const ContentWrapper = styled('div', {
 
 const TextBox = styled('span', {
   display: 'flex',
+  alignItems: 'center',
   textAlign: 'justify',
   whiteSpace: 'pre-wrap', 
   marginTop: '$xxl',

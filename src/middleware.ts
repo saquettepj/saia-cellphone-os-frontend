@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { authenticateMiddleware } from './http/middleware/authenticateMiddleware';
 import { termsMiddleware } from './http/middleware/termsMiddleware';
 import { paymentMiddleware } from './http/middleware/paymentMiddleware';
+import { ADMAuthenticateMiddleware } from './http/middleware/ADMAuthenticateMiddleware';
 
 export function middleware(req: NextRequest) {
   const url = req.nextUrl.pathname;
 
   if (url.startsWith('/super/')) {
-    return authenticateMiddleware(req);
+    return ADMAuthenticateMiddleware(req);
   }
 
   if (url.startsWith('/user/')) {

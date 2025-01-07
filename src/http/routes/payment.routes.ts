@@ -7,6 +7,7 @@ export interface IProcessPayment {
 
 export interface IPaymentResponse {
   status: string;
+  date_approved?: string;
   message: string;
   paymentId?: string;
   [key: string]: any;
@@ -15,6 +16,7 @@ export interface IPaymentResponse {
 interface IGetPaymentStatusResponse {
   id?: string | number
   status?: string
+  date_approved?: string;
   status_detail?: string
   transaction_amount?: number
   payer_email?: string

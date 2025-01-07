@@ -79,11 +79,7 @@ const PaymentBrick: React.FC<IPaymentBrickProps> = ({
           "paymentBrick_container",
           settings
         );
-      } catch (error) {
-        toast.error(
-          translate(locale, TranslationKeysEnum.ERROR_GENERATING_PAYMENT_PANEL)
-        );
-      }
+      } catch (error) {}
     };
 
     renderPaymentBrick();

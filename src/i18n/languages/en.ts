@@ -84,13 +84,13 @@ export const en = {
   [TranslationKeysEnum.EMAIL_CONFIRMATION_SUCCESS]: "Email successfully confirmed!",
   [TranslationKeysEnum.CONFIRMATION_CODE_EMAIL_SUCCESS]: "Confirmation code successfully sent to the registered email!",
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Company password updated successfully!",
+  [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Your system has been successfully activated!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Check your email!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
   [TranslationKeysEnum.ERROR_UNKNOWN]: "Unknown error",
   [TranslationKeysEnum.ERROR_API_CALL]: "Error in API call:",
-  [TranslationKeysEnum.ERROR_GENERATING_PAYMENT_PANEL]: "Error generating payment panel!",
   [TranslationKeysEnum.ERROR_REQUEST_NOT_ALLOWED]: 'Request not allowed!',
   [TranslationKeysEnum.ERROR_TOKEN_MISSING]: 'Token missing!',
   [TranslationKeysEnum.ERROR_INVALID_TOKEN]: 'Invalid token!',

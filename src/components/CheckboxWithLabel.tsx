@@ -39,9 +39,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
     
     if (clickableLabel && !onClickLabel) {
       onChange(!checked);
-    }
-
-    if (!!onClickLabel) {
+    } else if (!!onClickLabel) {
       onClickLabel();
     }
   };
