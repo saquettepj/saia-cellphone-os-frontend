@@ -19,7 +19,7 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const systemConfigResetObject = {terms: 'undefined', password: ''} as UpdateSystemConfigValidatorData
+  const systemConfigResetObject = {terms: '', password: ''} as UpdateSystemConfigValidatorData
 
   const [updateSystemConfigFormData, setUpdateSystemConfigFormData] = useState<UpdateSystemConfigValidatorData>(systemConfigResetObject)
   const [updateSystemConfigFormErrors, setUpdateSystemConfigFormErrors] = useState<{ [key in keyof UpdateSystemConfigValidatorData]?: string }>({})
@@ -27,12 +27,21 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
   const [systemConfig, setSystemConfig] = useState<ISystemConfig>();
 
   const loadSystemConfig = async () => {
-      setIsLoaded(false)
-      if (!systemConfig) {
-        getSystemConfig().then((response) => setSystemConfig(response)).catch(() => {})
-      }
-      setIsLoaded(true)
-    };
+    setIsLoaded(false)
+    if (!systemConfig) {
+      getSystemConfig().then((response) => {setSystemConfig(response); setAllDataDependency(response)}).catch(() => {})
+    }
+    setIsLoaded(true)
+  };
+
+  const setAllDataDependency = (systemConfig: ISystemConfig) => {
+    if (systemConfig) {
+      setUpdateSystemConfigFormData({
+        terms: systemConfig.terms,
+        password: ''
+      })
+    }
+  }
   
   useEffect(() => {
     loadSystemConfig()
@@ -66,12 +75,6 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
-    if (compareJSONObjects(updateSystemConfigFormData, systemConfigResetObject) && !!systemConfig) {
-      setUpdateSystemConfigFormData({
-      terms: systemConfig?.terms || '',
-      password: '',
-      });
-    }
 
     return (
       <ContentArea>

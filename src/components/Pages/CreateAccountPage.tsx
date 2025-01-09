@@ -19,6 +19,11 @@ import { returnMask } from '@/utils/returnMask'
 import { ISystemConfig } from '@/interfaces/ISystemConfig'
 import { getSystemConfig } from '@/http/routes/system.routes'
 import Loading from '../Loading'
+import Separator from '../Separator'
+import GridContentWrapper from '../GridContentWrapper'
+import SelectFieldEnum from '../SelectFieldEnum'
+import { BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
+import { fetchAddressByCep } from '@/http/routes/external.routes'
 
 const CreateAccountPage: React.FC = () => {
   const { locale } = useLocale();
@@ -33,6 +38,7 @@ const CreateAccountPage: React.FC = () => {
     CNPJ: '',
     email: '',
     name: '',
+    city: '', country: 'Brasil', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: '',
     password: '',
     passwordConfirmation: '',
   })
@@ -54,6 +60,36 @@ const CreateAccountPage: React.FC = () => {
     setFormData((prevData) => ({ ...prevData, [field]: value }))
     setErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }))
   }
+
+    const handleCepChange = (() => {
+      let isFetching = false;
+    
+      return async (value: string) => {
+        const sanitizedValue = value.replace(/\D/g, '');
+        handleChange('zipCode')(sanitizedValue);
+    
+        if (sanitizedValue.length === 8 && !isFetching) {
+          isFetching = true;
+    
+          fetchAddressByCep(sanitizedValue)
+            .then((address) => {
+              setFormData((prevData) => ({
+                ...prevData,
+                street: address.logradouro,
+                neighborhood: address.bairro,
+                city: address.localidade,
+                state: address.uf,
+              }));
+            })
+            .catch((error) => {
+              toast.error(error.message);
+            })
+            .finally(() => {
+              isFetching = false;
+            });
+        }
+      };
+    })();
 
   const handleSubmit = async () => {
     try {
@@ -113,6 +149,7 @@ const CreateAccountPage: React.FC = () => {
           <FormContainer
             title={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_TITLE)}
             description={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_DESCRIPTION)}
+            hasContentFade
           >
             <InputField
               label={translate(locale, TranslationKeysEnum.CNPJ)}
@@ -141,6 +178,63 @@ const CreateAccountPage: React.FC = () => {
               onChange={handleChange('name')}
               error={errors.name}
             />
+            <InputField
+              label={translate(locale, TranslationKeysEnum.ZIP_CODE)}
+              type='text'
+              allowNumbersOnly
+              maxLength={8}
+              placeholder={returnMask.CEP}
+              mask={returnMask.CEP}
+              value={formData?.zipCode || ''}
+              onChange={handleCepChange}
+              error={errors.zipCode}
+            />
+            <GridContentWrapper columnQuantity={2}>
+              <InputField
+                disabled
+                disableCopyPaste
+                label={translate(locale, TranslationKeysEnum.COUNTRY)}
+                type='text'
+                value={'Brasil'}
+                onChange={() => {}}
+              />
+              <SelectFieldEnum 
+                label={translate(locale, TranslationKeysEnum.STATE)}
+                enumObject={BrazilStatesEnum}
+                searchActivated
+                value={formData?.state || ''}
+                onChange={handleChange('state')}
+                error={errors.state}
+              />
+              <InputField
+                label={translate(locale, TranslationKeysEnum.CITY)}
+                type='text'
+                value={formData?.city || ''}
+                onChange={handleChange('city')}
+                error={errors.city}
+              />
+              <InputField
+                label={translate(locale, TranslationKeysEnum.NEIGHBORHOOD)}
+                type='text'
+                value={formData?.neighborhood || ''}
+                onChange={handleChange('neighborhood')}
+                error={errors.neighborhood}
+              />
+              <InputField
+                label={translate(locale, TranslationKeysEnum.STREET)}
+                type='text'
+                value={formData?.street || ''}
+                onChange={handleChange('street')}
+                error={errors.street}
+              />
+              <InputField
+                label={translate(locale, TranslationKeysEnum.STREET_NUMBER)}
+                type='text'
+                value={formData?.streetNumber || ''}
+                onChange={handleChange('streetNumber')}
+                error={errors.streetNumber}
+              />
+            </GridContentWrapper>
             <InputField
               label={translate(locale, TranslationKeysEnum.PASSWORD_LABEL)}
               placeholder="••••••••"

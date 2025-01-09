@@ -1,12 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { styled } from "@/styles";
 import { returnPaymentCustomization } from "@/utils/returnPaymentCustomization";
 import { IPaymentBrickCustomization } from "@mercadopago/sdk-react/esm/bricks/payment/type";
-import { ILocale, translate } from "@/i18n/translate";
-import { toast } from "react-toastify";
-import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
+import { ILocale } from "@/i18n/translate";
 
 interface IPaymentBrickProps {
   locale: ILocale;
@@ -24,7 +22,7 @@ const PaymentBrick: React.FC<IPaymentBrickProps> = ({
   amount,
   customization = returnPaymentCustomization(),
   onSubmit = () => Promise.resolve(),
-  onError = (error) => console.error(error),
+  onError = (error) => {},
   onReady = () => {},
 }) => {
 

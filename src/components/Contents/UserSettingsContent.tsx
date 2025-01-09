@@ -33,10 +33,10 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const updateCompanyResetObject = {name: 'undefined', email: 'undefined'} as UpdateCompanyValidatorData
+  const updateCompanyResetObject = {name: '', email: ''} as UpdateCompanyValidatorData
   const updateCompanyPasswordResetObject = {currentPassword: '', newPassword: '', passwordConfirmation: ''} as UpdateCompanyPasswordValidatorData
-  const addressResetObject = {city: 'undefined', country: 'undefined', neighborhood: 'undefined', state: 'undefined', street: 'undefined', streetNumber: 'undefined', zipCode: 'undefined'} as CreateCompanyAddressValidatorData
-  const companyConfigResetObject = {hasCost: false, textMessage: 'undefined'} as UpdateCompanyConfigValidatorData
+  const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
+  const companyConfigResetObject = {hasCost: false, textMessage: ''} as UpdateCompanyConfigValidatorData
 
   const [updateCompanyFormData, setUpdateCompanyFormData] = useState<UpdateCompanyValidatorData>(updateCompanyResetObject)
   const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof UpdateCompanyValidatorData]?: string }>({})
@@ -53,12 +53,28 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const [companyData, setCompanyData] = useState<ICompany>();
 
   const loadCompanyData = async () => {
-      setIsLoaded(false)
-      if (company?.id) {
-        getCompany(company.id).then((response) => setCompanyData(response.company)).catch(() => {})
-      }
-      setIsLoaded(true)
-    };
+    setIsLoaded(false)
+    if (company?.id) {
+      getCompany(company.id).then((response) => {setCompanyData(response.company); setAllDataDependency(response.company)}).catch(() => {})
+    }
+    setIsLoaded(true)
+  };
+
+  const setAllDataDependency = (company: ICompany | undefined) => {
+    if (company) {
+      setUpdateCompanyFormData({
+        name: company.name,
+        email: company.email
+      })
+      setUpdateCompanyConfigFormData({
+        hasCost: company.hasCost,
+        textMessage: company.textMessage
+      })
+    }
+    if (company?.address) {
+      setUpdateCompanyAddressFormData(company.address)
+    }
+  }
   
   useEffect(() => {
     loadCompanyData()
@@ -215,31 +231,6 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
-    if (compareJSONObjects(updateCompanyFormData, updateCompanyResetObject)  && !!companyData) {
-      setUpdateCompanyFormData({
-        name: companyData?.name || '',
-        email: companyData?.email || '',
-      });
-    }
-
-    if (compareJSONObjects(updateCompanyAddressFormData, addressResetObject) && companyData?.address) {
-      setUpdateCompanyAddressFormData({
-      country: 'Brasil',
-      zipCode: companyData.address?.zipCode || '',
-      city: companyData.address?.city || '',
-      state: companyData.address?.state || '',
-      neighborhood: companyData.address?.neighborhood || '',
-      street: companyData.address?.street || '',
-      streetNumber: companyData.address?.streetNumber || '',
-      });
-    }
-
-    if (compareJSONObjects(updateCompanyConfigFormData, companyConfigResetObject)  && !!companyData) {
-      setUpdateCompanyConfigFormData({
-        hasCost: companyData?.hasCost || false,
-        textMessage: companyData?.textMessage || '',
-      });
-    }
 
     return (
       <ContentArea>

@@ -80,7 +80,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const createSupplierResetObject = {name: '', CNPJ: '', email: '', phone: '', CEP: ''} as CreateSupplierValidatorData
   const createProductResetObject = {condition: ProductConditionEnum.GOOD, cost: 0, price: 0, quantity: 1, description: ''} as CreateProductValidatorData
   const createEmployeeResetObject = {name: '', CPF: '', role: RoleEnum.ATTENDANT, phone: ''} as CreateEmployeeValidatorData 
-  const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
+  const addressResetObject = {city: '', country: 'Brasil', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
 
   const [companyData, setCompanyData] = useState<ICompany>();
   const [dynamicProductType, setDynamicProductType] = useState<string>(ProductTypeEnum.PRODUCT)

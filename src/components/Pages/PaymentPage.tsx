@@ -89,7 +89,8 @@ const PaymentPage: React.FC = () => {
           <BackgroundImage src='/images/backgroundLoginImage.png'/>
           <FormContainer
             title={translate(locale, TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL)}
-            description={`${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.`}
+            description={!paymentId ? `${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.` : ''}
+            hasContentFade
           >
             {!isLoaded ? <MarginTopWrapper><Loading isLoading={!isLoaded} size='md'/></MarginTopWrapper> : <>
               {!!paymentId && <ButtonContainer>
