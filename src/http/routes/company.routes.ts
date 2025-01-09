@@ -1,6 +1,7 @@
 import { ICheckList } from "@/interfaces/ICheckList";
 import api from "../Interceptors/apiConfig";
 import { ICompany } from "@/interfaces/ICompany";
+import { AccountPayTypeEnum } from "@/i18n/enums/DataKeyEnum";
 
 interface ICreateCompany {
   CNPJ: string;
@@ -43,6 +44,7 @@ interface IAuthenticateCompanyResponse {
     name: string
     email: string
     accountType: string
+    payType: AccountPayTypeEnum | null
     payDate: string | null,
 		termsDate: string | null
     accessTokenActivatedAt: Date | null

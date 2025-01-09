@@ -2,6 +2,11 @@ export enum AccountTypeEnum {
   NORMAL = 'NORMAL',
   ADMIN = 'ADMIN',
 }
+export enum AccountPayTypeEnum {
+  MONTHLY = 'MONTHLY',
+  SEMIANNUAL = 'SEMIANNUAL',
+  ANNUAL = 'ANNUAL',
+}
 export enum ProductConditionEnum {
   USED = 'USED',
   NEW = 'NEW',

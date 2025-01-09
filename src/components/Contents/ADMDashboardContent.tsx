@@ -35,6 +35,8 @@ import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i
 import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
 import { returnMask } from '@/utils/returnMask'
+import { returnExpirationDateByPayType } from '@/utils/returnExpireDateByPayType'
+import { ExpirationDate } from '@mercadopago/sdk-react'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -117,6 +119,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
+    translate(locale, TranslationKeysEnum.SUBSCRIPTION),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
   ];
 
@@ -128,7 +131,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row5: 'email',
     row6: 'orders',
     row7: 'emailChecked',
-    row8: 'payDate'
+    row8: 'subscription',
+    row9: 'payDate'
   }
 
   const companiesMaskConfig = [
@@ -148,12 +152,29 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       colors: { green: translate(locale, TranslationKeysEnum.TRUE_LABEL), red: translate(locale, TranslationKeysEnum.FALSE_LABEL) }
     },
     {
-      columnName: translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
-      colors: { green: 'dateAfter', red: 'dateBefore' }
+      columnName: translate(locale, TranslationKeysEnum.SUBSCRIPTION),
+      colors: { green: translate(locale, TranslationKeysEnum.TRUE_LABEL), red: translate(locale, TranslationKeysEnum.FALSE_LABEL) }
     },
   ]
 
-  const companiesTableData = generateTableData(locale, companiesData, companiesColumnMapping)
+  function addSubscriptionAttribute(companies: any[]) {
+    if (!companies) {
+      return []
+    }
+
+    const referenceDateNow = new Date();
+  
+    return companies.map((company) => {
+      const expirationDate = returnExpirationDateByPayType(company.payDate, company.payType);
+  
+      return {
+        ...company,
+        subscription: expirationDate > referenceDateNow,
+      };
+    });
+  }
+
+  const companiesTableData = generateTableData(locale, addSubscriptionAttribute(companiesData), companiesColumnMapping)
 
   const handleCompanyFormDataChange = (field: keyof SuperUpdateCompanyValidatorData) => (value: string | boolean) => {
     setUpdateCompanyFormData((prevData) => ({ ...prevData, [field]: value}));

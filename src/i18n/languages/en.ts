@@ -1,5 +1,6 @@
 import { 
-  AccountTypeEnum, 
+  AccountTypeEnum,
+  AccountPayTypeEnum,
   ProductConditionEnum, 
   ProductTypeEnum, 
   RoleEnum, 
@@ -17,6 +18,10 @@ export const en = {
   // #################### Enums #######################
   [AccountTypeEnum.NORMAL]: "Normal",
   [AccountTypeEnum.ADMIN]: "Admin",
+
+  [AccountPayTypeEnum.MONTHLY]: "Monthly",
+  [AccountPayTypeEnum.SEMIANNUAL]: "Semiannual",
+  [AccountPayTypeEnum.ANNUAL]: "Annual",
 
   [ProductConditionEnum.NEW]: "New",
   [ProductConditionEnum.USED]: "Used",
@@ -285,10 +290,12 @@ export const en = {
   [TranslationKeysEnum.SEND]: "Send",
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Free access days available:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Payment",
-  [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Monthly payment renewal",
+  [TranslationKeysEnum.PLAN_RENEWAL]: "Plan renewal:",
   [TranslationKeysEnum.CHANGE_PAYMENT_METHOD]: "Change payment method",
   [TranslationKeysEnum.VERIFY_PAYMENT]: "Verify payment",
   [TranslationKeysEnum.ONLY_FOR]: "Only for",
+  [TranslationKeysEnum.SUBSCRIPTION_PLAN]: "Subscription Plan",
+  [TranslationKeysEnum.SUBSCRIPTION]: "Subscription",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

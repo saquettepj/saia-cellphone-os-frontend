@@ -1,3 +1,4 @@
+import { AccountPayTypeEnum } from '@/i18n/enums/DataKeyEnum';
 import React, { createContext, useContext, useState } from 'react';
 
 export interface Company {
@@ -5,6 +6,7 @@ export interface Company {
   name: string;
   email: string;
   accountType: string;
+  payType: AccountPayTypeEnum | null
   payDate: string | Date | null;
   termsDate: string | null;
   accessTokenActivatedAt: Date | null

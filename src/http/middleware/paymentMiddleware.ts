@@ -1,4 +1,5 @@
 import { getCompanyCookie } from "@/utils/getCookie";
+import { returnExpirationDateByPayType } from "@/utils/returnExpireDateByPayType";
 import { NextRequest, NextResponse } from "next/server";
 
 export function paymentMiddleware(req: NextRequest) {
@@ -24,11 +25,9 @@ export function paymentMiddleware(req: NextRequest) {
 
     if (!hasFreePass && company?.payDate) {
       const referenceDateNow = new Date();
-      const payDate = new Date(company.payDate);
-      const oneMonthLater = new Date(payDate);
-      oneMonthLater.setMonth(payDate.getMonth() + 1);
+      const expirationDate = returnExpirationDateByPayType(company?.payDate, company?.payType || null)
 
-      if (oneMonthLater < referenceDateNow) {
+      if (expirationDate < referenceDateNow) {
         return NextResponse.redirect(new URL('/payment', req.url));
       }
     }

@@ -1,10 +1,14 @@
-import { AccountTypeEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, OrderTypeEnum, PaymentMethodEnum, OrderStatusEnum, PaymentStatusEnum, ServiceStatusEnum, BrazilStatesEnum, CountryEnum } from "../enums/DataKeyEnum";
+import { AccountTypeEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, OrderTypeEnum, PaymentMethodEnum, OrderStatusEnum, PaymentStatusEnum, ServiceStatusEnum, BrazilStatesEnum, CountryEnum, AccountPayTypeEnum } from "../enums/DataKeyEnum";
 import { TranslationKeysEnum } from "../enums/TranslationKeysEnum";
 
 export const ptBR = {
   // #################### Enums #######################
   [AccountTypeEnum.NORMAL]: "Normal",
   [AccountTypeEnum.ADMIN]: "Administrador",
+
+  [AccountPayTypeEnum.MONTHLY]: "Mensal",
+  [AccountPayTypeEnum.SEMIANNUAL]: "Semestral",
+  [AccountPayTypeEnum.ANNUAL]: "Anual",
 
   [ProductConditionEnum.NEW]: "Novo",
   [ProductConditionEnum.USED]: "Usado",
@@ -274,10 +278,12 @@ export const ptBR = {
   [TranslationKeysEnum.SEND]: "Enviar",
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Dias de acesso gratuito disponíveis:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Pagamento",
-  [TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL]: "Renovação da mensalidade",
+  [TranslationKeysEnum.PLAN_RENEWAL]: "Renovação do plano:",
   [TranslationKeysEnum.CHANGE_PAYMENT_METHOD]: "Trocar método de pagamento",
   [TranslationKeysEnum.VERIFY_PAYMENT]: "Verificar pagamento",
   [TranslationKeysEnum.ONLY_FOR]: "Apenas por",
+  [TranslationKeysEnum.SUBSCRIPTION_PLAN]: "Plano de assinaturas",
+  [TranslationKeysEnum.SUBSCRIPTION]: "Assinatura",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

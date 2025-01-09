@@ -13,6 +13,7 @@ interface FormContainerProps {
   size?: "sm" | "md" | "lg" | "xl";
   hasContentFade?: boolean;
   closeModal?: () => void;
+  goBack?: () => void;
   resetDataFunction?: () => void;
 }
 
@@ -23,9 +24,18 @@ const FormContainer: React.FC<FormContainerProps> = ({
   isModal = false, 
   size = "sm",
   hasContentFade = false,
-  closeModal, 
+  closeModal,
+  goBack,
   resetDataFunction,
 }) => {
+  const handlerGoBack = (e: React.MouseEvent) => {
+    e.stopPropagation();
+
+    if (goBack) {
+      goBack()
+    }
+  };
+
   const handlerCloseModal = (e: React.MouseEvent) => {
     e.stopPropagation();
 
@@ -39,6 +49,11 @@ const FormContainer: React.FC<FormContainerProps> = ({
 
   const content = (
     <StyledFormContainer size={size} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
+      {!!goBack && (
+        <GoBackButton onMouseDown={handlerGoBack}>
+          <img src={'/images/goBackIcon.png'} alt="Go Back" />
+        </GoBackButton>
+      )}
       {isModal && (
         <CloseButton onMouseDown={handlerCloseModal}>
           <img src={'/images/cancelRedBlackIcon.png'} alt="Close" />
@@ -123,12 +138,13 @@ const ContentFadeWrapper = styled('div', {
   position: 'relative',
   width: '100%',
   height: '100%',
-  overflow: 'hidden',
+  overflow: 'hidden', // cuidado
 });
 
 const ContentWrapper = styled('div', {
   display: 'flex',
   flexDirection: 'column',
+  overflowX: 'hidden',
   overflowY: 'auto',
   width: '100%',
   alignItems: 'center',
@@ -139,6 +155,24 @@ const ContentWrapper = styled('div', {
   paddingBottom: '$xl',
 });
 
+const GoBackButton = styled('button', {
+  position: 'absolute',
+  top: '$xxl',
+  left: '$xxl',
+  background: 'transparent',
+  border: 'none',
+  cursor: 'pointer',
+  padding: 0,
+
+  img: {
+    width: '40px',
+    height: '40px',
+  },
+
+  '&:hover': {
+    opacity: 0.7,
+  },
+});
 const CloseButton = styled('button', {
   position: 'absolute',
   top: '$sm',

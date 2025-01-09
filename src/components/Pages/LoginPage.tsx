@@ -22,6 +22,7 @@ import { returnMask } from '@/utils/returnMask';
 import { getSystemConfig } from '@/http/routes/system.routes';
 import { ISystemConfig } from '@/interfaces/ISystemConfig';
 import { UpdateForgotCompanyPasswordValidator, UpdateForgotCompanyPasswordValidatorData } from '@/validators/UpdateForgotCompanyPasswordValidator';
+import { returnExpirationDateByPayType } from '@/utils/returnExpireDateByPayType';
 
 const LoginPage: React.FC = () => {
   const { locale } = useLocale();
@@ -259,11 +260,9 @@ const LoginPage: React.FC = () => {
 
           if (company?.payDate) {
             const referenceDateNow = new Date();
-            const payDate = new Date(company.payDate);
-            const oneMonthLater = new Date(payDate);
-            oneMonthLater.setMonth(payDate.getMonth() + 1);
+            const expirationDate = returnExpirationDateByPayType(company?.payDate, company?.payType || null)
       
-            if (oneMonthLater < referenceDateNow) {
+            if (expirationDate < referenceDateNow) {
               router.push('/payment')
             } else {
               router.push('/user/dashboard')

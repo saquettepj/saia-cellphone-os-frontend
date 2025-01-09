@@ -14,6 +14,11 @@ import CustomButton from '../CustomButton'
 import Separator from '../Separator'
 import PaymentBrick from '../Specific/PaymentBrick'
 import { toast } from 'react-toastify'
+import { returnExpirationDateByPayType } from '@/utils/returnExpireDateByPayType'
+import { AccountPayTypeEnum } from '@/i18n/enums/DataKeyEnum'
+import { returnAmountByPayType } from '@/utils/returnAmountByPayType'
+import PaymentButtonCards from '../Specific/PaymentButtonCards'
+import { returnPayType } from '@/utils/returnPayType'
 
 const PaymentPage: React.FC = () => {
   const { locale } = useLocale();
@@ -24,8 +29,9 @@ const PaymentPage: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const [paymentId, setPaymentId] = useState<string | number | undefined>(undefined);
+  const [paymentType, setPaymentType] = useState<AccountPayTypeEnum | undefined>(undefined);
 
-  const checkPaymentStatus = (status: string | undefined, id: string | number | undefined, date_approved?: string | undefined) =>  {
+  const checkPaymentStatus = (status: string | undefined, id: string | number | undefined, date_approved?: string | undefined, amount?: number) =>  {
     setIsLoaded(false)
     if (status && status === 'approved' && date_approved) {
       setCompany({...company, payDate: !!date_approved ? new Date(date_approved) : null} as Company)
@@ -37,6 +43,9 @@ const PaymentPage: React.FC = () => {
     }
     if (status && status !== 'approved' && id) {
       setPaymentId(id)
+      if (amount) {
+        setPaymentType(returnPayType(amount))
+      }
       setIsLoaded(true)
       return
     }
@@ -46,7 +55,7 @@ const PaymentPage: React.FC = () => {
     setIsLoaded(false);
     try {
       const response = await getPaymentStatus();
-      checkPaymentStatus(response.status, response.id, response?.date_approved);
+      checkPaymentStatus(response.status, response.id, response?.date_approved, response.transaction_amount);
     } catch (error) {} finally {
       setIsLoaded(true);
     }
@@ -57,11 +66,9 @@ const PaymentPage: React.FC = () => {
 
     if (company?.payDate) {
       const referenceDateNow = new Date();
-      const payDate = new Date(company.payDate);
-      const oneMonthLater = new Date(payDate);
-      oneMonthLater.setMonth(payDate.getMonth() + 1);
+      const expirationDate = returnExpirationDateByPayType(company?.payDate, company?.payType || null)
 
-      if (oneMonthLater > referenceDateNow) {
+      if (expirationDate > referenceDateNow) {
         router.push('/')
       }
     }
@@ -71,48 +78,91 @@ const PaymentPage: React.FC = () => {
     setIsPageLoaded(true)
   }, []);
 
+  const buttonCardsData = [
+    {
+      title: translate(locale, AccountPayTypeEnum.MONTHLY),
+      amount: returnAmountByPayType(AccountPayTypeEnum.MONTHLY),
+      onClick: () => setPaymentType(AccountPayTypeEnum.MONTHLY),
+      isActive: paymentType === AccountPayTypeEnum.MONTHLY
+    },
+    {
+      title: translate(locale, AccountPayTypeEnum.SEMIANNUAL),
+      amount: returnAmountByPayType(AccountPayTypeEnum.SEMIANNUAL),
+      onClick: () => setPaymentType(AccountPayTypeEnum.SEMIANNUAL),
+      isActive: paymentType === AccountPayTypeEnum.SEMIANNUAL
+    },
+    {
+      title: translate(locale, AccountPayTypeEnum.ANNUAL),
+      amount: returnAmountByPayType(AccountPayTypeEnum.ANNUAL),
+      onClick: () => setPaymentType(AccountPayTypeEnum.ANNUAL),
+      isActive: paymentType === AccountPayTypeEnum.ANNUAL
+    },
+  ]
+
   const onPaymentSubmit = async (data: IProcessPayment) => {
     const paymentResponse = await processPayment(data)
     checkPaymentStatus(paymentResponse.status, paymentResponse.id, paymentResponse?.date_approved)
   }
 
-  const amount = 1
+  const amount = returnAmountByPayType(paymentType)
 
   if (!isPageLoaded) {
     return <Loading isLoading={!isPageLoaded} size='lg'/>
   }
 
-  return (
-    <PaymentPageContainer>
-      <MainBackground>
-        <ContentWrapper>
-          <BackgroundImage src='/images/backgroundLoginImage.png'/>
-          <FormContainer
-            title={translate(locale, TranslationKeysEnum.MONTHLY_PAYMENT_RENEWAL)}
-            description={!paymentId ? `${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.` : ''}
-            hasContentFade
-          >
-            {!isLoaded ? <MarginTopWrapper><Loading isLoading={!isLoaded} size='md'/></MarginTopWrapper> : <>
-              {!!paymentId && <ButtonContainer>
-                    <CustomButton text={translate(locale, TranslationKeysEnum.CHANGE_PAYMENT_METHOD)} onClick={() => setPaymentId(undefined)} size='max'/>
-                    <CustomButton text={translate(locale, TranslationKeysEnum.VERIFY_PAYMENT)} onClick={loadPaymentData} size='max'/>
-                    <Separator size='lesser' margin='xxl'/>
-                  </ButtonContainer>
+  if (!paymentType) {
+    return (
+      <PaymentPageContainer>
+        <MainBackground>
+          <ContentWrapper>
+            <BackgroundImage src='/images/backgroundLoginImage.png'/>
+            <FormContainer
+              title={translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN)}
+              size='lg'
+            >
+              <PaymentButtonCards cards={buttonCardsData} isVertical/>
+            </FormContainer>
+          </ContentWrapper>
+        </MainBackground>
+      </PaymentPageContainer>
+    )
+  } else {
+    return (
+      <PaymentPageContainer>
+        <MainBackground>
+          <ContentWrapper>
+            <BackgroundImage src='/images/backgroundLoginImage.png'/>
+            <FormContainer
+              title={`${translate(locale, TranslationKeysEnum.PLAN_RENEWAL)} ${translate(locale, paymentType)}`}
+              description={!paymentId ? `${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.` : ''}
+              goBack={() => {setPaymentType(undefined); setPaymentId(undefined)}}
+              size='lg'
+              hasContentFade
+            >
+              {!isLoaded ? <MarginTopWrapper><Loading isLoading={!isLoaded} size='md'/></MarginTopWrapper> : <>
+              <>
+                {!!paymentId && <ButtonContainer>
+                      <CustomButton text={translate(locale, TranslationKeysEnum.CHANGE_PAYMENT_METHOD)} onClick={() => setPaymentId(undefined)} size='max'/>
+                      <CustomButton text={translate(locale, TranslationKeysEnum.VERIFY_PAYMENT)} onClick={loadPaymentData} size='max'/>
+                    </ButtonContainer>
+                  }
+                {!!paymentId && <Separator size='lesser' margin='xxl'/>}
+              </>
+                {!!paymentId ? <StatusScreenBrick paymentId={paymentId}/> :
+                  isLoaded === true && <PaymentBrick
+                    locale={locale}
+                    companyId={company?.id || ''}
+                    amount={amount}
+                    onSubmit={onPaymentSubmit}
+                  />
                 }
-              {!!paymentId ? <StatusScreenBrick paymentId={paymentId}/> :
-                isLoaded === true && <PaymentBrick
-                  locale={locale}
-                  companyId={company?.id || ''}
-                  amount={amount}
-                  onSubmit={onPaymentSubmit}
-                />
-              }
-            </>}
-          </FormContainer>
-        </ContentWrapper>
-      </MainBackground>
-    </PaymentPageContainer>
-  )
+              </>}
+            </FormContainer>
+          </ContentWrapper>
+        </MainBackground>
+      </PaymentPageContainer>
+    )
+  }
 }
 
 const PaymentPageContainer = styled('main', {

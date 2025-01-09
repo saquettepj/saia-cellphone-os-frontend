@@ -10,6 +10,7 @@ import { useLocale } from './Contexts/LocaleContext';
 import OverFlowTextView from './OverFlowTextView';
 import CustomIconWithModal from './CustomIconWithModal';
 import { formatDateToLocale } from '@/utils/formatDate';
+import { useCompany } from './Contexts/CompanyContext';
 
 interface ColorConfigItem {
   columnName: string;
@@ -71,6 +72,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   customIconPath = ''
 }) => {
   const { locale } = useLocale();
+  const { company } = useCompany();
   const [isTableVisible, setIsTableVisible] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -96,26 +98,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
     const configItem = colorConfig.find((config) => config.columnName === column);
   
     if (configItem) {  
-      if (typeof value === 'string') {
-        const dateValue = new Date(value);
-        const referenceDateNow = new Date();
-
-        const oneMonthLater = new Date(dateValue);
-        oneMonthLater.setMonth(dateValue.getMonth() + 1);
-  
-        if (configItem.colors.green === 'dateBefore' && oneMonthLater < referenceDateNow) {
-          return 'green';
-        }
-        if (configItem.colors.red === 'dateAfter' && oneMonthLater > referenceDateNow) {
-          return 'red';
-        }
-        if (configItem.colors.green === 'dateAfter' && oneMonthLater > referenceDateNow) {
-          return 'green';
-        }
-        if (configItem.colors.red === 'dateBefore' && oneMonthLater < referenceDateNow) {
-          return 'red';
-        }
-  
+      if (typeof value === 'string') {  
         if (configItem.colors.green === value) return 'green';
         if (configItem.colors.red === value) return 'red';
         if (configItem.colors.yellow === value) return 'yellow';
@@ -368,7 +351,7 @@ const SearchBar = styled('div', {
   alignItems: 'center',
   backgroundColor: '$subtleBackground',
   borderRadius: '$lg',
-  padding: '$sm $md',
+  padding: '$md $md',
   border: '1px solid $borderColor',
   variants: {
     hasTitle: {
@@ -407,7 +390,7 @@ const TableHead = styled('thead', {
 });
 
 const TableHeaderCell = styled('th', {
-  padding: '$md $lg',
+  padding: '$md $md',
   fontSize: '$md',
   fontWeight: 700,
   color: '$textPrimary',
@@ -457,7 +440,7 @@ const TableRow = styled('tr', {
 });
 
 const TableCell = styled('td', {
-  padding: '$md $lg',
+  padding: '$md $md',
   fontSize: '$lg',
   fontWeight: 600,
   color: '$textPrimary',
