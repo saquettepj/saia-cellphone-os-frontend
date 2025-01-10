@@ -1,8 +1,10 @@
-import { ILocale } from '@/i18n/translate';
+import { ILocale, translate } from '@/i18n/translate';
 import { styled, keyframes } from '@/styles';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCompany } from './Contexts/CompanyContext';
 import { useLocale } from './Contexts/LocaleContext';
+import { returnRemainingSubDays } from '@/utils/returnRemainingSubDays';
+import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
 
 interface TopBarProps {}
 
@@ -46,6 +48,8 @@ const TopBar: React.FC<TopBarProps> = () => {
     { path: "/images/unitedKingdomFlag.png", locale: 'en' },
   ];
 
+  const remainingSub = returnRemainingSubDays(company?.payDate,  company?.payType)
+
   return (
     <TopBarWrapper>
       <UserInfo>
@@ -55,6 +59,10 @@ const TopBar: React.FC<TopBarProps> = () => {
         </UserDetails>
       </UserInfo>
       <LanguageSelector onClick={toggleDropdown} ref={dropdownRef}>
+        {(remainingSub !== undefined) && (remainingSub <= 5) && <SubscriptionInfo>
+          <NumberInfo>{remainingSub}</NumberInfo>
+          <TextInfo>{translate(locale, TranslationKeysEnum.DAYS)}</TextInfo>
+        </SubscriptionInfo>}
         <LanguageFlag
           src={flagPaths.find(flag => flag.locale === locale)?.path}
           alt="Current language flag"
@@ -145,6 +153,29 @@ const DropdownIcon = styled('img', {
       true: { transform: 'rotate(180deg)' },
     },
   },
+});
+
+const SubscriptionInfo = styled('div', {
+  display: 'flex',
+  flexDirection: 'column',
+  fontFamily: '$primary',
+  fontWeight: 'bold',
+  position: 'absolute',
+  alignContent: 'center',
+  alignItems: 'center',
+  top: '5px',
+  left: '-70px',
+  zIndex: 2,
+  opacity: 0.3,
+});
+
+const NumberInfo = styled('div', {
+  fontFamily: '$primary',
+  fontSize: '$lg',
+});
+
+const TextInfo = styled('div', {
+  fontSize: '$sm',
 });
 
 const DropdownMenu = styled('div', {

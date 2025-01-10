@@ -284,6 +284,7 @@ export const ptBR = {
   [TranslationKeysEnum.ONLY_FOR]: "Apenas por",
   [TranslationKeysEnum.SUBSCRIPTION_PLAN]: "Plano de assinaturas",
   [TranslationKeysEnum.SUBSCRIPTION]: "Assinatura",
+  [TranslationKeysEnum.DAYS]: "Dias",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

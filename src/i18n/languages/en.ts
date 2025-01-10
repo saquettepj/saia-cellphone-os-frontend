@@ -91,6 +91,7 @@ export const en = {
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Company password updated successfully!",
   [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Your system has been successfully activated!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Check your email!",
+  [TranslationKeysEnum.DAYS]: "Days",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
