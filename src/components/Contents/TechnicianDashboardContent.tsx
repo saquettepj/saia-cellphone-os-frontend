@@ -64,6 +64,7 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
   const servicesTableColumns = [
     translate(locale, TranslationKeysEnum.ORDER_NUMBER),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
+    translate(locale, TranslationKeysEnum.SERVICE),
     translate(locale, TranslationKeysEnum.STATUS),
     translate(locale, TranslationKeysEnum.HAS_REPORT),
   ];
@@ -77,9 +78,10 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
 
   const servicesColumnMapping = {
     row1: 'orderNumber',
-    row2: 'productDescription',
-    row3: 'status',
-    row4: 'hasReport',
+    row2: 'description',
+    row3: 'productDescription',
+    row4: 'status',
+    row5: 'hasReport',
     storage1: 'id',
     storage2: 'report',
     storage3: 'orderItemId'
@@ -92,6 +94,7 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
       .filter((item) => item.service)
       .map((item) => ({
         orderNumber: order?.number,
+        description: order?.description,
         id: item?.service?.id,
         orderItemId: item?.service?.orderItemId,
         productDescription: item?.product?.description,
@@ -138,7 +141,7 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
   }
 
   const returnServiceEditContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IService & {orderNumber: number; productDescription: string}> = data ? revertSingleRow(locale, data, servicesColumnMapping) : {};
+    const originalDataObject: Partial<IService & {orderNumber: number; productDescription: string; description: string}> = data ? revertSingleRow(locale, data, servicesColumnMapping) : {};
 
     if (compareJSONObjects(updateServiceFormData, updateServiceResetObject)) {
       setUpdateServiceFormData({
@@ -151,7 +154,6 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
     return (
       <FormContainer
         title={translate(locale, TranslationKeysEnum.JOB)}
-        description={originalDataObject.productDescription}
         isModal
         hasContentFade
         closeModal={closeModal}
@@ -173,6 +175,13 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
             onChange={() => {}}
           />
         </GridContentWrapper>
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+          disabled
+          isTextArea
+          value={(originalDataObject.productDescription + '\n\n' + (originalDataObject.description || ''))}
+          onChange={() => {}}
+        />
         <SelectFieldEnum
           label={translate(locale, TranslationKeysEnum.STATUS)}
           enumObject={ServiceStatusEnum}
@@ -223,7 +232,8 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
           columns={servicesTableColumns}
           colorConfig={servicesColorConfig}
           data={servicesTableData}
-          sortBy={translate(locale, TranslationKeysEnum.NAME)}
+          sortBy={translate(locale, TranslationKeysEnum.ORDER_NUMBER)}
+          descendingSort
           hasTranslation
           editModalContent={returnServiceEditContentModal}
         />

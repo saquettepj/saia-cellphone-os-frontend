@@ -508,6 +508,15 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     }
   }
 
+  const disableClientsCustomModalContentFunction = (rowData?: { [key: string]: any }) => {
+    if (rowData) {
+      const originalDataRow = revertSingleRow(locale, rowData, clientsColumnMapping) as IClient
+      return !originalDataRow.phone
+    }
+  
+    return false
+  }
+
   const returnClientWhatsappMessageContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalDataObject: Partial<IClient> = data ? revertSingleRow(locale, data, clientsColumnMapping) : {};
 
@@ -860,6 +869,10 @@ const handleCreateOrderFormDataChange = (field: keyof CreateOrderValidatorData) 
       }
     }
 
+    if (field === "type") {
+      setCreateOrderItemsFormData(createOrderItemsResetObject)
+    }
+
     if (!!updatedData.firstDueDate && !!updatedData.dueDate && !!updatedData.numberOfInstallments) {
       setFieldError('paymentMethod', undefined, setCreateOrderFormErrors);
     }
@@ -1113,7 +1126,22 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         />
       </GridContentWrapper>}
       { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
-      {!!((companyData?.lists || []).length > 0) && <CheckListDescription
+      <RowList
+        productModalContents={
+          {
+            product: {addModalContent: returnCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
+            service: {addModalContent: returnCreateProductTypeServiceContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
+          }
+        }
+        companyData={companyData}
+        orderType={createOrderFormData.type}
+        orderItemsData={createOrderItemsFormData}
+        orderFormErrors={createOrderItemsFormErrors}
+        handleOrderItemsFormDataChange={handleCreateOrderItemsChange}
+        removeOrderItem={removeCreateOrderItem}
+        addOrderItem={addCreateOrderItem}
+        />
+      {!!((companyData?.lists || []).length > 0) && (createOrderFormData.type === OrderTypeEnum.SERVICE) && <CheckListDescription
         companyData={companyData}
         onChecklistUpdate={(responses) => setSelectedChecklistResponses(responses)}
       />}
@@ -1124,20 +1152,6 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           onChange={handleCreateOrderFormDataChange('description')}
           error={createOrderFormErrors.description}
         />
-      <RowList
-        productModalContents={
-          {
-            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
-            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
-          }
-        }
-        companyData={companyData}
-        orderItemsData={createOrderItemsFormData}
-        orderFormErrors={createOrderItemsFormErrors}
-        handleOrderItemsFormDataChange={handleCreateOrderItemsChange}
-        removeOrderItem={removeCreateOrderItem}
-        addOrderItem={addCreateOrderItem}
-      />
       <CustomButton
         text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
         size="max"
@@ -1177,6 +1191,10 @@ const handleUpdateOrderFormDataChange = (field: keyof UpdateOrderValidatorData, 
         updatedData.interest = originalDataObject?.interest || undefined
         updatedData.amountPaid = originalDataObject?.amountPaid || undefined
       }
+    }
+
+    if (field === "type") {
+      setUpdateOrderItemsFormData([])
     }
 
     if (!!updatedData.firstDueDate && !!updatedData.dueDate && !!updatedData.numberOfInstallments) {
@@ -1380,6 +1398,15 @@ const returnServiceReportModal = (closeModal: () => void) => {
   );
 }
 
+const disableOrdersCustomModalContentFunction = (rowData?: { [key: string]: any }) => {
+  if (rowData) {
+    const originalDataRow = revertSingleRow(locale, rowData, ordersColumnMapping) as IOrder
+    return originalDataRow.type === OrderTypeEnum.SALE
+  }
+
+  return false
+}
+
 const returnOrderReportContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
   const originalDataObject: Partial<IOrder> = data ? revertSingleRow(locale, data, ordersColumnMapping) : {};
 
@@ -1503,9 +1530,10 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         />
         <SelectFieldEnum
           label={translate(locale, TranslationKeysEnum.TYPE)}
+          disabled
           enumObject={OrderTypeEnum}
           value={updateOrderFormData?.type || ''}
-          onChange={handleUpdateOrderFormDataChange('type')}
+          onChange={() => {}}
           error={updateOrderFormErrors.type}
         />
         <SelectFieldEnum
@@ -1623,11 +1651,12 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
       <RowList
         productModalContents={
           {
-            product: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
-            service: {addModalContent: returnADynamicCreateProductContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
+            product: {addModalContent: returnCreateProductContentModal, editModalContent: returnProductEditContentModal, columnMapping: companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping},
+            service: {addModalContent: returnCreateProductTypeServiceContentModal, editModalContent: returnProductTypeServiceEditContentModal, columnMapping: companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping}
           }
         }
         companyData={companyData}
+        orderType={updateOrderFormData?.type}
         orderItemsData={updateOrderItemsFormData}
         orderFormErrors={updateOrderItemsFormErrors}
         handleOrderItemsFormDataChange={handleUpdateOrderItemsChange}
@@ -2564,131 +2593,6 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     );
   };
 
-  // ################################ DYNAMIC_PRODUCT ################################
-
-  const returnADynamicCreateProductContentModal = (closeModal: () => void) => {
-    return (
-      <FormContainer
-        title={translate(locale, dynamicProductType)}
-        isModal
-        hasContentFade
-        closeModal={closeModal}
-        resetDataFunction={() => {setCreateProductFormData(createProductResetObject); setCreateProductFormErrors({});}}
-      > 
-        <SelectFieldEnum
-          label={translate(locale, TranslationKeysEnum.TYPE)}
-          enumObject={ProductTypeEnum}
-          value={dynamicProductType}
-          onChange={setDynamicProductType}
-        />
-        {
-          dynamicProductType === ProductTypeEnum.PRODUCT ? <>
-            <GridContentWrapper columnQuantity={2}>
-              <SelectFieldEnum
-                label={translate(locale, TranslationKeysEnum.CONDITION)}
-                enumObject={ProductConditionEnum}
-                value={createProductFormData?.condition || ''}
-                onChange={handleCreateProductFormDataChange('condition')}
-                error={createProductFormErrors.condition}
-              />
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
-                maxLength={200}
-                value={createProductFormData?.description || ''}
-                onChange={handleCreateProductFormDataChange('description')}
-                error={createProductFormErrors.description}
-              />
-              {companyData?.hasCost && 
-                <InputField  
-                  label={translate(locale, TranslationKeysEnum.COST)}
-                  maxLength={18}
-                  allowNumbersOnly
-                  currency
-                  value={createProductFormData?.cost || ''}
-                  onChange={value => handleCreateProductFormDataChange('cost')(Number(value))}
-                  error={createProductFormErrors.cost}
-                />
-              }
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.PRICE)}
-                maxLength={18}
-                allowNumbersOnly
-                currency
-                value={createProductFormData?.price || ''}
-                onChange={value => handleCreateProductFormDataChange('price')(Number(value))}
-                error={createProductFormErrors.price}
-              />
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.QUANTITY)}
-                allowNumbersOnly
-                value={createProductFormData?.quantity || ''}
-                onChange={value => handleCreateProductFormDataChange('quantity')(Number(value))}
-                error={createProductFormErrors.quantity}
-              />
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.LOCALIZATION)}
-                value={createProductFormData?.localization || ''}
-                onChange={handleCreateProductFormDataChange('localization')}
-                error={createProductFormErrors.localization}
-              />
-              <SelectField  
-                label={translate(locale, TranslationKeysEnum.SUPPLIER)}
-                showPartialValue
-                options={suppliersOptions}
-                searchActivated
-                value={createProductFormData?.supplierId || ''}
-                onChange={handleCreateProductFormDataChange('supplierId')}
-                error={createProductFormErrors.supplierId}
-              />
-              </GridContentWrapper>
-              <CustomButton
-                text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
-                size="max"
-                variant="primary"
-                onClick={() => handleCreateProductSubmit(closeModal)}
-              />
-          </> : <>
-              <GridContentWrapper columnQuantity={2}>
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.DESCRIPTION)}
-                maxLength={200}
-                value={createProductFormData?.description || ''}
-                onChange={handleCreateProductTypeServiceFormDataChange('description')}
-                error={createProductFormErrors.description}
-              />
-              {companyData?.hasCost && 
-                <InputField  
-                  label={translate(locale, TranslationKeysEnum.COST)}
-                  maxLength={18}
-                  allowNumbersOnly
-                  currency
-                  value={createProductFormData?.cost || ''}
-                  onChange={value => handleCreateProductTypeServiceFormDataChange('cost')(Number(value))}
-                  error={createProductFormErrors.cost}
-                />
-              }
-              <InputField  
-                label={translate(locale, TranslationKeysEnum.PRICE)}
-                maxLength={18}
-                allowNumbersOnly
-                currency
-                value={createProductFormData?.price || ''}
-                onChange={value => handleCreateProductTypeServiceFormDataChange('price')(Number(value))}
-                error={createProductFormErrors.price}
-              />
-              </GridContentWrapper>
-              <CustomButton
-                text={translate(locale, TranslationKeysEnum.CREATE_LABEL)}
-                size="max"
-                variant="primary"
-                onClick={() => handleCreateProductTypeServiceSubmit(closeModal)}
-              />
-          </>
-        }
-      </FormContainer>
-    )
-  };
-
   // ################################ EMPLOYEE ################################
 
   const employeesTableColumns = [
@@ -2956,6 +2860,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
           collapseItemsQuantity={2}
           customIconPath='/images/whatsappIcon.png'
+          disableCustomModalContentFunction={disableClientsCustomModalContentFunction}
           customModalContent={returnClientWhatsappMessageContentModal}
           editModalContent={returnClientEditContentModal}
           addRowContent={returnCreateClientContentModal}
@@ -2971,6 +2876,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           currencyConfig={ordersCurrencyConfig}
           sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
           collapseItemsQuantity={5}
+          disableCustomModalContentFunction={disableOrdersCustomModalContentFunction}
           customIconPath={'/images/technicalReportIcon.png'}
           customModalContent={returnOrderReportContentModal}
           addRowContent={returnCreateOrderContentModal}

@@ -10,7 +10,7 @@ import { useLocale } from './Contexts/LocaleContext';
 import OverFlowTextView from './OverFlowTextView';
 import CustomIconWithModal from './CustomIconWithModal';
 import { formatDateToLocale } from '@/utils/formatDate';
-import { useCompany } from './Contexts/CompanyContext';
+import { revertSingleRow } from '@/utils/generateTableData';
 
 interface ColorConfigItem {
   columnName: string;
@@ -45,6 +45,7 @@ interface CustomTableProps {
   showTable?: boolean
   collapseItemsQuantity?: number;
   customIconPath?: string;
+  disableCustomModalContentFunction?: (rowData: { [key: string]: any }) => boolean
   customModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   editModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
   deleteModalContent?: (closeModal: () => void, data?: { [key: string]: any }) => React.ReactNode
@@ -65,6 +66,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
   hiddenWithNoData = false,
   showTable = true,
   collapseItemsQuantity,
+  disableCustomModalContentFunction = () => false,
   customModalContent,
   editModalContent,
   deleteModalContent,
@@ -72,7 +74,6 @@ const CustomTable: React.FC<CustomTableProps> = ({
   customIconPath = ''
 }) => {
   const { locale } = useLocale();
-  const { company } = useCompany();
   const [isTableVisible, setIsTableVisible] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -257,7 +258,7 @@ const CustomTable: React.FC<CustomTableProps> = ({
               ))}
               {!!customModalContent && (
                 <TableCell isActionColumn>
-                  <CustomIconWithModal iconPath={customIconPath} customModalContent={customModalContent} data={row}/>
+                  {!disableCustomModalContentFunction(row) && <CustomIconWithModal iconPath={customIconPath} customModalContent={customModalContent} data={row}/>}
                 </TableCell >
               )}
               {!!editModalContent && (

@@ -9,7 +9,7 @@ import { generateOptionsDataWithLabel } from "@/utils/generateOptionsDataWithLab
 import { animations } from "@/styles/animations";
 import { CreateOrderItemValidatorData } from "@/validators/CreateOrderItemsValidator";
 import { ICompany } from "@/interfaces/ICompany";
-import { ProductTypeEnum, RoleEnum } from "@/i18n/enums/DataKeyEnum";
+import { OrderTypeEnum, ProductTypeEnum, RoleEnum } from "@/i18n/enums/DataKeyEnum";
 import { findColumnKeyByField, generateTableData } from "@/utils/generateTableData";
 import { IProduct } from "@/interfaces/IProduct";
 import { IOrderItem } from "@/interfaces/IOrderItem";
@@ -28,6 +28,7 @@ interface OrderItemListProps {
     }
   }
   companyData: ICompany | undefined;
+  orderType: OrderTypeEnum | undefined;
   orderItemsData: Partial<IOrderItem & {employeeId?: string}>[];
   orderFormErrors: { [key in keyof CreateOrderItemValidatorData]?: string }[];
   handleOrderItemsFormDataChange: (
@@ -40,6 +41,7 @@ interface OrderItemListProps {
 
 const OrderItemList: React.FC<OrderItemListProps> = ({
   companyData,
+  orderType,
   orderItemsData,
   orderFormErrors,
   productModalContents,
@@ -97,8 +99,10 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
     return companyData?.products?.find(product => product.id === selectedProductIds[index])
   }
 
+  const productFilteredByOrderType = (orderType === OrderTypeEnum.SALE) ? (companyData?.products || []).filter(product => product.type === ProductTypeEnum.PRODUCT) : (companyData?.products || []).filter(product => product.type === ProductTypeEnum.SERVICE)
+
   const productOptions = generateOptionsDataWithLabel(
-    companyData?.products || [],
+    productFilteredByOrderType || [],
     "description",
     "id"
   );
@@ -158,7 +162,7 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
               <BigWrapper>
                 <SelectField
                   disabled={!!item?.registeredProductPrice}
-                  label={translate(locale, TranslationKeysEnum.PRODUCT_SERVICE)}
+                  label={orderType === OrderTypeEnum.SALE ? translate(locale, TranslationKeysEnum.PRODUCT) : translate(locale, TranslationKeysEnum.SERVICE)}
                   labelButtonIcon={{modalContent: productModalContents.product.addModalContent, iconPath: '/images/addIcon.png'}}
                   inputButtonIcon={ item?.registeredProductPrice ? undefined :
                     {modalContent: (closeModal) => getProductById(index)?.type === ProductTypeEnum.PRODUCT ? 
