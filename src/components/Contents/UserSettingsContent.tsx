@@ -256,7 +256,6 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
       }
 
     } catch (error) {
-      console.log(error)
       handleZodErrors<UpdateCompanyTermsValidatorData>(locale, error, setUpdateCompanyTermsFormErrors)
     }
   }

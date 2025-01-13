@@ -1,3 +1,4 @@
+import api from '../Interceptors/apiConfig';
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
 import { ILocale, translate } from '@/i18n/translate';
 import { IAddress } from '@/interfaces/IAddress';
@@ -23,6 +24,10 @@ export interface IExternalUserData {
   name: string;
   phone: string;
   email: string;
+}
+
+export interface IExternalClientData {
+  name: string;
 }
 
 export async function fetchAddressByCep(cep: string): Promise<IExternalAddress> {
@@ -60,4 +65,9 @@ export async function fetchUserDataByCNPJ(CNPJ: string): Promise<IExternalUserDa
   } catch (error) {
     throw new Error(translate(locale, TranslationKeysEnum.DOCUMENT_FETCH_ERROR));
   }
+}
+
+export async function fetchClientDataByCPF(CPF: string): Promise<IExternalClientData> {
+  const response = await api.get(`/external-client-fetch-name/${CPF}`);
+  return response.data;
 }

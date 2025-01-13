@@ -11,7 +11,8 @@ import CustomButton from '../CustomButton'
 import { compareJSONObjects } from '@/utils/compareJSONObjects'
 import { UpdateSystemConfigValidator, UpdateSystemConfigValidatorData } from '@/validators/UpdateSystemConfigValidator'
 import { ISystemConfig } from '@/interfaces/ISystemConfig'
-import { getSystemConfig, IUpdateSystemConfig, updateSystemConfig } from '@/http/routes/system.routes'
+import { getSystemConfig, IUpdateSystemConfig, IUpdateSystemReset, systemReset, updateSystemConfig } from '@/http/routes/system.routes'
+import { UpdateSystemResetValidator, UpdateSystemResetValidatorData } from '@/validators/UpdateSystemResetValidator'
 
 interface ADMSettingsContentProps {}
 
@@ -21,8 +22,13 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
 
   const systemConfigResetObject = {terms: '', password: ''} as UpdateSystemConfigValidatorData
 
+  const systemResetResetObject = {password: ''} as UpdateSystemResetValidatorData
+
   const [updateSystemConfigFormData, setUpdateSystemConfigFormData] = useState<UpdateSystemConfigValidatorData>(systemConfigResetObject)
   const [updateSystemConfigFormErrors, setUpdateSystemConfigFormErrors] = useState<{ [key in keyof UpdateSystemConfigValidatorData]?: string }>({})
+
+  const [updateSystemResetFormData, setUpdateSystemResetFormData] = useState<UpdateSystemResetValidatorData>(systemResetResetObject)
+  const [updateSystemResetFormErrors, setUpdateSystemResetFormErrors] = useState<{ [key in keyof UpdateSystemResetValidatorData]?: string }>({})
 
   const [systemConfig, setSystemConfig] = useState<ISystemConfig>();
 
@@ -72,6 +78,30 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
     }
   }
 
+  const handleSystemResetFormDataChange = (field: keyof UpdateSystemResetValidatorData) => (value: string) => {
+    setUpdateSystemResetFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateSystemResetFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateSystemResetSubmit = async () => {
+    try {
+      UpdateSystemResetValidator.parse(updateSystemResetFormData)
+
+      if (updateSystemResetFormData) {
+        const entity: IUpdateSystemReset = {
+          password: updateSystemResetFormData.password,
+        }
+
+        await systemReset(entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED))
+      }
+
+    } catch (error) {
+      handleZodErrors<UpdateSystemResetValidatorData>(locale, error, setUpdateSystemResetFormErrors)
+    }
+  }
+
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
@@ -101,6 +131,23 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
             size="max"
             variant="primary"
             onClick={() => handleUpdateSystemConfigSubmit()}
+          />
+        </Content>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.SYSTEM_CLEANUP)}</ContentTitle>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.SECRET_KEY_LABEL)}
+            placeholder="••••••••"
+            type="password"
+            value={updateSystemResetFormData.password || ''}
+            onChange={handleSystemResetFormDataChange('password')}
+            error={updateSystemResetFormErrors.password}
+          />
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={() => handleUpdateSystemResetSubmit()}
           />
         </Content>
       </ContentArea>

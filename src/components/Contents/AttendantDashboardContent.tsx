@@ -24,7 +24,7 @@ import CheckboxWithLabel from '../CheckboxWithLabel'
 import { UpdateClientAddressValidator, UpdateClientAddressValidatorData } from '@/validators/UpdateClientAddressValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
 import { BrazilStatesEnum, CountryEnum, OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum, ProductConditionEnum, ProductTypeEnum, RoleEnum, ServiceStatusEnum } from '@/i18n/enums/DataKeyEnum'
-import { fetchAddressByCep } from '@/http/routes/external.routes'
+import { fetchAddressByCep, fetchClientDataByCPF } from '@/http/routes/external.routes'
 import { createClientAddress, IUpdateClientAddress, updateClientAddress } from '@/http/routes/address.routes'
 import { CreateClientValidator, CreateClientValidatorData } from '@/validators/CreateClientValidator'
 import { CreateClientAddressValidator, CreateClientAddressValidatorData } from '@/validators/CreateClientAddressValidator'
@@ -83,7 +83,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const addressResetObject = {city: '', country: 'Brasil', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateClientAddressValidatorData
 
   const [companyData, setCompanyData] = useState<ICompany>();
-  const [dynamicProductType, setDynamicProductType] = useState<string>(ProductTypeEnum.PRODUCT)
+  const [searchingCPF, setSearchingCPF] = useState<boolean>(false)
 
   const [updateClientFormData, setUpdateClientFormData] = useState<UpdateClientValidatorData>()
   const [updateClientFormErrors, setUpdateClientFormErrors] = useState<{ [key in keyof UpdateClientValidatorData]?: string }>({})
@@ -290,24 +290,25 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
         resetDataFunction={() => {setCreateClientFormData(createClientResetObject); setCreateClientFormErrors({}); setWithClientAddress(false); setUpdateClientAddressFormErrors({});}}
       > 
         <GridContentWrapper columnQuantity={2}>
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-            type='text'
-            value={createClientFormData?.name || ''}
-            onChange={handleCreateClientFormDataChange('name')}
-            error={createClientFormErrors.name}
-          />
-          <InputField  
+        <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+            labelButtonIcon={{function: () => window.open('https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp', '_blank'), iconPath: "/images/searchIcon.png"}}
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
             value={createClientFormData?.CPF || ''}
-            onChange={handleCreateClientFormDataChange('CPF')}
+            onChange={handleClientCPFDocumentChange}
             error={createClientFormErrors.CPF}
           />
+          {searchingCPF ? <LoadingWrapperWithMarginTop><Loading size='sm'/></LoadingWrapperWithMarginTop> : <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            type='text'
+            value={createClientFormData?.name || ''}
+            onChange={handleCreateClientFormDataChange('name')}
+            error={createClientFormErrors.name}
+          />}
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
             type='text'
@@ -593,14 +594,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
       >
         <GridContentWrapper columnQuantity={2}>
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-            type='text'
-            value={updateClientFormData?.name || ''}
-            onChange={handleUpdateClientFormDataChange('name')}
-            error={updateClientFormErrors.name}
-          />
-          <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+            labelButtonIcon={{function: () => window.open('https://servicos.receita.fazenda.gov.br/servicos/cpf/consultasituacao/consultapublica.asp', '_blank'), iconPath: "/images/searchIcon.png"}}
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
             type='text'
@@ -609,6 +604,13 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
             value={updateClientFormData?.CPF || ''}
             onChange={handleUpdateClientFormDataChange('CPF')}
             error={updateClientFormErrors.CPF}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            type='text'
+            value={updateClientFormData?.name || ''}
+            onChange={handleUpdateClientFormDataChange('name')}
+            error={updateClientFormErrors.name}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
@@ -2441,8 +2443,6 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
       closeModal();
 
     } catch (err) {
-      console.log(err)
-      console.log(createProductFormData)
       handleZodErrors<CreateProductValidatorData>(locale, err, setCreateProductFormErrors)
     }
   }
@@ -2669,6 +2669,26 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     setCreateEmployeeFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
 
+  const handleClientCPFDocumentChange = (() => {
+    return async (value: string) => {
+      const sanitizedValue = value.replace(/\D/g, '');
+      handleCreateClientFormDataChange('CPF')(sanitizedValue);
+
+      if (sanitizedValue.length === 11 && !searchingCPF) {
+        setSearchingCPF(true)
+
+        fetchClientDataByCPF(sanitizedValue)
+          .then((response) => {
+            setCreateClientFormData((prevData) => ({...prevData,name: response.name}));
+          })
+          .catch(() => {})
+          .finally(() => {
+            setSearchingCPF(false)
+          });
+      }
+    };
+  })();
+
   const handleCreateEmployeeSubmit = async (closeModal: () => void) => {
     try {
       CreateEmployeeValidator.parse(createEmployeeFormData)
@@ -2704,13 +2724,6 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
       > 
         <GridContentWrapper columnQuantity={2}>
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-            type='text'
-            value={createEmployeeFormData?.name || ''}
-            onChange={handleCreateEmployeeFormDataChange('name')}
-            error={createEmployeeFormErrors.name}
-          />
-          <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
@@ -2720,6 +2733,13 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             value={createEmployeeFormData?.CPF || ''}
             onChange={handleCreateEmployeeFormDataChange('CPF')}
             error={createEmployeeFormErrors.CPF}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            type='text'
+            value={createEmployeeFormData?.name || ''}
+            onChange={handleCreateEmployeeFormDataChange('name')}
+            error={createEmployeeFormErrors.name}
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
@@ -2802,13 +2822,6 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
       >
         <GridContentWrapper columnQuantity={2}>
           <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-            type='text'
-            value={updateEmployeeFormData?.name || ''}
-            onChange={handleUpdateEmployeeFormDataChange('name')}
-            error={updateEmployeeFormErrors.name}
-          />
-          <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
@@ -2818,6 +2831,13 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             value={updateEmployeeFormData?.CPF || ''}
             onChange={handleUpdateEmployeeFormDataChange('CPF')}
             error={updateEmployeeFormErrors.CPF}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            type='text'
+            value={updateEmployeeFormData?.name || ''}
+            onChange={handleUpdateEmployeeFormDataChange('name')}
+            error={updateEmployeeFormErrors.name}
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
@@ -2993,6 +3013,11 @@ const WrapperWithMarginTop = styled('div', {
   display: 'flex',
   width: '100%',
   marginTop: '$xxl'
+})
+
+const LoadingWrapperWithMarginTop = styled('div', {
+  alignSelf: 'flex-end',
+  marginBottom: '$md'
 })
 
 const TextWarning = styled('h3', {

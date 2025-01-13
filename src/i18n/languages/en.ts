@@ -302,6 +302,7 @@ export const en = {
   [TranslationKeysEnum.WARRANTY_DAYS]: "Warranty Days",
   [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Responsibility Term Configuration",
   [TranslationKeysEnum.TERM_TEXT]: "Term Text",
+  [TranslationKeysEnum.SYSTEM_CLEANUP]: "System Cleanup",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

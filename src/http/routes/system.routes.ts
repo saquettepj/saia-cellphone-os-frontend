@@ -6,6 +6,10 @@ export interface IUpdateSystemConfig {
   password: string
 }
 
+export interface IUpdateSystemReset {
+  password: string
+}
+
 export async function getSystemConfig(): Promise<ISystemConfig> {
   const response = await api.get('/system-config')
   return response.data;
@@ -16,3 +20,7 @@ export async function updateSystemConfig(data: IUpdateSystemConfig): Promise<ISy
   return response.data;
 }
 
+export async function systemReset(data: IUpdateSystemReset): Promise<void> {
+  const response = await api.post('/system-reset', data);
+  return response.data;
+}

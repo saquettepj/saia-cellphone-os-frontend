@@ -290,6 +290,7 @@ export const ptBR = {
   [TranslationKeysEnum.WARRANTY_DAYS]: "Dias de garantia",
   [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Configuração do Termo de Responsabilidade",
   [TranslationKeysEnum.TERM_TEXT]: "Texto do termo",
+  [TranslationKeysEnum.SYSTEM_CLEANUP]: "Limpeza do Sistema",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
