@@ -13,7 +13,7 @@ import { useRouter } from 'next/router'
 import { toast } from 'react-toastify'
 import { handleZodErrors } from '@/utils/handleZodErrors'
 import { LoginFormValidatorData, LoginFormValidator } from '@/validators/LoginFormValidator'
-import { authenticateCompany, IResetCompanyPassword, IUpdateForgotCompanyPassword, resetCompanyPassword, updateCompanyTerms, updateForgotCompanyPassword } from '@/http/routes/company.routes'
+import { authenticateCompany, IResetCompanyPassword, IUpdateForgotCompanyPassword, resetCompanyPassword, updateCompanyTermsDate, updateForgotCompanyPassword } from '@/http/routes/company.routes'
 import Loading from '../Loading';
 import { AccountTypeEnum } from '@/i18n/enums/DataKeyEnum';
 import { useLocale } from '../Contexts/LocaleContext';
@@ -165,7 +165,7 @@ const LoginPage: React.FC = () => {
   };
 
   const handleTermsSubmit = async () => {
-    updateCompanyTerms().then((response) => {setSystemConfig(response); handleSubmit(); toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED))}).catch(() => {})
+    updateCompanyTermsDate().then((response) => {setSystemConfig(response); handleSubmit(); toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED))}).catch(() => {})
   }
 
   const termsContentModal = (closeModal: () => void) => {

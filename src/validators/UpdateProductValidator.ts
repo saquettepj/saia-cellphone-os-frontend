@@ -26,6 +26,9 @@ export const UpdateProductValidator = z
       .number()
       .min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM })
       .optional(),
+    warrantyDays: z
+      .number()
+      .optional(),
     localization: z
       .string()
       .optional(),

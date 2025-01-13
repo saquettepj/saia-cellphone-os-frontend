@@ -9,6 +9,7 @@ export interface ICreateProduct {
   price: number;
   cost: number;
   quantity: number;
+  warrantyDays?: number,
   localization?: string;
   supplierId?: string;
 }
@@ -20,6 +21,7 @@ export interface IUpdateProduct {
   price?: number;
   cost?: number;
   quantity?: number;
+  warrantyDays?: number,
   localization?: string;
   supplierId?: string;
 }

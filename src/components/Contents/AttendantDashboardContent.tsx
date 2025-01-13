@@ -2001,6 +2001,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     translate(locale, TranslationKeysEnum.COST),
     translate(locale, TranslationKeysEnum.PRICE),
     translate(locale, TranslationKeysEnum.QUANTITY),
+    translate(locale, TranslationKeysEnum.WARRANTY_DAYS),
     translate(locale, TranslationKeysEnum.LOCALIZATION),
   ];
 
@@ -2012,7 +2013,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row5: 'cost',
     row6: 'price',
     row7: 'quantity',
-    row8: 'localization',
+    row8: 'warrantyDays',
+    row9: 'localization',
     storage1: 'supplierId'
   };
 
@@ -2023,6 +2025,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     translate(locale, TranslationKeysEnum.CONDITION),
     translate(locale, TranslationKeysEnum.PRICE),
     translate(locale, TranslationKeysEnum.QUANTITY),
+    translate(locale, TranslationKeysEnum.WARRANTY_DAYS),
     translate(locale, TranslationKeysEnum.LOCALIZATION),
   ];
 
@@ -2033,7 +2036,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row4: 'condition',
     row5: 'price',
     row6: 'quantity',
-    row7: 'localization',
+    row7: 'warrantyDays',
+    row8: 'localization',
     storage1: 'supplierId',
     storage2: 'cost',
   };
@@ -2091,6 +2095,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         price: createProductFormData?.price,
         cost: createProductFormData?.cost,
         quantity: createProductFormData?.quantity,
+        warrantyDays: createProductFormData?.warrantyDays,
         localization: createProductFormData?.localization,
         supplierId: createProductFormData?.supplierId,
       };
@@ -2162,6 +2167,12 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             error={createProductFormErrors.quantity}
           />
           <InputField  
+            label={translate(locale, TranslationKeysEnum.WARRANTY_DAYS)}
+            allowNumbersOnly
+            value={createProductFormData?.warrantyDays || ''}
+            onChange={value => handleCreateProductFormDataChange('warrantyDays')(Number(value))}
+          />
+          <InputField  
             label={translate(locale, TranslationKeysEnum.LOCALIZATION)}
             value={createProductFormData?.localization || ''}
             onChange={handleCreateProductFormDataChange('localization')}
@@ -2203,6 +2214,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
           cost: (updateProductFormData?.cost !== originalDataObject.cost && companyData?.hasCost) ? updateProductFormData?.cost : undefined,
           quantity: updateProductFormData?.quantity !== originalDataObject.quantity ? updateProductFormData?.quantity : undefined,
+          warrantyDays: updateProductFormData?.warrantyDays !== originalDataObject.warrantyDays ? updateProductFormData?.warrantyDays : undefined,
           localization: updateProductFormData?.localization !== originalDataObject.localization ? updateProductFormData?.localization : undefined,
           supplierId: updateProductFormData?.supplierId !== originalDataObject.supplierId ? updateProductFormData?.supplierId : undefined,
         };
@@ -2231,6 +2243,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         price: originalDataObject?.price || undefined,
         cost: originalDataObject?.cost || undefined,
         quantity: originalDataObject?.quantity || undefined,
+        warrantyDays: originalDataObject?.warrantyDays || undefined,
         localization: originalDataObject?.localization || undefined,
         supplierId: originalDataObject?.supplierId || undefined,
       });
@@ -2285,6 +2298,12 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             value={updateProductFormData?.quantity || ''}
             onChange={value => handleUpdateProductFormDataChange('quantity')(Number(value))}
             error={updateProductFormErrors.quantity}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.WARRANTY_DAYS)}
+            allowNumbersOnly
+            value={updateProductFormData?.warrantyDays || ''}
+            onChange={value => handleUpdateProductFormDataChange('warrantyDays')(Number(value))}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.LOCALIZATION)}
@@ -2355,6 +2374,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     translate(locale, TranslationKeysEnum.DESCRIPTION),
     translate(locale, TranslationKeysEnum.COST),
     translate(locale, TranslationKeysEnum.PRICE),
+    translate(locale, TranslationKeysEnum.WARRANTY_DAYS),
   ];
 
   const productsTypeServiceColumnMapping = {
@@ -2362,18 +2382,21 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row2: 'description',
     row3: 'cost',
     row4: 'price',
+    row5: 'warrantyDays',
   };
 
   const productsTypeServiceWithoutCostTableColumns = [
     translate(locale, TranslationKeysEnum.ID),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
     translate(locale, TranslationKeysEnum.PRICE),
+    translate(locale, TranslationKeysEnum.WARRANTY_DAYS),
   ];
 
   const productsTypeServiceWithoutCostColumnMapping = {
     row1: 'id',
     row2: 'description',
     row3: 'price',
+    row4: 'warrantyDays',
     storage1: 'cost',
   };
 
@@ -2405,6 +2428,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         description: createProductFormData?.description,
         price: createProductFormData?.price,
         cost: createProductFormData?.cost,
+        warrantyDays: createProductFormData?.warrantyDays,
         quantity: 1,
       };
 
@@ -2417,6 +2441,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
       closeModal();
 
     } catch (err) {
+      console.log(err)
+      console.log(createProductFormData)
       handleZodErrors<CreateProductValidatorData>(locale, err, setCreateProductFormErrors)
     }
   }
@@ -2450,6 +2476,12 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             />
           }
           <InputField  
+            label={translate(locale, TranslationKeysEnum.WARRANTY_DAYS)}
+            allowNumbersOnly
+            value={createProductFormData?.warrantyDays || ''}
+            onChange={value => handleCreateProductTypeServiceFormDataChange('warrantyDays')(Number(value))}
+          />
+          <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}
             allowNumbersOnly
@@ -2482,6 +2514,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         const entity: IUpdateProduct = {
           description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
           price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
+          warrantyDays: updateProductFormData?.warrantyDays !== originalDataObject.warrantyDays ? updateProductFormData?.warrantyDays : undefined,
           cost: (updateProductFormData?.cost !== originalDataObject.cost && companyData?.hasCost) ? updateProductFormData?.cost : undefined,
         };
 
@@ -2506,6 +2539,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
       setUpdateProductFormData({
         description: originalDataObject?.description || undefined,
         price: originalDataObject?.price || undefined,
+        warrantyDays: originalDataObject?.warrantyDays || undefined,
         cost: originalDataObject?.cost || undefined,
       });
     }
@@ -2537,6 +2571,12 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
               error={updateProductFormErrors.cost}
             />
           }
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.WARRANTY_DAYS)}
+            allowNumbersOnly
+            value={updateProductFormData?.warrantyDays || ''}
+            onChange={value => handleUpdateProductTypeServiceFormDataChange('warrantyDays')(Number(value))}
+          />
           <InputField  
             label={translate(locale, TranslationKeysEnum.PRICE)}
             maxLength={18}

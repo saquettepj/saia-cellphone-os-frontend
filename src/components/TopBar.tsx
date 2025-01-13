@@ -59,7 +59,7 @@ const TopBar: React.FC<TopBarProps> = () => {
         </UserDetails>
       </UserInfo>
       <LanguageSelector onClick={toggleDropdown} ref={dropdownRef}>
-        {(remainingSub !== undefined) && (remainingSub <= 5) && <SubscriptionInfo>
+        {(remainingSub !== undefined) && <SubscriptionInfo>
           <NumberInfo>{remainingSub}</NumberInfo>
           <TextInfo>{translate(locale, TranslationKeysEnum.DAYS)}</TextInfo>
         </SubscriptionInfo>}

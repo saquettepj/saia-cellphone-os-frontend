@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
-import { getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTextMessage } from '@/http/routes/company.routes'
+import { getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTerms, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTerms, updateCompanyTextMessage } from '@/http/routes/company.routes'
 import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { useLocale } from '../Contexts/LocaleContext'
@@ -13,9 +13,8 @@ import { handleZodErrors } from '@/utils/handleZodErrors'
 import GridContentWrapper from '../GridContentWrapper'
 import InputField from '../InputField'
 import CustomButton from '../CustomButton'
-import { compareJSONObjects } from '@/utils/compareJSONObjects'
 import { returnMask } from '@/utils/returnMask'
-import { BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
+import { AccountPayTypeEnum, BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
 import SelectFieldEnum from '../SelectFieldEnum'
 import { fetchAddressByCep } from '@/http/routes/external.routes'
 import { CreateCompanyAddressValidator, CreateCompanyAddressValidatorData } from '@/validators/CreateCompanyAddressValidator'
@@ -25,6 +24,7 @@ import Separator from '../Separator'
 import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators/UpdateCompanyValidator'
 import { UpdateCompanyPasswordValidator, UpdateCompanyPasswordValidatorData } from '@/validators/UpdateCompanyPasswordValidator'
 import router from 'next/router'
+import { UpdateCompanyTermsValidator, UpdateCompanyTermsValidatorData } from '@/validators/UpdateCompanyTermsValidator'
 
 interface UserSettingsContentProps {}
 
@@ -37,6 +37,7 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const updateCompanyPasswordResetObject = {currentPassword: '', newPassword: '', passwordConfirmation: ''} as UpdateCompanyPasswordValidatorData
   const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
   const companyConfigResetObject = {hasCost: false, textMessage: ''} as UpdateCompanyConfigValidatorData
+  const companyTermsResetObject = {companyTerms: ''} as UpdateCompanyTermsValidatorData 
 
   const [updateCompanyFormData, setUpdateCompanyFormData] = useState<UpdateCompanyValidatorData>(updateCompanyResetObject)
   const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof UpdateCompanyValidatorData]?: string }>({})
@@ -49,6 +50,9 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
 
   const [updateCompanyConfigFormData, setUpdateCompanyConfigFormData] = useState<UpdateCompanyConfigValidatorData>(companyConfigResetObject)
   const [updateCompanyConfigFormErrors, setUpdateCompanyConfigFormErrors] = useState<{ [key in keyof UpdateCompanyConfigValidatorData]?: string }>({})
+
+  const [updateCompanyTermsFormData, setUpdateCompanyTermsFormData] = useState<UpdateCompanyTermsValidatorData>(companyTermsResetObject)
+  const [updateCompanyTermsFormErrors, setUpdateCompanyTermsFormErrors] = useState<{ [key in keyof UpdateCompanyTermsValidatorData]?: string }>({})
 
   const [companyData, setCompanyData] = useState<ICompany>();
 
@@ -69,6 +73,11 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
       setUpdateCompanyConfigFormData({
         hasCost: company.hasCost,
         textMessage: company.textMessage
+      })
+    }
+    if (company?.companyTerms) {
+      setUpdateCompanyTermsFormData({
+        companyTerms: company.companyTerms
       })
     }
     if (company?.address) {
@@ -126,7 +135,7 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
 
       await updateCompany(entity)
 
-      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany & {accessTokenActivatedAt: Date})
+      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany & {accessTokenActivatedAt: Date, payType: AccountPayTypeEnum})
 
       toast.success(translate(locale, TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
 
@@ -224,6 +233,31 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
 
     } catch (error) {
       handleZodErrors<UpdateCompanyConfigValidatorData>(locale, error, setUpdateCompanyConfigFormErrors)
+    }
+  }
+
+  const handleCompanyTermsFormDataChange = (field: keyof UpdateCompanyTermsValidatorData) => (value: string) => {
+    setUpdateCompanyTermsFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateCompanyTermsFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateCompanyTermsSubmit = async () => {
+    try {
+      UpdateCompanyTermsValidator.parse(updateCompanyTermsFormData)
+
+      if (companyData && updateCompanyAddressFormData) {
+        const entity: IUpdateCompanyTerms = {
+          companyTerms: updateCompanyTermsFormData.companyTerms !== companyData.companyTerms ? updateCompanyTermsFormData.companyTerms : undefined,
+        }
+        
+        await updateCompanyTerms(entity)
+
+        toast.success(translate(locale, TranslationKeysEnum.RESPONSIBILITY_TERM_UPDATED_SUCCESS))
+      }
+
+    } catch (error) {
+      console.log(error)
+      handleZodErrors<UpdateCompanyTermsValidatorData>(locale, error, setUpdateCompanyTermsFormErrors)
     }
   }
 
@@ -383,6 +417,21 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
             size="max"
             variant="primary"
             onClick={() => handleUpdateCompanyConfigSubmit()}
+          />
+        </Content>
+        <Content>
+          <ContentTitle>{translate(locale, TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION)}</ContentTitle>
+          <InputField
+            label={translate(locale, TranslationKeysEnum.TERM_TEXT)}
+            isTextArea
+            value={updateCompanyTermsFormData.companyTerms || ''}
+            onChange={handleCompanyTermsFormDataChange('companyTerms')}
+          />
+          <CustomButton
+            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            size="max"
+            variant="primary"
+            onClick={() => handleUpdateCompanyTermsSubmit()}
           />
         </Content>
       </ContentArea>

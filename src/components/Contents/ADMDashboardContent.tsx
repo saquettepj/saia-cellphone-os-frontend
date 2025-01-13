@@ -31,7 +31,7 @@ import SelectField from '../SelectField'
 import { generateOptionsDataWithLabel } from '@/utils/generateOptionsDataWithLabel'
 import { SuperDeleteCompanyValidator, SuperDeleteCompanyValidatorData } from '@/validators/SuperDeleteCompanyValidator'
 import SelectFieldEnum from '../SelectFieldEnum'
-import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
+import { AccountPayTypeEnum, OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, RoleEnum } from '@/i18n/enums/DataKeyEnum'
 import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
 import { returnMask } from '@/utils/returnMask'
@@ -132,7 +132,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row6: 'orders',
     row7: 'emailChecked',
     row8: 'subscription',
-    row9: 'payDate'
+    row9: 'payDate',
+    storage1: 'payType'
   }
 
   const companiesMaskConfig = [
@@ -248,12 +249,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             onChange={handleCompanyFormDataChange('CNPJ')}
             error={updateCompanyFormErrors.CNPJ}
           />
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
-            type='email'
-            value={updateCompanyFormData?.email || ''}
-            onChange={handleCompanyFormDataChange('email')}
-            error={updateCompanyFormErrors.email}
+          <SelectFieldEnum
+            label={translate(locale, TranslationKeysEnum.SUBSCRIPTION)}
+            enumObject={AccountPayTypeEnum}
+            disabled
+            value={(originalDataObject.payType || '')}
+            onChange={() => { } }
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
@@ -263,6 +264,13 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             error={updateCompanyFormErrors.payDate}
           />
         </GridContentWrapper>
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
+          type='email'
+          value={updateCompanyFormData?.email || ''}
+          onChange={handleCompanyFormDataChange('email')}
+          error={updateCompanyFormErrors.email}
+        />
         <CheckboxWithLabel
           align='start'
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}

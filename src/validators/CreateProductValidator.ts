@@ -17,6 +17,9 @@ export const CreateProductValidator = z
     quantity: z
       .number()
       .min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }),
+    warrantyDays: z
+      .number()
+      .optional(),
     localization: z
       .string()
       .min(1, { message: TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED })

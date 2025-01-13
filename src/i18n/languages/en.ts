@@ -90,8 +90,8 @@ export const en = {
   [TranslationKeysEnum.CONFIRMATION_CODE_EMAIL_SUCCESS]: "Confirmation code successfully sent to the registered email!",
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Company password updated successfully!",
   [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Your system has been successfully activated!",
+  [TranslationKeysEnum.RESPONSIBILITY_TERM_UPDATED_SUCCESS]: "Responsibility term updated successfully!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Check your email!",
-  [TranslationKeysEnum.DAYS]: "Days",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Connection failure!",
@@ -103,6 +103,7 @@ export const en = {
   [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Error processing payment:",
   [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'ZIP Code not found!',
   [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Error fetching ZIP Code!',
+  [TranslationKeysEnum.DOCUMENT_FETCH_ERROR]: "Error fetching document!",
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "This field is mandatory.",
@@ -297,6 +298,10 @@ export const en = {
   [TranslationKeysEnum.ONLY_FOR]: "Only for",
   [TranslationKeysEnum.SUBSCRIPTION_PLAN]: "Subscription Plan",
   [TranslationKeysEnum.SUBSCRIPTION]: "Subscription",
+  [TranslationKeysEnum.DAYS]: "Days",
+  [TranslationKeysEnum.WARRANTY_DAYS]: "Warranty Days",
+  [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Responsibility Term Configuration",
+  [TranslationKeysEnum.TERM_TEXT]: "Term Text",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

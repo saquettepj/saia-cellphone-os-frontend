@@ -9,6 +9,7 @@ export interface IProduct {
   price: number;
   cost: number;
   quantity: number;
+  warrantyDays?: number,
   localization?: string;
   supplierId?: string;
 }

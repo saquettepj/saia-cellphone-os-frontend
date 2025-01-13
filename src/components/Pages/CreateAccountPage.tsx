@@ -23,7 +23,7 @@ import Separator from '../Separator'
 import GridContentWrapper from '../GridContentWrapper'
 import SelectFieldEnum from '../SelectFieldEnum'
 import { BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
-import { fetchAddressByCep } from '@/http/routes/external.routes'
+import { fetchAddressByCep, fetchUserDataByCNPJ } from '@/http/routes/external.routes'
 
 const CreateAccountPage: React.FC = () => {
   const { locale } = useLocale();
@@ -61,35 +61,69 @@ const CreateAccountPage: React.FC = () => {
     setErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }))
   }
 
-    const handleCepChange = (() => {
-      let isFetching = false;
-    
-      return async (value: string) => {
-        const sanitizedValue = value.replace(/\D/g, '');
-        handleChange('zipCode')(sanitizedValue);
-    
-        if (sanitizedValue.length === 8 && !isFetching) {
-          isFetching = true;
-    
-          fetchAddressByCep(sanitizedValue)
-            .then((address) => {
-              setFormData((prevData) => ({
-                ...prevData,
-                street: address.logradouro,
-                neighborhood: address.bairro,
-                city: address.localidade,
-                state: address.uf,
-              }));
-            })
-            .catch((error) => {
-              toast.error(error.message);
-            })
-            .finally(() => {
-              isFetching = false;
-            });
-        }
-      };
-    })();
+  const handleCepChange = (() => {
+    let isFetching = false;
+  
+    return async (value: string) => {
+      const sanitizedValue = value.replace(/\D/g, '');
+      handleChange('zipCode')(sanitizedValue);
+  
+      if (sanitizedValue.length === 8 && !isFetching) {
+        isFetching = true;
+  
+        fetchAddressByCep(sanitizedValue)
+          .then((address) => {
+            setFormData((prevData) => ({
+              ...prevData,
+              street: address.logradouro,
+              neighborhood: address.bairro,
+              city: address.localidade,
+              state: address.uf,
+            }));
+          })
+          .catch((error) => {
+            toast.error(error.message);
+          })
+          .finally(() => {
+            isFetching = false;
+          });
+      }
+    };
+  })();
+
+  const handleCNPJDocumentChange = (() => {
+    let isFetching = false;
+  
+    return async (value: string) => {
+      const sanitizedValue = value.replace(/\D/g, '');
+      handleChange('CNPJ')(sanitizedValue);
+  
+      if (sanitizedValue.length === 14 && !isFetching) {
+        isFetching = true;
+  
+        fetchUserDataByCNPJ(sanitizedValue)
+          .then((response) => {
+            setFormData((prevData) => ({
+              ...prevData,
+              name: response.name,
+              email: response.email,
+              state: response.address.state || '',
+              city: response.address.city || '',
+              neighborhood: response.address.neighborhood || '',
+              street: response.address.street || '',
+              streetNumber: response.address.streetNumber || '',
+              zipCode: response.address.zipCode || '',
+            }));
+          })
+          .catch((error) => {
+            toast.error(error.message);
+          })
+          .finally(() => {
+            isFetching = false;
+          });
+      }
+    };
+  })();
 
   const handleSubmit = async () => {
     try {
@@ -159,7 +193,7 @@ const CreateAccountPage: React.FC = () => {
               allowNumbersOnly
               maxLength={14}
               value={formData.CNPJ}
-              onChange={handleChange('CNPJ')}
+              onChange={handleCNPJDocumentChange}
               error={errors.CNPJ}
             />
             <InputField

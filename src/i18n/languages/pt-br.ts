@@ -78,6 +78,7 @@ export const ptBR = {
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Senha da empresa atualizada com sucesso!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Verifique seu email!",
   [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Seu sistema foi ativado com sucesso!",
+  [TranslationKeysEnum.RESPONSIBILITY_TERM_UPDATED_SUCCESS]: "Termos de responsabilidade atualizado com sucesso!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -89,6 +90,7 @@ export const ptBR = {
   [TranslationKeysEnum.ERROR_PROCESSING_PAYMENT]: "Erro ao processar o pagamento:",
   [TranslationKeysEnum.ZIP_CODE_NOT_FOUND]: 'CEP não encontrado!',
   [TranslationKeysEnum.ZIP_CODE_FETCH_ERROR]: 'Erro ao buscar CEP!',
+  [TranslationKeysEnum.DOCUMENT_FETCH_ERROR]: "Erro ao buscar o documento!",
 
   // #################### Validators #######################
   [TranslationKeysEnum.VALIDATION_VALUE_REQUIRED]: "Campo obrigatório.",
@@ -270,7 +272,7 @@ export const ptBR = {
   [TranslationKeysEnum.ACCEPTED]: "Aceito",
   [TranslationKeysEnum.CONFIRM_CODE_EMAIL]: "Confirme o código enviado para o e-mail cadastrado",
   [TranslationKeysEnum.ENTER_CODE_HERE]: "Digite o código aqui!",
-  [TranslationKeysEnum.SECURITY_SETTINGS]: "Configurações de segurança",
+  [TranslationKeysEnum.SECURITY_SETTINGS]: "Configurações de Segurança",
   [TranslationKeysEnum.CURRENT_PASSWORD]: "Senha atual",
   [TranslationKeysEnum.NEW_PASSWORD]: "Senha nova",
   [TranslationKeysEnum.CONFIRM_NEW_PASSWORD]: "Confirmação da senha nova",
@@ -285,6 +287,9 @@ export const ptBR = {
   [TranslationKeysEnum.SUBSCRIPTION_PLAN]: "Plano de assinaturas",
   [TranslationKeysEnum.SUBSCRIPTION]: "Assinatura",
   [TranslationKeysEnum.DAYS]: "Dias",
+  [TranslationKeysEnum.WARRANTY_DAYS]: "Dias de garantia",
+  [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Configuração do Termo de Responsabilidade",
+  [TranslationKeysEnum.TERM_TEXT]: "Texto do termo",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

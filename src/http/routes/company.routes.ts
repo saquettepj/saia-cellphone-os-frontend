@@ -84,6 +84,10 @@ export interface IUpdateCompanyTextMessage {
   textMessage?: string
 }
 
+export interface IUpdateCompanyTerms {
+  companyTerms?: string
+}
+
 export async function createCompany(data: ICreateCompany): Promise<ICreateCompanyResponse> {
   const response = await api.post('/company', data);
   return response.data;
@@ -155,8 +159,13 @@ export async function updateCompanyTextMessage(data: IUpdateCompanyTextMessage) 
   return response.data;
 }
 
-export async function updateCompanyTerms() {
-  const response = await api.patch('/company/update-terms');
+export async function updateCompanyTerms(data: IUpdateCompanyTerms) {
+  const response = await api.patch('/company/update-terms', data)
+  return response.data
+}
+
+export async function updateCompanyTermsDate() {
+  const response = await api.patch('/company/update-terms-date');
   return response.data;
 }
 
