@@ -13,6 +13,7 @@ import { OrderTypeEnum, ProductTypeEnum, RoleEnum } from "@/i18n/enums/DataKeyEn
 import { findColumnKeyByField, generateTableData } from "@/utils/generateTableData";
 import { IProduct } from "@/interfaces/IProduct";
 import { IOrderItem } from "@/interfaces/IOrderItem";
+import { toast } from "react-toastify";
 
 interface OrderItemListProps {
   productModalContents: {
@@ -116,6 +117,15 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
   );
 
   const handleProductChange = (index: number, value: string) => {
+    const searchedProduct = (companyData?.products || []).find(product => product.id === value)
+  
+    if (searchedProduct?.quantity !== null && searchedProduct?.quantity !== undefined && searchedProduct.type === ProductTypeEnum.PRODUCT) {
+      const outOfStock = searchedProduct?.quantity <= 0
+      if (outOfStock) {
+        toast.warning(translate(locale, TranslationKeysEnum.PRODUCT_ADDED_OUT_OF_STOCK))
+      }
+    }
+
     setSelectedProductIds((prev) => {
       const updated = [...prev];
       updated[index] = value;

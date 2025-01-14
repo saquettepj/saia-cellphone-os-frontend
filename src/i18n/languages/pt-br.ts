@@ -143,7 +143,7 @@ export const ptBR = {
   
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "Nenhuma opção encontrada",
-
+  [TranslationKeysEnum.PRODUCT_ADDED_OUT_OF_STOCK]: "Produto adicionado fora de estoque, verifique!",
 
   // #################### ----------- #######################
 
@@ -291,6 +291,22 @@ export const ptBR = {
   [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Configuração do Termo de Responsabilidade",
   [TranslationKeysEnum.TERM_TEXT]: "Texto do termo",
   [TranslationKeysEnum.SYSTEM_CLEANUP]: "Limpeza do Sistema",
+  [TranslationKeysEnum.STOCK_QUANTITY]: "Quantidade em estoque",
+  [TranslationKeysEnum.PRINT_PANEL]: "Painel de impressão",
+  [TranslationKeysEnum.NUMBER_OF_COPIES]: "Número de cópias",
+  [TranslationKeysEnum.WITH_INVOICE]: "Com nota fiscal",
+  [TranslationKeysEnum.WITH_RESPONSIBILITY_TERMS]: "Com termos de responsabilidade",
+  [TranslationKeysEnum.PRINT]: "Imprimir",
+  [TranslationKeysEnum.PAPER_TYPE]: "Tipo do papel",
+  [TranslationKeysEnum.NOT_AVAILABLE]: "Não disponível",
+  [TranslationKeysEnum.CLIENT_EMAIL]: "Email do Cliente",
+  [TranslationKeysEnum.CLIENT_PHONE]: "Telefone do Cliente",
+  [TranslationKeysEnum.COMPANY_INFORMATION]: "Informações da Empresa",
+  [TranslationKeysEnum.COMPANY_NAME]: "Nome da Empresa",
+  [TranslationKeysEnum.COMPANY_EMAIL]: "Email da Empresa",
+  [TranslationKeysEnum.CLIENT_INFORMATION]: "Informações do Cliente",
+  [TranslationKeysEnum.ORDER_DETAILS]: "Detalhes do Pedido",
+  [TranslationKeysEnum.RESPONSIBILITY_TERMS]: "Termos de Responsabilidade",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

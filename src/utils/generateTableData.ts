@@ -38,7 +38,7 @@ export function generateTableData(
       } else if (Array.isArray(value)) {
         rowData[rowKey] = value.length; 
       } else {
-        rowData[rowKey] = value || "";
+        rowData[rowKey] = ((value === null) || value === undefined) ? "" : value;
       }
     });
 

@@ -90,7 +90,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
 
   const selectedOption = options.find((option) => option.value === value)
   const filteredOptions = options.filter(option =>
-    option.label.toLowerCase().includes(searchTerm.toLowerCase())
+    option.label.toString().toLowerCase().includes(searchTerm.toString().toLowerCase())
   )
 
   const handleOptionClick = (option: SelectOption) => {

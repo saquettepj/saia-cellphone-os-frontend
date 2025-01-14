@@ -156,6 +156,7 @@ export const en = {
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
+  [TranslationKeysEnum.PRODUCT_ADDED_OUT_OF_STOCK]: "Product added out of stock, please verify!",
 
   // #################### ----------- #######################
 
@@ -303,6 +304,22 @@ export const en = {
   [TranslationKeysEnum.RESPONSIBILITY_TERM_CONFIGURATION]: "Responsibility Term Configuration",
   [TranslationKeysEnum.TERM_TEXT]: "Term Text",
   [TranslationKeysEnum.SYSTEM_CLEANUP]: "System Cleanup",
+  [TranslationKeysEnum.STOCK_QUANTITY]: "Stock Quantity",
+  [TranslationKeysEnum.PRINT_PANEL]: "Print Panel",
+  [TranslationKeysEnum.NUMBER_OF_COPIES]: "Number of Copies",
+  [TranslationKeysEnum.WITH_INVOICE]: "With Invoice",
+  [TranslationKeysEnum.WITH_RESPONSIBILITY_TERMS]: "With Responsibility Terms",
+  [TranslationKeysEnum.PRINT]: "Print",
+  [TranslationKeysEnum.PAPER_TYPE]: "Paper Type",
+  [TranslationKeysEnum.NOT_AVAILABLE]: "Not available",
+  [TranslationKeysEnum.CLIENT_EMAIL]: "Client Email",
+  [TranslationKeysEnum.CLIENT_PHONE]: "Client Phone",
+  [TranslationKeysEnum.COMPANY_INFORMATION]: "Company Information",
+  [TranslationKeysEnum.COMPANY_NAME]: "Company Name",
+  [TranslationKeysEnum.COMPANY_EMAIL]: "Company Email",
+  [TranslationKeysEnum.CLIENT_INFORMATION]: "Client Information",
+  [TranslationKeysEnum.ORDER_DETAILS]: "Order Details",
+  [TranslationKeysEnum.RESPONSIBILITY_TERMS]: "Responsibility Terms",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

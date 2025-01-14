@@ -36,7 +36,6 @@ import { useLocale } from '../Contexts/LocaleContext'
 import GridContentWrapper from '../GridContentWrapper'
 import { returnMask } from '@/utils/returnMask'
 import { returnExpirationDateByPayType } from '@/utils/returnExpireDateByPayType'
-import { ExpirationDate } from '@mercadopago/sdk-react'
 
 interface CompanyStatistics {
   totalCompanies: number;
@@ -717,10 +716,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_TYPE)}
+            disabled
             enumObject={OrderTypeEnum}
             value={updateOrderFormData?.type || ''}
-            onChange={handleOrderFormDataChange('type')}
-            error={updateOrderFormErrors.type}
+            onChange={() => {}}
           />
           <SelectField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
@@ -758,6 +757,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
+            disabled={updateOrderFormData?.type === OrderTypeEnum.SALE}
             enumObject={OrderStatusEnum}
             value={updateOrderFormData?.status || ''}
             onChange={handleOrderFormDataChange('status')}
@@ -903,25 +903,6 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           editModalContent={returnCompanyEditContentModal}
           deleteModalContent={returnCompanyDeleteContentModal}
         />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
-          columns={clientsTableColumns} 
-          data={clientsTableData}
-          maskConfig={clientsMaskConfig}
-          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-          collapseItemsQuantity={2}
-          editModalContent={returnClientEditContentModal}
-          hiddenWithNoData 
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
-          columns={employeesTableColumns} 
-          data={employeesTableData}
-          maskConfig={employeesMaskConfig}
-          hasTranslation
-          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-          collapseItemsQuantity={2}
-          editModalContent={returnEmployeeEditContentModal}
-          hiddenWithNoData 
-        />
         <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
           columns={ordersTableColumns} 
           data={ordersTableData}
@@ -940,6 +921,25 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           collapseItemsQuantity={2} 
           editModalContent={returnOrderItemEditContentModal}
           hiddenWithNoData
+        />
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
+          columns={clientsTableColumns} 
+          data={clientsTableData}
+          maskConfig={clientsMaskConfig}
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+          collapseItemsQuantity={2}
+          editModalContent={returnClientEditContentModal}
+          hiddenWithNoData 
+        />
+        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
+          columns={employeesTableColumns} 
+          data={employeesTableData}
+          maskConfig={employeesMaskConfig}
+          hasTranslation
+          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+          collapseItemsQuantity={2}
+          editModalContent={returnEmployeeEditContentModal}
+          hiddenWithNoData 
         />
       </ContentArea>
     )

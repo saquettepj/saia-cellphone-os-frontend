@@ -56,6 +56,7 @@ import CheckListDescription from '../Specific/CheckListDescription'
 import { formatChecklistDescription } from '@/utils/formatChecklistDescription'
 import { simulateInstallmentsOptions } from '@/utils/simulateInstallmentsOptions'
 import Separator from '../Separator'
+import PrintOrderButton from '../Specific/PrintOrderButton'
 
 interface AttendantDashboardContentProps {}
 
@@ -118,6 +119,8 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [createOrderItemsFormErrors, setCreateOrderItemsFormErrors] = useState<{ [key in keyof CreateOrderItemValidatorData]?: string }[]>([]);
   const [updateOrderItemsFormData, setUpdateOrderItemsFormData] = useState<UpdateOrderItemsArrayValidatorData>([])
   const [updateOrderItemsFormErrors, setUpdateOrderItemsFormErrors] = useState<{ [key in keyof UpdateOrderItemValidatorData]?: string }[]>([])
+
+  const [orderIdToPrint, setOrderIdToPrint] = useState<string | undefined>()
 
   const loadCompanyData = async () => {
     setIsLoaded(false)
@@ -945,7 +948,7 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       clientId: createOrderFormData?.clientId,
       employeeId: createOrderFormData?.employeeId,
       type: createOrderFormData?.type,
-      status: createOrderFormData?.status,
+      status: createOrderFormData.type === OrderTypeEnum.SERVICE ? createOrderFormData?.status : OrderStatusEnum.COMPLETED,
       payDate: createOrderFormData?.payDate,
       paymentMethod: createOrderFormData?.paymentMethod,
       paymentStatus: createOrderFormData?.paymentStatus,
@@ -965,9 +968,13 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
       })),
     };
     
-    await createOrder(entity)
+    const createdOrderResponse = await createOrder(entity)
 
     toast.success(translate(locale, TranslationKeysEnum.ORDER_CREATE_SUCCESS))
+
+    if (createdOrderResponse.id) {
+      setOrderIdToPrint(createdOrderResponse.id)
+    }
     
     loadCompanyData()
     setCreateOrderFormData(createOrderResetObject);
@@ -1023,13 +1030,13 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
           onChange={handleCreateOrderFormDataChange('type')}
           error={createOrderFormErrors.type}
         />
-        <SelectFieldEnum
+        {createOrderFormData.type === OrderTypeEnum.SERVICE && <SelectFieldEnum
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
           enumObject={OrderStatusEnum}
           value={createOrderFormData?.status || ''}
           onChange={handleCreateOrderFormDataChange('status')}
           error={createOrderFormErrors.status}
-        />
+        />}
         <InputField
           label={translate(locale, TranslationKeysEnum.PRICE)}
           disabled
@@ -1538,13 +1545,13 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
           onChange={() => {}}
           error={updateOrderFormErrors.type}
         />
-        <SelectFieldEnum
+        {updateOrderFormData?.type === OrderTypeEnum.SERVICE && <SelectFieldEnum
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
           enumObject={OrderStatusEnum}
           value={updateOrderFormData?.status || ''}
           onChange={handleUpdateOrderFormDataChange('status')}
           error={updateOrderFormErrors.status}
-        />
+        />}
         <InputField
           label={translate(locale, TranslationKeysEnum.PRICE)}
           disabled
@@ -2162,9 +2169,9 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             error={createProductFormErrors.price}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.QUANTITY)}
+            label={translate(locale, TranslationKeysEnum.STOCK_QUANTITY)}
             allowNumbersOnly
-            value={createProductFormData?.quantity || ''}
+            value={createProductFormData?.quantity || 0}
             onChange={value => handleCreateProductFormDataChange('quantity')(Number(value))}
             error={createProductFormErrors.quantity}
           />
@@ -2295,9 +2302,9 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
             error={updateProductFormErrors.price}
           />
           <InputField  
-            label={translate(locale, TranslationKeysEnum.QUANTITY)}
+            label={translate(locale, TranslationKeysEnum.STOCK_QUANTITY)}
             allowNumbersOnly
-            value={updateProductFormData?.quantity || ''}
+            value={updateProductFormData?.quantity || 0}
             onChange={value => handleUpdateProductFormDataChange('quantity')(Number(value))}
             error={updateProductFormErrors.quantity}
           />
@@ -2991,6 +2998,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
           deleteModalContent={returnEmployeeDeleteContentModal}
           showTable={tableVisibility.employees}
         />
+        {companyData && <PrintOrderButton companyData={companyData} externalOrderId={orderIdToPrint} resetExternalOrderId={() => setOrderIdToPrint(undefined)}/>}
       </ContentArea>
     )
   }

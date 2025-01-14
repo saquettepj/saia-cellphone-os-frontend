@@ -54,7 +54,7 @@ export interface IUpdateOrder {
   orderItems?: IUpdateOrderItemOnOrder[];
 }
 
-export async function createOrder(data: ICreateOrder): Promise<ICreateOrder> {
+export async function createOrder(data: ICreateOrder): Promise<ICreateOrder & {id: string}> {
   const response = await api.post('/order', data);
   return response.data;
 }
