@@ -91,6 +91,7 @@ export const en = {
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Company password updated successfully!",
   [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Your system has been successfully activated!",
   [TranslationKeysEnum.RESPONSIBILITY_TERM_UPDATED_SUCCESS]: "Responsibility term updated successfully!",
+  [TranslationKeysEnum.SUPPORT_EMAIL_SENT_SUCCESSFULLY]: "Email sent to support successfully!",
   [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Check your email!",
 
   // #################### Errors #######################
@@ -320,6 +321,15 @@ export const en = {
   [TranslationKeysEnum.CLIENT_INFORMATION]: "Client Information",
   [TranslationKeysEnum.ORDER_DETAILS]: "Order Details",
   [TranslationKeysEnum.RESPONSIBILITY_TERMS]: "Responsibility Terms",
+  [TranslationKeysEnum.ENTER_YOUR_QUESTION_OR_ISSUE_BELOW]: "Enter your question or issue below:",
+  [TranslationKeysEnum.SUPPORT_TITLE]: "Support",
+  [TranslationKeysEnum.SUPPORT_INSTRUCTIONS]: `
+    In case of problems:
+
+    1. Send the ID of the product, order, service, etc...
+    2. Describe the issue.
+    3. Describe the steps you took to encounter this issue.
+  `,
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",
@@ -359,6 +369,18 @@ export const en = {
   [TranslationKeysEnum.GRAPHICS_DASHBOARD_TITLE]: "Graphics Dashboard",
   [TranslationKeysEnum.COMPANIES_CREATED]: "Companies Created",
   [TranslationKeysEnum.COMPANIES_LOCATION]: "Location of Companies",
+
+  // Content - Help
+  [TranslationKeysEnum.HELP]: "Help",
+  [TranslationKeysEnum.HELP_PANEL]: "Help Panel",
+  [TranslationKeysEnum.TRY_USING]: "Try using",
+  [TranslationKeysEnum.SEARCH_BAR_IN_TABLES]: "Search bar in tables",
+  [TranslationKeysEnum.TABLES_EXPANSION]: "Tables Expansion",
+  [TranslationKeysEnum.REGISTRATION_OF_NEW_ELEMENTS]: "Registration of new elements",
+  [TranslationKeysEnum.REGISTRATION_WITHIN_ORDER]: "Registration within the order",
+  [TranslationKeysEnum.EDITING_ELEMENTS]: "Editing elements",
+  [TranslationKeysEnum.WORK_REPORT_VISUALIZATION]: "Visualization of work reports",
+  [TranslationKeysEnum.LIST_USAGE]: "List Usage",
 
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Companies",

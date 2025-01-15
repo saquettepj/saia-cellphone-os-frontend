@@ -76,9 +76,10 @@ export const ptBR = {
   [TranslationKeysEnum.EMAIL_CONFIRMATION_SUCCESS]: "E-mail confirmado com sucesso!",
   [TranslationKeysEnum.CONFIRMATION_CODE_EMAIL_SUCCESS]: "Código de confirmação enviado ao e-mail cadastrado com sucesso!",
   [TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY]: "Senha da empresa atualizada com sucesso!",
-  [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Verifique seu email!",
   [TranslationKeysEnum.SYSTEM_ACTIVATED_SUCCESSFULLY]: "Seu sistema foi ativado com sucesso!",
   [TranslationKeysEnum.RESPONSIBILITY_TERM_UPDATED_SUCCESS]: "Termos de responsabilidade atualizado com sucesso!",
+  [TranslationKeysEnum.SUPPORT_EMAIL_SENT_SUCCESSFULLY]: "Email enviado ao suporte com sucesso!",
+  [TranslationKeysEnum.CHECK_YOUR_EMAIL]: "Verifique seu email!",
 
   // #################### Errors #######################
   [TranslationKeysEnum.ERROR_CONNECTION]: "Falha de conexão!",
@@ -307,6 +308,15 @@ export const ptBR = {
   [TranslationKeysEnum.CLIENT_INFORMATION]: "Informações do Cliente",
   [TranslationKeysEnum.ORDER_DETAILS]: "Detalhes do Pedido",
   [TranslationKeysEnum.RESPONSIBILITY_TERMS]: "Termos de Responsabilidade",
+  [TranslationKeysEnum.ENTER_YOUR_QUESTION_OR_ISSUE_BELOW]: "Digite sua dúvida ou problema abaixo:",
+  [TranslationKeysEnum.SUPPORT_TITLE]: "Suporte",
+  [TranslationKeysEnum.SUPPORT_INSTRUCTIONS]: `
+    Em caso de problemas:
+
+    1. Envie o id do produto, pedido, serviço, etc...
+    2. Descreva o problema.
+    3. Descreva quais etapas você fez para chegar a este problema.
+  `,
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -346,6 +356,18 @@ export const ptBR = {
   [TranslationKeysEnum.TOTAL_PRODUCT_TITLE]: "Total de Produtos",
   [TranslationKeysEnum.TOTAL_ORDER_TITLE]: "Total de Pedidos",
   [TranslationKeysEnum.TOTAL_NFE_TITLE]: "Total de NFEs",
+
+  // Content - Help
+  [TranslationKeysEnum.HELP]: "Ajuda",
+  [TranslationKeysEnum.HELP_PANEL]: "Painel de ajuda",
+  [TranslationKeysEnum.TRY_USING]: "Experimente usar",
+  [TranslationKeysEnum.SEARCH_BAR_IN_TABLES]: "Barra de pesquisa em tabelas",
+  [TranslationKeysEnum.TABLES_EXPANSION]: "Expansão de tabelas",
+  [TranslationKeysEnum.REGISTRATION_OF_NEW_ELEMENTS]: "Cadastro de novos elementos",
+  [TranslationKeysEnum.REGISTRATION_WITHIN_ORDER]: "Cadastro dentro do pedido",
+  [TranslationKeysEnum.EDITING_ELEMENTS]: "Edição de elementos",
+  [TranslationKeysEnum.WORK_REPORT_VISUALIZATION]: "Visualização do relatório do trabalho",
+  [TranslationKeysEnum.LIST_USAGE]: "Uso das listas",
 
     // Table - Companies
     [TranslationKeysEnum.TABLE_TITLE_COMPANIES]: "Empresas",

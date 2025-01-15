@@ -25,6 +25,7 @@ import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators
 import { UpdateCompanyPasswordValidator, UpdateCompanyPasswordValidatorData } from '@/validators/UpdateCompanyPasswordValidator'
 import router from 'next/router'
 import { UpdateCompanyTermsValidator, UpdateCompanyTermsValidatorData } from '@/validators/UpdateCompanyTermsValidator'
+import { animations } from '@/styles/animations'
 
 interface UserSettingsContentProps {}
 
@@ -469,7 +470,8 @@ const Content = styled('div', {
   padding: "$xl",
   boxShadow: "$slim",
   borderRadius: "$lg",
-  backgroundColor: '$background'
+  backgroundColor: '$background',
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` 
 })
 
 export default UserSettingsContent

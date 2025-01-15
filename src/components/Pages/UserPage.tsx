@@ -12,6 +12,7 @@ import TechnicianDashboardContent from '../Contents/TechnicianDashboardContent'
 import UserSettingsContent from '../Contents/UserSettingsContent'
 import EmailModalWarning from '../Specific/EmailModalWarning'
 import { useEmailConfirmationRequested } from '../Contexts/EmailConfirmationRequestedContext'
+import UserHelpContent from '../Contents/UserHelpContent'
 
 interface UserPageProps {}
 
@@ -40,6 +41,11 @@ const UserPage: React.FC<UserPageProps> = () => {
       icon: '/images/graphIcon.png', 
       label: translate(locale, TranslationKeysEnum.SIDEBAR_GRAPHICS), 
       onClick: () => setContent(<></>),
+    },
+    { 
+      icon: '/images/helpIcon.png', 
+      label: translate(locale, TranslationKeysEnum.HELP), 
+      onClick: () => setContent(<UserHelpContent />),
     },
     { 
       icon: '/images/settingsIcon.png', 

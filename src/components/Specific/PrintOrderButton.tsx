@@ -157,6 +157,7 @@ const StyledPrintOrderButton = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   borderRadius: '$rounded',
+  cursor: 'pointer',
   '&:hover': {
     animation: `${animations.scaleUp} 0.3s forwards`,
   },

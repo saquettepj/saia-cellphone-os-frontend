@@ -38,7 +38,7 @@ const ItemWrapper = styled('div', {
     },
   },
 
-  '&:nth-last-child(2)': {
+  '&:nth-last-child(3)': {
     marginTop: 'auto',
   },
 });

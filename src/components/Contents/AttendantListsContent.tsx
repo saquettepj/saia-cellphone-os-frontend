@@ -18,13 +18,11 @@ import { UpdateListArrayValidator, UpdateListsValidatorData } from "@/validators
 import { toast } from "react-toastify";
 import { handleZodErrorsOnArray } from "@/utils/handleZodErrorsOnArray";
 import ErrorText from "../ErrorText";
-import rfdc from "rfdc";
 import OverFlowTextView from "../OverFlowTextView";
 
 interface AttendantListsContentProps {}
 
 const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
-  const deepClone = rfdc();
   const { company } = useCompany();
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
@@ -152,11 +150,12 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
 
   const handleConfirmEdit = async (data: ICheckList[]) => {
     try {
-      UpdateListArrayValidator.parse(data);
-
       if (listErrors.some((error) => error?.input)) {
         return
       }
+
+      UpdateListArrayValidator.parse(data);
+
       await updateCheckList(data);
 
       toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED));
@@ -180,7 +179,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
   if (!isLoaded) {
     return (<ContentArea>
       <DashboardTitle>{translate(locale, TranslationKeysEnum.LIST_PANEL)}</DashboardTitle>
-      <Content><Loading isLoading={!isLoaded} size="lg" /></Content>
+      <MarginWrapper><Loading isLoading={!isLoaded} size="lg" /></MarginWrapper>
       </ContentArea>) 
     } else {
     return (
@@ -298,6 +297,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
                       </ButtonContent>
                     )}
                   </>)}
+                  {listErrors[index]?.input && <ErrorWrapper><ErrorText text={(listErrors[index]?.input || '')} /></ErrorWrapper>}
                   </CheckListContent>
                 ))}
 
@@ -316,7 +316,6 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
             </GridContentWrapper>
           </Content>
         </ContentArea>
-        {listErrors[0]?.input && <ErrorWrapper><ErrorText text={(listErrors[0]?.input || '')} /></ErrorWrapper>}
       </>
     );
   }
@@ -336,11 +335,16 @@ const DashboardTitle = styled("h1", {
   fontSize: "$xxl",
 });
 
+const MarginWrapper = styled("div", {
+  marginTop: '25%'
+});
+
 const Content = styled("div", {
   display: "flex",
   maxWidth: "600px",
   flexDirection: "column",
   marginTop: "$xl",
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
 });
 
 const CheckListContent = styled("div", {
@@ -575,7 +579,6 @@ const ErrorWrapper = styled("div", {
   display: "flex",
   width: "100%",
   marginTop: '5px',
-  paddingLeft: '$md',
 });
 
 export default AttendantListsContent;
