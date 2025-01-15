@@ -1,135 +1,179 @@
-import React, { useEffect, useState } from 'react'
-import { styled } from '@/styles'
-import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
-import { translate } from '@/i18n/translate'
-import { getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTerms, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTerms, updateCompanyTextMessage } from '@/http/routes/company.routes'
-import Loading from '../Loading'
-import { ICompany } from '@/interfaces/ICompany'
-import { useLocale } from '../Contexts/LocaleContext'
-import { useCompany } from '../Contexts/CompanyContext'
-import { toast } from 'react-toastify'
-import { handleZodErrors } from '@/utils/handleZodErrors'
-import InputField from '../InputField'
-import CustomButton from '../CustomButton'
-import { AccountPayTypeEnum, BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
-import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators/UpdateCompanyValidator'
-import VideoLoop from '../VideoLoop'
-import { animations } from '@/styles/animations'
-import HelpButton from '../Specific/HelpButton'
+import React, { useEffect, useState } from 'react';
+import { styled } from '@/styles';
+import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum';
+import { translate } from '@/i18n/translate';
+import { getCompany } from '@/http/routes/company.routes';
+import Loading from '../Loading';
+import { useLocale } from '../Contexts/LocaleContext';
+import { useCompany } from '../Contexts/CompanyContext';
+import VideoLoop from '../VideoLoop';
+import { animations } from '@/styles/animations';
+import HelpButton from '../Specific/HelpButton';
+import { ICompany } from '@/interfaces/ICompany';
+import Separator from '../Separator';
 
 interface UserHelpContentProps {}
 
+const videoSections = [
+  {
+    titleKey: TranslationKeysEnum.REGISTRATION_OF_NEW_ELEMENTS,
+    src: '/videos/createElement.mp4',
+    sectionKey: 'newElements',
+  },
+  {
+    titleKey: TranslationKeysEnum.TABLES_EXPANSION,
+    src: '/videos/expandTable.mp4',
+    sectionKey: 'tableExpansion',
+  },
+  {
+    titleKey: TranslationKeysEnum.SEARCH_BAR_IN_TABLES,
+    src: '/videos/searchData.mp4',
+    sectionKey: 'searchBar',
+  },
+  {
+    titleKey: TranslationKeysEnum.REGISTRATION_WITHIN_ORDER,
+    src: '/videos/createInOrder.mp4',
+    sectionKey: 'orderRegistration',
+  },
+  {
+    titleKey: TranslationKeysEnum.WORK_REPORT_VISUALIZATION,
+    src: '/videos/showWorkReport.mp4',
+    sectionKey: 'workReport',
+  },
+  {
+    titleKey: TranslationKeysEnum.LIST_USAGE,
+    src: '/videos/showList.mp4',
+    sectionKey: 'listUsage',
+  },
+];
+
 const UserHelpContent: React.FC<UserHelpContentProps> = () => {
-  const { company, setCompany } = useCompany();
+  const { company } = useCompany();
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
-
   const [companyData, setCompanyData] = useState<ICompany>();
+  const [expandedSections, setExpandedSections] = useState<{ [key: string]: boolean }>({});
+
+  const toggleSection = (section: string) => {
+    setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
+  };
 
   const loadCompanyData = async () => {
-    setIsLoaded(false)
+    setIsLoaded(false);
     if (company?.id) {
-      getCompany(company.id).then((response) => setCompanyData(response.company)).catch(() => {})
+      getCompany(company.id).then((response) => setCompanyData(response.company)).catch(() => {});
     }
-    setIsLoaded(true)
+    setIsLoaded(true);
   };
-  
+
   useEffect(() => {
-    loadCompanyData()
+    loadCompanyData();
   }, []);
 
   if (!isLoaded) {
-    return <Loading isLoading={!isLoaded} size='lg'/>
-  } else {
-
-    return (
-      <ContentArea>
-        <DashboardTitle>{translate(locale, TranslationKeysEnum.HELP_PANEL)}</DashboardTitle>
-        <Content>
-          <ContentTitle>{translate(locale, TranslationKeysEnum.TRY_USING)}</ContentTitle>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.REGISTRATION_OF_NEW_ELEMENTS)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/createElement.mp4" />
-          </SubContent>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.TABLES_EXPANSION)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/expandTable.mp4" />
-          </SubContent>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.SEARCH_BAR_IN_TABLES)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/searchData.mp4" />
-          </SubContent>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.REGISTRATION_WITHIN_ORDER)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/createInOrder.mp4" />
-          </SubContent>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.WORK_REPORT_VISUALIZATION)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/showWorkReport.mp4" />
-          </SubContent>
-          <SubContentTitle>{translate(locale, TranslationKeysEnum.LIST_USAGE)}</SubContentTitle>
-          <SubContent>
-            <VideoLoop src="/videos/showList.mp4" />
-          </SubContent>
-        </Content>
-        <HelpButton companyData={companyData}/>
-      </ContentArea>
-    )
+    return <Loading isLoading={!isLoaded} size="lg" />;
   }
-}
+
+  return (
+    <ContentArea>
+      <DashboardTitle>{translate(locale, TranslationKeysEnum.HELP_PANEL)}</DashboardTitle>
+      <Content>
+        {videoSections.map((section) => (
+          <Section key={section.sectionKey} onClick={() => toggleSection(section.sectionKey)}>
+            <SectionHeader>
+              <SubContentTitle>{translate(locale, section.titleKey)}</SubContentTitle>
+              <ToggleButton>
+                <ExpandIcon
+                  isExpanded={expandedSections[section.sectionKey]}
+                  src="/images/collapseArrow.png"
+                  alt={expandedSections[section.sectionKey] ? 'Collapse' : 'Expand'}
+                />
+              </ToggleButton>
+            </SectionHeader>
+            {expandedSections[section.sectionKey] && (
+              <SubContent>
+                <VideoLoop src={section.src} />
+              </SubContent>
+            )}
+            <Separator margin='lg' size='lesser'/>
+          </Section>
+        ))}
+      </Content>
+      <HelpButton companyData={companyData} />
+    </ContentArea>
+  );
+};
 
 const ContentArea = styled('div', {
   display: 'flex',
   fontFamily: '$primary',
   flexDirection: 'column',
-})
+});
 
 const DashboardTitle = styled('h1', {
   color: '$textPrimary',
   letterSpacing: '-0.11px',
-  fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
-})
-
-const ContentTitle = styled('h2', {
-  color: '$textPrimary',
-  letterSpacing: '-0.11px',
-  fontFamily: '$primary',
-  fontWeight: 700,
-  fontSize: '$xl',
-})
+});
 
 const Content = styled('div', {
   display: 'flex',
-  flexDirection: "column",
+  flexDirection: 'column',
   maxWidth: '70%',
   minWidth: '600px',
-  marginTop: "$xl",
-  padding: "$xl",
-  boxShadow: "$slim",
-  borderRadius: "$lg",
+  marginTop: '$xl',
+  padding: '$xl',
+  boxShadow: '$slim',
+  borderRadius: '$lg',
   backgroundColor: '$background',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` 
-})
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+});
+
+const Section = styled('div', {
+  marginBottom: '$xl',
+  cursor: 'pointer',
+});
+
+const SectionHeader = styled('div', {
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+});
 
 const SubContentTitle = styled('h2', {
   color: '$textPrimary',
-  letterSpacing: '-0.11px',
-  fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$lg',
-  marginTop: '$xxl',
-  marginLeft: '$xl'
-})
+});
+
+const ToggleButton = styled('button', {
+  backgroundColor: 'transparent',
+  border: 'none',
+  display: 'flex',
+  alignItems: 'center',
+  padding: '0',
+});
+
+const ExpandIcon = styled('img', {
+  width: '30px',
+  height: '30px',
+  variants: {
+    isExpanded: {
+      true: {
+        transform: 'rotate(180deg)',
+      },
+      false: {
+        transform: 'rotate(0deg)',
+      },
+    },
+  },
+});
 
 const SubContent = styled('div', {
-  display: 'flex',
-  minWidth: '300px',
-  marginTop: "$sm",
-  padding: "$sm $xl",
-})
+  marginTop: '$sm',
+  padding: '$sm $xl',
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` 
+});
 
-export default UserHelpContent
-
-
+export default UserHelpContent;
