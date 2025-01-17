@@ -78,7 +78,7 @@ const UserHelpContent: React.FC<UserHelpContentProps> = () => {
     <ContentArea>
       <DashboardTitle>{translate(locale, TranslationKeysEnum.HELP_PANEL)}</DashboardTitle>
       <Content>
-        {videoSections.map((section) => (
+        {videoSections.map((section, index) => (
           <Section key={section.sectionKey} onClick={() => toggleSection(section.sectionKey)}>
             <SectionHeader>
               <SubContentTitle>{translate(locale, section.titleKey)}</SubContentTitle>
@@ -95,7 +95,7 @@ const UserHelpContent: React.FC<UserHelpContentProps> = () => {
                 <VideoLoop src={section.src} />
               </SubContent>
             )}
-            <Separator margin='lg' size='lesser'/>
+            {index !== (videoSections.length - 1) && <Separator margin='lg' size='lesser'/>}
           </Section>
         ))}
       </Content>
@@ -123,7 +123,7 @@ const Content = styled('div', {
   maxWidth: '70%',
   minWidth: '600px',
   marginTop: '$xl',
-  padding: '$xl',
+  padding: '$xxl $xxl',
   boxShadow: '$slim',
   borderRadius: '$lg',
   backgroundColor: '$background',
@@ -131,7 +131,8 @@ const Content = styled('div', {
 });
 
 const Section = styled('div', {
-  marginBottom: '$xl',
+  display: 'flex',
+  flexDirection: 'column',
   cursor: 'pointer',
 });
 
@@ -158,6 +159,8 @@ const ToggleButton = styled('button', {
 const ExpandIcon = styled('img', {
   width: '30px',
   height: '30px',
+  marginRight: '-10px',
+  cursor: 'pointer',
   variants: {
     isExpanded: {
       true: {
