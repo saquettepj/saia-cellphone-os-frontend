@@ -232,28 +232,30 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <GridContentWrapper columnQuantity={2}>
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_NAME)}
+            disabled
             type='text'
             value={updateCompanyFormData?.name || ''}
-            onChange={handleCompanyFormDataChange('name')}
+            onChange={() => {}}
             error={updateCompanyFormErrors.name}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CNPJ)}
+            disabled
             placeholder={returnMask.CNPJ}
             mask={returnMask.CNPJ}
             type='text'
             allowNumbersOnly
             maxLength={14}
             value={updateCompanyFormData?.CNPJ || ''}
-            onChange={handleCompanyFormDataChange('CNPJ')}
+            onChange={() => {}}
             error={updateCompanyFormErrors.CNPJ}
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.SUBSCRIPTION)}
-            enumObject={AccountPayTypeEnum}
             disabled
+            enumObject={AccountPayTypeEnum}
             value={(originalDataObject.payType || '')}
-            onChange={() => { } }
+            onChange={() => {}}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
@@ -265,16 +267,17 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         </GridContentWrapper>
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL)}
+          disabled
           type='email'
           value={updateCompanyFormData?.email || ''}
-          onChange={handleCompanyFormDataChange('email')}
+          onChange={() => {}}
           error={updateCompanyFormErrors.email}
         />
         <CheckboxWithLabel
           align='start'
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
           checked={!!updateCompanyFormData?.emailChecked}
-          onChange={handleCompanyFormDataChange('emailChecked')}
+          onChange={() => {}}
           marginTop='xxl'
           error={updateCompanyFormErrors.emailChecked}
         />
@@ -434,27 +437,30 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <GridContentWrapper columnQuantity={2}>
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            disabled
             type='text'
             value={updateEmployeeFormData?.name || ''}
-            onChange={handleEmployeeFormDataChange('name')}
+            onChange={() => {}}
             error={updateEmployeeFormErrors.name}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_CPF)}
+            disabled
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
             value={updateEmployeeFormData?.CPF || ''}
-            onChange={handleEmployeeFormDataChange('CPF')}
+            onChange={() => {}}
             error={updateEmployeeFormErrors.CPF}
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_ROLE)}
+            disabled
             enumObject={RoleEnum}
             value={updateEmployeeFormData?.role || ''}
-            onChange={handleEmployeeFormDataChange('role')}
+            onChange={() => {}}
             error={updateEmployeeFormErrors.role}
           />
           <InputField  
@@ -469,9 +475,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          disabled
           size="max"
           variant="primary"
-          onClick={() => handleUpdateEmployeeSubmit(originalDataObject, closeModal)}
+          onClick={() => {}}
         />
       </FormContainer>
     );
@@ -564,27 +571,30 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         <GridContentWrapper columnQuantity={2}>
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            disabled
             type='text'
             value={updateClientFormData?.name || ''}
-            onChange={handleClientFormDataChange('name')}
+            onChange={() => {}}
             error={updateClientFormErrors.name}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_CPF)}
+            disabled
             placeholder={returnMask.CPF}
             mask={returnMask.CPF}
             type='text'
             allowNumbersOnly
             maxLength={11}
             value={updateClientFormData?.CPF || ''}
-            onChange={handleClientFormDataChange('CPF')}
+            onChange={() => {}}
             error={updateClientFormErrors.CPF}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_EMAIL)}
+            disabled
             type='text'
             value={updateClientFormData?.email || ''}
-            onChange={handleClientFormDataChange('email')}
+            onChange={() => {}}
             error={updateClientFormErrors.email}
           />
           <InputField  
@@ -599,9 +609,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          disabled
           size="max"
           variant="primary"
-          onClick={() => handleUpdateClientSubmit(originalDataObject, closeModal)}
+          onClick={() => {}}
         />
       </FormContainer>
     );
@@ -723,11 +734,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <SelectField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+            disabled
             showPartialValue
             options={employeeOptions}
             searchActivated
             value={updateOrderFormData?.employeeId || ''}
-            onChange={handleOrderFormDataChange('employeeId')}
+            onChange={() => {}}
             error={updateOrderFormErrors.employeeId}
           />
           <InputField  
@@ -740,10 +752,11 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <SelectField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+            disabled
             showPartialValue
             options={clientOptions}
             value={updateOrderFormData?.clientId || ''}
-            onChange={handleOrderFormDataChange('clientId')}
+            onChange={() => {}}
             error={updateOrderFormErrors.clientId}
           />
           <InputField  
@@ -752,15 +765,15 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
             disableCopyPaste
             type='text'
             value={updateOrderFormData?.clientId || ''}
-            onChange={handleOrderFormDataChange('clientId')}
+            onChange={() => {}}
             error={updateOrderFormErrors.clientId}
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_STATUS)}
-            disabled={updateOrderFormData?.type === OrderTypeEnum.SALE}
+            disabled
             enumObject={OrderStatusEnum}
             value={updateOrderFormData?.status || ''}
-            onChange={handleOrderFormDataChange('status')}
+            onChange={() => {}}
             error={updateOrderFormErrors.status}
           />
           <SelectFieldEnum
@@ -773,9 +786,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         </GridContentWrapper>
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          disabled
           size="max"
           variant="primary"
-          onClick={() => handleUpdateOrderSubmit(originalDataObject, closeModal)}
+          onClick={() => {}}
         />
       </FormContainer>
     );
@@ -875,9 +889,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          disabled
           size="max"
           variant="primary"
-          onClick={() => handleUpdateOrderItemSubmit(originalDataObject, closeModal)}
+          onClick={() => {}}
         />
       </FormContainer>
     );

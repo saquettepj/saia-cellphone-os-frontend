@@ -5,14 +5,14 @@ export const CreateOrderItemValidator = z
   .object({
     productId: z
       .string()
-      .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }),
+      .uuid({ message: TranslationKeysEnum.VALIDATION_VALUE_REQUIRED }),
     quantity: z
       .number()
       .min(1, { message: TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM }),
     discount: z.number().optional(),
     employeeId: z
     .string()
-    .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),
+    .uuid({ message: TranslationKeysEnum.VALIDATION_VALUE_REQUIRED }).optional(),
   })
   .strict();
 

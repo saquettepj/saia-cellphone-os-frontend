@@ -162,6 +162,7 @@ export function generateOrderHtml(
           <p><strong>${translate(locale, TranslationKeysEnum.TYPE)}:</strong> ${orderTypeLabel}</p>
           <p><strong>${translate(locale, TranslationKeysEnum.CREATED_AT)}:</strong> ${formattedDate}</p>
           <p><strong>${translate(locale, TranslationKeysEnum.TOTAL)}:</strong> R$ ${totalOrderPrice.toFixed(2)}</p>
+          <p><strong>${translate(locale, TranslationKeysEnum.DESCRIPTION)}:</strong> ${order.description || translate(locale, TranslationKeysEnum.NOT_AVAILABLE)}</p>
         </div>
         
         ${orderItemsSection}
@@ -170,4 +171,3 @@ export function generateOrderHtml(
     </html>
   `;
 }
-

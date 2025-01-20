@@ -8,7 +8,7 @@ export const UpdateOrderItemValidator = z
       .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),
     productId: z
       .string()
-      .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),
+      .uuid({ message: TranslationKeysEnum.VALIDATION_VALUE_REQUIRED}).optional(),
     registeredProductPrice: z.number().optional(),
     quantity: z
       .number()
@@ -16,7 +16,7 @@ export const UpdateOrderItemValidator = z
     discount: z.number().optional(),
     employeeId: z
     .string()
-    .uuid({ message: TranslationKeysEnum.VALIDATION_UUID_INVALID }).optional(),
+    .uuid({ message: TranslationKeysEnum.VALIDATION_VALUE_REQUIRED}).optional(),
   })
   .strict();
 
