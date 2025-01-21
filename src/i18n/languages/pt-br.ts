@@ -107,6 +107,7 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_NUMBER_REQUIRED]: "O número é obrigatório.",
   [TranslationKeysEnum.VALIDATION_TYPE_REQUIRED]: "O tipo é obrigatório.",
   [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "O status é obrigatório.",
+  [TranslationKeysEnum.VALIDATION_PAYTYPE_REQUIRED]: "O tipo de assinatura é obrigatória.",
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "A data de pagamento é obrigatória.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "O método de pagamento é obrigatório.",
   [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "A quantidade deve ser no mínimo 1.",

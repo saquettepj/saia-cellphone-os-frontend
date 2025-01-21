@@ -65,6 +65,7 @@ export interface ISuperUpdateCompany {
   email?: string
   name?: string
   emailChecked?: boolean
+  payType?: string | null
   payDate?: string | null
 }
 

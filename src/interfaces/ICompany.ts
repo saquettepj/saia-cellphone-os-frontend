@@ -7,6 +7,7 @@ import { IAddress } from './IAddress';
 import { INfe } from './INfe';
 import { IAccessToken } from './IAccessToken';
 import { ISupplier } from './ISupplier';
+import { AccountPayTypeEnum } from '@/i18n/enums/DataKeyEnum';
 
 export interface ICompany {
   id: string;
@@ -17,7 +18,7 @@ export interface ICompany {
   name: string;
   createdAt: string;
   payDate: string;
-  payType: string;
+  payType: AccountPayTypeEnum;
   termsDate: string;
   hasCost: boolean;
   textMessage: string;

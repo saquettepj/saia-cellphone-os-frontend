@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { TranslationKeysEnum } from "@/i18n/enums/TranslationKeysEnum";
 import { isBackendDateISO } from "@/utils/formatDate";
+import { AccountPayTypeEnum } from "@/i18n/enums/DataKeyEnum";
 
 export const SuperUpdateCompanyValidator = z.object({
   CNPJ: z
@@ -20,6 +21,9 @@ export const SuperUpdateCompanyValidator = z.object({
     .optional(),
 
   emailChecked: z.boolean().optional(),
+  payType: z.nativeEnum(AccountPayTypeEnum, {
+    message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED,
+  }).optional(),
   payDate: z.string().refine(isBackendDateISO, { message: TranslationKeysEnum.VALIDATION_VALID_DATE }).optional(),
 }).strict();
 

@@ -214,7 +214,6 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
         />
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
-          disabled={!!updateTokenFormData?.companyId}
           size="max"
           variant="primary"
           onClick={() => handleUpdateTokenSubmit(originalDataObject, closeModal)}
@@ -250,6 +249,15 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
     } catch (err) {
       handleZodErrors<CreateAccessTokenValidatorData>(locale, err, setCreateTokenFormErrors)
     }
+  }
+
+  const disableTokenCustomModalContentFunction = (rowData?: { [key: string]: any }) => {
+    if (rowData) {
+      const originalDataRow = revertSingleRow(locale, rowData, tokensColumnMapping) as IAccessToken & {status: string}
+      return !!originalDataRow.companyId
+    }
+  
+    return false
   }
 
   const returnTokenAddContentModal = (closeModal: () => void) => {
@@ -305,7 +313,9 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
           sortBy={translate(locale, TranslationKeysEnum.TOKENS_COLUMN_STATUS)}
           colorConfig={tokensColorConfig}
           collapseItemsQuantity={5}
-          editModalContent={returnTokenEditContentModal}
+          customModalContent={returnTokenEditContentModal}
+          customIconPath='/images/editIcon.png'
+          disableCustomModalContentFunction={disableTokenCustomModalContentFunction}
           addRowContent={returnTokenAddContentModal}
         />
       </ContentArea>

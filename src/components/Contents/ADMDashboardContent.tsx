@@ -187,10 +187,11 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
 
       if (originalDataObject?.id && updateCompanyFormData) {
         const entity: ISuperUpdateCompany = {
-          name: updateCompanyFormData.name !== originalDataObject.name ? updateCompanyFormData.name : undefined,
-          CNPJ: updateCompanyFormData.CNPJ !== originalDataObject.CNPJ ? updateCompanyFormData.CNPJ : undefined,
-          email: updateCompanyFormData.email !== originalDataObject.email ? updateCompanyFormData.email : undefined,
-          emailChecked: updateCompanyFormData.emailChecked !== originalDataObject.emailChecked ? updateCompanyFormData.emailChecked : undefined,
+          name: undefined,
+          CNPJ: undefined,
+          email: undefined,
+          emailChecked: undefined,
+          payType: updateCompanyFormData.payType !== originalDataObject.payType ? updateCompanyFormData?.payType : undefined,
           payDate: updateCompanyFormData.payDate !== originalDataObject.payDate ? updateCompanyFormData?.payDate : undefined,
         }
 
@@ -217,6 +218,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         email: originalDataObject.email,
         name: originalDataObject.name,
         emailChecked: !!originalDataObject.emailChecked,
+        payType: originalDataObject?.payType || undefined,
         payDate: originalDataObject?.payDate || undefined,
       });
     }
@@ -252,10 +254,9 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.SUBSCRIPTION)}
-            disabled
             enumObject={AccountPayTypeEnum}
-            value={(originalDataObject.payType || '')}
-            onChange={() => {}}
+            value={(updateCompanyFormData?.payType || '')}
+            onChange={handleCompanyFormDataChange('payType')}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE)}
@@ -274,8 +275,9 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           error={updateCompanyFormErrors.email}
         />
         <CheckboxWithLabel
-          align='start'
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
+          disabled
+          align='start'
           checked={!!updateCompanyFormData?.emailChecked}
           onChange={() => {}}
           marginTop='xxl'
@@ -882,10 +884,10 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         />
         <InputField  
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_QUANTITY)}
+          disabled
           allowNumbersOnly
           value={updateOrderItemFormData?.quantity || 0}
-          onChange={(value) => handleOrderItemFormDataChange('quantity')(Number(value))}
-          error={updateOrderItemFormErrors.quantity}
+          onChange={() => {}}
         />
         <CustomButton
           text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}

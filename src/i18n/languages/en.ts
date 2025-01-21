@@ -120,6 +120,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_NUMBER_REQUIRED]: "Number is required.",
   [TranslationKeysEnum.VALIDATION_TYPE_REQUIRED]: "Type is required.",
   [TranslationKeysEnum.VALIDATION_STATUS_REQUIRED]: "Status is required.",
+  [TranslationKeysEnum.VALIDATION_PAYTYPE_REQUIRED]: "Subscription type is required.",
   [TranslationKeysEnum.VALIDATION_PAYDATE_REQUIRED]: "Payment date is required.",
   [TranslationKeysEnum.VALIDATION_PAYMENT_METHOD_REQUIRED]: "Payment method is required.",
   [TranslationKeysEnum.VALIDATION_QUANTITY_MINIMUM]: "Quantity must be at least 1.",

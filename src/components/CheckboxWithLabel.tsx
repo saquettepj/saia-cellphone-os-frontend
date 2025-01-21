@@ -3,7 +3,6 @@ import { styled } from '@/styles'
 import ErrorText from './ErrorText'
 import TextWithTextLink from './TextWithTextLink'
 import OverFlowTextView from './OverFlowTextView'
-import { boolean } from 'zod'
 
 interface CheckboxWithLabelProps {
   label: string
@@ -18,6 +17,7 @@ interface CheckboxWithLabelProps {
   onLinkClick?: () => void
   marginTop?: 'none' | 'md' | 'xl' | 'xxl'
   align?: 'start' | 'end' | 'center',
+  disabled?: boolean;
 }
 
 const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
@@ -33,6 +33,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   linkText,
   onLinkClick,
   marginTop = 'xl',
+  disabled = false
 }) => {
   const handleLabelClick = (e: React.MouseEvent<HTMLLabelElement>) => {
     e.preventDefault();
@@ -45,19 +46,21 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   };
 
   return (
-    <CheckboxWithLabelWrapper marginTop={marginTop} align={align}>
+    <CheckboxWithLabelWrapper marginTop={marginTop} align={align} disabled={disabled}>
       <CheckboxRow>
         <CheckboxInput
           type="checkbox"
           id="checkboxWithLabel"
           checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
+          onChange={(e) => !disabled && onChange(e.target.checked)}
+          disabled={disabled}
         />
         {showLabel && (
           <CheckboxLabel
             htmlFor="checkboxWithLabel"
-            clickable={clickableLabel || !!onClickLabel}
-            onClick={handleLabelClick}
+            clickable={(clickableLabel || !!onClickLabel) && !disabled}
+            onClick={!disabled ? handleLabelClick : undefined}
+            disabled={disabled}
           >
             <OverFlowTextView value={label} maxLength={30} size='md'/>
           </CheckboxLabel>
@@ -83,6 +86,14 @@ const CheckboxWithLabelWrapper = styled('div', {
   alignSelf: 'center',
 
   variants: {
+    disabled: {
+      true: {
+        opacity: 0.5,
+        cursor: 'not-allowed',
+        backgroundColor: '$disabledBackground',
+        borderColor: '$disabledBorder',
+      },
+    },
     align: {
       start: {
         alignSelf: 'start',
@@ -134,6 +145,13 @@ const CheckboxInput = styled('input', {
     backgroundSize: 'contain',
     backgroundRepeat: 'no-repeat'
   },
+  variants: {
+    disabled: {
+      true: {
+        cursor: 'not-allowed',
+      },
+    },
+  },
 })
 
 const CheckboxLabel = styled('label', {
@@ -142,6 +160,11 @@ const CheckboxLabel = styled('label', {
   marginTop: '3px',
   marginLeft: '$xs',
   variants: {
+    disabled: {
+      true: {
+        cursor: 'not-allowed',
+      },
+    },
     clickable: {
       true: {
         '&:hover': {
