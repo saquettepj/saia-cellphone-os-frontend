@@ -331,6 +331,8 @@ export const en = {
     2. Describe the issue.
     3. Describe the steps you took to encounter this issue.
   `,
+  [TranslationKeysEnum.PASSWORD_CHANGE_TITLE]: "Password Change",
+  [TranslationKeysEnum.REQUEST_PASSWORD_CHANGE]: "Request password change",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

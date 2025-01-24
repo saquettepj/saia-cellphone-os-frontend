@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { styled } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
-import { getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTerms, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTerms, updateCompanyTextMessage } from '@/http/routes/company.routes'
+import { changePasswordSendEmailRequest, getCompany, IUpdateCompany, IUpdateCompanyHasCost, IUpdateCompanyPassword, IUpdateCompanyTerms, IUpdateCompanyTextMessage, updateCompany, updateCompanyHasCost, updateCompanyPassword, updateCompanyTerms, updateCompanyTextMessage } from '@/http/routes/company.routes'
 import Loading from '../Loading'
 import { ICompany } from '@/interfaces/ICompany'
 import { useLocale } from '../Contexts/LocaleContext'
@@ -22,8 +22,6 @@ import { UpdateCompanyConfigValidator, UpdateCompanyConfigValidatorData } from '
 import CheckboxWithLabel from '../CheckboxWithLabel'
 import Separator from '../Separator'
 import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators/UpdateCompanyValidator'
-import { UpdateCompanyPasswordValidator, UpdateCompanyPasswordValidatorData } from '@/validators/UpdateCompanyPasswordValidator'
-import router from 'next/router'
 import { UpdateCompanyTermsValidator, UpdateCompanyTermsValidatorData } from '@/validators/UpdateCompanyTermsValidator'
 import { animations } from '@/styles/animations'
 
@@ -33,18 +31,15 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const { company, setCompany } = useCompany();
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [emailAlreadySent, setEmailAlreadySent] = useState(false);
 
   const updateCompanyResetObject = {name: '', email: ''} as UpdateCompanyValidatorData
-  const updateCompanyPasswordResetObject = {currentPassword: '', newPassword: '', passwordConfirmation: ''} as UpdateCompanyPasswordValidatorData
   const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
   const companyConfigResetObject = {hasCost: false, textMessage: ''} as UpdateCompanyConfigValidatorData
   const companyTermsResetObject = {companyTerms: ''} as UpdateCompanyTermsValidatorData 
 
   const [updateCompanyFormData, setUpdateCompanyFormData] = useState<UpdateCompanyValidatorData>(updateCompanyResetObject)
   const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof UpdateCompanyValidatorData]?: string }>({})
-
-  const [updateCompanyPasswordFormData, setUpdateCompanyPasswordFormData] = useState<UpdateCompanyPasswordValidatorData>(updateCompanyPasswordResetObject)
-  const [updateCompanyPasswordFormErrors, setUpdateCompanyPasswordFormErrors] = useState<{ [key in keyof UpdateCompanyPasswordValidatorData]?: string }>({})
 
   const [updateCompanyAddressFormData, setUpdateCompanyAddressFormData] = useState<CreateCompanyAddressValidatorData>(addressResetObject)
   const [updateCompanyAddressFormErrors, setUpdateCompanyAddressFormErrors] = useState<{ [key in keyof CreateCompanyAddressValidatorData]?: string }>({})
@@ -145,31 +140,15 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     }
   }
 
-  const handleUpdateCompanyPasswordFormDataChange = (field: keyof UpdateCompanyPasswordValidatorData) => (value: string) => {
-    setUpdateCompanyPasswordFormData((prevData) => ({ ...prevData, [field]: value}));
-    setUpdateCompanyPasswordFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
-  };
-
-  const handleUpdateCompanyPasswordSubmit = async () => {
+  const handleChangePasswordEmailRequestSubmit = async () => {
     try {
-      UpdateCompanyPasswordValidator.parse(updateCompanyPasswordFormData)
+      setEmailAlreadySent(true)
+      await changePasswordSendEmailRequest()
+      setEmailAlreadySent(false)
 
-      const entity: IUpdateCompanyPassword = {
-        currentPassword: updateCompanyPasswordFormData.currentPassword,
-        newPassword: updateCompanyPasswordFormData.newPassword,
-        passwordConfirmation: updateCompanyPasswordFormData.passwordConfirmation,
-      }
+      toast.success(translate(locale, TranslationKeysEnum.CHECK_YOUR_EMAIL))
 
-      await updateCompanyPassword(entity)
-
-      localStorage.removeItem('authToken');
-      router.push('/')
-
-      toast.success(translate(locale, TranslationKeysEnum.COMPANY_PASSWORD_UPDATED_SUCCESSFULLY))
-
-    } catch (error) {
-      handleZodErrors<UpdateCompanyPasswordValidatorData>(locale, error, setUpdateCompanyPasswordFormErrors)
-    }
+    } catch (error) {}
   }
 
   const handleCompanyAddressFormDataChange = (field: keyof CreateCompanyAddressValidatorData) => (value: string) => {
@@ -361,36 +340,12 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
         </Content>
         <Content>
           <ContentTitle>{translate(locale, TranslationKeysEnum.SECURITY_SETTINGS)}</ContentTitle>
-          <InputField
-            label={translate(locale, TranslationKeysEnum.CURRENT_PASSWORD)}
-            placeholder="••••••••"
-            type="password"
-            value={updateCompanyPasswordFormData.currentPassword}
-            onChange={handleUpdateCompanyPasswordFormDataChange('currentPassword')}
-            error={updateCompanyPasswordFormErrors.currentPassword}
-          />
-          <InputField
-            label={translate(locale, TranslationKeysEnum.NEW_PASSWORD)}
-            placeholder="••••••••"
-            type="password"
-            value={updateCompanyPasswordFormData.newPassword}
-            onChange={handleUpdateCompanyPasswordFormDataChange('newPassword')}
-            error={updateCompanyPasswordFormErrors.newPassword}
-          />
-          <InputField
-            label={translate(locale, TranslationKeysEnum.CONFIRM_NEW_PASSWORD)}
-            placeholder="••••••••"
-            type="password"
-            disableCopyPaste
-            value={updateCompanyPasswordFormData.passwordConfirmation}
-            onChange={handleUpdateCompanyPasswordFormDataChange('passwordConfirmation')}
-            error={updateCompanyPasswordFormErrors.passwordConfirmation}
-          />
           <CustomButton
-            text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+            text={translate(locale, TranslationKeysEnum.REQUEST_PASSWORD_CHANGE)}
+            disabled={emailAlreadySent}
             size="max"
             variant="primary"
-            onClick={handleUpdateCompanyPasswordSubmit}
+            onClick={handleChangePasswordEmailRequestSubmit}
           />
         </Content>
         <Content>

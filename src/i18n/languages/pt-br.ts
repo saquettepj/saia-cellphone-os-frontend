@@ -318,6 +318,8 @@ export const ptBR = {
     2. Descreva o problema.
     3. Descreva quais etapas você fez para chegar a este problema.
   `,
+  [TranslationKeysEnum.PASSWORD_CHANGE_TITLE]: "Alteração da senha",
+  [TranslationKeysEnum.REQUEST_PASSWORD_CHANGE]: "Solicitar alteração da senha",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

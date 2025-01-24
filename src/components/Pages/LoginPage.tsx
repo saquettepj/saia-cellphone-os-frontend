@@ -56,10 +56,9 @@ const LoginPage: React.FC = () => {
       const searchParams = new URLSearchParams(queryString);
 
       const token = searchParams.get('token');
-      const newPassword = searchParams.get('password');
 
-      if (!!token && !!newPassword) {
-        resetPassword(token, newPassword)
+      if (!!token) {
+        resetPassword(token)
       }
     }
 
@@ -74,16 +73,15 @@ const LoginPage: React.FC = () => {
     router.push('/create-account')
   }
 
-  const resetPassword = async (token: string, newPassword: string) => {
+  const resetPassword = async (token: string) => {
     try {
       const entity: IResetCompanyPassword = {
-        token,
-        newPassword
+        token
       }
 
       await resetCompanyPassword(entity)
 
-      handleChange('password')(newPassword)
+      handleChange('password')('')
 
     } catch (error) {}
   }

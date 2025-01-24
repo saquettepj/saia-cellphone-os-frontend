@@ -16,6 +16,7 @@ export interface IUpdateCompany {
 }
 
 export interface IUpdateCompanyPassword {
+  CNPJ: string;
   currentPassword: string;
   newPassword: string;
   passwordConfirmation: string;
@@ -28,7 +29,6 @@ export interface IUpdateForgotCompanyPassword {
 
 export interface IResetCompanyPassword {
   token: string,
-  newPassword: string
 }
 
 interface ICreateCompanyResponse {
@@ -101,6 +101,16 @@ export async function updateCompany(data: Partial<IUpdateCompany>): Promise<IUpd
 
 export async function authenticateCompany(credentials: { CNPJ: string; password: string }): Promise<IAuthenticateCompanyResponse> {
   const response = await api.post('/company/authenticate', credentials);
+  return response.data;
+}
+
+export async function changePasswordSendEmailRequest() {
+  const response = await api.post('/company/change-password-email-request');
+  return response.data;
+}
+
+export async function verifyPasswordChangeLink(token?: string | null) {
+  const response = await api.post('/company/verify-link', { token });
   return response.data;
 }
 
