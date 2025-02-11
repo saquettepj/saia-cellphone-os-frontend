@@ -3,6 +3,8 @@ import api from "../Interceptors/apiConfig";
 import { IProduct } from "@/interfaces/IProduct";
 
 export interface ICreateProduct {
+  cEAN?: string;
+  NCM?: string;
   type: ProductTypeEnum;
   condition: ProductConditionEnum;
   description: string;
@@ -15,6 +17,8 @@ export interface ICreateProduct {
 }
 
 export interface IUpdateProduct {
+  cEAN?: string;
+  NCM?: string;
   type?: ProductTypeEnum;
   condition?: ProductConditionEnum;
   description?: string;

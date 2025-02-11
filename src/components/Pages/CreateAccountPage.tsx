@@ -19,7 +19,6 @@ import { returnMask } from '@/utils/returnMask'
 import { ISystemConfig } from '@/interfaces/ISystemConfig'
 import { getSystemConfig } from '@/http/routes/system.routes'
 import Loading from '../Loading'
-import Separator from '../Separator'
 import GridContentWrapper from '../GridContentWrapper'
 import SelectFieldEnum from '../SelectFieldEnum'
 import { BrazilStatesEnum } from '@/i18n/enums/DataKeyEnum'
@@ -148,31 +147,27 @@ const CreateAccountPage: React.FC = () => {
     router.push('/')
   }
 
-  const termsContentModal = (closeModal: () => void) => {
-    if (!isLoaded) {
-      return <Loading isLoading={!isLoaded} size='md'/>
-    } else {
-      return (
-        <FormContainer
-          title={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
-          isModal
-          size='lg'
-          hasContentFade
-          closeModal={closeModal}
-        >
-          <TextBox>
-            {systemConfig?.terms}
-          </TextBox>
-          <CustomButton
-            text={translate(locale, TranslationKeysEnum.ACCEPTED)}
-            size="max"
-            variant="primary"
-            onClick={() => {systemConfig?.terms && setTermsAndConditions(true); closeModal();}}
-          />
-        </FormContainer>
-      );
-    }
-  };
+  const termsContentModal = (closeModal: () => void) => (
+    <FormContainer
+      title={translate(locale, TranslationKeysEnum.TERMS_AND_CONDITIONS)}
+      isModal
+      size='lg'
+      hasContentFade
+      closeModal={closeModal}
+    >
+      {!systemConfig || !systemConfig.terms ? <LoadingWrapper><Loading size='md'/></LoadingWrapper> : <>
+        <TextBox>
+          {systemConfig?.terms}
+        </TextBox>
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.ACCEPTED)}
+          size="max"
+          variant="primary"
+          onClick={() => {systemConfig?.terms && setTermsAndConditions(true); closeModal();}}
+        />
+      </>}
+    </FormContainer>
+  );
 
   return (
     <CreateAccountContainer>
@@ -289,13 +284,10 @@ const CreateAccountPage: React.FC = () => {
             />
             <CheckboxWithLabel
               align='start'
-              onClickLabel={() => {systemConfig?.terms && setShowTermsAndConditions(true)}}
+              clickableLabel
               label={translate(locale, TranslationKeysEnum.ACCEPT_TERMS_AND_CONDITIONS)}
               checked={termsAndConditions}
-              onChange={(checked) => {
-                systemConfig?.terms && setTermsAndConditions(checked)
-                if (checked) setTermsError(null)
-              }}
+              onChange={() => setShowTermsAndConditions(true)}
               error={termsError}
             />
             <CustomButton
@@ -349,6 +341,12 @@ const TextBox = styled('span', {
   whiteSpace: 'pre-wrap', 
   marginTop: '$xxl',
   height: '100%',
+})
+
+const LoadingWrapper = styled('div', {
+  display: 'flex',
+  justifyContent: 'center',
+  height: '300px'
 })
 
 export default dynamic(() => Promise.resolve(CreateAccountPage), { ssr: false })

@@ -8,7 +8,6 @@ export function generateOrderHtml(
   company: any,
   client: any,
   locale: ILocale,
-  withNfe: boolean,
   withTerms: boolean,
 ): string {
   const currentDate = new Date().toLocaleDateString(locale, {

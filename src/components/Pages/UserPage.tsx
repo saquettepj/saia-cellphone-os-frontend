@@ -13,13 +13,19 @@ import UserSettingsContent from '../Contents/UserSettingsContent'
 import EmailModalWarning from '../Specific/EmailModalWarning'
 import { useEmailConfirmationRequested } from '../Contexts/EmailConfirmationRequestedContext'
 import UserHelpContent from '../Contents/UserHelpContent'
+import InvoiceContent from '../Contents/InvoiceContent'
+import { useCompany } from '../Contexts/CompanyContext'
+import UserGraphContent from '../Contents/UserGraphContent'
 
 interface UserPageProps {}
 
 const UserPage: React.FC<UserPageProps> = () => {
+  const { company } = useCompany();
   const { locale } = useLocale();
   const { emailConfirmationRequested } = useEmailConfirmationRequested()
   const [content, setContent] = useState<React.ReactNode>(<AttendantDashboardContent />);
+
+  const t = company?.withNfe
   
   const sidebarItems = [
     { 
@@ -40,7 +46,7 @@ const UserPage: React.FC<UserPageProps> = () => {
     { 
       icon: '/images/graphIcon.png', 
       label: translate(locale, TranslationKeysEnum.SIDEBAR_GRAPHICS), 
-      onClick: () => setContent(<></>),
+      onClick: () => setContent(<UserGraphContent />),
     },
     { 
       icon: '/images/helpIcon.png', 
@@ -58,6 +64,14 @@ const UserPage: React.FC<UserPageProps> = () => {
       onClick: () => router.push('/'),
     },
   ];
+
+  if (company?.withNfe) {
+    sidebarItems.splice(3, 0, { 
+      icon: '/images/nfeIcon.png', 
+      label: translate(locale, TranslationKeysEnum.INVOICE), 
+      onClick: () => setContent(<InvoiceContent />),
+    });
+  }
 
   return (
     <UserPageWrapper>

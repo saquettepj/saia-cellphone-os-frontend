@@ -3,6 +3,7 @@ import api from "../Interceptors/apiConfig";
 
 export interface IUpdateSystemConfig {
   terms?: string
+  subscriptionAgreement?: string
   password: string
 }
 

@@ -87,7 +87,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         acc.totalCompanies += 1;
         acc.totalProducts += company.products?.length || 0;
         acc.totalOrders += company.orders?.length || 0;
-        acc.totalNfes += company.Nfes?.length || 0;
+        acc.totalNfes += company.nfces?.length || 0;
         return acc;
       },
       {
@@ -117,6 +117,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_CREATION_DATE),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_EMAIL),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_COMPANY_ORDERS),
+    translate(locale, TranslationKeysEnum.NFCES),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED),
     translate(locale, TranslationKeysEnum.SUBSCRIPTION),
     translate(locale, TranslationKeysEnum.TABLE_COLUMN_PAY_DATE),
@@ -129,10 +130,12 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
     row4: 'createdAt',
     row5: 'email',
     row6: 'orders',
-    row7: 'emailChecked',
-    row8: 'subscription',
-    row9: 'payDate',
-    storage1: 'payType'
+    row7: 'nfces',
+    row8: 'emailChecked',
+    row9: 'subscription',
+    row10: 'payDate',
+    storage1: 'payType',
+    storage2: 'withNfe'
   }
 
   const companiesMaskConfig = [
@@ -192,6 +195,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           email: undefined,
           emailChecked: undefined,
           payType: updateCompanyFormData.payType !== originalDataObject.payType ? updateCompanyFormData?.payType : undefined,
+          withNfe: updateCompanyFormData.withNfe !== originalDataObject.withNfe ? updateCompanyFormData?.withNfe : undefined,
           payDate: updateCompanyFormData.payDate !== originalDataObject.payDate ? updateCompanyFormData?.payDate : undefined,
         }
 
@@ -219,6 +223,7 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
         name: originalDataObject.name,
         emailChecked: !!originalDataObject.emailChecked,
         payType: originalDataObject?.payType || undefined,
+        withNfe: originalDataObject?.withNfe || undefined,
         payDate: originalDataObject?.payDate || undefined,
       });
     }
@@ -273,6 +278,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           value={updateCompanyFormData?.email || ''}
           onChange={() => {}}
           error={updateCompanyFormErrors.email}
+        />
+        <CheckboxWithLabel
+          label={translate(locale, TranslationKeysEnum.WITH_NFE)}
+          align='start'
+          checked={!!updateCompanyFormData?.withNfe}
+          onChange={handleCompanyFormDataChange('withNfe')}
+          marginTop='xxl'
+          error={updateCompanyFormErrors.withNfe}
         />
         <CheckboxWithLabel
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}

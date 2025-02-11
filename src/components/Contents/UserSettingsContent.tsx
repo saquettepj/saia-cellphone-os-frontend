@@ -24,6 +24,10 @@ import Separator from '../Separator'
 import { UpdateCompanyValidator, UpdateCompanyValidatorData } from '@/validators/UpdateCompanyValidator'
 import { UpdateCompanyTermsValidator, UpdateCompanyTermsValidatorData } from '@/validators/UpdateCompanyTermsValidator'
 import { animations } from '@/styles/animations'
+import { UpdateNfeDataValidator, UpdateNfeDataValidatorData } from '@/validators/UpdateNfeDataValidator'
+import { createOrUpdateNfeData, getNfeData, ICreateOrUpdateNfeData } from '@/http/routes/nfeData.routes'
+import FileInput from '../FileInput'
+import { INfeData } from '@/interfaces/INfeData'
 
 interface UserSettingsContentProps {}
 
@@ -33,10 +37,14 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [emailAlreadySent, setEmailAlreadySent] = useState(false);
 
+  const updateNfeDataResetObject = {lastNNF: '', CSC: '', idCSC: '', IE: '', IM: '', certificatePassword: ''} as UpdateNfeDataValidatorData
   const updateCompanyResetObject = {name: '', email: ''} as UpdateCompanyValidatorData
   const addressResetObject = {city: '', country: '', neighborhood: '', state: '', street: '', streetNumber: '', zipCode: ''} as CreateCompanyAddressValidatorData
   const companyConfigResetObject = {hasCost: false, textMessage: ''} as UpdateCompanyConfigValidatorData
   const companyTermsResetObject = {companyTerms: ''} as UpdateCompanyTermsValidatorData 
+
+  const [updateNfeDataFormData, setUpdateNfeDataFormData] = useState<UpdateNfeDataValidatorData>(updateNfeDataResetObject)
+  const [updateNfeDataFormErrors, setUpdateNfeDataFormErrors] = useState<{ [key in keyof UpdateNfeDataValidatorData]?: string }>({})
 
   const [updateCompanyFormData, setUpdateCompanyFormData] = useState<UpdateCompanyValidatorData>(updateCompanyResetObject)
   const [updateCompanyFormErrors, setUpdateCompanyFormErrors] = useState<{ [key in keyof UpdateCompanyValidatorData]?: string }>({})
@@ -55,12 +63,15 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
   const loadCompanyData = async () => {
     setIsLoaded(false)
     if (company?.id) {
-      getCompany(company.id).then((response) => {setCompanyData(response.company); setAllDataDependency(response.company)}).catch(() => {})
+      getCompany(company.id).then((response) => {setCompanyData(response.company); setAllCompanyDataDependency(response.company)}).catch(() => {})
+      if (!!company.withNfe) {
+        getNfeData().then((response) => {setAllNfeDataDependency(response)}).catch(() => {})
+      }
     }
     setIsLoaded(true)
   };
 
-  const setAllDataDependency = (company: ICompany | undefined) => {
+  const setAllCompanyDataDependency = (company: ICompany | undefined) => {
     if (company) {
       setUpdateCompanyFormData({
         name: company.name,
@@ -78,6 +89,17 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     }
     if (company?.address) {
       setUpdateCompanyAddressFormData(company.address)
+    }
+  }
+
+  const setAllNfeDataDependency = (nfeData: INfeData | undefined) => {
+    if (nfeData) {
+      setUpdateNfeDataFormData({
+        ...updateNfeDataResetObject,
+        IE: nfeData.IE,
+        IM: nfeData.IM,
+        lastNNF: nfeData.lastNNF
+      })
     }
   }
   
@@ -115,6 +137,34 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     };
   })();
 
+  const handleUpdateNfeDataFormDataChange = (field: keyof UpdateNfeDataValidatorData) => (value: string | File | undefined) => {
+    setUpdateNfeDataFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateNfeDataFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  };
+
+  const handleUpdateNfeDataSubmit = async () => {
+    try {
+      UpdateNfeDataValidator.parse(updateNfeDataFormData)
+
+      const entity: ICreateOrUpdateNfeData = {
+        file: updateNfeDataFormData.file,
+        certificatePassword: updateNfeDataFormData.certificatePassword,
+        idCSC: updateNfeDataFormData.idCSC,
+        CSC: updateNfeDataFormData.CSC,
+        IE: updateNfeDataFormData.IE,
+        IM: updateNfeDataFormData.IM,
+        lastNNF: updateNfeDataFormData.lastNNF,
+      }
+
+      await createOrUpdateNfeData(entity)
+
+      toast.success(translate(locale, TranslationKeysEnum.SUCCESS_DATA_UPDATED))
+
+    } catch (error) {
+      handleZodErrors<UpdateNfeDataValidatorData>(locale, error, setUpdateNfeDataFormErrors)
+    }
+  }
+
   const handleUpdateCompanyFormDataChange = (field: keyof UpdateCompanyValidatorData) => (value: string) => {
     setUpdateCompanyFormData((prevData) => ({ ...prevData, [field]: value}));
     setUpdateCompanyFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
@@ -131,7 +181,7 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
 
       await updateCompany(entity)
 
-      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany & {accessTokenActivatedAt: Date, payType: AccountPayTypeEnum})
+      setCompany({...company, name: updateCompanyFormData?.name || '', email: updateCompanyFormData?.email || ''} as ICompany & {accessTokenActivatedAt: Date, payType: AccountPayTypeEnum, withNfe: boolean})
 
       toast.success(translate(locale, TranslationKeysEnum.COMPANY_UPDATE_SUCCESS))
 
@@ -248,6 +298,65 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     return (
       <ContentArea>
         <DashboardTitle>{translate(locale, TranslationKeysEnum.SETTINGS_PANEL)}</DashboardTitle>
+          {!!company?.withNfe && 
+          <Content>
+            <ContentTitle>{translate(locale, TranslationKeysEnum.NFE_DATA)}</ContentTitle>
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.LAST_NNF)}
+              allowNumbersOnly
+              value={updateNfeDataFormData?.lastNNF || ''}
+              onChange={handleUpdateNfeDataFormDataChange('lastNNF')}
+              error={updateNfeDataFormErrors.lastNNF}
+            />
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.NFE_ID_CSC)}
+              allowNumbersOnly
+              value={updateNfeDataFormData?.idCSC || ''}
+              onChange={handleUpdateNfeDataFormDataChange('idCSC')}
+              error={updateNfeDataFormErrors.idCSC}
+            />
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.NFE_CSC)}
+              value={updateNfeDataFormData?.CSC || ''}
+              onChange={handleUpdateNfeDataFormDataChange('CSC')}
+              error={updateNfeDataFormErrors.CSC}
+            />
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.NFE_IE)}
+              allowNumbersOnly
+              value={updateNfeDataFormData?.IE || ''}
+              onChange={handleUpdateNfeDataFormDataChange('IE')}
+              error={updateNfeDataFormErrors.IE}
+            />
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.NFE_IM)}
+              allowNumbersOnly
+              value={updateNfeDataFormData?.IM || ''}
+              onChange={handleUpdateNfeDataFormDataChange('IM')}
+              error={updateNfeDataFormErrors.IM}
+            />
+            <FileInput
+              label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_FILE)}
+              placeholder={translate(locale, TranslationKeysEnum.NFE_SELECT_CERTIFICATE_FILE)}
+              value={updateNfeDataFormData?.file?.name || ""}
+              onChange={(file) => handleUpdateNfeDataFormDataChange("file")(file)}
+              error={updateNfeDataFormErrors.file}
+            />
+            <InputField  
+              label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_PASSWORD)}
+              type='password'
+              value={updateNfeDataFormData?.certificatePassword || ''}
+              onChange={handleUpdateNfeDataFormDataChange('certificatePassword')}
+              error={updateNfeDataFormErrors.certificatePassword}
+            />
+            <CustomButton
+              text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+              size="max"
+              variant="primary"
+              onClick={handleUpdateNfeDataSubmit}
+            />
+          </Content>
+        }
         <Content>
           <ContentTitle>{translate(locale, TranslationKeysEnum.COMPANY)}</ContentTitle>
           <InputField  

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { styled, theme } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { ILocale, translate } from '@/i18n/translate'
@@ -10,8 +10,7 @@ import { useLocale } from '../Contexts/LocaleContext'
 import { Chart } from "react-google-charts";
 import { returnDictionaryOfEnumNames } from '@/utils/returnDictionaryOfNames'
 import { stateAbbreviationToName } from '@/utils/stateAbbreviationToName'
-
-
+import { AccountPayTypeEnum } from '@/i18n/enums/DataKeyEnum'
 
 interface ADMGraphContentProps {}
 
@@ -112,15 +111,46 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
   
   const { dataGeo, optionsGeo } = getGeoData(locale, companiesData)
 
-  const data = [
-    ["Task", "Hours per Day"],
-    ["Work", 9],
-    ["Eat", 2],
-    ["Commute", 2],
-    ["Watch TV", 2],
-    ["Sleep", 7],
-  ];
+  function countCompaniesByPayType(data: ICompany[]) {
+    const payTypeCount = data.reduce((acc, company) => {
+      const { payType } = company;
+      acc[payType] = (acc[payType] || 0) + 1;
+      return acc;
+    }, {} as Record<AccountPayTypeEnum, number>);
+  
+    const formattedData = [
+      [translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN), translate(locale, TranslationKeysEnum.NUMBER_OF_COMPANIES)],
+      ...Object.entries(payTypeCount).map(([payType, count]) => [
+        translate(locale, payType),
+        count,
+      ]),
+    ];
+  
+    return formattedData;
+  }
 
+  function countCompaniesWithNfePlan(data: ICompany[]) {
+    const counts = data.reduce(
+      (acc, company) => {
+        if (company.withNfe) {
+          acc.withNfe += 1;
+        } else {
+          acc.withoutNfe += 1;
+        }
+        return acc;
+      },
+      { withNfe: 0, withoutNfe: 0 }
+    );
+  
+    const formattedData = [
+      [translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN), translate(locale, TranslationKeysEnum.NUMBER_OF_COMPANIES)],
+      [translate(locale, TranslationKeysEnum.WITH_NFCE), counts.withNfe],
+      [translate(locale, TranslationKeysEnum.WITHOUT_NFCE), counts.withoutNfe],
+    ];
+  
+    return formattedData;
+  }
+  
 
   function organizeData(locale: ILocale, companies: any[]) {
     const { months } = returnDictionaryOfEnumNames();
@@ -170,11 +200,11 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
         </BigCardWrapper>
         <HorizontalCardWrapper>
           <CardContent>
-            <CardTitle>{'Teste 2'}</CardTitle>
+            <CardTitle>{translate(locale, TranslationKeysEnum.PLAN_TYPES)}</CardTitle>
             <CardGraph scaleUp>
               <Chart
                   chartType="PieChart"
-                  data={data}
+                  data={countCompaniesByPayType(companiesData)}
                   height={'100%'}
                   width={'100%'}
                   options={{backgroundColor: 'transparent'}}
@@ -194,11 +224,11 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
             </CardGraph>
           </CardContent>
           <CardContent>
-            <CardTitle>{'Teste 4'}</CardTitle>
-            <CardGraph zoom>
+            <CardTitle>{translate(locale, TranslationKeysEnum.PLANS_WITH_NFCE)}</CardTitle>
+            <CardGraph scaleUp>
               <Chart
                   chartType="PieChart"
-                  data={data}
+                  data={countCompaniesWithNfePlan(companiesData)}
                   height={'100%'}
                   width={'100%'}
                   options={{backgroundColor: 'transparent'}}

@@ -30,6 +30,7 @@ const PaymentPage: React.FC = () => {
 
   const [paymentId, setPaymentId] = useState<string | number | undefined>(undefined);
   const [paymentType, setPaymentType] = useState<AccountPayTypeEnum | undefined>(undefined);
+  const [withNfce, setWithNfce] = useState<boolean | undefined>(false);
 
   const checkPaymentStatus = (status: string | undefined, id: string | number | undefined, date_approved?: string | undefined, amount?: number) =>  {
     setIsLoaded(false)
@@ -44,7 +45,9 @@ const PaymentPage: React.FC = () => {
     if (status && status !== 'approved' && id) {
       setPaymentId(id)
       if (amount) {
-        setPaymentType(returnPayType(amount))
+        const processType = returnPayType(amount)
+        setPaymentType(processType.payType)
+        setWithNfce(processType.withNfe)
       }
       setIsLoaded(true)
       return
@@ -82,20 +85,41 @@ const PaymentPage: React.FC = () => {
     {
       title: translate(locale, AccountPayTypeEnum.MONTHLY),
       amount: returnAmountByPayType(AccountPayTypeEnum.MONTHLY),
-      onClick: () => setPaymentType(AccountPayTypeEnum.MONTHLY),
-      isActive: paymentType === AccountPayTypeEnum.MONTHLY
+      onClick: () => {setPaymentType(AccountPayTypeEnum.MONTHLY); setWithNfce(false)},
+      isActive: paymentType === AccountPayTypeEnum.MONTHLY && !withNfce
     },
     {
       title: translate(locale, AccountPayTypeEnum.SEMIANNUAL),
       amount: returnAmountByPayType(AccountPayTypeEnum.SEMIANNUAL),
-      onClick: () => setPaymentType(AccountPayTypeEnum.SEMIANNUAL),
-      isActive: paymentType === AccountPayTypeEnum.SEMIANNUAL
+      onClick: () => {setPaymentType(AccountPayTypeEnum.SEMIANNUAL); setWithNfce(false)},
+      isActive: paymentType === AccountPayTypeEnum.SEMIANNUAL && !withNfce
     },
     {
       title: translate(locale, AccountPayTypeEnum.ANNUAL),
       amount: returnAmountByPayType(AccountPayTypeEnum.ANNUAL),
-      onClick: () => setPaymentType(AccountPayTypeEnum.ANNUAL),
-      isActive: paymentType === AccountPayTypeEnum.ANNUAL
+      onClick: () => {setPaymentType(AccountPayTypeEnum.ANNUAL); setWithNfce(false)},
+      isActive: paymentType === AccountPayTypeEnum.ANNUAL && !withNfce
+    },
+  ]
+
+  const buttonCardsWithNfe= [
+    {
+      title: translate(locale, AccountPayTypeEnum.MONTHLY),
+      amount: returnAmountByPayType(AccountPayTypeEnum.MONTHLY, true),
+      onClick: () => {setPaymentType(AccountPayTypeEnum.MONTHLY); setWithNfce(true)},
+      isActive: paymentType === AccountPayTypeEnum.MONTHLY && withNfce
+    },
+    {
+      title: translate(locale, AccountPayTypeEnum.SEMIANNUAL),
+      amount: returnAmountByPayType(AccountPayTypeEnum.SEMIANNUAL, true),
+      onClick: () => {setPaymentType(AccountPayTypeEnum.SEMIANNUAL); setWithNfce(true)},
+      isActive: paymentType === AccountPayTypeEnum.SEMIANNUAL && withNfce
+    },
+    {
+      title: translate(locale, AccountPayTypeEnum.ANNUAL),
+      amount: returnAmountByPayType(AccountPayTypeEnum.ANNUAL, true),
+      onClick: () => {setPaymentType(AccountPayTypeEnum.ANNUAL); setWithNfce(true)},
+      isActive: paymentType === AccountPayTypeEnum.ANNUAL && withNfce
     },
   ]
 
@@ -104,7 +128,7 @@ const PaymentPage: React.FC = () => {
     checkPaymentStatus(paymentResponse.status, paymentResponse.id, paymentResponse?.date_approved)
   }
 
-  const amount = returnAmountByPayType(paymentType)
+  const amount = returnAmountByPayType(paymentType, withNfce)
 
   if (!isPageLoaded) {
     return <Loading isLoading={!isPageLoaded} size='lg'/>
@@ -120,7 +144,7 @@ const PaymentPage: React.FC = () => {
               title={translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN)}
               size='lg'
             >
-              <PaymentButtonCards cards={buttonCardsData} isVertical/>
+              <PaymentButtonCards cards={buttonCardsData} nfeCards={buttonCardsWithNfe} isVertical/>
             </FormContainer>
           </ContentWrapper>
         </MainBackground>
@@ -133,9 +157,9 @@ const PaymentPage: React.FC = () => {
           <ContentWrapper>
             <BackgroundImage src='/images/backgroundLoginImage.png'/>
             <FormContainer
-              title={`${translate(locale, TranslationKeysEnum.PLAN_RENEWAL)} ${translate(locale, paymentType)}`}
+              title={`${translate(locale, TranslationKeysEnum.PLAN_RENEWAL)} ${translate(locale, paymentType)} ${!!withNfce ? translate(locale, TranslationKeysEnum.WITH_NFCE): ''}`}
               description={!paymentId ? `${translate(locale, TranslationKeysEnum.ONLY_FOR)} R$ ${amount},00.` : ''}
-              goBack={() => {setPaymentType(undefined); setPaymentId(undefined)}}
+              goBack={() => {setPaymentType(undefined); setPaymentId(undefined); setWithNfce(false)}}
               size='lg'
               hasContentFade
             >

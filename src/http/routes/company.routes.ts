@@ -45,6 +45,7 @@ interface IAuthenticateCompanyResponse {
     email: string
     accountType: string
     payType: AccountPayTypeEnum | null
+    withNfe: boolean | null,
     payDate: string | null,
 		termsDate: string | null
     accessTokenActivatedAt: Date | null
@@ -66,6 +67,7 @@ export interface ISuperUpdateCompany {
   name?: string
   emailChecked?: boolean
   payType?: string | null
+  withNfe?: boolean | null
   payDate?: string | null
 }
 

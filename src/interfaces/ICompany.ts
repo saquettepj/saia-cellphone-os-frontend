@@ -4,10 +4,10 @@ import { IOrder } from './IOrder';
 import { IClient } from './IClient';
 import { IEmployee } from './IEmployee';
 import { IAddress } from './IAddress';
-import { INfe } from './INfe';
 import { IAccessToken } from './IAccessToken';
 import { ISupplier } from './ISupplier';
 import { AccountPayTypeEnum } from '@/i18n/enums/DataKeyEnum';
+import { INfce } from './INfce';
 
 export interface ICompany {
   id: string;
@@ -19,6 +19,7 @@ export interface ICompany {
   createdAt: string;
   payDate: string;
   payType: AccountPayTypeEnum;
+  withNfe?: boolean;
   termsDate: string;
   hasCost: boolean;
   textMessage: string;
@@ -31,5 +32,5 @@ export interface ICompany {
   suppliers?: ISupplier[];
   accessToken?: IAccessToken | null;
   address?: IAddress;
-  Nfes?: INfe[];
+  nfces?: INfce[];
 }

@@ -20,7 +20,7 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
   const { locale } = useLocale();
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const systemConfigResetObject = {terms: '', password: ''} as UpdateSystemConfigValidatorData
+  const systemConfigResetObject = {terms: '', subscriptionAgreement: '', password: ''} as UpdateSystemConfigValidatorData
 
   const systemResetResetObject = {password: ''} as UpdateSystemResetValidatorData
 
@@ -44,6 +44,7 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
     if (systemConfig) {
       setUpdateSystemConfigFormData({
         terms: systemConfig.terms,
+        subscriptionAgreement: systemConfig.subscriptionAgreement,
         password: ''
       })
     }
@@ -65,6 +66,7 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
       if (updateSystemConfigFormData) {
         const entity: IUpdateSystemConfig = {
           terms: updateSystemConfigFormData.terms || undefined,
+          subscriptionAgreement: updateSystemConfigFormData.subscriptionAgreement || undefined,
           password: updateSystemConfigFormData.password,
         }
 
@@ -117,6 +119,13 @@ const ADMSettingsContent: React.FC<ADMSettingsContentProps> = () => {
             value={updateSystemConfigFormData.terms || ''}
             onChange={handleSystemConfigFormDataChange('terms')}
             error={updateSystemConfigFormErrors.terms}
+          />
+          <InputField
+            label={translate(locale, TranslationKeysEnum.SUBSCRIPTION_AGREEMENT)}
+            isTextArea
+            value={updateSystemConfigFormData.subscriptionAgreement || ''}
+            onChange={handleSystemConfigFormDataChange('subscriptionAgreement')}
+            error={updateSystemConfigFormErrors.subscriptionAgreement}
           />
           <InputField  
             label={translate(locale, TranslationKeysEnum.SECRET_KEY_LABEL)}

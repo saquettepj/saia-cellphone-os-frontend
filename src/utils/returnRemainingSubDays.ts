@@ -10,7 +10,7 @@ export const returnRemainingSubDays = (
     const expirationDate = returnExpirationDateByPayType(payDate, payType)
 
     const differenceInHours = Math.max((expirationDate.getTime() - referenceDateNow.getTime()) / (60 * 60 * 1000), 0);
-    const differenceInDays = Math.floor(differenceInHours / 24);
+    const differenceInDays = Math.ceil(differenceInHours / 24);
 
     return differenceInDays
   }

@@ -1,11 +1,11 @@
 import { IClient } from "@/interfaces/IClient";
 import api from "../Interceptors/apiConfig";
-import { IAddress, IAddressWithOutId } from "@/interfaces/IAddress";
+import { IAddressWithOutId } from "@/interfaces/IAddress";
 
 export interface ICreateClientWithAddress {
   name: string
   CPF: string
-  email: string
+  email?: string
   phone?: string
   address?: IAddressWithOutId
 }

@@ -24,6 +24,7 @@ export const SuperUpdateCompanyValidator = z.object({
   payType: z.nativeEnum(AccountPayTypeEnum, {
     message: TranslationKeysEnum.VALIDATION_STATUS_REQUIRED,
   }).optional(),
+  withNfe: z.boolean().optional(),
   payDate: z.string().refine(isBackendDateISO, { message: TranslationKeysEnum.VALIDATION_VALID_DATE }).optional(),
 }).strict();
 

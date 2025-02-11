@@ -1,5 +1,6 @@
 import { OrderStatusEnum, OrderTypeEnum, PaymentMethodEnum, PaymentStatusEnum } from "@/i18n/enums/DataKeyEnum";
 import { IOrderItem } from "./IOrderItem";
+import { INfce } from "./INfce";
 
 export interface IOrder {
   id: string;
@@ -20,4 +21,5 @@ export interface IOrder {
   description?: string;
   createdAt: string;
   orderItems: IOrderItem[];
+  nfce?: INfce
 }

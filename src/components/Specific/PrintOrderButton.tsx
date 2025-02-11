@@ -27,7 +27,6 @@ const PrintOrderButton: React.FC<PrintOrderButtonProps> = ({ companyData, extern
   const [copyQuantity, setCopyQuantity] = useState<number>(0)
   const [selectedOrderId, setSelectedOrderId] = useState<string | undefined>()
   const [selectedOrderIdError, setSelectedOrderIdError] = useState<string | undefined>()
-  const [withNfe, setWithNfe] = useState<boolean>(false)
   const [withTerms, setWithTerms] = useState<boolean>(false)
 
   useEffect(() => {
@@ -86,7 +85,7 @@ const PrintOrderButton: React.FC<PrintOrderButtonProps> = ({ companyData, extern
       let fullHtmlContent = '';
   
       for (let i = 0; i < copies; i++) {
-        fullHtmlContent += generateOrderHtml(orderData, company, client, locale, withNfe, withTerms);
+        fullHtmlContent += generateOrderHtml(orderData, company, client, locale, withTerms);
   
         if (i < copies - 1) {
           fullHtmlContent += '<div style="page-break-after: always; height: 0; margin: 0; padding: 0; visibility: hidden;"></div>';
@@ -130,7 +129,6 @@ const PrintOrderButton: React.FC<PrintOrderButtonProps> = ({ companyData, extern
             onChange={value => setCopyQuantity(Number(value))}
           />
         </GridContentWrapper>
-        <CheckboxWithLabel label={translate(locale, TranslationKeysEnum.WITH_INVOICE)} checked={withNfe} onChange={setWithNfe} align='start' marginTop='xxl'/>
         <CheckboxWithLabel label={translate(locale, TranslationKeysEnum.WITH_RESPONSIBILITY_TERMS)} checked={withTerms} onChange={setWithTerms} align='start' marginTop='xxl'/>
         <CustomButton text={translate(locale, TranslationKeysEnum.PRINT)} onClick={submitPrint} size='max'/>
       </FormContainer>

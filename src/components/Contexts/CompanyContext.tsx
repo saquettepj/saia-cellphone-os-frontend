@@ -7,6 +7,7 @@ export interface Company {
   email: string;
   accountType: string;
   payType: AccountPayTypeEnum | null
+  withNfe: boolean | null;
   payDate: string | Date | null;
   termsDate: string | null;
   accessTokenActivatedAt: Date | null

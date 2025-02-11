@@ -68,7 +68,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
   const [selectedServiceId, setSelectedServiceId] = useState<string>();
 
-  const createClientResetObject = {name: '', CPF: '', email: ''} as CreateClientValidatorData
+  const createClientResetObject = {name: '', CPF: ''} as CreateClientValidatorData
   const createOrderResetObject = {
     clientId: '',
     employeeId: '',
@@ -223,7 +223,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const clientsTableData = generateTableData(locale, clientsWithDebtStatus, clientsColumnMapping)
 
   const handleCreateClientFormDataChange = (field: keyof CreateClientValidatorData) => (value: string) => {
-    setCreateClientFormData((prevData) => ({ ...prevData, [field]: value }));
+    setCreateClientFormData((prevData) => ({ ...prevData, [field]: !!value ? value : undefined}));
     setCreateClientFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
 
@@ -408,7 +408,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   };
 
   const handleUpdateClientFormDataChange = (field: keyof UpdateClientValidatorData) => (value: string) => {
-    setUpdateClientFormData((prevData) => ({ ...prevData, [field]: value}));
+    setUpdateClientFormData((prevData) => ({ ...prevData, [field]: !!value ? value : undefined}));
     setUpdateClientFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
   };
 
@@ -2003,7 +2003,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   // ################################ PRODUCT_PRODUCT ################################
 
   const productsTableColumns = [
-    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.PRODUCT_BARCODE),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
     translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
     translate(locale, TranslationKeysEnum.CONDITION),
@@ -2015,7 +2015,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   ];
 
   const productsColumnMapping = {
-    row1: 'id',
+    row1: 'cEAN',
     row2: 'description',
     row3: 'supplierName',
     row4: 'condition',
@@ -2024,11 +2024,13 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row7: 'quantity',
     row8: 'warrantyDays',
     row9: 'localization',
-    storage1: 'supplierId'
+    storage1: 'id',
+    storage2: 'NCM',
+    storage3: 'supplierId',
   };
 
   const productsWithoutCostTableColumns = [
-    translate(locale, TranslationKeysEnum.ID),
+    translate(locale, TranslationKeysEnum.PRODUCT_BARCODE),
     translate(locale, TranslationKeysEnum.DESCRIPTION),
     translate(locale, TranslationKeysEnum.SUPPLIER_NAME),
     translate(locale, TranslationKeysEnum.CONDITION),
@@ -2039,7 +2041,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   ];
 
   const productsWithoutCostColumnMapping = {
-    row1: 'id',
+    row1: 'cEAN',
     row2: 'description',
     row3: 'supplierName',
     row4: 'condition',
@@ -2047,8 +2049,10 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     row6: 'quantity',
     row7: 'warrantyDays',
     row8: 'localization',
-    storage1: 'supplierId',
-    storage2: 'cost',
+    storage1: 'id',
+    storage2: 'NCM',
+    storage3: 'supplierId',
+    storage4: 'cost',
   };
 
   const productsCurrencyConfig = [
@@ -2088,16 +2092,27 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   const productsTableData = generateTableData(locale, companyDataOnlyProducts, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping)
 
-  const handleCreateProductFormDataChange = (field: keyof CreateProductValidatorData) => (value: string | number | undefined) => {
-    setCreateProductFormData((prevData) => ({ ...prevData, [field]: value }));
-    setCreateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
-  };
+  const handleCreateProductFormDataChange = 
+  (field: keyof CreateProductValidatorData) => 
+  (value: string | number | undefined) => {
+    setCreateProductFormData((prevData) => ({
+      ...prevData,
+      [field]: value === "" ? undefined : value,
+    }));
+
+    setCreateProductFormErrors((prevErrors) => ({
+      ...prevErrors,
+      [field]: undefined,
+    }));
+  }
 
   const handleCreateProductSubmit = async (closeModal: () => void) => {
     try {
       CreateProductValidator.parse(createProductFormData)
 
       const entity: ICreateProduct = {
+        cEAN: createProductFormData?.cEAN,
+        NCM: createProductFormData?.NCM,
         type: ProductTypeEnum.PRODUCT,
         condition: createProductFormData?.condition,
         description: createProductFormData?.description,
@@ -2134,6 +2149,22 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         resetDataFunction={() => {setCreateProductFormData(createProductResetObject); setCreateProductFormErrors({});}}
       > 
         <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
+            allowNumbersOnly
+            maxLength={14}
+            value={createProductFormData?.cEAN || ''}
+            onChange={handleCreateProductFormDataChange('cEAN')}
+            error={createProductFormErrors.cEAN}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.MERCOSUL_COMMON_NOMENCLATURE)}
+            allowNumbersOnly
+            maxLength={8}
+            value={createProductFormData?.NCM || ''}
+            onChange={handleCreateProductFormDataChange('NCM')}
+            error={createProductFormErrors.NCM}
+          />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.CONDITION)}
             enumObject={ProductConditionEnum}
@@ -2207,10 +2238,24 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     );
   };
 
-  const handleUpdateProductFormDataChange = (field: keyof UpdateProductValidatorData) => (value: string | number | undefined) => {
-    setUpdateProductFormData((prevData) => ({ ...prevData, [field]: value}));
-    setUpdateProductFormErrors((prevErrors) => ({ ...prevErrors, [field]: undefined }));
+  const handleUpdateProductFormDataChange = 
+  (field: keyof UpdateProductValidatorData) => 
+  (value: string | number | undefined) => {
+    setUpdateProductFormData((prevData) => {
+      const updatedValue = field !== 'cEAN' ? (value === "" ? undefined : value) : value;
+
+      return {
+        ...prevData,
+        [field]: updatedValue,
+      };
+    });
+
+    setUpdateProductFormErrors((prevErrors) => ({
+      ...prevErrors,
+      [field]: undefined,
+    }));
   };
+
 
   const handleUpdateProductSubmit = async (originalDataObject: Partial<IProduct>, closeModal: () => void) => {
     try {
@@ -2218,6 +2263,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
       if (originalDataObject?.id && updateProductFormData) {
         const entity: IUpdateProduct = {
+          cEAN: updateProductFormData?.cEAN !== originalDataObject.cEAN ? updateProductFormData?.cEAN : undefined,
+          NCM: updateProductFormData?.NCM !== originalDataObject.NCM ? updateProductFormData?.NCM : undefined,
           condition: updateProductFormData?.condition !== originalDataObject.condition ? updateProductFormData?.condition : undefined,
           description: updateProductFormData?.description !== originalDataObject.description ? updateProductFormData?.description : undefined,
           price: updateProductFormData?.price !== originalDataObject.price ? updateProductFormData?.price : undefined,
@@ -2247,6 +2294,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
     if (!updateProductFormData) {
       setUpdateProductFormData({
+        cEAN: originalDataObject?.cEAN || undefined,
+        NCM: originalDataObject?.NCM || undefined,
         condition: originalDataObject?.condition || undefined,
         description: originalDataObject?.description || undefined,
         price: originalDataObject?.price || undefined,
@@ -2267,6 +2316,22 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         resetDataFunction={() => {setUpdateProductFormData(undefined); setUpdateProductFormErrors({});}}
       > 
         <GridContentWrapper columnQuantity={2}>
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
+            allowNumbersOnly
+            maxLength={14}
+            value={updateProductFormData?.cEAN || ''}
+            onChange={handleUpdateProductFormDataChange('cEAN')}
+            error={updateProductFormErrors.cEAN}
+          />
+          <InputField  
+            label={translate(locale, TranslationKeysEnum.MERCOSUL_COMMON_NOMENCLATURE)}
+            allowNumbersOnly
+            maxLength={8}
+            value={updateProductFormData?.NCM || ''}
+            onChange={handleUpdateProductFormDataChange('NCM')}
+            error={updateProductFormErrors.NCM}
+          />
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.CONDITION)}
             enumObject={ProductConditionEnum}
