@@ -294,7 +294,7 @@ export const ptBR = {
   [TranslationKeysEnum.CURRENT_PASSWORD]: "Senha atual",
   [TranslationKeysEnum.NEW_PASSWORD]: "Senha nova",
   [TranslationKeysEnum.CONFIRM_NEW_PASSWORD]: "Confirmação da senha nova",
-  [TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT]: "Uma nova senha será enviada ao e-mail cadastrado",
+  [TranslationKeysEnum.PASSWORD_RESET_LINK_SENT]: "Um link para configurar a nova senha será enviado ao e-mail cadastrado",
   [TranslationKeysEnum.SEND]: "Enviar",
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Dias de acesso gratuito disponíveis:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Pagamento",

@@ -308,7 +308,7 @@ export const en = {
   [TranslationKeysEnum.CURRENT_PASSWORD]: "Current password",
   [TranslationKeysEnum.NEW_PASSWORD]: "New password",
   [TranslationKeysEnum.CONFIRM_NEW_PASSWORD]: "Confirm new password",
-  [TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT]: "A new password will be sent to the registered email",
+  [TranslationKeysEnum.PASSWORD_RESET_LINK_SENT]: "A link to set a new password will be sent to the registered email",
   [TranslationKeysEnum.SEND]: "Send",
   [TranslationKeysEnum.FREE_ACCESS_DAYS_AVAILABLE]: "Free access days available:",
   [TranslationKeysEnum.PAYMENT_TITLE]: "Payment",

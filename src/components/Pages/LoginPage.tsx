@@ -124,7 +124,7 @@ const LoginPage: React.FC = () => {
     return (
       <FormContainer
         title={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
-        description={translate(locale, TranslationKeysEnum.NEW_PASSWORD_EMAIL_SENT)}
+        description={translate(locale, TranslationKeysEnum.PASSWORD_RESET_LINK_SENT)}
         isModal
         hasContentFade
         closeModal={closeModal}
