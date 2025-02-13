@@ -29,6 +29,7 @@ const LoginPage: React.FC = () => {
   const router = useRouter()
   const { setCompany } = useCompany();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoginLoaded, setIsLoginLoaded] = useState(true);
   const [isLoadedModal, setIsLoadedModal] = useState(true);
   const [formData, setFormData] = useState<LoginFormValidatorData>({
     CNPJ: '',
@@ -200,6 +201,8 @@ const LoginPage: React.FC = () => {
     try {
       LoginFormValidator.parse(formData)
 
+      setIsLoginLoaded(false)
+
       const systemConfig = await getSystemConfig()
       setSystemConfig(systemConfig)
 
@@ -270,7 +273,9 @@ const LoginPage: React.FC = () => {
         }
       }
 
+      setIsLoginLoaded(true)
     } catch (err) {
+      setIsLoginLoaded(true)
       handleZodErrors<LoginFormValidatorData>(locale, err, setErrors)
     }
   }
@@ -288,46 +293,49 @@ const LoginPage: React.FC = () => {
             title={translate(locale, TranslationKeysEnum.LOGIN_TITLE)}
             description={translate(locale, TranslationKeysEnum.LOGIN_DESCRIPTION)}
           >
-            <InputField
-              label={translate(locale, TranslationKeysEnum.CNPJ)}
-              placeholder={returnMask.CNPJ}
-              mask={returnMask.CNPJ}
-              type="text"
-              allowNumbersOnly
-              maxLength={14}
-              value={formData.CNPJ}
-              onChange={handleChange('CNPJ')}
-              error={errors.CNPJ}
-            />
-            <InputField
-              label={translate(locale, TranslationKeysEnum.PASSWORD_LABEL)}
-              placeholder="••••••••"
-              type="password"
-              value={formData.password}
-              onChange={handleChange('password')}
-              error={errors.password}
-              linkedLabelText={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
-              onLinkedLabelClick={() => setShowForgotPasswordModal(true)}
-            />
-            <CheckboxWithLabel
-              label={translate(locale, TranslationKeysEnum.REMEMBER_PASSWORD)}
-              clickableLabel
-              align='start'
-              checked={rememberPassword}
-              onChange={(checked) => setRememberPassword(checked)}
-              showLabel={true}
-            />
-            <CustomButton 
-              text={translate(locale, TranslationKeysEnum.SIGN_IN_BUTTON)} 
-              size="xl" 
-              variant="primary" 
-              onClick={handleSubmit} 
-            />
-            <TextWithTextLink
-              label={translate(locale, TranslationKeysEnum.SIGNUP_PROMPT)}
-              linkText={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_LINK)}
-              linkTextOnClick={handleCreateAccountRedirectClick}
-            />
+            {!isLoginLoaded ? <Box><Loading isLoading size='md'/></Box> : 
+              <>
+                <InputField
+                label={translate(locale, TranslationKeysEnum.CNPJ)}
+                placeholder={returnMask.CNPJ}
+                mask={returnMask.CNPJ}
+                type="text"
+                allowNumbersOnly
+                maxLength={14}
+                value={formData.CNPJ}
+                onChange={handleChange('CNPJ')}
+                error={errors.CNPJ}
+              />
+              <InputField
+                label={translate(locale, TranslationKeysEnum.PASSWORD_LABEL)}
+                placeholder="••••••••"
+                type="password"
+                value={formData.password}
+                onChange={handleChange('password')}
+                error={errors.password}
+                linkedLabelText={translate(locale, TranslationKeysEnum.FORGOT_PASSWORD)}
+                onLinkedLabelClick={() => setShowForgotPasswordModal(true)}
+              />
+              <CheckboxWithLabel
+                label={translate(locale, TranslationKeysEnum.REMEMBER_PASSWORD)}
+                clickableLabel
+                align='start'
+                checked={rememberPassword}
+                onChange={(checked) => setRememberPassword(checked)}
+                showLabel={true}
+              />
+              <CustomButton 
+                text={translate(locale, TranslationKeysEnum.SIGN_IN_BUTTON)} 
+                size="xl" 
+                variant="primary" 
+                onClick={handleSubmit} 
+              />
+              <TextWithTextLink
+                label={translate(locale, TranslationKeysEnum.SIGNUP_PROMPT)}
+                linkText={translate(locale, TranslationKeysEnum.CREATE_ACCOUNT_LINK)}
+                linkTextOnClick={handleCreateAccountRedirectClick}
+              />
+            </>}
           </FormContainer>
         </ContentWrapper>
       </MainBackground>

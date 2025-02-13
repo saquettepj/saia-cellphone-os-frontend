@@ -6,7 +6,7 @@ import Router from "next/router";
 import { updateEmailConfirmationStatus } from "@/utils/contextManager";
 import { sendEmailConfirmation } from "../routes/email.routes";
 
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 const api = axios.create({
   baseURL: BASE_URL,
