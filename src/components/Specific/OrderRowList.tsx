@@ -173,7 +173,7 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
                 <SelectField
                   disabled={!!item?.registeredProductPrice}
                   label={orderType === OrderTypeEnum.SALE ? translate(locale, TranslationKeysEnum.PRODUCT) : translate(locale, TranslationKeysEnum.SERVICE)}
-                  labelButtonIcon={{modalContent: productModalContents.product.addModalContent, iconPath: '/images/addIcon.png'}}
+                  labelButtonIcon={{modalContent: orderType === OrderTypeEnum.SALE ? productModalContents.product.addModalContent : productModalContents.service.addModalContent, iconPath: '/images/addIcon.png'}}
                   inputButtonIcon={ item?.registeredProductPrice ? undefined :
                     {modalContent: (closeModal) => getProductById(index)?.type === ProductTypeEnum.PRODUCT ? 
                       productModalContents.product.editModalContent(closeModal, formattedProductDataToFetch(index)) :

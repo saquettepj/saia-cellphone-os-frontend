@@ -30,7 +30,7 @@ export const {
       tableGreen: '#32d295', // Cor de fundo para o texto 'green'
     },
     fonts: {
-      primary: 'Nunito Sans, sans-serif',
+      primary: 'Nunito Sans, sans-serif', // Fonte principal do projeto
     },
     fontSizes: {
       xxl: '32px', // Títulos muito grandes
