@@ -114,7 +114,7 @@ const NfceViewer: React.FC<NfceViewerProps> = ({ nfce, orderId }) => {
           text={translate("pt", TranslationKeysEnum.VIEW_DANFE)}
           variant="primary"
           size="max"
-          onClick={() => window.open(process.env.NODE_ENV !== 'production' ? danfeUrlHomolog : danfeUrlProd, "_blank")}
+          onClick={() => window.open(process.env.NEXT_PUBLIC_STAGING === 'true' ? danfeUrlHomolog : danfeUrlProd, "_blank")}
         />
         <CustomButton
           text={translate("pt", TranslationKeysEnum.CANCEL_INVOICE)}
