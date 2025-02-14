@@ -8,7 +8,7 @@ if (process.env.NODE_ENV === 'test') {
 }
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_BACKEND_URL: z.string(),
   SESSION_TOKEN: z.string(),
   NEXT_PUBLIC_MERCADO_PAGO_KEY: z.string(),
