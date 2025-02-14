@@ -1,6 +1,8 @@
-FROM node:18-alpine
+FROM node:18-alpine3.17
 
 WORKDIR /usr/src/app
+
+RUN apk add --no-cache curl
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
