@@ -396,6 +396,7 @@ export const en = {
   [TranslationKeysEnum.SERVICES_BY_EMPLOYEE]: "Services by Employee",
   [TranslationKeysEnum.USAGE_COUNT]: "Usage Count",
   [TranslationKeysEnum.PAYMENT_METHODS]: "Payment Methods",
+  [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Without Sub",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

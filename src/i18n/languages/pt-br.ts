@@ -382,6 +382,7 @@ export const ptBR = {
   [TranslationKeysEnum.SERVICES_BY_EMPLOYEE]: "Serviços por Funcionário",
   [TranslationKeysEnum.USAGE_COUNT]: "Quantidade de Uso",
   [TranslationKeysEnum.PAYMENT_METHODS]: "Métodos de Pagamento",
+  [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Sem Plano",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

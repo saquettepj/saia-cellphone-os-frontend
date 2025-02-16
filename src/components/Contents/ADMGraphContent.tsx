@@ -113,15 +113,15 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
 
   function countCompaniesByPayType(data: ICompany[]) {
     const payTypeCount = data.reduce((acc, company) => {
-      const { payType } = company;
+      const payType = company.payType || TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN;
       acc[payType] = (acc[payType] || 0) + 1;
       return acc;
-    }, {} as Record<AccountPayTypeEnum, number>);
+    }, {} as Record<AccountPayTypeEnum | TranslationKeysEnum, number>);
   
     const formattedData = [
       [translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN), translate(locale, TranslationKeysEnum.NUMBER_OF_COMPANIES)],
       ...Object.entries(payTypeCount).map(([payType, count]) => [
-        translate(locale, payType),
+        translate(locale, TranslationKeysEnum[payType as keyof typeof TranslationKeysEnum] || payType),
         count,
       ]),
     ];
