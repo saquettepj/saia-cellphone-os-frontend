@@ -10,7 +10,6 @@ import { useLocale } from './Contexts/LocaleContext';
 import OverFlowTextView from './OverFlowTextView';
 import CustomIconWithModal from './CustomIconWithModal';
 import { formatDateToLocale } from '@/utils/formatDate';
-import { revertSingleRow } from '@/utils/generateTableData';
 
 interface ColorConfigItem {
   columnName: string;
