@@ -14,6 +14,6 @@ COPY . .
 
 RUN pnpm run build
 
-EXPOSE 80
+EXPOSE 3001
 
 CMD ["pnpm", "run", "start"]
