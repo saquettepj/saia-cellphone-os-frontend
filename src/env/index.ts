@@ -10,7 +10,7 @@ if (process.env.NODE_ENV === 'test') {
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
   NEXT_PUBLIC_STAGING: z.boolean(),
-  NEXT_PUBLIC_BACKEND_URL: z.string(),
+  NEXT_PUBLIC_BACKEND_URL_INTERNAL: z.string(),
   NEXT_PUBLIC_MERCADO_PAGO_KEY: z.string(),
 })
 
