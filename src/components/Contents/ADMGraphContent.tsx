@@ -290,6 +290,7 @@ const HorizontalCardWrapper = styled('div', {
   minHeight: '300px',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
   overflow: 'hidden',
+  marginBottom: '$md',
 });
 
 const CardContent = styled('div', {
