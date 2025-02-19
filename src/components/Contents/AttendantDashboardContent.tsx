@@ -2685,7 +2685,8 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
   }
 
   const returnProductTypeServiceDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
-    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsColumnMapping : productsWithoutCostColumnMapping) : {};
+    const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping) : {};
+    console.log(originalDataObject)
 
     return (
       <FormContainer
