@@ -36,6 +36,10 @@ const InfoCardsWrapper = styled('section', {
   display: 'flex',
   gap: '$lg',
   marginTop: '$md',
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+  },
 });
 
 const CardWrapper = styled('div', {
@@ -50,6 +54,10 @@ const CardWrapper = styled('div', {
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
   '@media (max-width: 1300px)': {
     flexDirection: 'column',
+  },
+
+  '@media (max-width: 768px)': {
+    width: '100%',
   },
 });
 
@@ -89,6 +97,10 @@ const CardIcon = styled('img', {
     width: '30px',
     height: '30px',
     alignSelf: 'center'
+  },
+
+  '@media (max-width: 768px)': {
+    display: 'none',
   },
 });
 

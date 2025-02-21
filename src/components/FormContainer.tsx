@@ -48,7 +48,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
   };
 
   const content = (
-    <StyledFormContainer size={size} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()}>
+    <StyledFormContainer size={size} role="dialog" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => e.preventDefault()} hasGoBack={!!goBack}>
       {!!goBack && (
         <GoBackButton onMouseDown={handlerGoBack}>
           <img src={'/images/goBackIcon.png'} alt="Go Back" />
@@ -127,9 +127,20 @@ const StyledFormContainer = styled('form', {
         width: "1600px",
         minHeight: '450px'
       },
-    }
+    },
+    hasGoBack: {
+      true: {
+        '@media (max-width: 768px)': {
+          paddingTop: '$ul',
+        },
+      }
+    } 
   },
   pointerEvents: 'auto',
+
+  '@media (max-width: 768px)': {
+    textAlign: 'center',
+  },
 });
 
 const ContentFadeWrapper = styled('div', {
@@ -138,7 +149,7 @@ const ContentFadeWrapper = styled('div', {
   position: 'relative',
   width: '100%',
   height: '100%',
-  overflow: 'hidden', // cuidado
+  overflow: 'hidden',
 });
 
 const ContentWrapper = styled('div', {
@@ -173,6 +184,7 @@ const GoBackButton = styled('button', {
     opacity: 0.7,
   },
 });
+
 const CloseButton = styled('button', {
   position: 'absolute',
   top: '$sm',

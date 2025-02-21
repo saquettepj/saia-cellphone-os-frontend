@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Sidebar from '../Sidebar'
 import TopBar from '../TopBar'
 import { styled } from '@/styles'
@@ -16,6 +16,17 @@ interface ADMPageProps {}
 const ADMPage: React.FC<ADMPageProps> = () => {
   const { locale } = useLocale();
   const [content, setContent] = useState<React.ReactNode>(<ADMDashboardContent />);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
   
   const sidebarItems = [
     { 
@@ -47,13 +58,13 @@ const ADMPage: React.FC<ADMPageProps> = () => {
 
   return (
     <ADMPageWrapper>
-      <Sidebar items={sidebarItems} />
+      {!isMobile && <Sidebar items={sidebarItems}/>}
       <MainWrapper>
         <TopBar />
         <ContentFadeWrapper>
           <TopFade/>
           <ContentArea>
-            {content}
+            {!isMobile ? content : <ADMTokenContent />}
           </ContentArea>
           <BottomFade/>
         </ContentFadeWrapper>

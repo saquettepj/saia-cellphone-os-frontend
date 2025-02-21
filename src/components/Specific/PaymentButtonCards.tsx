@@ -109,6 +109,7 @@ const PaymentButtonCards: React.FC<PaymentButtonCardsProps> = ({ cards, nfeCards
         <PaymentButtonCard key={index} {...card} setSubscriptionAgreementModal={setSubscriptionAgreementModal}/>
       ))}
     </PaymentButtonCardsWrapper>
+    <SubTitle>{translate(locale, TranslationKeysEnum.NFCE_REQUIREMENTS)}</SubTitle>
   </PaymentWrapper>)
 };
 
@@ -123,6 +124,11 @@ const PaymentWrapper = styled('div', {
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
+  width: '100%',
+
+  '@media (max-width: 768px)': {
+    padding: '0 $md',
+  },
 });
 
 const PaymentButtonCardsWrapper = styled('section', {
@@ -131,14 +137,43 @@ const PaymentButtonCardsWrapper = styled('section', {
   marginTop: '$xxl',
   marginBottom: '$xl',
   justifyContent: 'center',
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '$md',
+    marginTop: '$xl',
+    marginBottom: '$lg',
+    width: '100%',
+  },
 });
 
 const WrapperTitle = styled('h1', {
   paddingRight: '$sm',
   fontSize: '$xl',
-  marginTop: '$ul',
+  marginTop: '$xxl',
   fontWeight: 600,
   color: '$textPrimary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+    textAlign: 'center',
+    marginTop: '$xl',
+    padding: '0 $md',
+  },
+});
+
+const SubTitle = styled('h3', {
+  paddingRight: '$sm',
+  fontSize: '$sm',
+  marginTop: '$sm',
+  color: '$textPrimary',
+  whiteSpace: 'pre-line',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xs',
+    padding: '0 $md',
+  },
 });
 
 const CardWrapper = styled('div', {
@@ -152,8 +187,16 @@ const CardWrapper = styled('div', {
   justifyContent: 'space-between',
   width: '25%',
   cursor: 'pointer',
+  transition: 'all 0.3s ease-in-out',
+
   '&:hover': {
     animation: `${animations.minScaleUp} 0.1s ease-in-out forwards`,
+  },
+
+  '@media (max-width: 768px)': {
+    width: '100%',
+    maxWidth: '300px',
+    padding: '$lg',
   },
 });
 
@@ -167,31 +210,43 @@ const CardContent = styled('div', {
 });
 
 const CardTitle = styled('h2', {
-  paddingRight: '$sm',
   fontSize: '$xl',
   marginTop: '$md',
   fontWeight: 600,
   color: '$textPrimary',
-  padding: '0px'
+  padding: '0px',
+  textAlign: 'center',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+  },
 });
 
 const AmountTitle = styled('h2', {
-  paddingRight: '$sm',
   fontSize: '$xl',
   marginTop: '$lg',
   fontWeight: 600,
   color: '$secondaryColor',
   padding: '0px',
-  whiteSpace: 'nowrap'
+  whiteSpace: 'nowrap',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+  },
 });
 
 const TextBox = styled('span', {
   display: 'flex',
   alignItems: 'center',
   textAlign: 'justify',
-  whiteSpace: 'pre-wrap', 
+  whiteSpace: 'pre-wrap',
   marginTop: '$xxl',
   height: '100%',
-})
+  padding: '0 $md',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
+});
 
 export default PaymentButtonCards;

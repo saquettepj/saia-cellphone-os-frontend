@@ -6,6 +6,7 @@ export interface SidebarItemProps {
   icon: string;
   label: string;
   isActive?: boolean;
+  default?: boolean;
   isSidebarVisible?: boolean;
   onClick: () => void;
 }

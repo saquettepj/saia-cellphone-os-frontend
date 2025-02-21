@@ -67,6 +67,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
   const [selectedServiceId, setSelectedServiceId] = useState<string>();
+  const [isMobile, setIsMobile] = useState(false);
 
   const createClientResetObject = {name: '', CPF: ''} as CreateClientValidatorData
   const createOrderResetObject = {
@@ -2686,7 +2687,6 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   const returnProductTypeServiceDeleteContentModal = (closeModal: () => void, data?: { [key: string]: any }) => {
     const originalDataObject: Partial<IProduct> = data ? revertSingleRow(locale, data, companyData?.hasCost ? productsTypeServiceColumnMapping : productsTypeServiceWithoutCostColumnMapping) : {};
-    console.log(originalDataObject)
 
     return (
       <FormContainer
@@ -2979,95 +2979,95 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
-  } else {
-    return (
-      <ContentArea>
-        <DashboardTitle>{translate(locale, TranslationKeysEnum.ATTENDANT_PANEL)}</DashboardTitle>
-        <ButtonCards cards={buttonCardsData}/>
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
-          columns={clientsTableColumns} 
-          data={clientsTableData}
-          hasTranslation
-          colorConfig={clientColorConfig}
-          maskConfig={clientsMaskConfig}
-          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
-          collapseItemsQuantity={2}
-          customIconPath='/images/whatsappIcon.png'
-          disableCustomModalContentFunction={disableClientsCustomModalContentFunction}
-          customModalContent={returnClientWhatsappMessageContentModal}
-          editModalContent={returnClientEditContentModal}
-          addRowContent={returnCreateClientContentModal}
-          deleteModalContent={returnClientDeleteContentModal}
-          showTable={tableVisibility.clients}
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
-          columns={ordersTableColumns} 
-          data={ordersTableData}
-          colorConfig={ordersColorConfig}
-          hasTranslation
-          maskConfig={ordersMaskConfig}
-          currencyConfig={ordersCurrencyConfig}
-          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
-          collapseItemsQuantity={5}
-          disableCustomModalContentFunction={disableOrdersCustomModalContentFunction}
-          customIconPath={'/images/technicalReportIcon.png'}
-          customModalContent={returnOrderReportContentModal}
-          addRowContent={returnCreateOrderContentModal}
-          editModalContent={returnOrderEditContentModal}
-          deleteModalContent={returnOrderDeleteContentModal}
-          showTable={tableVisibility.orders}
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SUPPLIER)} 
-          columns={suppliersTableColumns} 
-          data={suppliersTableData}
-          maskConfig={suppliersMaskConfig}
-          sortBy={translate(locale, TranslationKeysEnum.NAME)}
-          hasTranslation
-          collapseItemsQuantity={2}
-          editModalContent={returnSupplierEditContentModal}
-          addRowContent={returnCreateSupplierContentModal}
-          deleteModalContent={returnSupplierDeleteContentModal}
-          showTable={tableVisibility.suppliers}
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_PRODUCT)} 
-          columns={companyData?.hasCost ? productsTableColumns : productsWithoutCostTableColumns} 
-          data={productsTableData}
-          currencyConfig={productsCurrencyConfig}
-          sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
-          hasTranslation
-          collapseItemsQuantity={2}
-          editModalContent={returnProductEditContentModal}
-          addRowContent={returnCreateProductContentModal}
-          deleteModalContent={returnProductDeleteContentModal}
-          showTable={tableVisibility.products}
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SERVICE)} 
-          columns={companyData?.hasCost ? productsTypeServiceTableColumns : productsTypeServiceWithoutCostTableColumns} 
-          data={productsTypeServiceTableData}
-          currencyConfig={productsTypeServiceCurrencyConfig}
-          sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
-          collapseItemsQuantity={2}
-          editModalContent={returnProductTypeServiceEditContentModal}
-          addRowContent={returnCreateProductTypeServiceContentModal}
-          deleteModalContent={returnProductTypeServiceDeleteContentModal}
-          showTable={tableVisibility.products}
-        />
-        <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
-          columns={employeesTableColumns} 
-          data={employeesTableData}
-          maskConfig={employeesMaskConfig}
-          sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
-          hasTranslation
-          collapseItemsQuantity={2}
-          editModalContent={returnEmployeeEditContentModal}
-          addRowContent={returnCreateEmployeeContentModal}
-          deleteModalContent={returnEmployeeDeleteContentModal}
-          showTable={tableVisibility.employees}
-        />
-        {companyData && <PrintOrderButton companyData={companyData} externalOrderId={orderIdToPrint} resetExternalOrderId={() => setOrderIdToPrint(undefined)}/>}
-      </ContentArea>
-    )
   }
+
+  return (
+    <ContentArea>
+      <DashboardTitle>{translate(locale, TranslationKeysEnum.ATTENDANT_PANEL)}</DashboardTitle>
+      <ButtonCards cards={buttonCardsData}/>
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_CLIENTS)} 
+        columns={clientsTableColumns} 
+        data={clientsTableData}
+        hasTranslation
+        colorConfig={clientColorConfig}
+        maskConfig={clientsMaskConfig}
+        sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_CLIENT_NAME)}
+        collapseItemsQuantity={2}
+        customIconPath='/images/whatsappIcon.png'
+        disableCustomModalContentFunction={disableClientsCustomModalContentFunction}
+        customModalContent={returnClientWhatsappMessageContentModal}
+        editModalContent={returnClientEditContentModal}
+        addRowContent={returnCreateClientContentModal}
+        deleteModalContent={returnClientDeleteContentModal}
+        showTable={tableVisibility.clients}
+      />
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_ORDERS)} 
+        columns={ordersTableColumns} 
+        data={ordersTableData}
+        colorConfig={ordersColorConfig}
+        hasTranslation
+        maskConfig={ordersMaskConfig}
+        currencyConfig={ordersCurrencyConfig}
+        sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_NUMBER)}
+        collapseItemsQuantity={5}
+        disableCustomModalContentFunction={disableOrdersCustomModalContentFunction}
+        customIconPath={'/images/technicalReportIcon.png'}
+        customModalContent={returnOrderReportContentModal}
+        addRowContent={returnCreateOrderContentModal}
+        editModalContent={returnOrderEditContentModal}
+        deleteModalContent={returnOrderDeleteContentModal}
+        showTable={tableVisibility.orders}
+      />
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SUPPLIER)} 
+        columns={suppliersTableColumns} 
+        data={suppliersTableData}
+        maskConfig={suppliersMaskConfig}
+        sortBy={translate(locale, TranslationKeysEnum.NAME)}
+        hasTranslation
+        collapseItemsQuantity={2}
+        editModalContent={returnSupplierEditContentModal}
+        addRowContent={returnCreateSupplierContentModal}
+        deleteModalContent={returnSupplierDeleteContentModal}
+        showTable={tableVisibility.suppliers}
+      />
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_PRODUCT)} 
+        columns={companyData?.hasCost ? productsTableColumns : productsWithoutCostTableColumns} 
+        data={productsTableData}
+        currencyConfig={productsCurrencyConfig}
+        sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+        hasTranslation
+        collapseItemsQuantity={2}
+        editModalContent={returnProductEditContentModal}
+        addRowContent={returnCreateProductContentModal}
+        deleteModalContent={returnProductDeleteContentModal}
+        showTable={tableVisibility.products}
+      />
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_SERVICE)} 
+        columns={companyData?.hasCost ? productsTypeServiceTableColumns : productsTypeServiceWithoutCostTableColumns} 
+        data={productsTypeServiceTableData}
+        currencyConfig={productsTypeServiceCurrencyConfig}
+        sortBy={translate(locale, TranslationKeysEnum.DESCRIPTION)}
+        collapseItemsQuantity={2}
+        editModalContent={returnProductTypeServiceEditContentModal}
+        addRowContent={returnCreateProductTypeServiceContentModal}
+        deleteModalContent={returnProductTypeServiceDeleteContentModal}
+        showTable={tableVisibility.products}
+      />
+      <CustomTable title={translate(locale, TranslationKeysEnum.TABLE_TITLE_EMPLOYEES)} 
+        columns={employeesTableColumns} 
+        data={employeesTableData}
+        maskConfig={employeesMaskConfig}
+        sortBy={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMPLOYEE_NAME)}
+        hasTranslation
+        collapseItemsQuantity={2}
+        editModalContent={returnEmployeeEditContentModal}
+        addRowContent={returnCreateEmployeeContentModal}
+        deleteModalContent={returnEmployeeDeleteContentModal}
+        showTable={tableVisibility.employees}
+      />
+      {companyData && <PrintOrderButton companyData={companyData} externalOrderId={orderIdToPrint} resetExternalOrderId={() => setOrderIdToPrint(undefined)}/>}
+    </ContentArea>
+  )
 }
 
 const ContentArea = styled('div', {

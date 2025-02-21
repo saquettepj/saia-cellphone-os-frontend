@@ -300,6 +300,11 @@ const TableWrapper = styled('section', {
       }
     },
   },
+
+  '@media (max-width: 768px)': {
+    padding: '$md',
+    marginTop: '$lg',
+  },
 });
 
 const TitleContainer = styled('div', {
@@ -360,6 +365,10 @@ const SearchBar = styled('div', {
       },
     },
   },
+
+  '@media (max-width: 768px)': {
+    display: 'none',
+  },
 });
 
 const SearchIcon = styled('img', {
@@ -383,10 +392,18 @@ const Table = styled('table', {
   width: '100%',
   borderCollapse: 'separate',
   borderSpacing: '0 10px',
+
+  '@media (max-width: 768px)': {
+    display: 'block',
+  },
 });
 
 const TableHead = styled('thead', {
   backgroundColor: '$subtleBackground',
+
+  '@media (max-width: 768px)': {
+    display: 'none',
+  },
 });
 
 const TableHeaderCell = styled('th', {
@@ -415,10 +432,19 @@ const TableHeaderCell = styled('th', {
         display: 'none'
       }
     }
-  }
+  },
+
+  '@media (max-width: 768px)': {
+    display: 'none',
+  },
 });
 
-const TableBody = styled('tbody', {});
+const TableBody = styled('tbody', {
+  '@media (max-width: 768px)': {
+    display: 'block',
+    width: '100%',
+  },
+});
 
 const TableRow = styled('tr', {
   '&:hover': {
@@ -437,6 +463,15 @@ const TableRow = styled('tr', {
       true: { animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` },
     },
   },
+
+  '@media (max-width: 768px)': {
+    display: 'block',
+    backgroundColor: '$background',
+    borderRadius: '$md',
+    padding: '$md',
+    marginBottom: '$md',
+    boxShadow: '$slim',
+  },
 });
 
 const TableCell = styled('td', {
@@ -452,7 +487,22 @@ const TableCell = styled('td', {
         padding: '$sm',
       },
     },
-  }
+  },
+
+  '@media (max-width: 768px)': {
+    display: 'block',
+    textAlign: 'left',
+    padding: '$sm',
+    fontSize: '$md',
+    '&::before': {
+      content: 'attr(data-label)',
+      display: 'block',
+      fontSize: '$sm',
+      fontWeight: 700,
+      color: '$mutedText',
+      marginBottom: '$xs',
+    },
+  },
 });
 
 const StatusContainer = styled('span', {

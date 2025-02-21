@@ -171,7 +171,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_CEAN_MAX_LENGTH]: "The barcode (cEAN) must be a maximum of 14 digits.",
   [TranslationKeysEnum.VALIDATION_NCM_MAX_LENGTH]: "The NCM code must be a maximum of 8 digits.",
   [TranslationKeysEnum.VALIDATION_LAST_NNF_REQUIRED]: "Last issued NF-e number is required!",
-
+  [TranslationKeysEnum.USE_COMPUTER_WARNING]: "This system does not support mobile devices. Please access it from a computer.",
 
   // #################### Warnings #######################
   [TranslationKeysEnum.NO_OPTIONS_FOUND]: "No options found",
@@ -536,6 +536,20 @@ export const en = {
    [TranslationKeysEnum.TOKEN_STATUS_AVAILABLE]: "Available",
    [TranslationKeysEnum.TOKEN_STATUS_EXPIRED]: "Expired",
    [TranslationKeysEnum.TOKEN_STATUS_USED]: "Used",
+
+  // NFC-e Requirements
+  [TranslationKeysEnum.NFCE_REQUIREMENTS]: `
+  Requirements to use services associated with NFC-e:
+
+    1. Have a Digital Certificate in PFX format (.pfx file)
+    2. Have a certificate password
+    3. Have the company's State Registration
+    4. Have the company's Municipal Registration
+    5. Have a Taxpayer Security Code Identifier (CSC) for NFC-e issuance
+    6. Have a Taxpayer Security Code used in NFC-e issuance
+    7. Have the last issued NFC-e number
+  `,
+
 
   // Country
   [CountryEnum.BRA]: 'Brazil',

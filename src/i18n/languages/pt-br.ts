@@ -383,6 +383,8 @@ export const ptBR = {
   [TranslationKeysEnum.USAGE_COUNT]: "Quantidade de Uso",
   [TranslationKeysEnum.PAYMENT_METHODS]: "Métodos de Pagamento",
   [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Sem Plano",
+  [TranslationKeysEnum.USE_COMPUTER_WARNING]: "Este sistema não suporta dispositivos móveis. Acesse pelo computador.",
+
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",
@@ -525,6 +527,19 @@ export const ptBR = {
 
   // Country
   [CountryEnum.BRA]: 'Brasil',
+
+  // NFC-e Requirements
+  [TranslationKeysEnum.NFCE_REQUIREMENTS]: `
+  Requisitos para utilizar os serviços associados à NFC-e:
+
+    1. Possuir Certificado Digital no formato PFX (Arquivo .pfx)
+    2. Possuir Senha do certificado
+    3. Possuir Inscrição Estadual da empresa
+    4. Possuir Inscrição Municipal da empresa
+    5. Possuir Identificador do Código de Segurança do Contribuinte (CSC) para emissão de NFC-e
+    6. Possuir Código de Segurança do Contribuinte utilizado na emissão da NFC-e
+    7. Possuir Último número de NFC-e emitido
+  `,
 
   // Brazil - States
   [BrazilStatesEnum.AC]: 'Acre',

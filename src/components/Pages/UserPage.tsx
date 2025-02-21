@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Sidebar from '../Sidebar'
 import TopBar from '../TopBar'
 import { styled } from '@/styles'
@@ -24,8 +24,17 @@ const UserPage: React.FC<UserPageProps> = () => {
   const { locale } = useLocale();
   const { emailConfirmationRequested } = useEmailConfirmationRequested()
   const [content, setContent] = useState<React.ReactNode>(<AttendantDashboardContent />);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const t = company?.withNfe
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
   
   const sidebarItems = [
     { 
@@ -73,6 +82,12 @@ const UserPage: React.FC<UserPageProps> = () => {
     });
   }
 
+  if (isMobile) {
+    return (
+      <MobileWarning>{translate(locale, TranslationKeysEnum.USE_COMPUTER_WARNING)}</MobileWarning>
+    );
+  }
+
   return (
     <UserPageWrapper>
     { emailConfirmationRequested === TranslationKeysEnum.TRUE_LABEL && <EmailModalWarning/>}
@@ -90,6 +105,18 @@ const UserPage: React.FC<UserPageProps> = () => {
     </UserPageWrapper>
   );
 };
+
+const MobileWarning = styled('span', {
+  display: 'flex',
+  height: '100%',
+  width: '100%',
+  flexDirection: 'column',
+  textAlign: 'center',
+  justifyContent: 'center',
+  color: '$textSecondary',
+  fontFamily: '$primary',
+  fontSize: '$xl',
+})
 
 const UserPageWrapper = styled('div', {
   backgroundColor: '$background',
