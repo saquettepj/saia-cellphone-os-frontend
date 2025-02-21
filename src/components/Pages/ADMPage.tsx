@@ -88,7 +88,11 @@ const MainWrapper = styled('main', {
   display: 'flex',
   width: '100%',
   flexDirection: 'column',
-  marginRight: '$xl'
+  marginRight: '$xl',
+
+  '@media (max-width: 768px)': {
+    marginRight: 'unset',
+  },
 })
 
 const ContentArea = styled('div', {
