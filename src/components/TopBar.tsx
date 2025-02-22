@@ -58,33 +58,35 @@ const TopBar: React.FC<TopBarProps> = () => {
           <UserName>{companyName}</UserName>
         </UserDetails>
       </UserInfo>
-      <LanguageSelector onClick={toggleDropdown} ref={dropdownRef}>
+      <RightContent>
         {(remainingSub !== undefined) && <SubscriptionInfo>
           <NumberInfo>{remainingSub}</NumberInfo>
           <TextInfo>{translate(locale, TranslationKeysEnum.DAYS)}</TextInfo>
         </SubscriptionInfo>}
-        <LanguageFlag
-          src={flagPaths.find(flag => flag.locale === locale)?.path}
-          alt="Current language flag"
-        />
-        <DropdownIcon
-          src="/images/arrowDown.png"
-          alt="Dropdown icon"
-          isOpen={isDropdownOpen}
-        />
-        {isDropdownOpen && (
-          <DropdownMenu>
-            {flagPaths
-              .filter(flag => flag.locale !== locale)
-              .map(flag => (
-                <DropdownOption key={flag.locale} onMouseDown={() => handleLocaleChange(flag.locale as ILocale)}>
-                  <LanguageFlag src={flag.path} alt={`${flag.locale} flag`} />
-                </DropdownOption>
-              ))
-            }
-          </DropdownMenu>
-        )}
-      </LanguageSelector>
+        <LanguageSelector onClick={toggleDropdown} ref={dropdownRef}>
+          <LanguageFlag
+            src={flagPaths.find(flag => flag.locale === locale)?.path}
+            alt="Current language flag"
+          />
+          <DropdownIcon
+            src="/images/arrowDown.png"
+            alt="Dropdown icon"
+            isOpen={isDropdownOpen}
+          />
+          {isDropdownOpen && (
+            <DropdownMenu>
+              {flagPaths
+                .filter(flag => flag.locale !== locale)
+                .map(flag => (
+                  <DropdownOption key={flag.locale} onMouseDown={() => handleLocaleChange(flag.locale as ILocale)}>
+                    <LanguageFlag src={flag.path} alt={`${flag.locale} flag`} />
+                  </DropdownOption>
+                ))
+              }
+            </DropdownMenu>
+          )}
+        </LanguageSelector>
+      </RightContent>
     </TopBarWrapper>
   );
 };
@@ -103,6 +105,14 @@ const TopBarWrapper = styled('header', {
   fontFamily: '$primary',
   position: 'relative',
 });
+
+const RightContent = styled('div', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '$xs',
+  position: 'relative',
+});
+
 
 const UserInfo = styled('div', {
   display: 'flex',
