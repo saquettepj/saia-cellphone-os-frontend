@@ -283,7 +283,7 @@ export const en = {
   [TranslationKeysEnum.CLEAR_SELECTION]: 'Clear Selection',
   [TranslationKeysEnum.ORDER_NUMBER]: "Order Number",
   [TranslationKeysEnum.STATUS]: "Status",
-  [TranslationKeysEnum.HAS_REPORT]: "Has Report",
+  [TranslationKeysEnum.HAS_REPORT]: "Report",
   [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Unassigned technical responsible works",
   [TranslationKeysEnum.REPORT]: "Report",
   [TranslationKeysEnum.TECHNICAL_REPORT]: "Technical Report",

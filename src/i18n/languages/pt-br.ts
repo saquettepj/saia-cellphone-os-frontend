@@ -269,7 +269,7 @@ export const ptBR = {
   [TranslationKeysEnum.CLEAR_SELECTION]: 'Limpar seleção',
   [TranslationKeysEnum.ORDER_NUMBER]: "Número do Pedido",
   [TranslationKeysEnum.STATUS]: "Status",
-  [TranslationKeysEnum.HAS_REPORT]: "Possui Relatório",
+  [TranslationKeysEnum.HAS_REPORT]: "Relatório",
   [TranslationKeysEnum.UNASSIGNED_TECHNICAL_RESPONSIBLE_WORKS]: "Trabalhos sem responsável técnico",
   [TranslationKeysEnum.REPORT]: "Relatório",
   [TranslationKeysEnum.TECHNICAL_REPORT]: "Relatório técnico",
