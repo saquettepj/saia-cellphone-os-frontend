@@ -92,14 +92,12 @@ const PrintOrderButton: React.FC<PrintOrderButtonProps> = ({ companyData, extern
         }
       }
       
-      const printWindow = window.open(``, `${translate(locale, TranslationKeysEnum.ORDER)}_${orderData.number}_${translate(locale, TranslationKeysEnum.PRINT_PANEL)}`);
+      const printWindow = window.open(``, `_blank`);
   
       if (printWindow) {
         printWindow.document.open();
         printWindow.document.write(fullHtmlContent);
-        printWindow.document.close();
         printWindow.print();
-        printWindow.close();
       }
     }
   };
