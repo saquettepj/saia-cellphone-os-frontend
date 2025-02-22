@@ -392,7 +392,7 @@ export const ptBR = {
 
   // Page - Login
   [TranslationKeysEnum.LOGIN_TITLE]: "Entrar na Conta",
-  [TranslationKeysEnum.LOGIN_DESCRIPTION]: "Por favor, insira seu e-mail e senha para continuar",
+  [TranslationKeysEnum.LOGIN_DESCRIPTION]: "Por favor, insira seu CNPJ e senha para continuar",
   [TranslationKeysEnum.CNPJ]: "CNPJ",
   [TranslationKeysEnum.EMAIL_LABEL]: "Endereço de e-mail",
   [TranslationKeysEnum.PASSWORD_LABEL]: "Senha",
