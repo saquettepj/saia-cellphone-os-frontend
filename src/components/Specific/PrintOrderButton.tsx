@@ -97,9 +97,7 @@ const PrintOrderButton: React.FC<PrintOrderButtonProps> = ({ companyData, extern
       if (printWindow) {
         printWindow.document.open();
         printWindow.document.write(fullHtmlContent);
-        setTimeout(() => {
-          printWindow.print();
-        }, 500);
+        printWindow.print();
       }
     }
   };
