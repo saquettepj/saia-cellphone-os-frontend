@@ -356,7 +356,10 @@ const ContentWrapper = styled("div", {
   padding: "$sm",
   borderRadius: "$lg",
   backgroundColor: "$background",
-  overflowX: 'scroll',
+
+  '@media (max-width: 768px)': {
+    overflowX: 'scroll',
+  },
 });
 
 const Row = styled("div", {
