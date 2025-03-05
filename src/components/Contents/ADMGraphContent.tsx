@@ -199,7 +199,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
         <BigCardWrapper>
           <BigCardContent>
             <CardTitle>{translate(locale, TranslationKeysEnum.COMPANIES_LOCATION)}</CardTitle>
-            <CardGraph>
+            <CardGraph scaleDown={isMobile}>
               <Chart
                 chartType="GeoChart"
                 height={'100%'}
@@ -212,7 +212,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
         <HorizontalCardWrapper>
           <CardContent>
             <CardTitle>{translate(locale, TranslationKeysEnum.PLAN_TYPES)}</CardTitle>
-            <CardGraph scaleUp>
+            <CardGraph scaleUp={!isMobile}>
               <Chart
                   chartType="PieChart"
                   data={countCompaniesByPayType(companiesData)}
@@ -236,7 +236,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
           </CardContent>
           <CardContent>
             <CardTitle>{translate(locale, TranslationKeysEnum.PLANS_WITH_NFCE)}</CardTitle>
-            <CardGraph scaleUp>
+            <CardGraph scaleUp={!isMobile}>
               <Chart
                   chartType="PieChart"
                   data={countCompaniesWithNfePlan(companiesData)}
