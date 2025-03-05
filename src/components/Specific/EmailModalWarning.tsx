@@ -107,6 +107,7 @@ const StyledEmailModalWarning = styled('div', {
 
   '@media (max-width: 768px)': {
     flexDirection: 'column',
+    justifyContent: 'center',
     height: '250px',
     width: '400px',
     marginLeft: 'calc(50% - 200px)',
@@ -124,6 +125,7 @@ const ScaleDownWrapper = styled('div', {
 
   '@media (max-width: 768px)': {
     width: '100%',
+    marginRight: '0',
     transform: 'scale(1)',
   },
 });

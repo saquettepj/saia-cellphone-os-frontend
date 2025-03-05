@@ -176,6 +176,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const ContentTitle = styled('h2', {
@@ -184,6 +188,10 @@ const ContentTitle = styled('h2', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+  },
 })
 
 const Content = styled('div', {
@@ -195,7 +203,12 @@ const Content = styled('div', {
   padding: "$xl",
   boxShadow: "$slim",
   borderRadius: "$lg",
-  backgroundColor: '$background'
+  backgroundColor: '$background',
+
+  '@media (max-width: 768px)': {
+    maxWidth: '100%',
+    minWidth: '100%',
+  },
 })
 
 export default ADMSettingsContent

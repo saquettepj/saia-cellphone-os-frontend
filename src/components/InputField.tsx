@@ -308,6 +308,10 @@ const InputLabel = styled('label', {
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$md',
+  },
 });
 
 const LabelButtonIcon = styled('img', {
@@ -368,6 +372,10 @@ const StyledInput = styled('input', {
       }
     }
   },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const Symbol = styled('span', {
@@ -377,6 +385,10 @@ const Symbol = styled('span', {
   pointerEvents: 'none',
   fontSize: '$md',
   fontWeight: 600,
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const StyledTextArea = styled('textarea', {
@@ -408,10 +420,15 @@ const StyledTextArea = styled('textarea', {
       },
     },
   },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const LinkedLabel = styled('a', {
   float: 'right',
+  fontSize: '$md',
   right: '10px',
   transform: 'translateY(-50%)',
   color: '$linkColor',
@@ -421,6 +438,10 @@ const LinkedLabel = styled('a', {
   textDecoration: 'none',
   '&:hover': {
     textDecoration: 'underline',
+  },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
   },
 });
 

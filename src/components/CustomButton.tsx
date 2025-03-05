@@ -51,7 +51,7 @@ const StyledButton = styled('button', {
   letterSpacing: '-0.07px',
   padding: '$md $xxl',
   fontWeight: 700,
-  fontSize: '20px',
+  fontSize: '$lg',
   fontFamily: '$primary',
   border: 'none',
   cursor: 'pointer',
@@ -127,6 +127,10 @@ const StyledButton = styled('button', {
         },
       },
     },
+  },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$md',
   },
 })
 

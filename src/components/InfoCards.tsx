@@ -58,6 +58,7 @@ const CardWrapper = styled('div', {
 
   '@media (max-width: 768px)': {
     width: '100%',
+    padding: '$md $md $lg $md',
   },
 });
 
@@ -86,6 +87,10 @@ const CardValue = styled('span', {
   letterSpacing: '1px',
   color: '$textPrimary',
   marginTop: '$lg',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const CardIcon = styled('img', {

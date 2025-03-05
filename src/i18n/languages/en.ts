@@ -404,7 +404,7 @@ export const en = {
 
   // Page - Login
   [TranslationKeysEnum.LOGIN_TITLE]: "Login to Account",
-  [TranslationKeysEnum.LOGIN_DESCRIPTION]: "Please enter your email and password to continue",
+  [TranslationKeysEnum.LOGIN_DESCRIPTION]: "Please enter your CNPJ and password to continue",
   [TranslationKeysEnum.CNPJ]: "CNPJ",
   [TranslationKeysEnum.EMAIL_LABEL]: "Email address",
   [TranslationKeysEnum.PASSWORD_LABEL]: "Password",

@@ -16,17 +16,6 @@ interface ADMPageProps {}
 const ADMPage: React.FC<ADMPageProps> = () => {
   const { locale } = useLocale();
   const [content, setContent] = useState<React.ReactNode>(<ADMDashboardContent />);
-  const [isMobile, setIsMobile] = useState(false);
-  
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth <= 480);
-    };
-
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
   
   const sidebarItems = [
     { 
@@ -58,13 +47,13 @@ const ADMPage: React.FC<ADMPageProps> = () => {
 
   return (
     <ADMPageWrapper>
-      {!isMobile && <Sidebar items={sidebarItems}/>}
+      <Sidebar items={sidebarItems}/>
       <MainWrapper>
         <TopBar />
         <ContentFadeWrapper>
           <TopFade/>
           <ContentArea>
-            {!isMobile ? content : <ADMTokenContent />}
+            {content}
           </ContentArea>
           <BottomFade/>
         </ContentFadeWrapper>
@@ -81,6 +70,10 @@ const ADMPageWrapper = styled('div', {
   overflow: 'hidden',
   display: 'flex',
   gap: '$lg',
+
+  '@media (max-width: 768px)': {
+    gap: '$sm',
+  },
 })
 
 const MainWrapper = styled('main', {

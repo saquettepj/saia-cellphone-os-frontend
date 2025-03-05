@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { styled } from '@/styles';
 import { keyframes } from '@/styles';
 import ReactDOM from 'react-dom';
@@ -28,6 +28,18 @@ const FormContainer: React.FC<FormContainerProps> = ({
   goBack,
   resetDataFunction,
 }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
   const handlerGoBack = (e: React.MouseEvent) => {
     e.stopPropagation();
 
@@ -60,7 +72,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
         </CloseButton>
       )}
       <FormTitle>{title}</FormTitle>
-      {description && <FormDescription><OverFlowTextView value={description} maxLength={65} size='xl' fontSize='xl'></OverFlowTextView></FormDescription>}
+      {description && <FormDescription><OverFlowTextView value={description} maxLength={65} size='xl' fontSize={isMobile ? 'lg' : 'xl'}></OverFlowTextView></FormDescription>}
       
       <ContentFadeWrapper>
         {hasContentFade && <TopFade />}
@@ -211,6 +223,10 @@ const FormTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
   fontFamily: '$primary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const FormDescription = styled('span', {

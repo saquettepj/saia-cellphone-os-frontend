@@ -161,6 +161,10 @@ const InputLabel = styled('label', {
   fontWeight: 600,
   fontSize: '$lg',
   fontFamily: '$primary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$md',
+  },
 })
 
 const InputRow = styled('div', {
@@ -191,6 +195,10 @@ const SelectBox = styled('div', {
       },
     },
   },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const SelectText = styled('span', {
@@ -208,6 +216,10 @@ const SearchInput = styled('input', {
   color: '$textPrimary',
   fontSize: '$md',
   fontFamily: '$primary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const ArrowIcon = styled('img', {
@@ -241,6 +253,7 @@ const DropdownBox = styled('div', {
 const DropdownItem = styled('div', {
   padding: '$md $lg',
   color: '$textPrimary',
+  textAlign: 'left',
   cursor: 'pointer',
   '&:hover': {
     backgroundColor: '$primaryColorLight',

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { styled } from '@/styles'
 import ErrorText from './ErrorText'
 import TextWithTextLink from './TextWithTextLink'
@@ -35,6 +35,18 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
   marginTop = 'xl',
   disabled = false
 }) => {
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
   const handleLabelClick = (e: React.MouseEvent<HTMLLabelElement>) => {
     e.preventDefault();
     
@@ -62,7 +74,7 @@ const CheckboxWithLabel: React.FC<CheckboxWithLabelProps> = ({
             onClick={!disabled ? handleLabelClick : undefined}
             disabled={disabled}
           >
-            <OverFlowTextView value={label} maxLength={30} size='md'/>
+            <OverFlowTextView value={label} maxLength={30} size={'md'} fontSize={isMobile ? 'sm' : 'md'}/>
           </CheckboxLabel>
         )}
         {linkLabel && linkText && onLinkClick && (
@@ -81,7 +93,6 @@ const CheckboxWithLabelWrapper = styled('div', {
   color: '$textPrimary',
   letterSpacing: '-0.06px',
   fontWeight: 600,
-  fontSize: '$lg',
   fontFamily: '$primary',
   alignSelf: 'center',
 
@@ -143,7 +154,7 @@ const CheckboxInput = styled('input', {
     height: '14px',
     backgroundImage: 'url("/images/checkWhite.png")',
     backgroundSize: 'contain',
-    backgroundRepeat: 'no-repeat'
+    backgroundRepeat: 'no-repeat',
   },
   variants: {
     disabled: {

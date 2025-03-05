@@ -34,6 +34,11 @@ const Text = styled('span', {
   fontFamily: '$primary',
   fontWeight: 600,
   flexGrow: 1,
+  fontSize: '$md',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 })
 
 const Link = styled('a', {
@@ -43,6 +48,11 @@ const Link = styled('a', {
   fontWeight: 700,
   flexGrow: 1,
   cursor: 'pointer',
+  fontSize: '$md',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 })
 
 export default TextWithTextLink

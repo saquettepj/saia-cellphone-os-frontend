@@ -21,6 +21,17 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
   const [pixelRatio, setPixelRatio] = useState(window.devicePixelRatio);
 
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   const loadGraphsData = async () => {
     setIsLoaded(false)
@@ -246,6 +257,12 @@ const ContentArea = styled('div', {
   flexDirection: 'column',
   height: '100%',
   minHeight: '700px',
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+    height: 'unset',
+    minHeight: 'unset',
+  },
 })
 
 const DashboardTitle = styled('h1', {
@@ -254,6 +271,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const BigCardWrapper = styled('div', {
@@ -261,7 +282,12 @@ const BigCardWrapper = styled('div', {
   marginTop: '$xl',
   width: '100%',
   height: '55%',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+    height: 'unset',
+  },
 });
 
 const BigCardContent = styled('div', {
@@ -275,6 +301,11 @@ const BigCardContent = styled('div', {
   height: '100%',
   minHeight: '400px',
   overflow: 'hidden',
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+    minHeight: 'unset',
+  },
 });
 
 const HorizontalCardWrapper = styled('div', {
@@ -289,6 +320,11 @@ const HorizontalCardWrapper = styled('div', {
   height: '45%',
   minHeight: '300px',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+    height: 'unset', 
+  },
 });
 
 const CardContent = styled('div', {
@@ -309,6 +345,10 @@ const CardTitle = styled('h2', {
   fontSize: '$xxl',
   fontWeight: 600,
   color: '$textPrimary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const CardGraph = styled('div', {

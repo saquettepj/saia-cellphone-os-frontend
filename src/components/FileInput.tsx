@@ -102,6 +102,10 @@ const FileInputLabel = styled("label", {
   fontWeight: 600,
   fontSize: "$lg",
   fontFamily: "$primary",
+
+  '@media (max-width: 768px)': {
+    fontSize: '$md',
+  },
 });
 
 const FileInputRow = styled("div", {
@@ -138,6 +142,10 @@ const FileDisplay = styled("div", {
         borderColor: "$error",
       },
     },
+  },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
   },
 });
 
