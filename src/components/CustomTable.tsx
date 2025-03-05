@@ -376,6 +376,7 @@ const SearchBar = styled('div', {
 
   '@media (max-width: 768px)': {
     width: '180px',
+    marginLeft: '$md',
   },
 });
 
