@@ -35,6 +35,18 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
   const [productName, setProductName] = useState('');
   const [serviceName, setServiceName] = useState('');
 
+  const [isMobile, setIsMobile] = useState(false);
+    
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
   const loadGraphsData = async () => {
     setIsLoaded(false)
     if (company?.id) {
@@ -439,7 +451,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
               <MediumWrapper>
                   <InputField
                     marginOff
-                    placeholder={translate(locale, TranslationKeysEnum.SEARCH_PRODUCT_NAME)}
+                    placeholder={isMobile ? translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER) : translate(locale, TranslationKeysEnum.SEARCH_PRODUCT_NAME)}
                     value={productName} 
                     onChange={setProductName}
                   />
@@ -463,7 +475,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                   chartPackages={["corechart", "controls"]}
                   render={({ renderControl, renderChart }) => (
                     <div style={{ display: "flex", height: "100%", flexDirection: "column" }}>
-                      <div style={{ display: "flex", scale: "1.2", padding: "0 10%", justifyContent: 'space-between', marginBottom: "25px", marginTop: "10px", marginRight: "20%", fontSize: theme.fontSizes.lg.toString(), fontFamily: theme.fonts.primary.toString() }}>{renderControl(() => true)}</div>
+                      <div style={{ display: "flex", scale: "1.2", padding: "0 10%", justifyContent: 'space-between', marginBottom: "25px", marginTop: "10px", marginRight: "20%", fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(), fontFamily: theme.fonts.primary.toString() }}>{renderControl(() => true)}</div>
                       <div>{renderChart()}</div>
                     </div>
                   )}
@@ -479,7 +491,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
               <MediumWrapper>
                 <InputField
                   marginOff
-                  placeholder={translate(locale, TranslationKeysEnum.SEARCH_SERVICE_NAME)}
+                  placeholder={isMobile ? translate(locale, TranslationKeysEnum.SEARCH_PLACEHOLDER) : translate(locale, TranslationKeysEnum.SEARCH_SERVICE_NAME)}
                   value={serviceName} 
                   onChange={setServiceName}
                 />
@@ -503,7 +515,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                   chartPackages={["corechart", "controls"]}
                   render={({ renderControl, renderChart }) => (
                     <div style={{ display: "flex", height: "100%", flexDirection: "column" }}>
-                      <div style={{ display: "flex", scale: "1.2", padding: "0 10%", justifyContent: 'space-between', marginBottom: "25px", marginTop: "10px", marginRight: "20%", fontSize: theme.fontSizes.lg.toString(), fontFamily: theme.fonts.primary.toString() }}>{renderControl(() => true)}</div>
+                      <div style={{ display: "flex", scale: "1.2", padding: "0 10%", justifyContent: 'space-between', marginBottom: "25px", marginTop: "10px", marginRight: "20%", fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(), fontFamily: theme.fonts.primary.toString() }}>{renderControl(() => true)}</div>
                       <div>{renderChart()}</div>
                     </div>
                   )}
@@ -550,7 +562,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -601,7 +613,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -663,7 +675,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -725,7 +737,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -792,7 +804,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -844,7 +856,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
                           marginBottom: "25px",
                           marginTop: "10px",
                           marginRight: "20%",
-                          fontSize: theme.fontSizes.lg.toString(),
+                          fontSize: isMobile ? theme.fontSizes.md.toString() : theme.fontSizes.lg.toString(),
                           fontFamily: theme.fonts.primary.toString(),
                         }}
                       >
@@ -867,6 +879,10 @@ const ContentArea = styled('div', {
   flexDirection: 'column',
   height: '100%',
   minHeight: '700px',
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+  },
 })
 
 const DashboardTitle = styled('h1', {
@@ -875,6 +891,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const BigCardWrapper = styled('div', {
@@ -911,7 +931,11 @@ const CardTitle = styled('h2', {
         alignSelf: 'start',
       }
     }
-  }
+  },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const CardGraph = styled('div', {
@@ -958,7 +982,11 @@ const MediumWrapper = styled('div', {
   alignItems: 'center',
   justifySelf: 'end', 
   width: '270px',
-  marginRight: '$xxl'
+  marginRight: '$xxl',
+
+  '@media (max-width: 768px)': {
+    width: '160px',
+  },
 });
 
 const NotFoundWrapper = styled('span', {

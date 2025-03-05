@@ -245,6 +245,10 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
 const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+  },
 })
 
 const DashboardTitle = styled('h1', {
@@ -253,6 +257,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const FilterBox = styled('section', {
@@ -275,6 +283,11 @@ const FilterBox = styled('section', {
       }
     },
   },
+
+  '@media (max-width: 768px)': {
+    width: '400px',
+    marginTop: '$xl',
+  },
 });
 
 const FilterIcon = styled("img", {
@@ -283,6 +296,11 @@ const FilterIcon = styled("img", {
   width: "33px",
   height: "33px",
   pointerEvents: "all",
+
+  '@media (max-width: 768px)': {
+    width: "25px",
+    height: "25px",
+  },
 });
 
 export default TechnicianDashboardContent

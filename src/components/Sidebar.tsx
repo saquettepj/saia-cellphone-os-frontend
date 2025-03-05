@@ -12,6 +12,18 @@ const Sidebar: React.FC<SidebarProps> = ({ items }) => {
 
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+      setIsSidebarVisible(false)
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   useEffect(() => {
     setIsLoaded(true);
@@ -30,12 +42,12 @@ const Sidebar: React.FC<SidebarProps> = ({ items }) => {
 
   return (
     <SidebarWrapper isVisible={isSidebarVisible}>
-      <ToggleButton onClick={toggleSidebar}>
+      {!isMobile && <ToggleButton onClick={toggleSidebar}>
         <ToggleIcon isOpen={isSidebarVisible}
           src={'/images/arrowDown.png'}
           alt={'show sidebar button'}
         />
-      </ToggleButton>
+      </ToggleButton>}
       <Logo>
         {isSidebarVisible && <>Saia<span>SystemOS</span></>}
       </Logo>
@@ -68,6 +80,10 @@ const SidebarWrapper = styled('aside', {
       true: { width: '190px' },
       false: { width: '65px' },
     },
+  },
+
+  '@media (max-width: 768px)': {
+    maxWidth: '50px',
   },
 });
 

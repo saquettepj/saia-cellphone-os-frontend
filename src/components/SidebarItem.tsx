@@ -42,6 +42,11 @@ const ItemWrapper = styled('div', {
   '&:nth-last-child(3)': {
     marginTop: 'auto',
   },
+
+  '@media (max-width: 768px)': {
+    width: '10px',
+    padding: '13px 25px',
+  },
 });
 
 const Icon = styled('img', {
@@ -60,6 +65,12 @@ const Icon = styled('img', {
         filter: 'none',
       },
     },
+  },
+
+  '@media (max-width: 768px)': {
+    width: '20px',
+    height: '20px',
+    marginLeft: '-8px',
   },
 });
 

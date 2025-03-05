@@ -252,6 +252,10 @@ const InvoiceContent: React.FC<InvoiceContentProps> = () => {
 const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+  },
 })
 
 const DashboardTitle = styled('h1', {
@@ -260,6 +264,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const LoadingWrapper = styled('div', {

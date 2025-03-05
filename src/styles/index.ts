@@ -46,6 +46,7 @@ export const {
       lg: '20px',
       xl: '24px',
       xxl: '40px',
+      xxxl: '55px',
       ul: '100px',
     },
     radii: {

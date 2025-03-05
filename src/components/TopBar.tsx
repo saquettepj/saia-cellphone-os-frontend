@@ -13,9 +13,20 @@ const TopBar: React.FC<TopBarProps> = () => {
   const [companyName, setCompanyName] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
   
   const { company } = useCompany();
   const { locale, setLocale } = useLocale();
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   useEffect(() => {
     setCompanyName(company?.name || '');
@@ -52,6 +63,10 @@ const TopBar: React.FC<TopBarProps> = () => {
 
   return (
     <TopBarWrapper>
+      {isMobile && (remainingSub !== undefined) && <SubscriptionInfo>
+        <NumberInfo>{remainingSub}</NumberInfo>
+        <TextInfo>{translate(locale, TranslationKeysEnum.DAYS)}</TextInfo>
+      </SubscriptionInfo>}
       <UserInfo>
         <UserAvatar src="/images/userIcon.png" alt="User avatar" />
         <UserDetails>
@@ -104,6 +119,11 @@ const TopBarWrapper = styled('header', {
   padding: '$md $lg',
   fontFamily: '$primary',
   position: 'relative',
+
+  '@media (max-width: 768px)': {
+    maxHeight: '0',
+    padding: '0',
+  },
 });
 
 const RightContent = styled('div', {
@@ -111,6 +131,10 @@ const RightContent = styled('div', {
   alignItems: 'center',
   gap: '$xs',
   position: 'relative',
+
+  '@media (max-width: 768px)': {
+    display: 'none',
+  },
 });
 
 
@@ -118,6 +142,10 @@ const UserInfo = styled('div', {
   display: 'flex',
   alignItems: 'center',
   gap: '$sm',
+
+  '@media (max-width: 768px)': {
+    display: 'none',
+  },
 });
 
 const UserAvatar = styled('img', {
@@ -177,11 +205,20 @@ const SubscriptionInfo = styled('div', {
   left: '-70px',
   zIndex: 2,
   opacity: 0.3,
+
+  '@media (max-width: 768px)': {
+    top: '15px',
+    left: '-42px',
+  },
 });
 
 const NumberInfo = styled('div', {
   fontFamily: '$primary',
   fontSize: '$lg',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const TextInfo = styled('div', {

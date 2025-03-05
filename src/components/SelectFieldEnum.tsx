@@ -196,6 +196,7 @@ const SelectBox = styled('div', {
 const SelectText = styled('span', {
   flexGrow: 0,
   width: '100%',
+  textAlign: 'left',
 });
 
 const SearchInput = styled('input', {

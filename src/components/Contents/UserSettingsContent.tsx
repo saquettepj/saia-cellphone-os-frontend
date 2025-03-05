@@ -515,6 +515,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const ContentTitle = styled('h2', {
@@ -523,6 +527,10 @@ const ContentTitle = styled('h2', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+  },
 })
 
 const Content = styled('div', {
@@ -535,7 +543,12 @@ const Content = styled('div', {
   boxShadow: "$slim",
   borderRadius: "$lg",
   backgroundColor: '$background',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` 
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+
+  '@media (max-width: 768px)': {
+    maxWidth: '100%',
+    minWidth: '100%',
+  },
 })
 
 export default UserSettingsContent

@@ -31,6 +31,17 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
   const [companyData, setCompanyData] = useState<ICompany>();
+  const [isMobile, setIsMobile] = useState(false);
+    
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   const loadCompanyData = async () => {
     setIsLoaded(false);
@@ -187,15 +198,15 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
         <ContentArea>
           <DashboardTitle>{translate(locale, TranslationKeysEnum.LIST_PANEL)}</DashboardTitle>
           <Content>
-            <GridContentWrapper columnQuantity={2}>
+            <GridContentWrapper columnQuantity={isMobile ? 1 : 2}>
               {lists.map((list, index) => (
                 <CheckListContent key={index} error={listErrors.some((error) => error?.name || error?.input)}>
 
                   {(editIndex === null) && (deleteIndex === null) && <FavoriteImageWrapper onMouseDown={() => handleEditPin(index)} isFavorite={!!list?.pin}>
-                    <FavoriteImage src={"/images/heartIcon.png"} alt="Remove item" />
+                    <FavoriteImage src={"/images/heartIcon.png"} alt="Favorite item" />
                   </FavoriteImageWrapper>}
                   {(editIndex === null) && (deleteIndex === null)  && <AddImageWrapper onMouseDown={(editIndex === null) ? () => setEditIndex(index) : () => {}} isEditing={!(editIndex === null)}>
-                    <AddImage src={"/images/editIcon.png"} alt="Edit" />
+                    <AddImage src={"/images/editIcon.png"} alt="Edit item" />
                   </AddImageWrapper>}
                   {(editIndex === null) && (deleteIndex === null) && <RemoveImageWrapper onMouseDown={() => setDeleteIndex(index)}>
                     <RemoveImage src={"/images/trashRedIcon.png"} alt="Remove item" />
@@ -231,7 +242,7 @@ const AttendantListsContent: React.FC<AttendantListsContentProps> = () => {
                     )}
 
                     <CheckList>
-                      <GridContentWrapper columnQuantity={2}>
+                      <GridContentWrapper columnQuantity={isMobile ? 1 : 2}>
                         {list.input.map((input, inputIndex) =>
                           editIndex === index ? (
                             <InputFieldWithButtonWrapper>
@@ -325,6 +336,10 @@ const ContentArea = styled("div", {
   display: "flex",
   flexDirection: "column",
   fontFamily: "$primary",
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+  },
 });
 
 const DashboardTitle = styled("h1", {
@@ -333,6 +348,10 @@ const DashboardTitle = styled("h1", {
   fontFamily: "$primary",
   fontWeight: 700,
   fontSize: "$xxl",
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const MarginWrapper = styled("div", {
@@ -344,7 +363,12 @@ const Content = styled("div", {
   maxWidth: "600px",
   flexDirection: "column",
   marginTop: "$xl",
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+
+  '@media (max-width: 768px)': {
+    maxWidth: "400px",
+    marginTop: "$lg",
+  },
 });
 
 const CheckListContent = styled("div", {
@@ -370,6 +394,10 @@ const CheckListContent = styled("div", {
         borderColor: '$error',
       },
     },
+  },
+
+  '@media (max-width: 768px)': {
+    minWidth: "350px",
   },
 });
 
@@ -528,7 +556,7 @@ const RemoveInputIcon = styled("img", {
         },
       }
     }
-  }
+  },
 });
 
 const AddInputIcon = styled("img", {
@@ -573,6 +601,10 @@ const DeleteConfirmationWrapper = styled("div", {
   alignItems: "center",
   justifyItems: "center",
   gap: "$md",
+  
+  '@media (max-width: 768px)': {
+    scale: 0.8,
+  },
 });
 
 const ErrorWrapper = styled("div", {

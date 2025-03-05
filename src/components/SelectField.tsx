@@ -243,6 +243,12 @@ const LabelButtonIcon = styled('img', {
   '&:not(:hover)': {
     animation: `${animations.scaleDown} 0.3s forwards`,
   },
+
+  '@media (max-width: 768px)': {
+    marginTop: '-5px',
+    width: '25px',
+    height: '25px',
+  },
 });
 
 const InputButtonIcon = styled('img', {
@@ -260,6 +266,11 @@ const InputButtonIcon = styled('img', {
   },
   '&:not(:hover)': {
     animation: `${animations.scaleDown} 0.3s forwards`,
+  },
+
+  '@media (max-width: 768px)': {
+    width: '25px',
+    height: '25px',
   },
 });
 

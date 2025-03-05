@@ -115,6 +115,10 @@ const DashboardTitle = styled('h1', {
   letterSpacing: '-0.11px',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const Content = styled('div', {
@@ -128,6 +132,10 @@ const Content = styled('div', {
   borderRadius: '$lg',
   backgroundColor: '$background',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
+
+  '@media (max-width: 768px)': {
+    minWidth: '100%',
+  },
 });
 
 const Section = styled('div', {

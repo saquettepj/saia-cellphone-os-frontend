@@ -45,6 +45,10 @@ const ButtonCardsWrapper = styled('section', {
   display: 'flex',
   gap: '$lg',
   marginTop: '$xl',
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+  },
 });
 
 const CardWrapper = styled('div', {
@@ -72,15 +76,17 @@ const CardWrapper = styled('div', {
       },
     },
   },
-  '@media (max-width: 1300px)': {
-    flexDirection: 'column',
+
+  '@media (max-width: 768px)': {
+    width: '100%',
+    padding: '$sm $lg $sm $lg',
   },
 });
 
 const CardContent = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-  '@media (max-width: 1300px)': {
+  '@media (max-width: 768px)': {
     alignItems: 'center',
     justifyContent: 'center',
     textAlign: 'center',
@@ -94,8 +100,10 @@ const CardTitle = styled('h2', {
   marginTop: '$md',
   fontWeight: 600,
   color: '$textPrimary',
-  '@media (max-width: 1300px)': {
-    padding: '0px'
+  '@media (max-width: 768px)': {
+    padding: '0',
+    marginTop: '0',
+    fontSize: '$sm',
   },
 });
 
@@ -104,12 +112,11 @@ const CardIcon = styled('img', {
   height: '60px',
   objectFit: 'contain',
   marginLeft: '$sm',
-  '@media (max-width: 1300px)': {
-    marginTop: '$md',
-    width: '30px',
+  '@media (max-width: 768px)': {
+    marginTop: '0',
     height: '30px',
     alignSelf: 'center',
-    marginLeft: '0px'
+    marginLeft: '0'
   },
 });
 

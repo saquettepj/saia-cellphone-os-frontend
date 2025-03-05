@@ -356,6 +356,7 @@ const ContentWrapper = styled("div", {
   padding: "$sm",
   borderRadius: "$lg",
   backgroundColor: "$background",
+  overflowX: 'scroll',
 });
 
 const Row = styled("div", {
@@ -365,6 +366,10 @@ const Row = styled("div", {
   gap: "$md",
   padding: "$sm",
   borderRadius: "$sm",
+
+  '@media (max-width: 768px)': {
+    width: '1300px',
+  },
 });
 
 const RowInputs = styled("div", {

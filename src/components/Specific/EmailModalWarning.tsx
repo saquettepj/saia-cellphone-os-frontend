@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { styled } from '@/styles';
 import { animations } from '@/styles/animations';
 import { useLocale } from '../Contexts/LocaleContext';
@@ -21,6 +21,17 @@ const EmailModalWarning: React.FC<EmailModalWarningProps> = ({}) => {
   
   const [emailConfirmationFormData, setEmailConfirmationFormData] = useState<EmailConfirmationValidatorData>({emailConfirmationCode: 0})
   const [emailConfirmationFormErrors, setEmailConfirmationFormErrors] = useState<{ [key in keyof EmailConfirmationValidatorData]?: string }>({})
+  const [isMobile, setIsMobile] = useState(false);
+    
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
 
   const handleEmailConfirmationFormData = (field: keyof EmailConfirmationValidatorData) => (value: number) => {
     setEmailConfirmationFormData((prevData) => ({ ...prevData, [field]: value}));
@@ -68,7 +79,7 @@ const EmailModalWarning: React.FC<EmailModalWarningProps> = ({}) => {
         noMessageError
       />
       <ScaleDownWrapper>
-        <CustomButton marginOff size='sm' text={translate(locale, TranslationKeysEnum.CONFIRM)} onClick={handleEmailConfirmationSubmit}/>
+        <CustomButton marginOff size={isMobile ? 'max' : 'sm'} text={translate(locale, TranslationKeysEnum.CONFIRM)} onClick={handleEmailConfirmationSubmit}/>
       </ScaleDownWrapper>
     </StyledEmailModalWarning>
   );
@@ -93,6 +104,14 @@ const StyledEmailModalWarning = styled('div', {
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
   zIndex: 9999,
   pointerEvents: 'auto',
+
+  '@media (max-width: 768px)': {
+    flexDirection: 'column',
+    height: '250px',
+    width: '400px',
+    marginLeft: 'calc(50% - 200px)',
+    padding: '$xxl $xl',
+  },
 });
 
 const ScaleDownWrapper = styled('div', {
@@ -101,7 +120,12 @@ const ScaleDownWrapper = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   transform: 'scale(0.9)',
-  marginRight: '$md'
+  marginRight: '$md',
+
+  '@media (max-width: 768px)': {
+    width: '100%',
+    transform: 'scale(1)',
+  },
 });
 
 const CloseButton = styled('button', {
@@ -132,6 +156,11 @@ const FormTitle = styled('h1', {
   fontWeight: 600,
   fontSize: '$xl',
   fontFamily: '$primary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$lg',
+    whiteSpace: 'unset',
+  },
 });
 
 export default EmailModalWarning;

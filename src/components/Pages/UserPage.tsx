@@ -28,7 +28,7 @@ const UserPage: React.FC<UserPageProps> = () => {
 
   useEffect(() => {
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 480);
     };
 
     checkScreenSize();
@@ -126,6 +126,10 @@ const UserPageWrapper = styled('div', {
   overflow: 'hidden',
   display: 'flex',
   gap: '$lg',
+
+  '@media (max-width: 768px)': {
+    gap: '4px',
+  },
 })
 
 const MainWrapper = styled('main', {
@@ -133,7 +137,11 @@ const MainWrapper = styled('main', {
   display: 'flex',
   width: '100%',
   flexDirection: 'column',
-  marginRight: '$xl'
+  marginRight: '$xl',
+
+  '@media (max-width: 768px)': {
+    marginRight: '0'
+  },
 })
 
 const ContentArea = styled('div', {

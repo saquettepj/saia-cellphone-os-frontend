@@ -293,6 +293,7 @@ const TableWrapper = styled('section', {
   padding: '$xl $lg $xxl $xl',
   opacity: 1,
   transition: 'opacity 0.4s ease-in-out, transform 0.4s ease-in-out',
+  overflowX: 'scroll',
   variants: {
     isVisible: {
       true: { 
@@ -302,8 +303,7 @@ const TableWrapper = styled('section', {
   },
 
   '@media (max-width: 768px)': {
-    padding: '$md',
-    marginTop: '$lg',
+    padding: '$lg $md $xl $lg',
   },
 });
 
@@ -324,6 +324,10 @@ const AddIcon = styled('img', {
   },
   '&:not(:hover)': {
     animation: `${animations.scaleDown} 0.3s forwards`,
+  },
+
+  '@media (max-width: 768px)': {
+    marginTop: '0',
   },
 });
 
@@ -349,6 +353,10 @@ const Title = styled('h2', {
   fontSize: '$xxl',
   fontWeight: 700,
   color: '$textPrimary',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 });
 
 const SearchBar = styled('div', {
@@ -367,7 +375,7 @@ const SearchBar = styled('div', {
   },
 
   '@media (max-width: 768px)': {
-    display: 'none',
+    width: '180px',
   },
 });
 
@@ -386,24 +394,20 @@ const SearchInput = styled('input', {
   '&::placeholder': {
     color: '$mutedText',
   },
+
+  '@media (max-width: 768px)': {
+    fontSize: '$sm',
+  },
 });
 
 const Table = styled('table', {
   width: '100%',
   borderCollapse: 'separate',
   borderSpacing: '0 10px',
-
-  '@media (max-width: 768px)': {
-    display: 'block',
-  },
 });
 
 const TableHead = styled('thead', {
   backgroundColor: '$subtleBackground',
-
-  '@media (max-width: 768px)': {
-    display: 'none',
-  },
 });
 
 const TableHeaderCell = styled('th', {
@@ -435,15 +439,11 @@ const TableHeaderCell = styled('th', {
   },
 
   '@media (max-width: 768px)': {
-    display: 'none',
+    fontSize: '$sm',
   },
 });
 
 const TableBody = styled('tbody', {
-  '@media (max-width: 768px)': {
-    display: 'block',
-    width: '100%',
-  },
 });
 
 const TableRow = styled('tr', {
@@ -463,15 +463,6 @@ const TableRow = styled('tr', {
       true: { animation: `${animations.fadeInDown} 0.4s ease-in-out forwards` },
     },
   },
-
-  '@media (max-width: 768px)': {
-    display: 'block',
-    backgroundColor: '$background',
-    borderRadius: '$md',
-    padding: '$md',
-    marginBottom: '$md',
-    boxShadow: '$slim',
-  },
 });
 
 const TableCell = styled('td', {
@@ -490,18 +481,7 @@ const TableCell = styled('td', {
   },
 
   '@media (max-width: 768px)': {
-    display: 'block',
-    textAlign: 'left',
-    padding: '$sm',
     fontSize: '$md',
-    '&::before': {
-      content: 'attr(data-label)',
-      display: 'block',
-      fontSize: '$sm',
-      fontWeight: 700,
-      color: '$mutedText',
-      marginBottom: '$xs',
-    },
   },
 });
 
@@ -542,6 +522,11 @@ const ExpandButton = styled('button', {
   border: 'none',
   background: 'transparent',
   cursor: 'pointer',
+
+  '@media (max-width: 768px)': {
+    position: 'sticky',
+    left: 'calc(50% - 20px)',
+  },
 });
 
 const ExpandIcon = styled('img', {

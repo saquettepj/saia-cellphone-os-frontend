@@ -155,7 +155,7 @@ const ContentFadeWrapper = styled('div', {
 const ContentWrapper = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-  overflowX: 'hidden',
+  overflowX: 'scroll',
   overflowY: 'auto',
   width: '100%',
   alignItems: 'center',

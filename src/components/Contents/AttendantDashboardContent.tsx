@@ -67,7 +67,6 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [isLoaded, setIsLoaded] = useState(false);
   const [selectedChecklistResponses, setSelectedChecklistResponses] = useState<Record<string, boolean>>({});
   const [selectedServiceId, setSelectedServiceId] = useState<string>();
-  const [isMobile, setIsMobile] = useState(false);
 
   const createClientResetObject = {name: '', CPF: ''} as CreateClientValidatorData
   const createOrderResetObject = {
@@ -122,6 +121,17 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
   const [updateOrderItemsFormErrors, setUpdateOrderItemsFormErrors] = useState<{ [key in keyof UpdateOrderItemValidatorData]?: string }[]>([])
 
   const [orderIdToPrint, setOrderIdToPrint] = useState<string | undefined>()
+  const [isMobile, setIsMobile] = useState(false);
+    
+    useEffect(() => {
+      const checkScreenSize = () => {
+        setIsMobile(window.innerWidth <= 768);
+      };
+  
+      checkScreenSize();
+      window.addEventListener('resize', checkScreenSize);
+      return () => window.removeEventListener('resize', checkScreenSize);
+    }, []);
 
   const loadCompanyData = async () => {
     setIsLoaded(false)
@@ -1004,7 +1014,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
       closeModal={closeModal}
       resetDataFunction={() => {setCreateOrderFormData(createOrderResetObject); setCreateOrderFormErrors({}); setCreateOrderItemsFormData(createOrderItemsResetObject); setCreateOrderItemsFormErrors([]); setSelectedChecklistResponses({});}}
     > 
-      <GridContentWrapper columnQuantity={4}>
+      <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <SelectField  
           label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
           showPartialValue
@@ -1079,7 +1089,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
         )}
       </GridContentWrapper>
       { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
-      { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={4}>
+      { createOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <InputField
           disabled={createOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.FIRST_DUE_DATE)}
@@ -1518,7 +1528,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
       closeModal={closeModal}
       resetDataFunction={() => {setUpdateOrderFormData(undefined); setUpdateOrderFormErrors({}); setUpdateOrderItemsFormData([]); setUpdateOrderItemsFormErrors([]); }}
     > 
-      <GridContentWrapper columnQuantity={4}>
+      <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <SelectField  
           label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
           showPartialValue
@@ -1594,7 +1604,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
         )}
       </GridContentWrapper>
       { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <WrapperWithMarginTop><Separator size='equal'/></WrapperWithMarginTop>}
-      { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={4}>
+      { updateOrderFormData?.paymentMethod === PaymentMethodEnum.INSTALLMENTS && <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <InputField
           disabled={updateOrderFormData?.paymentMethod !== PaymentMethodEnum.INSTALLMENTS}
           label={translate(locale, TranslationKeysEnum.FIRST_DUE_DATE)}
@@ -3073,6 +3083,10 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
 const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
+
+  '@media (max-width: 768px)': {
+    marginRight: '$xxxl',
+  },
 })
 
 const DashboardTitle = styled('h1', {
@@ -3081,6 +3095,10 @@ const DashboardTitle = styled('h1', {
   fontFamily: '$primary',
   fontWeight: 700,
   fontSize: '$xxl',
+
+  '@media (max-width: 768px)': {
+    fontSize: '$xl',
+  },
 })
 
 const WrapperWithMarginTop = styled('div', {
