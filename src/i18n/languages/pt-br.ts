@@ -383,7 +383,7 @@ export const ptBR = {
   [TranslationKeysEnum.USAGE_COUNT]: "Quantidade de Uso",
   [TranslationKeysEnum.PAYMENT_METHODS]: "Métodos de Pagamento",
   [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Sem Plano",
-  [TranslationKeysEnum.USE_COMPUTER_WARNING]: "Este sistema não suporta dispositivos móveis. Acesse pelo computador.",
+  [TranslationKeysEnum.USE_COMPUTER_WARNING]: "Este sistema não suporta dispositivos móveis. Acesse pelo computador ou tablet.",
 
 
   // Page - 404
