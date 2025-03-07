@@ -25,7 +25,7 @@ const ADMGraphContent: React.FC<ADMGraphContentProps> = () => {
   
   useEffect(() => {
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 1800);
     };
 
     checkScreenSize();
@@ -258,7 +258,7 @@ const ContentArea = styled('div', {
   height: '100%',
   minHeight: '700px',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginRight: '$xxxl',
     height: 'unset',
     minHeight: 'unset',
@@ -272,7 +272,7 @@ const DashboardTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 })
@@ -284,7 +284,7 @@ const BigCardWrapper = styled('div', {
   height: '55%',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
     height: 'unset',
   },
@@ -302,7 +302,7 @@ const BigCardContent = styled('div', {
   minHeight: '400px',
   overflow: 'hidden',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
     minHeight: 'unset',
   },
@@ -321,7 +321,7 @@ const HorizontalCardWrapper = styled('div', {
   minHeight: '300px',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
     height: 'unset', 
   },
@@ -346,7 +346,7 @@ const CardTitle = styled('h2', {
   fontWeight: 600,
   color: '$textPrimary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });

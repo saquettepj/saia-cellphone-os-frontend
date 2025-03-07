@@ -46,7 +46,7 @@ const ButtonCardsWrapper = styled('section', {
   gap: '$lg',
   marginTop: '$xl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
   },
 });
@@ -64,12 +64,18 @@ const CardWrapper = styled('div', {
   opacity: 0.4,
   '&:hover': {
     animation: `${animations.minScaleUp} 0.1s ease-in-out forwards`,
+    '@lg': {
+      animation: `${animations.microScaleUp} 0.1s ease-in-out forwards`,
+    },
   },
   variants: {
     isActive: {
       true: {
         opacity: 1,
         animation: `${animations.minScaleUp} 0.1s ease-in-out forwards`,
+        '@lg': {
+          animation: `${animations.microScaleUp} 0.1s ease-in-out forwards`,
+        },
       },
       false: {
         opacity: 0.4,
@@ -77,7 +83,7 @@ const CardWrapper = styled('div', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '100%',
     padding: '$sm $lg $sm $lg',
   },
@@ -86,7 +92,7 @@ const CardWrapper = styled('div', {
 const CardContent = styled('div', {
   display: 'flex',
   flexDirection: 'column',
-  '@media (max-width: 768px)': {
+  '@lg': {
     alignItems: 'center',
     justifyContent: 'center',
     textAlign: 'center',
@@ -100,7 +106,7 @@ const CardTitle = styled('h2', {
   marginTop: '$md',
   fontWeight: 600,
   color: '$textPrimary',
-  '@media (max-width: 768px)': {
+  '@lg': {
     padding: '0',
     marginTop: '0',
     fontSize: '$sm',
@@ -112,7 +118,7 @@ const CardIcon = styled('img', {
   height: '60px',
   objectFit: 'contain',
   marginLeft: '$sm',
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginTop: '0',
     height: '30px',
     alignSelf: 'center',

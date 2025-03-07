@@ -129,7 +129,7 @@ const StyledButton = styled('button', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 })

@@ -302,7 +302,7 @@ const TableWrapper = styled('section', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     padding: '$lg $md $xl $lg',
   },
 });
@@ -326,7 +326,7 @@ const AddIcon = styled('img', {
     animation: `${animations.scaleDown} 0.3s forwards`,
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginTop: '0',
   },
 });
@@ -354,7 +354,7 @@ const Title = styled('h2', {
   fontWeight: 700,
   color: '$textPrimary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });
@@ -374,7 +374,7 @@ const SearchBar = styled('div', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '180px',
     marginLeft: '$md',
   },
@@ -396,7 +396,7 @@ const SearchInput = styled('input', {
     color: '$mutedText',
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -439,7 +439,7 @@ const TableHeaderCell = styled('th', {
     }
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -481,7 +481,7 @@ const TableCell = styled('td', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 });
@@ -524,7 +524,7 @@ const ExpandButton = styled('button', {
   background: 'transparent',
   cursor: 'pointer',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     position: 'sticky',
     left: 'calc(50% - 20px)',
   },

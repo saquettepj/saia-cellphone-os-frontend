@@ -43,7 +43,7 @@ const ItemWrapper = styled('div', {
     marginTop: 'auto',
   },
 
-  '@media (max-width: 768px)': {
+  '@md': {
     width: '10px',
     padding: '13px 25px',
   },
@@ -67,7 +67,7 @@ const Icon = styled('img', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '20px',
     height: '20px',
     marginLeft: '-8px',

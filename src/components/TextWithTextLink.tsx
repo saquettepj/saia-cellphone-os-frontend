@@ -36,7 +36,7 @@ const Text = styled('span', {
   flexGrow: 1,
   fontSize: '$md',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 })
@@ -50,7 +50,7 @@ const Link = styled('a', {
   cursor: 'pointer',
   fontSize: '$md',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 })

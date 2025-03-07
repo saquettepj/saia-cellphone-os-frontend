@@ -337,7 +337,7 @@ const ContentArea = styled("div", {
   flexDirection: "column",
   fontFamily: "$primary",
 
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1300px)': {
     marginRight: '$xxxl',
   },
 });
@@ -349,7 +349,7 @@ const DashboardTitle = styled("h1", {
   fontWeight: 700,
   fontSize: "$xxl",
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });
@@ -365,7 +365,7 @@ const Content = styled("div", {
   marginTop: "$xl",
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     maxWidth: "400px",
     marginTop: "$lg",
   },
@@ -396,7 +396,7 @@ const CheckListContent = styled("div", {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     minWidth: "350px",
   },
 });
@@ -602,7 +602,7 @@ const DeleteConfirmationWrapper = styled("div", {
   justifyItems: "center",
   gap: "$md",
   
-  '@media (max-width: 768px)': {
+  '@lg': {
     scale: 0.8,
   },
 });

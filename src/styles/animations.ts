@@ -35,6 +35,16 @@ const minScaleDown = keyframes({
   '100%': { transform: 'scale(1)' },
 });
 
+const microScaleUp = keyframes({
+  '0%': { transform: 'scale(1)' },
+  '100%': { transform: 'scale(1.02)' },
+});
+
+const microScaleDown = keyframes({
+  '0%': { transform: 'scale(0.98)' },
+  '100%': { transform: 'scale(1)' },
+});
+
 const slideInFromLeft = keyframes({
   '0%': { opacity: 0, transform: 'translateX(-50px)' },
   '100%': { opacity: 1, transform: 'translateX(0)' },
@@ -48,5 +58,7 @@ export const animations = {
   minScaleUp,
   scaleDown,
   minScaleDown,
+  microScaleUp,
+  microScaleDown,
   slideInFromLeft
 };

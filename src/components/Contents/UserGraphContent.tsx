@@ -39,7 +39,7 @@ const UserGraphContent: React.FC<UserGraphContentProps> = () => {
     
   useEffect(() => {
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 1800);
     };
 
     checkScreenSize();
@@ -880,7 +880,7 @@ const ContentArea = styled('div', {
   height: '100%',
   minHeight: '700px',
 
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1300px)': {
     marginRight: '$xxxl',
   },
 })
@@ -892,7 +892,7 @@ const DashboardTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 })
@@ -902,7 +902,7 @@ const BigCardWrapper = styled('div', {
   marginTop: '$xl',
   width: '100%',
   height: '55%',
-  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`
+  animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
 });
 
 const BigCardContent = styled('div', {
@@ -933,7 +933,7 @@ const CardTitle = styled('h2', {
     }
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });
@@ -984,7 +984,7 @@ const MediumWrapper = styled('div', {
   width: '270px',
   marginRight: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '160px',
   },
 });

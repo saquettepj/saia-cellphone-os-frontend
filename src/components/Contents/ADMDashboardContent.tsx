@@ -980,7 +980,7 @@ const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     marginRight: '$xxxl',
   },
 })
@@ -992,7 +992,7 @@ const DashboardTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 })

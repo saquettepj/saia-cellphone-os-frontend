@@ -162,7 +162,7 @@ const InputLabel = styled('label', {
   fontSize: '$lg',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 })
@@ -196,7 +196,7 @@ const SelectBox = styled('div', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -217,7 +217,7 @@ const SearchInput = styled('input', {
   fontSize: '$md',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });

@@ -120,7 +120,7 @@ const TopBarWrapper = styled('header', {
   fontFamily: '$primary',
   position: 'relative',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     maxHeight: '0',
     padding: '0',
   },
@@ -132,7 +132,7 @@ const RightContent = styled('div', {
   gap: '$xs',
   position: 'relative',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     display: 'none',
   },
 });
@@ -143,7 +143,7 @@ const UserInfo = styled('div', {
   alignItems: 'center',
   gap: '$sm',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     display: 'none',
   },
 });
@@ -206,7 +206,7 @@ const SubscriptionInfo = styled('div', {
   zIndex: 2,
   opacity: 0.3,
 
-  '@media (max-width: 768px)': {
+  '@md': {
     top: '15px',
     left: '-42px',
   },
@@ -216,7 +216,7 @@ const NumberInfo = styled('div', {
   fontFamily: '$primary',
   fontSize: '$lg',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$sm',
   },
 });

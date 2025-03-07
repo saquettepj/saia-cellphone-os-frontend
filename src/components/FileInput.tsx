@@ -103,7 +103,7 @@ const FileInputLabel = styled("label", {
   fontSize: "$lg",
   fontFamily: "$primary",
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 });
@@ -144,7 +144,7 @@ const FileDisplay = styled("div", {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });

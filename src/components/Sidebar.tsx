@@ -82,8 +82,8 @@ const SidebarWrapper = styled('aside', {
     },
   },
 
-  '@media (max-width: 768px)': {
-    maxWidth: '50px',
+  '@lg': {
+    width: '50px',
   },
 });
 
@@ -103,6 +103,11 @@ const ToggleButton = styled('button', {
   borderRadius: '50%',
   backgroundColor: '$background',
   zIndex: 20,
+
+  '@lg': {
+    width: '60px',
+    right:  '0',
+  },
 });
 
 const ToggleIcon = styled('img', {

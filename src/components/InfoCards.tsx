@@ -37,7 +37,7 @@ const InfoCardsWrapper = styled('section', {
   gap: '$lg',
   marginTop: '$md',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
   },
 });
@@ -56,7 +56,7 @@ const CardWrapper = styled('div', {
     flexDirection: 'column',
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '100%',
     padding: '$md $md $lg $md',
   },
@@ -88,7 +88,7 @@ const CardValue = styled('span', {
   color: '$textPrimary',
   marginTop: '$lg',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });
@@ -104,7 +104,7 @@ const CardIcon = styled('img', {
     alignSelf: 'center'
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     display: 'none',
   },
 });

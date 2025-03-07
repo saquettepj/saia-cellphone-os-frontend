@@ -309,7 +309,7 @@ const InputLabel = styled('label', {
   fontSize: '$lg',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 });
@@ -373,7 +373,7 @@ const StyledInput = styled('input', {
     }
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -386,7 +386,7 @@ const Symbol = styled('span', {
   fontSize: '$md',
   fontWeight: 600,
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -421,7 +421,7 @@ const StyledTextArea = styled('textarea', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });
@@ -440,7 +440,7 @@ const LinkedLabel = styled('a', {
     textDecoration: 'underline',
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 });

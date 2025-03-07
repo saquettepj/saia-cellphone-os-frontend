@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { styled } from '@/styles'
+import { styled,  } from '@/styles'
 import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import Loading from '../Loading'
@@ -125,7 +125,7 @@ const AttendantDashboardContent: React.FC<AttendantDashboardContentProps> = () =
     
     useEffect(() => {
       const checkScreenSize = () => {
-        setIsMobile(window.innerWidth <= 768);
+        setIsMobile(window.innerWidth <= 1200);
       };
   
       checkScreenSize();
@@ -3084,7 +3084,7 @@ const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
 
-  '@media (max-width: 768px)': {
+  '@media (max-width: 1300px)': {
     marginRight: '$xxxl',
   },
 })
@@ -3096,7 +3096,7 @@ const DashboardTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 })

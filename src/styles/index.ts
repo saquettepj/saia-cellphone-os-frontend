@@ -59,4 +59,8 @@ export const {
       slim: '1px 1px 1px 1px rgba(0, 0, 0, 0.05)', // Sombra minima
     },
   },
+  media: {
+    md: '(max-width: 768px)', // Mobile
+    lg: '(max-width: 1800px)', // Telas menores que Full HD
+  },
 })

@@ -161,7 +161,7 @@ const StyledPrintOrderButton = styled('div', {
     animation: `${animations.scaleDown} 0.3s forwards`,
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     right: '60px',
     width: '40px',
     height: '40px',
@@ -172,7 +172,7 @@ const PrintIcon = styled('img', {
   width: '40px',
   height: '40px',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '25px',
     height: '25px',
   },

@@ -105,7 +105,7 @@ const StyledEmailModalWarning = styled('div', {
   zIndex: 9999,
   pointerEvents: 'auto',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     flexDirection: 'column',
     justifyContent: 'center',
     height: '250px',
@@ -123,7 +123,7 @@ const ScaleDownWrapper = styled('div', {
   transform: 'scale(0.9)',
   marginRight: '$md',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '100%',
     marginRight: '0',
     transform: 'scale(1)',
@@ -159,7 +159,7 @@ const FormTitle = styled('h1', {
   fontSize: '$xl',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$lg',
     whiteSpace: 'unset',
   },

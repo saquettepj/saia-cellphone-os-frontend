@@ -32,7 +32,7 @@ const FormContainer: React.FC<FormContainerProps> = ({
   
   useEffect(() => {
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 1800);
     };
 
     checkScreenSize();
@@ -142,7 +142,7 @@ const StyledFormContainer = styled('form', {
     },
     hasGoBack: {
       true: {
-        '@media (max-width: 768px)': {
+        '@lg': {
           paddingTop: '$ul',
         },
       }
@@ -150,7 +150,7 @@ const StyledFormContainer = styled('form', {
   },
   pointerEvents: 'auto',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     textAlign: 'center',
   },
 });
@@ -224,7 +224,7 @@ const FormTitle = styled('h1', {
   fontSize: '$xxl',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });

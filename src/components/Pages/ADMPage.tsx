@@ -71,7 +71,7 @@ const ADMPageWrapper = styled('div', {
   display: 'flex',
   gap: '$lg',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     gap: '$sm',
   },
 })
@@ -83,7 +83,7 @@ const MainWrapper = styled('main', {
   flexDirection: 'column',
   marginRight: '$xl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginRight: 'unset',
   },
 })

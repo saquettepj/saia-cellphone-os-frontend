@@ -227,7 +227,7 @@ const InputLabel = styled('label', {
   fontSize: '$lg',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$md',
   },
 })
@@ -248,7 +248,7 @@ const LabelButtonIcon = styled('img', {
     animation: `${animations.scaleDown} 0.3s forwards`,
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginTop: '-5px',
     width: '25px',
     height: '25px',
@@ -272,7 +272,7 @@ const InputButtonIcon = styled('img', {
     animation: `${animations.scaleDown} 0.3s forwards`,
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '25px',
     height: '25px',
   },
@@ -301,7 +301,7 @@ const SelectBox = styled('div', {
     },
   },
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 })
@@ -324,7 +324,7 @@ const SearchInput = styled('input', {
   fontSize: '$md',
   fontFamily: '$primary',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$sm',
   },
 })

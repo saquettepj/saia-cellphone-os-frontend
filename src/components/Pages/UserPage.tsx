@@ -127,7 +127,7 @@ const UserPageWrapper = styled('div', {
   display: 'flex',
   gap: '$lg',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     gap: '4px',
   },
 })
@@ -139,7 +139,7 @@ const MainWrapper = styled('main', {
   flexDirection: 'column',
   marginRight: '$xl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     marginRight: '0'
   },
 })

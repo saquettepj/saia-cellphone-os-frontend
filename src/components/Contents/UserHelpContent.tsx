@@ -116,7 +116,7 @@ const DashboardTitle = styled('h1', {
   fontWeight: 700,
   fontSize: '$xxl',
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     fontSize: '$xl',
   },
 });
@@ -133,7 +133,7 @@ const Content = styled('div', {
   backgroundColor: '$background',
   animation: `${animations.fadeInDown} 0.4s ease-in-out forwards`,
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     minWidth: '100%',
   },
 });

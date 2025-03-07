@@ -357,7 +357,7 @@ const ContentWrapper = styled("div", {
   borderRadius: "$lg",
   backgroundColor: "$background",
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     overflowX: 'scroll',
   },
 });
@@ -370,7 +370,7 @@ const Row = styled("div", {
   padding: "$sm",
   borderRadius: "$sm",
 
-  '@media (max-width: 768px)': {
+  '@lg': {
     width: '1300px',
   },
 });

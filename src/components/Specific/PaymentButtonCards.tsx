@@ -126,7 +126,7 @@ const PaymentWrapper = styled('div', {
   justifyContent: 'center',
   width: '100%',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     padding: '0 $md',
   },
 });
@@ -138,7 +138,7 @@ const PaymentButtonCardsWrapper = styled('section', {
   marginBottom: '$xl',
   justifyContent: 'center',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     flexDirection: 'column',
     alignItems: 'center',
     gap: '$md',
@@ -155,7 +155,7 @@ const WrapperTitle = styled('h1', {
   fontWeight: 600,
   color: '$textPrimary',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$lg',
     textAlign: 'center',
     marginTop: '$xl',
@@ -170,7 +170,7 @@ const SubTitle = styled('h3', {
   color: '$textPrimary',
   whiteSpace: 'pre-line',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$xs',
     padding: '0 $md',
   },
@@ -193,7 +193,7 @@ const CardWrapper = styled('div', {
     animation: `${animations.minScaleUp} 0.1s ease-in-out forwards`,
   },
 
-  '@media (max-width: 768px)': {
+  '@md': {
     width: '100%',
     maxWidth: '300px',
     padding: '$lg',
@@ -217,7 +217,7 @@ const CardTitle = styled('h2', {
   padding: '0px',
   textAlign: 'center',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$lg',
   },
 });
@@ -230,7 +230,7 @@ const AmountTitle = styled('h2', {
   padding: '0px',
   whiteSpace: 'nowrap',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$lg',
   },
 });
@@ -244,7 +244,7 @@ const TextBox = styled('span', {
   height: '100%',
   padding: '0 $md',
 
-  '@media (max-width: 768px)': {
+  '@md': {
     fontSize: '$sm',
   },
 });
