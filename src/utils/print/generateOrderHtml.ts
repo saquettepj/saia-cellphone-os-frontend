@@ -44,7 +44,7 @@ export function generateOrderHtml(
 
   const termsSection = company.companyTerms && withTerms
     ? `
-      <div style="page-break-before: always; border: 1px solid #000; padding: 10px; margin-top: 15px;">
+      <div style="border: 1px solid #000; padding: 10px; margin-top: 15px;">
         <h2 style="font-size: 14px;">${translate(locale, TranslationKeysEnum.RESPONSIBILITY_TERMS)}</h2>
         <p style="font-size: 12px;">${company.companyTerms}</p>
       </div>
