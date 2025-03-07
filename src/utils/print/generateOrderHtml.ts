@@ -44,7 +44,7 @@ export function generateOrderHtml(
 
   const termsSection = company.companyTerms && withTerms
     ? `
-      <div style="border: 1px solid #000; padding: 10px; margin-top: 15px;">
+      <div style="border: 1px solid #000; padding: 10px; margin-top: 8px;">
         <h2 style="font-size: 14px;">${translate(locale, TranslationKeysEnum.RESPONSIBILITY_TERMS)}</h2>
         <p style="font-size: 12px;">${company.companyTerms}</p>
       </div>
@@ -72,7 +72,7 @@ export function generateOrderHtml(
     .join("");
 
   const orderItemsSection = `
-    <div style="border: 1px solid #000; padding: 10px; margin-top: 15px;">
+    <div style="border: 1px solid #000; padding: 10px; margin-top: 8px;">
       <h2 style="font-size: 14px;">${translate(locale, TranslationKeysEnum.ITEMS)}</h2>
       <table>
         <thead>
@@ -112,7 +112,7 @@ export function generateOrderHtml(
           table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 8px;
             font-size: 12px;
           }
           th, td {
@@ -124,13 +124,25 @@ export function generateOrderHtml(
             background-color: #f4f4f4;
           }
           p {
-            margin: 5px 0;
+            margin: 3px 0;
             font-size: 12px;
           }
           div {
             border: 1px solid #000;
             padding: 10px;
-            margin-top: 15px;
+            margin-top: 8px;
+          }
+          .info-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+          }
+
+          .info-box {
+            width: 48%;
+            border: 1px solid #000;
+            padding: 10px;
+            box-sizing: border-box;
           }
 
           @media print {
@@ -143,17 +155,21 @@ export function generateOrderHtml(
       <body>
         <h1>${translate(locale, TranslationKeysEnum.ORDER_NUMBER)}: ${order.number}</h1>
         
-        <div>
-          <h2>${translate(locale, TranslationKeysEnum.COMPANY_INFORMATION)}</h2>
-          <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_NAME)}:</strong> ${company.name}</p>
-          <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_CNPJ)}:</strong> ${company.CNPJ}</p>
-          <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_EMAIL)}:</strong> ${company.email}</p>
-          <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_ADDRESS)}:</strong> ${companyAddress}</p>
-        </div>
-        
-        <div>
-          <h2>${translate(locale, TranslationKeysEnum.CLIENT_INFORMATION)}</h2>
-          ${clientInfo}
+        <div class="info-container">
+
+          <div class="info-box">
+            <h2>${translate(locale, TranslationKeysEnum.COMPANY_INFORMATION)}</h2>
+            <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_NAME)}:</strong> ${company.name}</p>
+            <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_CNPJ)}:</strong> ${company.CNPJ}</p>
+            <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_EMAIL)}:</strong> ${company.email}</p>
+            <p><strong>${translate(locale, TranslationKeysEnum.COMPANY_ADDRESS)}:</strong> ${companyAddress}</p>
+          </div>
+
+          <div class="info-box">
+            <h2>${translate(locale, TranslationKeysEnum.CLIENT_INFORMATION)}</h2>
+            ${clientInfo}
+          </div>
+
         </div>
         
         <div>
@@ -162,9 +178,9 @@ export function generateOrderHtml(
           <p><strong>${translate(locale, TranslationKeysEnum.CREATED_AT)}:</strong> ${formattedDate}</p>
           <p><strong>${translate(locale, TranslationKeysEnum.TOTAL)}:</strong> R$ ${totalOrderPrice.toFixed(2)}</p>
           <p><strong>${translate(locale, TranslationKeysEnum.DESCRIPTION)}:</strong> ${order.description || translate(locale, TranslationKeysEnum.NOT_AVAILABLE)}</p>
+          ${orderItemsSection}
         </div>
         
-        ${orderItemsSection}
         ${termsSection}
       </body>
     </html>
