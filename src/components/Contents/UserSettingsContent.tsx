@@ -64,9 +64,10 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     setIsLoaded(false)
     if (company?.id) {
       getCompany(company.id).then((response) => {setCompanyData(response.company); setAllCompanyDataDependency(response.company)}).catch(() => {})
-      if (!!company.withNfe) {
+      // DISABLE
+/*       if (!!company.withNfe) {
         getNfeData().then((response) => {setAllNfeDataDependency(response)}).catch(() => {})
-      }
+      } */
     }
     setIsLoaded(true)
   };
@@ -290,73 +291,76 @@ const UserSettingsContent: React.FC<UserSettingsContentProps> = () => {
     }
   }
 
+  const returnNFCEContent = () => {
+    // DISABLE
+    return (
+      <Content>
+        <ContentTitle>{translate(locale, TranslationKeysEnum.NFE_DATA)}</ContentTitle>
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.LAST_NNF)}
+          allowNumbersOnly
+          value={updateNfeDataFormData?.lastNNF || ''}
+          onChange={handleUpdateNfeDataFormDataChange('lastNNF')}
+          error={updateNfeDataFormErrors.lastNNF}
+        />
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.NFE_ID_CSC)}
+          allowNumbersOnly
+          value={updateNfeDataFormData?.idCSC || ''}
+          onChange={handleUpdateNfeDataFormDataChange('idCSC')}
+          error={updateNfeDataFormErrors.idCSC}
+        />
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.NFE_CSC)}
+          value={updateNfeDataFormData?.CSC || ''}
+          onChange={handleUpdateNfeDataFormDataChange('CSC')}
+          error={updateNfeDataFormErrors.CSC}
+        />
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.NFE_IE)}
+          allowNumbersOnly
+          value={updateNfeDataFormData?.IE || ''}
+          onChange={handleUpdateNfeDataFormDataChange('IE')}
+          error={updateNfeDataFormErrors.IE}
+        />
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.NFE_IM)}
+          allowNumbersOnly
+          value={updateNfeDataFormData?.IM || ''}
+          onChange={handleUpdateNfeDataFormDataChange('IM')}
+          error={updateNfeDataFormErrors.IM}
+        />
+        <FileInput
+          label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_FILE)}
+          placeholder={translate(locale, TranslationKeysEnum.NFE_SELECT_CERTIFICATE_FILE)}
+          value={updateNfeDataFormData?.file?.name || ""}
+          onChange={(file) => handleUpdateNfeDataFormDataChange("file")(file)}
+          error={updateNfeDataFormErrors.file}
+        />
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_PASSWORD)}
+          type='password'
+          value={updateNfeDataFormData?.certificatePassword || ''}
+          onChange={handleUpdateNfeDataFormDataChange('certificatePassword')}
+          error={updateNfeDataFormErrors.certificatePassword}
+        />
+        <CustomButton
+          text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
+          size="max"
+          variant="primary"
+          onClick={handleUpdateNfeDataSubmit}
+        />
+      </Content>
+    )
+  }
+
 
   if (!isLoaded) {
     return <Loading isLoading={!isLoaded} size='lg'/>
   } else {
-
     return (
       <ContentArea>
         <DashboardTitle>{translate(locale, TranslationKeysEnum.SETTINGS_PANEL)}</DashboardTitle>
-          {!!company?.withNfe && 
-          <Content>
-            <ContentTitle>{translate(locale, TranslationKeysEnum.NFE_DATA)}</ContentTitle>
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.LAST_NNF)}
-              allowNumbersOnly
-              value={updateNfeDataFormData?.lastNNF || ''}
-              onChange={handleUpdateNfeDataFormDataChange('lastNNF')}
-              error={updateNfeDataFormErrors.lastNNF}
-            />
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.NFE_ID_CSC)}
-              allowNumbersOnly
-              value={updateNfeDataFormData?.idCSC || ''}
-              onChange={handleUpdateNfeDataFormDataChange('idCSC')}
-              error={updateNfeDataFormErrors.idCSC}
-            />
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.NFE_CSC)}
-              value={updateNfeDataFormData?.CSC || ''}
-              onChange={handleUpdateNfeDataFormDataChange('CSC')}
-              error={updateNfeDataFormErrors.CSC}
-            />
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.NFE_IE)}
-              allowNumbersOnly
-              value={updateNfeDataFormData?.IE || ''}
-              onChange={handleUpdateNfeDataFormDataChange('IE')}
-              error={updateNfeDataFormErrors.IE}
-            />
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.NFE_IM)}
-              allowNumbersOnly
-              value={updateNfeDataFormData?.IM || ''}
-              onChange={handleUpdateNfeDataFormDataChange('IM')}
-              error={updateNfeDataFormErrors.IM}
-            />
-            <FileInput
-              label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_FILE)}
-              placeholder={translate(locale, TranslationKeysEnum.NFE_SELECT_CERTIFICATE_FILE)}
-              value={updateNfeDataFormData?.file?.name || ""}
-              onChange={(file) => handleUpdateNfeDataFormDataChange("file")(file)}
-              error={updateNfeDataFormErrors.file}
-            />
-            <InputField  
-              label={translate(locale, TranslationKeysEnum.NFE_CERTIFICATE_PASSWORD)}
-              type='password'
-              value={updateNfeDataFormData?.certificatePassword || ''}
-              onChange={handleUpdateNfeDataFormDataChange('certificatePassword')}
-              error={updateNfeDataFormErrors.certificatePassword}
-            />
-            <CustomButton
-              text={translate(locale, TranslationKeysEnum.UPDATE_LABEL)}
-              size="max"
-              variant="primary"
-              onClick={handleUpdateNfeDataSubmit}
-            />
-          </Content>
-        }
         <Content>
           <ContentTitle>{translate(locale, TranslationKeysEnum.COMPANY)}</ContentTitle>
           <InputField  

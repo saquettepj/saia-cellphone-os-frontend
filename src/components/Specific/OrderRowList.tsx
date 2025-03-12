@@ -105,7 +105,8 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
   const productOptions = generateOptionsDataWithLabel(
     productFilteredByOrderType || [],
     "description",
-    "id"
+    "id",
+    ['cEAN']
   );
 
   const filteredEmployeeOptions = (companyData?.employees || []).filter(employee => employee.role === RoleEnum.TECHNICIAN)
@@ -113,7 +114,8 @@ const OrderItemList: React.FC<OrderItemListProps> = ({
   const employeesOptions = generateOptionsDataWithLabel(
     filteredEmployeeOptions,
     "name",
-    "id"
+    "id",
+    ['CPF']
   );
 
   const handleProductChange = (index: number, value: string) => {

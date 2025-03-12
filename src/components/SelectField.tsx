@@ -9,6 +9,7 @@ import { useLocale } from './Contexts/LocaleContext'
 export interface SelectOption {
   value: string | number
   label: string
+  searchValues?: (string | number)[]
 }
 
 interface SelectFieldProps {
@@ -89,10 +90,18 @@ const SelectField: React.FC<SelectFieldProps> = ({
   };
 
   const selectedOption = options.find((option) => option.value === value)
-  const filteredOptions = options.filter(option =>
-    option.label.toString().toLowerCase().includes(searchTerm.toString().toLowerCase())
-  )
 
+  const filteredOptions = options.filter((option) => {
+    const searchTermLower = searchTerm.toString().toLowerCase();
+    return (
+      option.label.toString().toLowerCase().includes(searchTermLower) ||
+      (option.searchValues?.some((searchValue) =>
+        searchValue.toString().toLowerCase().includes(searchTermLower)
+      ) ?? false)
+    );
+  });
+  
+  
   const handleOptionClick = (option: SelectOption) => {
     if (!disabled) {
       onChange(option.value)

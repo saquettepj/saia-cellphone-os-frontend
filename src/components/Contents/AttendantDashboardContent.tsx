@@ -998,8 +998,8 @@ const handleCreateOrderSubmit = async (closeModal: () => void) => {
   }
 }
 
-const employeesOptions = generateOptionsDataWithLabel(companyData?.employees || [], 'name', 'id')
-const clientsOptions = generateOptionsDataWithLabel(companyData?.clients || [], 'name', 'id')
+const employeesOptions = generateOptionsDataWithLabel(companyData?.employees || [], 'name', 'id', ['CPF'])
+const clientsOptions = generateOptionsDataWithLabel(companyData?.clients || [], 'name', 'id', ['CPF'])
 const createOrderPrice = getCreateOrderItemsTotalPrice()
 
 const simulateOptions = simulateInstallmentsOptions(locale, createOrderPrice, createOrderFormData?.numberOfInstallments, createOrderFormData?.interest)
@@ -1017,6 +1017,7 @@ const returnCreateOrderContentModal = (closeModal: () => void) => {
       <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <SelectField  
           label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
+          labelButtonIcon={{modalContent: returnCreateEmployeeContentModal, iconPath: "/images/addIcon.png"}}
           showPartialValue
           options={employeesOptions}
           searchActivated
@@ -1531,6 +1532,7 @@ const returnOrderEditContentModal = (closeModal: () => void, data?: { [key: stri
       <GridContentWrapper columnQuantity={isMobile ? 2 : 4}>
         <SelectField  
           label={translate(locale, TranslationKeysEnum.ATTENDANT_NAME)}
+          labelButtonIcon={{modalContent: returnCreateEmployeeContentModal, iconPath: "/images/addIcon.png"}}
           showPartialValue
           options={employeesOptions}
           searchActivated
@@ -2148,7 +2150,7 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
     }
   }
     
-  const suppliersOptions = generateOptionsDataWithLabel(companyData?.suppliers || [], 'name', 'id')
+  const suppliersOptions = generateOptionsDataWithLabel(companyData?.suppliers || [], 'name', 'id', ['CNPJ'])
 
   const returnCreateProductContentModal = (closeModal: () => void) => {
     return (
@@ -2159,23 +2161,23 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         closeModal={closeModal}
         resetDataFunction={() => {setCreateProductFormData(createProductResetObject); setCreateProductFormErrors({});}}
       > 
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
+          allowNumbersOnly
+          maxLength={14}
+          value={createProductFormData?.cEAN || ''}
+          onChange={handleCreateProductFormDataChange('cEAN')}
+          error={createProductFormErrors.cEAN}
+        />
         <GridContentWrapper columnQuantity={2}>
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
-            allowNumbersOnly
-            maxLength={14}
-            value={createProductFormData?.cEAN || ''}
-            onChange={handleCreateProductFormDataChange('cEAN')}
-            error={createProductFormErrors.cEAN}
-          />
-          <InputField  
+          {!!company?.withNfe && <InputField  
             label={translate(locale, TranslationKeysEnum.MERCOSUL_COMMON_NOMENCLATURE)}
             allowNumbersOnly
             maxLength={8}
             value={createProductFormData?.NCM || ''}
             onChange={handleCreateProductFormDataChange('NCM')}
             error={createProductFormErrors.NCM}
-          />
+          />}
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.CONDITION)}
             enumObject={ProductConditionEnum}
@@ -2326,23 +2328,23 @@ const returnOrderDeleteContentModal = (closeModal: () => void, data?: { [key: st
         closeModal={closeModal}
         resetDataFunction={() => {setUpdateProductFormData(undefined); setUpdateProductFormErrors({});}}
       > 
+        <InputField  
+          label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
+          allowNumbersOnly
+          maxLength={14}
+          value={updateProductFormData?.cEAN || ''}
+          onChange={handleUpdateProductFormDataChange('cEAN')}
+          error={updateProductFormErrors.cEAN}
+        />
         <GridContentWrapper columnQuantity={2}>
-          <InputField  
-            label={translate(locale, TranslationKeysEnum.PRODUCT_BARCODE)}
-            allowNumbersOnly
-            maxLength={14}
-            value={updateProductFormData?.cEAN || ''}
-            onChange={handleUpdateProductFormDataChange('cEAN')}
-            error={updateProductFormErrors.cEAN}
-          />
-          <InputField  
+          {!!company?.withNfe && <InputField  
             label={translate(locale, TranslationKeysEnum.MERCOSUL_COMMON_NOMENCLATURE)}
             allowNumbersOnly
             maxLength={8}
             value={updateProductFormData?.NCM || ''}
             onChange={handleUpdateProductFormDataChange('NCM')}
             error={updateProductFormErrors.NCM}
-          />
+          />}
           <SelectFieldEnum
             label={translate(locale, TranslationKeysEnum.CONDITION)}
             enumObject={ProductConditionEnum}

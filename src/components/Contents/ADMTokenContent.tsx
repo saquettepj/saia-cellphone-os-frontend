@@ -185,7 +185,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
     const filteredCompaniesData = companiesData.filter(company => !company.accessToken)
     
-    const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id')
+    const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id', ['name'])
 
     return (
       <FormContainer
@@ -262,7 +262,7 @@ const ADMTokenContent: React.FC<ADMTokenContentProps> = () => {
 
   const returnTokenAddContentModal = (closeModal: () => void) => {
     const filteredCompaniesData = companiesData.filter(company => !company.accessToken)
-    const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id')
+    const companiesOptions = generateOptionsDataWithLabel(filteredCompaniesData || [], 'CNPJ', 'id', ['name'])
 
     return (
       <FormContainer
@@ -327,7 +327,7 @@ const ContentArea = styled('div', {
   display: 'flex',
   flexDirection: 'column',
 
-  '@media (max-width: 1300px)': {
+  '@lg': {
     marginRight: '$xxxl',
   },
 })

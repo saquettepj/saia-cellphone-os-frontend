@@ -397,6 +397,11 @@ export const en = {
   [TranslationKeysEnum.USAGE_COUNT]: "Usage Count",
   [TranslationKeysEnum.PAYMENT_METHODS]: "Payment Methods",
   [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Without Sub",
+  [TranslationKeysEnum.UNLIMITED_CLIENT_REGISTRATION]: "Unlimited client registration",
+  [TranslationKeysEnum.UNLIMITED_PRODUCT_REGISTRATION]: "Unlimited product registration",
+  [TranslationKeysEnum.VIEW_INVOICES]: "View invoices",
+  [TranslationKeysEnum.TRACK_SERVICES]: "Track services",
+  [TranslationKeysEnum.PRINT_SERVICE_ORDER]: "Print service order",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Looks like you've got lost…",

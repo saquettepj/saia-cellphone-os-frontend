@@ -24,7 +24,7 @@ interface ISubscriptionAgreementModal {
 
 interface PaymentButtonCardsProps {
   cards: PaymentButtonCardProps[];
-  nfeCards: PaymentButtonCardProps[];
+  nfeCards?: PaymentButtonCardProps[];
   isVertical?: boolean;
 }
 
@@ -102,14 +102,15 @@ const PaymentButtonCards: React.FC<PaymentButtonCardsProps> = ({ cards, nfeCards
         <PaymentButtonCard key={index} {...card} setSubscriptionAgreementModal={setSubscriptionAgreementModal}/>
       ))}
     </PaymentButtonCardsWrapper>
-
-    <WrapperTitle>{translate(locale, TranslationKeysEnum.EMISSION_AND_CANCELLATION_NFCE)}</WrapperTitle>
-    <PaymentButtonCardsWrapper>
-      {nfeCards.map((card, index) => (
-        <PaymentButtonCard key={index} {...card} setSubscriptionAgreementModal={setSubscriptionAgreementModal}/>
-      ))}
-    </PaymentButtonCardsWrapper>
-    <SubTitle>{translate(locale, TranslationKeysEnum.NFCE_REQUIREMENTS)}</SubTitle>
+    { nfeCards && <>
+      <WrapperTitle>{translate(locale, TranslationKeysEnum.EMISSION_AND_CANCELLATION_NFCE)}</WrapperTitle>
+      <PaymentButtonCardsWrapper>
+        {nfeCards.map((card, index) => (
+          <PaymentButtonCard key={index} {...card} setSubscriptionAgreementModal={setSubscriptionAgreementModal}/>
+        ))}
+      </PaymentButtonCardsWrapper>
+      <SubTitle>{translate(locale, TranslationKeysEnum.NFCE_REQUIREMENTS)}</SubTitle>
+    </>}
   </PaymentWrapper>)
 };
 
@@ -155,7 +156,7 @@ const WrapperTitle = styled('h1', {
   fontWeight: 600,
   color: '$textPrimary',
 
-  '@md': {
+  '@lg': {
     fontSize: '$lg',
     textAlign: 'center',
     marginTop: '$xl',
@@ -170,7 +171,7 @@ const SubTitle = styled('h3', {
   color: '$textPrimary',
   whiteSpace: 'pre-line',
 
-  '@md': {
+  '@lg': {
     fontSize: '$xs',
     padding: '0 $md',
   },
@@ -195,7 +196,6 @@ const CardWrapper = styled('div', {
 
   '@md': {
     width: '100%',
-    maxWidth: '300px',
     padding: '$lg',
   },
 });
@@ -217,7 +217,7 @@ const CardTitle = styled('h2', {
   padding: '0px',
   textAlign: 'center',
 
-  '@md': {
+  '@lg': {
     fontSize: '$lg',
   },
 });
@@ -230,7 +230,7 @@ const AmountTitle = styled('h2', {
   padding: '0px',
   whiteSpace: 'nowrap',
 
-  '@md': {
+  '@lg': {
     fontSize: '$lg',
   },
 });
@@ -244,7 +244,7 @@ const TextBox = styled('span', {
   height: '100%',
   padding: '0 $md',
 
-  '@md': {
+  '@lg': {
     fontSize: '$sm',
   },
 });

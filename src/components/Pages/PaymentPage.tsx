@@ -81,6 +81,10 @@ const PaymentPage: React.FC = () => {
     setIsPageLoaded(true)
   }, []);
 
+  if (!isPageLoaded) {
+    return <Loading isLoading={!isPageLoaded} size='lg'/>
+  }
+
   const buttonCardsData = [
     {
       title: translate(locale, AccountPayTypeEnum.MONTHLY),
@@ -102,7 +106,7 @@ const PaymentPage: React.FC = () => {
     },
   ]
 
-  const buttonCardsWithNfe= [
+/* DISABLE  const buttonCardsWithNfe= [
     {
       title: translate(locale, AccountPayTypeEnum.MONTHLY),
       amount: returnAmountByPayType(AccountPayTypeEnum.MONTHLY, true),
@@ -121,7 +125,7 @@ const PaymentPage: React.FC = () => {
       onClick: () => {setPaymentType(AccountPayTypeEnum.ANNUAL); setWithNfce(true)},
       isActive: paymentType === AccountPayTypeEnum.ANNUAL && withNfce
     },
-  ]
+  ] */
 
   const onPaymentSubmit = async (data: IProcessPayment) => {
     const paymentResponse = await processPayment(data)
@@ -130,9 +134,13 @@ const PaymentPage: React.FC = () => {
 
   const amount = returnAmountByPayType(paymentType, withNfce)
 
-  if (!isPageLoaded) {
-    return <Loading isLoading={!isPageLoaded} size='lg'/>
-  }
+  const systemFeatures = [
+    translate(locale, TranslationKeysEnum.UNLIMITED_CLIENT_REGISTRATION),
+    translate(locale, TranslationKeysEnum.UNLIMITED_PRODUCT_REGISTRATION),
+    translate(locale, TranslationKeysEnum.VIEW_INVOICES),
+    translate(locale, TranslationKeysEnum.TRACK_SERVICES),
+    translate(locale, TranslationKeysEnum.PRINT_SERVICE_ORDER),
+  ];
 
   if (!paymentType) {
     return (
@@ -144,7 +152,12 @@ const PaymentPage: React.FC = () => {
               title={translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN)}
               size='lg'
             >
-              <PaymentButtonCards cards={buttonCardsData} nfeCards={buttonCardsWithNfe} isVertical/>
+              <PaymentButtonCards cards={buttonCardsData} /* DISABLE nfeCards={buttonCardsWithNfe} */ isVertical/>
+              <FeatureListContainer>
+                {systemFeatures.map((feature, index) => (
+                  <FeatureItem key={index}>{feature}</FeatureItem>
+                ))}
+              </FeatureListContainer>
             </FormContainer>
           </ContentWrapper>
         </MainBackground>
@@ -226,5 +239,48 @@ const ButtonContainer = styled('div', {
   display: 'flex',
   flexDirection: 'column',
 })
+
+const FeatureListContainer = styled('div', {
+  padding: '0 $lg',
+  marginTop: '$lg',
+  border: '1px solid $secondaryColor',
+  borderRadius: '$md',
+  width: '85%',
+  display: 'flex',
+  flexDirection: 'column',
+
+  '@lg': {
+    width: '82%',
+  },
+
+  '@md': {
+    width: '95%'
+  },
+});
+
+const FeatureItem = styled('div', {
+  fontSize: '$md',
+  color: '$textColor',
+  padding: '$md',
+  textAlign: 'left',
+  display: 'flex',
+  alignItems: 'center',
+  gap: '$sm',
+  borderBottom: '1px solid $secondaryColor',
+
+  '&::before': {
+    content: '"•"',
+    color: '$secondaryColor',
+    fontWeight: 'bold',
+  },
+
+  '&:last-child': {
+    borderBottom: 'none',
+  },
+
+  '@lg': {
+    fontSize: '$sm',
+  },
+});
 
 export default PaymentPage

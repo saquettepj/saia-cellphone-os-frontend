@@ -323,7 +323,8 @@ const HorizontalCardWrapper = styled('div', {
 
   '@lg': {
     flexDirection: 'column',
-    height: 'unset', 
+    height: 'unset',
+    minHeight: '1400px',
   },
 });
 

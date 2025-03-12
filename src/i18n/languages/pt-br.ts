@@ -384,7 +384,11 @@ export const ptBR = {
   [TranslationKeysEnum.PAYMENT_METHODS]: "Métodos de Pagamento",
   [TranslationKeysEnum.WITHOUT_SUBSCRIPTION_PLAN]: "Sem Plano",
   [TranslationKeysEnum.USE_COMPUTER_WARNING]: "Este sistema não suporta dispositivos móveis. Acesse pelo computador ou tablet.",
-
+  [TranslationKeysEnum.UNLIMITED_CLIENT_REGISTRATION]: "Cadastro ilimitado de clientes",
+  [TranslationKeysEnum.UNLIMITED_PRODUCT_REGISTRATION]: "Cadastro ilimitado de produtos",
+  [TranslationKeysEnum.VIEW_INVOICES]: "Visualização dos faturamentos",
+  [TranslationKeysEnum.TRACK_SERVICES]: "Acompanhamento dos serviços",
+  [TranslationKeysEnum.PRINT_SERVICE_ORDER]: "Impressão de ordem de serviço",
 
   // Page - 404
   [TranslationKeysEnum.NOT_FOUND_MESSAGE]: "Parece que você se perdeu…",

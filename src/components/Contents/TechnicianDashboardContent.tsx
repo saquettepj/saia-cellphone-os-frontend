@@ -58,7 +58,8 @@ const TechnicianDashboardContent: React.FC<TechnicianDashboardContentProps> = ()
   const employeesOptions = generateOptionsDataWithLabel(
     filteredEmployeeOptions,
     "name",
-    "id"
+    "id",
+    ['CPF']
   );
 
   const servicesTableColumns = [

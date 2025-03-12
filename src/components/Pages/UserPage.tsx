@@ -74,13 +74,14 @@ const UserPage: React.FC<UserPageProps> = () => {
     },
   ];
 
-  if (company?.withNfe) {
+  // DISABLE
+/*   if (company?.withNfe) {
     sidebarItems.splice(3, 0, { 
       icon: '/images/nfeIcon.png', 
       label: translate(locale, TranslationKeysEnum.INVOICE), 
       onClick: () => setContent(<InvoiceContent />),
     });
-  }
+  } */
 
   if (isMobile) {
     return (

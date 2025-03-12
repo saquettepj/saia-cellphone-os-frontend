@@ -720,8 +720,8 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
       });
     }
 
-    const employeeOptions = generateOptionsDataWithLabel(employeesData || [], 'name', 'id')
-    const clientOptions = generateOptionsDataWithLabel(clientsData || [], 'name', 'id')
+    const employeeOptions = generateOptionsDataWithLabel(employeesData || [], 'name', 'id', ['CPF'])
+    const clientOptions = generateOptionsDataWithLabel(clientsData || [], 'name', 'id', ['CPF'])
 
     return (
       <FormContainer
