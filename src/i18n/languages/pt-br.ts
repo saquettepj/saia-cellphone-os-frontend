@@ -133,7 +133,7 @@ export const ptBR = {
   [TranslationKeysEnum.VALIDATION_PRODUCT_CONDITION_INVALID]: "Condição do produto inválida.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "A descrição é obrigatória.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_MAX_LENGTH]: "A descrição deve ter no máximo 200 caracteres.",
-  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "O preço deve ser um número positivo.",
+  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "O preço deve ser um número positivo maior que 0.",
   [TranslationKeysEnum.VALIDATION_COST_MINIMUM]: "O custo deve ser um número positivo.",
   [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "A localização é obrigatória.",
   [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "O ID do fornecedor deve ser um UUID válido.",

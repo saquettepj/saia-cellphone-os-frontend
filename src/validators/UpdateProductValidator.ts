@@ -27,7 +27,7 @@ export const UpdateProductValidator = z
       .optional(),
     price: z
       .number()
-      .min(0, { message: TranslationKeysEnum.VALIDATION_PRICE_MINIMUM })
+      .gt(0, { message: TranslationKeysEnum.VALIDATION_PRICE_MINIMUM })
       .optional(),
     cost: z
       .number()

@@ -22,7 +22,7 @@ export const CreateProductValidator = z
       .string()
       .min(1, { message: TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED })
       .max(200, { message: TranslationKeysEnum.VALIDATION_DESCRIPTION_MAX_LENGTH }),
-    price: z.number().min(0, { message: TranslationKeysEnum.VALIDATION_PRICE_MINIMUM }),
+    price: z.number().gt(0, { message: TranslationKeysEnum.VALIDATION_PRICE_MINIMUM }),
     cost: z.number().min(0, { message: TranslationKeysEnum.VALIDATION_COST_MINIMUM }),
     quantity: z
       .number()

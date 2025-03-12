@@ -15,6 +15,7 @@ const StyledErrorText = styled('span', {
   fontSize: '$sm',
   marginTop: '4px',
   fontFamily: '$primary',
+  textAlign: 'start'
 })
 
 export default ErrorText

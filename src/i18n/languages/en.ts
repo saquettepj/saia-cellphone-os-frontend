@@ -146,7 +146,7 @@ export const en = {
   [TranslationKeysEnum.VALIDATION_PRODUCT_CONDITION_INVALID]: "Invalid product condition.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_REQUIRED]: "Description is required.",
   [TranslationKeysEnum.VALIDATION_DESCRIPTION_MAX_LENGTH]: "Description must be at most 200 characters.",
-  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "Price must be a positive number.",
+  [TranslationKeysEnum.VALIDATION_PRICE_MINIMUM]: "Price must be a positive number greater than 0.",
   [TranslationKeysEnum.VALIDATION_COST_MINIMUM]: "Cost must be a positive number.",
   [TranslationKeysEnum.VALIDATION_LOCALIZATION_REQUIRED]: "Location is required.",
   [TranslationKeysEnum.VALIDATION_SUPPLIER_ID_UUID]: "Supplier ID must be a valid UUID.",
