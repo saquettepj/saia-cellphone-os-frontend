@@ -3,10 +3,10 @@ import { TranslationKeysEnum } from '@/i18n/enums/TranslationKeysEnum'
 import { translate } from '@/i18n/translate'
 import { styled } from '@/styles'
 import BackgroundImage from '../BackgroundImage'
-import Box from '../Box'
 import { useRouter } from 'next/router'
 import CustomButton from '../CustomButton'
 import { useLocale } from '../Contexts/LocaleContext'
+import FormContainer from '../FormContainer'
 
 const NotFoundPage: React.FC = () => {
   const { locale } = useLocale();
@@ -20,7 +20,7 @@ const NotFoundPage: React.FC = () => {
     <PageWrapper>
       <ContentContainer>
         <BackgroundImage src='/images/backgroundLoginImage.png' />
-        <Box>
+        <FormContainer title={''} isModal={false}>
           <ErrorImage
             loading="lazy"
             src='/images/404Image.png'
@@ -33,7 +33,7 @@ const NotFoundPage: React.FC = () => {
             variant="primary" 
             onClick={handleBackToDashboard} 
           />
-        </Box>
+        </FormContainer>
       </ContentContainer>
     </PageWrapper>
   )
@@ -57,17 +57,16 @@ const ContentContainer = styled('div', {
   height: '100%',
   flexDirection: 'column',
   position: 'relative',
-  minHeight: '1070px',
   alignItems: 'center',
   justifyContent: 'center',
-  padding: '168px $xxl',
+  padding: '$xxxl $xxl',
 })
 
 const ErrorImage = styled('img', {
   aspectRatio: '1.31',
   objectFit: 'contain',
   objectPosition: 'center',
-  width: '100%',
+  width: '80%',
   margin: '0 $sm',
 })
 
