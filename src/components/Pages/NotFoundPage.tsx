@@ -13,12 +13,7 @@ const NotFoundPage: React.FC = () => {
   const router = useRouter()
 
   const handleBackToDashboard = () => {
-    const token = localStorage.getItem('authToken')
-    if (token) {
-      router.push('/')
-    } else {
-      router.push('/')
-    }
+    router.push('/')
   }
 
   return (
