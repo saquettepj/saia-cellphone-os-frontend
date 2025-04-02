@@ -279,14 +279,14 @@ const ADMDashboard: React.FC<ADMDashboardProps> = () => {
           onChange={() => {}}
           error={updateCompanyFormErrors.email}
         />
-        <CheckboxWithLabel
+{/*    DISABLED_CODE     <CheckboxWithLabel
           label={translate(locale, TranslationKeysEnum.WITH_NFE)}
           align='start'
           checked={!!updateCompanyFormData?.withNfe}
           onChange={handleCompanyFormDataChange('withNfe')}
           marginTop='xxl'
           error={updateCompanyFormErrors.withNfe}
-        />
+        /> */}
         <CheckboxWithLabel
           label={translate(locale, TranslationKeysEnum.TABLE_COLUMN_EMAIL_VERIFIED)}
           disabled
