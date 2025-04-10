@@ -106,7 +106,7 @@ const PaymentPage: React.FC = () => {
     },
   ]
 
-/* DISABLE  const buttonCardsWithNfe= [
+/* DISABLED_CODE  const buttonCardsWithNfe= [
     {
       title: translate(locale, AccountPayTypeEnum.MONTHLY),
       amount: returnAmountByPayType(AccountPayTypeEnum.MONTHLY, true),
@@ -152,7 +152,7 @@ const PaymentPage: React.FC = () => {
               title={translate(locale, TranslationKeysEnum.SUBSCRIPTION_PLAN)}
               size='lg'
             >
-              <PaymentButtonCards cards={buttonCardsData} /* DISABLE nfeCards={buttonCardsWithNfe} */ isVertical/>
+              <PaymentButtonCards cards={buttonCardsData} /* DISABLED_CODE nfeCards={buttonCardsWithNfe} */ isVertical/>
               <FeatureListContainer>
                 {systemFeatures.map((feature, index) => (
                   <FeatureItem key={index}>{feature}</FeatureItem>

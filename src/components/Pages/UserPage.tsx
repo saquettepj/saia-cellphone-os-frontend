@@ -74,7 +74,7 @@ const UserPage: React.FC<UserPageProps> = () => {
     },
   ];
 
-  // DISABLE
+  // DISABLED_CODE
 /*   if (company?.withNfe) {
     sidebarItems.splice(3, 0, { 
       icon: '/images/nfeIcon.png', 

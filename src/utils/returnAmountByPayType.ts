@@ -5,22 +5,10 @@ export const returnAmountByPayType = (
   withNfe: boolean = false
 ): number => {
   if (payType === AccountPayTypeEnum.ANNUAL) {
-    return withNfe ? 6 : 3;
+    return withNfe ? 1940 : 1940;
   } else if (payType === AccountPayTypeEnum.SEMIANNUAL) {
-    return withNfe ? 5 : 2;
+    return withNfe ? 1025 : 1025;
   } else {
-    return withNfe ? 4 : 1;
+    return withNfe ? 180 : 180;
   }
 };
-
-
-/* export const returnAmountByPayType = (payType: AccountPayTypeEnum | null | undefined): number => {
-  if (payType === AccountPayTypeEnum.ANNUAL) {
-    return 2990
-  } else if (payType === AccountPayTypeEnum.SEMIANNUAL) {
-    return 1590
-  } else {
-    return 290
-  }
-};
- */
