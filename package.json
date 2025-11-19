@@ -9,31 +9,31 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@mercadopago/sdk-react": "^0.0.21",
-    "@stitches/react": "^1.2.8",
-    "axios": "^1.7.7",
-    "dotenv": "^16.4.5",
-    "js-cookie": "^3.0.5",
+    "@mercadopago/sdk-react": "0.0.21",
+    "@stitches/react": "1.2.8",
+    "axios": "1.7.7",
+    "dotenv": "16.4.5",
+    "js-cookie": "3.0.5",
     "next": "15.0.2",
-    "nextjs-progressbar": "^0.0.16",
+    "nextjs-progressbar": "0.0.16",
     "react": "19.0.0-rc-02c0e824-20241028",
     "react-dom": "19.0.0-rc-02c0e824-20241028",
-    "react-google-charts": "^5.2.1",
-    "react-spinners": "^0.14.1",
-    "react-toastify": "^10.0.6",
-    "rfdc": "^1.4.1",
-    "styled-components": "^6.1.13",
-    "zod": "^3.23.8"
+    "react-google-charts": "5.2.1",
+    "react-spinners": "0.14.1",
+    "react-toastify": "10.0.6",
+    "rfdc": "1.4.1",
+    "styled-components": "6.1.13",
+    "zod": "3.23.8"
   },
   "devDependencies": {
-    "@testing-library/react": "^16.0.1",
-    "@types/js-cookie": "^3.0.6",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
+    "@testing-library/react": "16.0.1",
+    "@types/js-cookie": "3.0.6",
+    "@types/node": "20",
+    "@types/react": "18",
+    "@types/react-dom": "18",
+    "eslint": "8",
     "eslint-config-next": "15.0.2",
-    "typescript": "^5",
-    "vitest": "^2.1.4"
+    "typescript": "5",
+    "vitest": "2.1.4"
   }
 }
